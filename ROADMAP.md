@@ -1140,3 +1140,10 @@ Next cycle: live-check main, PRs, Actions, Production, data commit, artifact dig
 - Exploratory recursive improvement remains: query pack 1/6, cumulative candidates 962, current run candidates 193, videos 20, human-reviewed relevance 0, precision null; no automatic strategy promotion.
 - Preserve all project constraints: YouTube Atom and Data API disabled; `videos.json` 20; never inject `YOUTUBE_API_KEY`; do not infer zero network requests because `collection-status` lacks `networkRequests`; preserve only real #617 HTTP 429 in query-failure history; no JYP/NMIXX Gallery/Notice collectors; SBSKPOP ZOOM ownership unverified; no broadcaster collector or broadcaster-official auto-classification; no Google News wrapper decoding/access bypass; preserve all 273 legacy shared thumbnails and PR #54/#56 transactional save/move/restore.
 - Android Chrome real-device QA and direct public Pages URL access remain unverified. No code/data change is justified: no new Production, no retry-eligible target, no evidenced eligible-page extractor miss. This cycle is documentation-only across all seven operating docs; merge only after PR CI passes both Unit tests and Validate committed archive data. Report docs, code, tests, Production, data, artifact, Pages, and Android QA separately.
+
+
+## Next measured improvement steps (2026-11-29)
+1. Keep PR #95 unmerged until user approval. After approval and the next scheduled Production, compare Google RSS freshness, unique candidates, added records, and query-level yield with Production #626.
+2. Review the 12 stored Google-wrapper image candidates as unverified/manual-review-only; never auto-assign them or decode wrappers. PR #96 adds the warning in the review UI.
+3. Keep all metadata retry cooldowns. Revisit the explicit-publisher-URL missing-thumbnail set only when targets become eligible; no blind retry.
+4. Before adding any direct publisher RSS collector, verify its live XML payload, article-level URLs, image fields, relevance yield, source policy, and duplication impact with fixtures/tests. A published RSS index alone is insufficient evidence.
