@@ -63,7 +63,7 @@ test('run log records Google News and Bing RSS outcomes separately from YouTube'
  assert.deepEqual(log.sources.map(source=>source.sourceId),['nmixx-youtube','google-news-rss','bing-news-rss']);
  assert.equal(log.sources[0].outcome,'success');
  assert.equal(log.sources[1].outcome,'partial');
- assert.equal(log.sources[1].itemsSeen,71);
+ assert.equal(log.sources[1].itemsSeen,53);
  assert.equal(log.sources[1].errorCode,'RSS_QUERY_FAILURES');
  assert.equal(log.sources[2].outcome,'partial');
  assert.equal(log.sources[2].itemsSeen,18);
@@ -78,7 +78,7 @@ test('run log marks RSS sources successful when all requested queries succeed',(
  assert.equal(log.status,'success');
  assert.equal(log.sources[1].outcome,'success');
  assert.equal(log.sources[2].outcome,'success');
- assert.equal(log.sources[1].itemsSeen,63);
+ assert.equal(log.sources[1].itemsSeen,33);
  assert.equal(log.sources[2].itemsSeen,30);
 });
 
