@@ -1335,3 +1335,11 @@ Real Android/mobile visual, touch, focus and download/import QA remains unperfor
 - PR #92/#93 remain Open/unmerged and their base SHAs (`c45b0f62889fb686dd36dceb3cfb67516cda8961`, `76cc186a50f2c40e7d7e85bc9fa949327145ee40`) are behind current main. PR #93 prior HEAD `72330ce466e684e3135f3838bd7847c57c8645a8` had CI #141 (`46155172141`) pass Unit tests and Validate committed archive data on that head; this is not current-main CI. No merge without explicit user approval.
 - Preserve constraints: YouTube Atom/Data API disabled; never pass `YOUTUBE_API_KEY`; `videos.json` remains 20; query pack exploratory only, human-reviewed relevance 0 and precision null, no automatic promotion; do not infer zero network requests from absent `networkRequests`; only actual #617 HTTP 429 in query-failure history; no Google News wrapper decoding/access bypass; no JYP/NMIXX Gallery/Notice or broadcaster collectors; SBSKPOP ZOOM ownership unverified; no broadcaster-official auto-classification; preserve 273 legacy shared thumbnails and PR #54/#56 transactional save/move/restore.
 - Direct public Pages URL and Android Chrome real-device QA remain unverified. No new full discovery audit or retry calculation is claimed.
+
+## Conversation recordkeeping and direction interview — proposed
+- **Protocol:** `CONVERSATION_RECORDING_PROTOCOL.md` defines what to record, where to record it, and the scenario test matrix. `OPEN_QUESTIONS.md` is the user-input queue.
+- **Implemented on PR branch, not yet merged:** canonical summary-only record rules; user-initiated interview button; separate next-development button; update-only-affected-documents policy.
+- **Not implemented:** background capture of every ChatGPT message, raw transcript archival, or GitHub Pages controls for these ChatGPT buttons.
+- **Verification:** 9/9 manual scenario classifications passed. PR CI and committed archive validation remain pending until the exact updated PR head is checked.
+- **Governance:** PR #94 only; do not merge without explicit user approval.
+

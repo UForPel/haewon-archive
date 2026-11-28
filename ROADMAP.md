@@ -1150,3 +1150,11 @@ Next cycle: live-check main, PRs, Actions, Production, data commit, artifact dig
 - PR #92/#93 remain Open/unmerged and their base SHAs (`c45b0f62889fb686dd36dceb3cfb67516cda8961`, `76cc186a50f2c40e7d7e85bc9fa949327145ee40`) are behind current main. PR #93 prior HEAD `72330ce466e684e3135f3838bd7847c57c8645a8` had CI #141 (`46155172141`) pass Unit tests and Validate committed archive data on that head; this is not current-main CI. No merge without explicit user approval.
 - Preserve constraints: YouTube Atom/Data API disabled; never pass `YOUTUBE_API_KEY`; `videos.json` remains 20; query pack exploratory only, human-reviewed relevance 0 and precision null, no automatic promotion; do not infer zero network requests from absent `networkRequests`; only actual #617 HTTP 429 in query-failure history; no Google News wrapper decoding/access bypass; no JYP/NMIXX Gallery/Notice or broadcaster collectors; SBSKPOP ZOOM ownership unverified; no broadcaster-official auto-classification; preserve 273 legacy shared thumbnails and PR #54/#56 transactional save/move/restore.
 - Direct public Pages URL and Android Chrome real-device QA remain unverified. No new full discovery audit or retry calculation is claimed.
+
+## Conversation workflow improvements
+1. Verify the updated PR #94 head; require Unit tests and Validate committed archive data to pass.
+2. Review the protocol and button wording with the user; merge only after explicit approval.
+3. Apply the protocol on future meaningful project cycles: concise event summary, canonical-file updates only, exact evidence links, and no transcript dumps.
+4. Start direction interviews only when the user presses the interview button. Keep normal development available through the separate next-development button.
+5. Do not build background chat capture unless the user separately requests it and a privacy-safe, technically supported design is reviewed.
+

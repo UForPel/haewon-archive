@@ -189,3 +189,11 @@ Never silently convert a proposal into a confirmed decision. Add dated entries w
 - PR #92/#93 remain Open/unmerged and their base SHAs (`c45b0f62889fb686dd36dceb3cfb67516cda8961`, `76cc186a50f2c40e7d7e85bc9fa949327145ee40`) are behind current main. PR #93 prior HEAD `72330ce466e684e3135f3838bd7847c57c8645a8` had CI #141 (`46155172141`) pass Unit tests and Validate committed archive data on that head; this is not current-main CI. No merge without explicit user approval.
 - Preserve constraints: YouTube Atom/Data API disabled; never pass `YOUTUBE_API_KEY`; `videos.json` remains 20; query pack exploratory only, human-reviewed relevance 0 and precision null, no automatic promotion; do not infer zero network requests from absent `networkRequests`; only actual #617 HTTP 429 in query-failure history; no Google News wrapper decoding/access bypass; no JYP/NMIXX Gallery/Notice or broadcaster collectors; SBSKPOP ZOOM ownership unverified; no broadcaster-official auto-classification; preserve 273 legacy shared thumbnails and PR #54/#56 transactional save/move/restore.
 - Direct public Pages URL and Android Chrome real-device QA remain unverified. No new full discovery audit or retry calculation is claimed.
+
+## 2026-11-29 — Conversation memory and interview controls
+- **Confirmed:** Direction interviews happen only when the user has time and explicitly starts one with the **방향 인터뷰** button. Do not schedule weekly interviews or initiate them unprompted.
+- **Confirmed:** Provide a separate **다음 개발 주기** button so ordinary development can continue without an interview.
+- **Confirmed:** GitHub should preserve important project context, not full chat transcripts. Record material requests, decisions, approvals/rejections, unresolved questions, verified outcomes, and blockers; omit routine conversation.
+- **Confirmed:** Use canonical records and update only affected files to avoid repetitive documentation-only cycles. SESSION_LOG is chronological; DECISIONS is durable decision history; PROJECT_STATUS is the current snapshot; ROADMAP is next work; OPEN_QUESTIONS is the pending user-input queue.
+- **Scope note:** These are proposed repository rules in PR #94 until the user approves merging. No automatic background capture of every ChatGPT message is implemented.
+
