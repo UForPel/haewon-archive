@@ -1111,3 +1111,42 @@ Haewon Archive 연구 기반 재귀개선을 계속한다. 최신 main SHA를 Gi
 
 Android Chrome 실기기 QA와 공개 Pages URL 직접 접속은 미검증. 이번 사이클은 문서 전용이다. 매 사이클 일곱 운영 문서를 갱신하고 PR CI 및 committed-data validation 성공 후에만 병합한다. 코드, 테스트, Production, 데이터, artifact, Pages, Android QA를 분리 보고한다. 최신 main SHA, PR/Actions 링크, 미완료 항목, 다음 전체 지시 버튼을 제공한다. 확인하지 않은 결과는 성공으로 보고하지 않는다.
 ```
+
+## Required next-conversation prompt — 2026-11-29 06:04 KST
+```text
+Haewon Archive 연구 기반 재귀개선을 계속한다. 현재 시각과 최신 main SHA를 GitHub에서 실시간 재확인하고 일곱 운영 문서를 먼저 읽는다. 직전 main은 56b4c047e9646ca6000e92b1285e961e6894eb93이다. PR #92/#93은 Open/unmerged이며 최신 main보다 뒤처져 있다. PR #93 HEAD 72330ce466e684e3135f3838bd7847c57c8645a8의 CI #141(run 46155172141)은 그 HEAD에서 Unit tests 및 Validate committed archive data 성공했으나 최신 main 기준 CI는 아니다. 사용자 승인 없이 병합하지 않는다.
+
+2026-11-29 06:04 KST 기준 다음 08:17 KST 슬롯(2026-11-28 23:17 UTC, expression='17 23 * * *')은 아직 미래다. 슬롯이 지난 뒤에만 Actions event=schedule 전체 목록을 재조회한다. 새 Production 인정은 Actions event=schedule, run-log trigger=github_schedule, 정확한 scheduleExpression='17 23 * * *' 세 조건 모두 일치하고 Actions created_at/run_started_at과 run-log startedAt이 확인된 경우뿐이다. 새 실행이 확인된 경우에만 전체 discovery Git blob 감사, quality metrics, 데이터 증가량, retry eligibility를 재계산한다. 미래 슬롯이나 새 일치 실행이 없으면 과거 run을 신규 감사처럼 보고하지 않는다. 실패·누락·dropped event·원인을 추정하지 않는다. cron 변경 금지.
+
+Production #626(run 46178696133)은 이전 20:17 KST / expression='17 11 * * *' 실행이다. Actions created_at/run_started_at=2026-11-28T18:58:31Z, run-log startedAt=18:58:36Z, finishedAt=18:58:53.915Z, trigger=github_schedule. 약 7시간 41분 지연 실행이며 원인은 미확인. Google News RSS 44, Bing News RSS 19, YouTube skipped/0, queryFailures empty, validation passed. Generic counts 0은 YouTube-derived count이지 뉴스 건수가 아니다. Production job 141083145401 성공, 226/226 tests, archive validation 및 Pages configure/upload/deploy 성공. Artifact 15275759499, 823465 bytes, SHA-256 834855f434ee2803d696e419b194990f75fb355de0f28d8ad5d79e228d44c23c. 이 run은 다음 17 23 슬롯과 별개이므로 새 전체 discovery audit/retry eligibility 계산을 수행하지 않는다.
+
+최신 main SHA 56b4c047e9646ca6000e92b1285e961e6894eb93. PR #92 base c45b0f62889fb686dd36dceb3cfb67516cda8961, PR #93 base 76cc186a50f2c40e7d7e85bc9fa949327145ee40이며 최신 main보다 뒤처져 있다. 이번 최신 문서 PR의 정확한 HEAD CI에서 Unit tests와 Validate committed archive data의 실제 step 결과를 확인한다.
+
+YouTube Atom/Data API 비활성, YOUTUBE_API_KEY 전달 금지, videos.json 20개, query pack exploratory, human-reviewed relevance 0 및 precision null, 자동 승격 금지, networkRequests 부재에서 0 요청 추론 금지, #617 HTTP 429 외 query failure 추가 금지, Google News wrapper decode/access bypass 금지, JYP/NMIXX Gallery·Notice 및 방송사 collector 금지, SBSKPOP ZOOM 소유권 미확인, broadcaster-official 자동분류 금지, 273 legacy shared thumbnails와 PR #54/#56 transactional save/move/restore 보존. 코드·테스트·Production·데이터·artifact·Pages·Android QA 구분 보고. 사용자 승인 없이 병합하지 않는다. 마지막에 다음 전체 지시 버튼 제공.
+```
+
+## User-initiated direction interview and next-development actions (2026-11-29)
+These are ChatGPT conversation actions. They are not buttons on the public GitHub Pages application. In substantive project replies, present both actions separately. The user decides when an interview happens.
+
+### Button: 다음 개발 주기
+Purpose: Continue the highest-value implementation task without forcing a direction interview.
+
+Prompt:
+```text
+Haewon Archive 다음 개발 주기를 진행해. 최신 main과 관련 운영 문서를 확인하고, 실제 수집 품질 개선을 최우선으로 가장 큰 병목 하나를 해결해. 반복적인 운영 확인과 문서 갱신만으로 주기를 끝내지 마. 코드 변경 전 근거와 범위를 확인하고 테스트·실제 데이터 효과를 측정해. 요청·결정·승인·미해결 질문·작업 결과 중 중요한 내용만 정해진 기록 체계에 남겨. PR은 만들 수 있지만 사용자 승인 없이 병합하지 마.
+```
+
+### Button: 방향 인터뷰
+Purpose: Start a short, evidence-led interview only when the user explicitly chooses to do so.
+
+Prompt:
+```text
+Haewon Archive 방향 인터뷰를 시작하자. 먼저 최신 성과와 현재 가장 큰 병목을 짧게 보고해. 이미 확인된 목표·제약·결정은 다시 묻지 마. 방향을 바꿀 수 있는 핵심 질문을 한 번에 하나씩만 하고, 내가 답할 때까지 다음 질문으로 넘어가지 마. 인터뷰 중 확정된 결정과 미해결 질문만 기록 체계에 반영해. 내가 누르기 전에는 인터뷰를 시작하거나 일정을 제안하지 마.
+```
+
+### Display rules
+- Do not initiate, schedule, or periodically prompt an interview. The interview button is optional and user-controlled.
+- Keep the next-development button available independently of the interview button.
+- After meaningful work, show both actions; for casual non-project replies, do not force project controls into the response.
+- Copyable prompt text must match the actual action prompt. Do not claim that pressing a prompt automatically commits to GitHub; the resulting work must be performed and verified.
+
