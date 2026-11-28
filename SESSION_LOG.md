@@ -2247,3 +2247,10 @@ The previous "Atom feed not verified" status is refined: endpoint availability r
 - This PR classifies `google-news-wrapper:` candidates as review-only and labels them as unverified original-article images, never auto-assigned. Candidates remain available for human review.
 - No fetches, retry dates, archive records, existing 273 shared thumbnail assignments, or Production/Pages outputs changed.
 - CI on the previous equivalent PR head passed 227/227 and committed archive data validation. This rebased branch must pass its own final-head CI before merge.
+
+
+## 2026-11-29 — PR #95 production effect and source metric correction
+- PR #95 merged as `3ea75b8e969d2df2c2439be84d903f00c829aa29`; first post-merge Production #627 succeeded. PR #97 wrapper review guard also merged as `1510d00a449bf2df69a618298b17e76d902a5220`; its Production #628 succeeded and Pages artifact was uploaded/deployed.
+- #626 baseline: Google RSS candidate count is derived as fetched 44 minus Bing candidates 19 = 25; Bing candidates 19. #627: fetched 22 minus Bing 20 = 2 Google; Bing 20. #628: fetched 20 minus Bing 18 = 2 Google; Bing 18. Thus Google RSS volume dropped 25→2 (92%) in the first two post-merge runs. This is an observed volume change, not proof that all remaining Google items are within 30 days.
+- Existing per-query freshness metrics combine Google and Bing rows, so they cannot attribute freshness to the `when:30d` filter. Existing run-log builder also labels total fetched as Google itemsSeen, overstating Google source volume.
+- PR #98 corrects both observability gaps: explicit Google candidate count, per-source per-query freshness metrics, and Google run-log itemsSeen calculated from Google-only count (with a backwards-compatible fetched-minus-Bing fallback). It does not change collection requests, candidate inclusion, retries, or stored archive records.
