@@ -7,6 +7,7 @@
     "test": "node --test",
     "collect": "node scripts/collect-youtube.mjs",
     "collect-news": "node scripts/collect-news.mjs",
+    "audit-publisher-rss": "node scripts/probe-publisher-rss.mjs",
     "sync-discovery-videos": "node scripts/sync-discovery-videos.mjs",
     "improve": "node scripts/recursive-improvement.mjs",
     "validate": "node scripts/validate-data.mjs",
