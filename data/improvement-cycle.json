@@ -2,55 +2,55 @@
   "schemaVersion": "1.0.0",
   "algorithm": "bounded-recursive-imitation",
   "algorithmVersion": "1.2.0",
-  "day": "2026-11-28",
+  "day": "2026-11-29",
   "timeZone": "Asia/Seoul",
   "cycle": {
-    "packIndex": 1,
+    "packIndex": 2,
     "packCount": 6,
     "activeQueries": [
-      "오해원 광고",
-      "NMIXX Haewon brand",
-      "Haewon campaign",
-      "해원 브랜드 화보",
-      "NMIXX Haewon endorsement",
-      "Haewon magazine pictorial"
+      "오해원 팬미팅 기사",
+      "NMIXX Haewon festival",
+      "Haewon stage appearance news",
+      "해원 공연 행사",
+      "NMIXX Haewon showcase",
+      "Haewon public schedule"
     ],
-    "nextDayPackIndex": 2
+    "nextDayPackIndex": 3
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 1001,
-    "currentRunCandidates": 100,
+    "cumulativeDiscoveryCandidates": 1004,
+    "currentRunCandidates": 44,
     "uniqueVideoRecords": 20,
     "queryYield": [
       {
-        "query": "오해원 광고",
-        "candidates": 35
-      },
-      {
-        "query": "NMIXX Haewon brand",
-        "candidates": 14
-      },
-      {
-        "query": "Haewon campaign",
+        "query": "오해원 팬미팅 기사",
         "candidates": 5
       },
       {
-        "query": "해원 브랜드 화보",
-        "candidates": 36
+        "query": "NMIXX Haewon festival",
+        "candidates": 13
       },
       {
-        "query": "NMIXX Haewon endorsement",
-        "candidates": 9
+        "query": "Haewon stage appearance news",
+        "candidates": 1
       },
       {
-        "query": "Haewon magazine pictorial",
+        "query": "해원 공연 행사",
+        "candidates": 10
+      },
+      {
+        "query": "NMIXX Haewon showcase",
+        "candidates": 14
+      },
+      {
+        "query": "Haewon public schedule",
         "candidates": 1
       }
     ],
     "highestYieldQueries": [
-      "해원 브랜드 화보",
-      "오해원 광고",
-      "NMIXX Haewon brand"
+      "NMIXX Haewon showcase",
+      "NMIXX Haewon festival",
+      "해원 공연 행사"
     ]
   },
   "evaluation": {
