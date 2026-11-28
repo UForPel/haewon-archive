@@ -1111,3 +1111,10 @@ Haewon Archive 연구 기반 재귀개선을 계속한다. 최신 main SHA를 Gi
 
 Android Chrome 실기기 QA와 공개 Pages URL 직접 접속은 미검증. 이번 사이클은 문서 전용이다. 매 사이클 일곱 운영 문서를 갱신하고 PR CI 및 committed-data validation 성공 후에만 병합한다. 코드, 테스트, Production, 데이터, artifact, Pages, Android QA를 분리 보고한다. 최신 main SHA, PR/Actions 링크, 미완료 항목, 다음 전체 지시 버튼을 제공한다. 확인하지 않은 결과는 성공으로 보고하지 않는다.
 ```
+
+
+## 2026-11-29 approval semantics
+- The “다음 개발 주기 계속” action is an execution approval for the active project cycle, including required in-scope commits, PRs, validation, and merge after CI succeeds.
+- The user may also type “진행해” with the same meaning.
+- The optional direction-interview action starts an interview only; do not schedule or force interviews.
+- Never interpret this as approval for unrelated PRs or destructive data changes outside the active cycle.

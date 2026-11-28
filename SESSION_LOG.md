@@ -2254,3 +2254,12 @@ The previous "Atom feed not verified" status is refined: endpoint availability r
 - #626 baseline: Google RSS candidate count is derived as fetched 44 minus Bing candidates 19 = 25; Bing candidates 19. #627: fetched 22 minus Bing 20 = 2 Google; Bing 20. #628: fetched 20 minus Bing 18 = 2 Google; Bing 18. Thus Google RSS volume dropped 25→2 (92%) in the first two post-merge runs. This is an observed volume change, not proof that all remaining Google items are within 30 days.
 - Existing per-query freshness metrics combine Google and Bing rows, so they cannot attribute freshness to the `when:30d` filter. Existing run-log builder also labels total fetched as Google itemsSeen, overstating Google source volume.
 - PR #98 corrects both observability gaps: explicit Google candidate count, per-source per-query freshness metrics, and Google run-log itemsSeen calculated from Google-only count (with a backwards-compatible fetched-minus-Bing fallback). It does not change collection requests, candidate inclusion, retries, or stored archive records.
+
+
+## 2026-11-29 — Approved execution cycle completed
+- User clarified that “진행해” and pressing the next-development button are approvals for the active cycle, including merges; avoid redundant merge-approval prompts. Record this as a standing operating decision, bounded by the active task and existing safety/data constraints.
+- PR #95 merged as `3ea75b8e969d2df2c2439be84d903f00c829aa29`; PR #97 merged as `1510d00a449bf2df69a618298b17e76d902a5220`; PR #98 merged as `6cb13d7f42acc8b1cded5d5bd966b2bb3a1bb111`. Stale duplicate PR #96 was closed unmerged.
+- Production #627, #628, and #629 succeeded. #629 Pages artifact uploaded and deployment step succeeded. Latest main after Production #629 data commit: `68e8a44f4bf30e3a18feef7b189f69e1bc5c45e9`.
+- PR #95 filter measurement: #626 baseline Google RSS candidates = 44 fetched - 19 Bing = 25. Post-change #627/#628/#629 Google RSS candidates = 2/2/2; Bing candidates = 20/18/20. This is a strong volume reduction, but continue observing multiple runs.
+- After PR #98, #629 source-separated Google metrics show 2 candidates, both within 30 days (1 within 7 days, 1 within 8–30 days), zero older/unknown/future. Sample size is only two; do not generalize yet. #629 fetched 22 total, unique incoming 19, added 4.
+- #629 thumbnail enrichment attempted 0; cooldown policy was not bypassed. The Newsis official RSS index lists an entertainment XML endpoint, but the XML payload could not be fetched/verified in this environment, so no new collector was added.

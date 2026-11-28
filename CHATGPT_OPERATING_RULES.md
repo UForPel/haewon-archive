@@ -848,3 +848,9 @@ Do not decode wrappers or infer images. Keep 273 legacy shared-thumbnail assignm
 - Exploratory recursive improvement remains: query pack 1/6, cumulative candidates 962, current run candidates 193, videos 20, human-reviewed relevance 0, precision null; no automatic strategy promotion.
 - Preserve all project constraints: YouTube Atom and Data API disabled; `videos.json` 20; never inject `YOUTUBE_API_KEY`; do not infer zero network requests because `collection-status` lacks `networkRequests`; preserve only real #617 HTTP 429 in query-failure history; no JYP/NMIXX Gallery/Notice collectors; SBSKPOP ZOOM ownership unverified; no broadcaster collector or broadcaster-official auto-classification; no Google News wrapper decoding/access bypass; preserve all 273 legacy shared thumbnails and PR #54/#56 transactional save/move/restore.
 - Android Chrome real-device QA and direct public Pages URL access remain unverified. No code/data change is justified: no new Production, no retry-eligible target, no evidenced eligible-page extractor miss. This cycle is documentation-only across all seven operating docs; merge only after PR CI passes both Unit tests and Validate committed archive data. Report docs, code, tests, Production, data, artifact, Pages, and Android QA separately.
+
+
+## User authorization rule (2026-11-29)
+- Treat “진행해” and the next-development action button as execution approval for the active cycle, including in-scope code commits, PRs, CI verification, and merge when CI and safety checks pass.
+- Do not stop to request a second approval for those in-scope merges. Do not expand this into approval for unrelated PRs, destructive archive changes, or actions that conflict with recorded constraints.
+- Report what was merged, what was reverted if needed, and what production/data effects cannot be automatically rolled back.
