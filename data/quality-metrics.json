@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-11-28T23:13:56.895Z",
+  "generatedAt": "2026-11-28T23:17:32.073Z",
   "discoveryRelevance": {
-    "totalCandidates": 1005,
-    "articleCandidates": 817,
+    "totalCandidates": 1006,
+    "articleCandidates": 818,
     "videoCandidates": 188,
     "verifiedPublisherArticles": 121,
     "verifiedHaewonArticles": 90,
     "verifiedPublisherArticlesWithProvenanceThumbnail": 90,
     "verifiedHaewonWithProvenanceThumbnail": 66,
-    "haewonTitleMatches": 600,
-    "nmixxTitleMatches": 620,
+    "haewonTitleMatches": 601,
+    "nmixxTitleMatches": 621,
     "otherArticleCandidates": 103,
     "defaultScope": "haewon-title-match"
   },
   "articleUrlProvenance": {
-    "totalItems": 1005,
+    "totalItems": 1006,
     "itemsWithPublisherArticleUrl": 122,
-    "bingNewsItems": 126,
+    "bingNewsItems": 127,
     "candidateSourceCounts": {
-      "bing-news-rss-explicit-url-param": 132
+      "bing-news-rss-explicit-url-param": 133
     },
     "publisherHosts": {
       "www.msn.com": 15,
@@ -313,7 +313,7 @@
       "www.obsnews.co.kr": 1
     },
     "discoveryWrapperHosts": {
-      "www.bing.com": 126
+      "www.bing.com": 127
     }
   },
   "thumbnailProvenance": {
@@ -326,22 +326,22 @@
       "twitter:image:src": 1
     },
     "unverifiedLegacyAssignments": 273,
-    "missingThumbnailCount": 639,
+    "missingThumbnailCount": 640,
     "sourceProvenanceCoverage": 25
   },
   "thumbnailMissingDiagnostics": {
-    "items": 1005,
-    "missing": 639,
-    "classified": 639,
+    "items": 1006,
+    "missing": 640,
+    "classified": 640,
     "unclassified": 0,
     "byReason": {
       "publisher-fetch-failed:forbidden": 11,
       "google-news-wrapper-without-publisher-article-url": 594,
+      "no-explicit-publisher-article-url": 2,
       "publisher-page-no-image-candidate": 19,
       "publisher-fetch-failed:method-not-allowed": 1,
       "publisher-fetch-failed:network-error": 1,
-      "wrapper-only-not-followed": 12,
-      "no-explicit-publisher-article-url": 1
+      "wrapper-only-not-followed": 12
     },
     "bySource": [
       {
@@ -376,6 +376,17 @@
         }
       },
       {
+        "source": "x",
+        "items": 5,
+        "missing": 3,
+        "missingWithPublisherArticleUrl": 0,
+        "missingWithSourceSiteUrl": 0,
+        "reasons": {
+          "no-explicit-publisher-article-url": 2,
+          "publisher-fetch-failed:forbidden": 1
+        }
+      },
+      {
         "source": "텐아시아 on MSN",
         "items": 3,
         "missing": 3,
@@ -404,17 +415,6 @@
         "reasons": {
           "publisher-fetch-failed:method-not-allowed": 1,
           "publisher-fetch-failed:network-error": 1
-        }
-      },
-      {
-        "source": "x",
-        "items": 4,
-        "missing": 2,
-        "missingWithPublisherArticleUrl": 0,
-        "missingWithSourceSiteUrl": 0,
-        "reasons": {
-          "publisher-fetch-failed:forbidden": 1,
-          "no-explicit-publisher-article-url": 1
         }
       },
       {
@@ -896,9 +896,9 @@
     ]
   },
   "thumbnailAudit": {
-    "items": 1005,
+    "items": 1006,
     "withThumbnail": 366,
-    "missing": 639,
+    "missing": 640,
     "uniqueThumbnailUrls": 94,
     "repeatedUrlGroups": 1,
     "repeatedItems": 272,
@@ -1186,21 +1186,21 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 18,
+    "bingNewsCandidates": 20,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 20,
-    "newsCandidatesTotal": 1005,
-    "newsUniqueFetched": 18,
-    "newsAddedLastRun": 3,
-    "duplicateBeforeMergeLastRun": 2,
-    "duplicateGroupsCurrent": 1005,
+    "newsCandidatesTotal": 1006,
+    "newsUniqueFetched": 19,
+    "newsAddedLastRun": 4,
+    "duplicateBeforeMergeLastRun": 3,
+    "duplicateGroupsCurrent": 1006,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 20,
-      "after": 17,
+      "before": 22,
+      "after": 19,
       "collapsed": 3,
       "method": "normalized exact headline first; canonical URL fallback"
     },
@@ -1250,6 +1250,18 @@
       "urlCoverage": 100,
       "publisherArticleUrlCoverage": 100,
       "thumbnailCoverage": 100,
+      "dateCoverage": 100
+    },
+    {
+      "source": "x",
+      "items": 5,
+      "withUrl": 5,
+      "withPublisherArticleUrl": 0,
+      "withThumbnail": 2,
+      "withDate": 5,
+      "urlCoverage": 100,
+      "publisherArticleUrlCoverage": 0,
+      "thumbnailCoverage": 40,
       "dateCoverage": 100
     },
     {
@@ -1310,18 +1322,6 @@
       "urlCoverage": 100,
       "publisherArticleUrlCoverage": 100,
       "thumbnailCoverage": 100,
-      "dateCoverage": 100
-    },
-    {
-      "source": "x",
-      "items": 4,
-      "withUrl": 4,
-      "withPublisherArticleUrl": 0,
-      "withThumbnail": 2,
-      "withDate": 4,
-      "urlCoverage": 100,
-      "publisherArticleUrlCoverage": 0,
-      "thumbnailCoverage": 50,
       "dateCoverage": 100
     },
     {
@@ -1994,11 +1994,11 @@
     }
   ],
   "classification": {
-    "items": 1005,
+    "items": 1006,
     "categoryCounts": {
       "video": 188,
       "interview": 73,
-      "news": 603,
+      "news": 604,
       "brand": 64,
       "event": 19,
       "performance": 49,
@@ -3002,7 +3002,7 @@
     "broken": [],
     "rateLimited": 0,
     "unreachable": 1,
-    "thumbnailMissing": 639,
+    "thumbnailMissing": 640,
     "results": [
       {
         "kind": "article",
@@ -5837,7 +5837,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-11-28T23:13:56.943Z",
+    "generatedAt": "2026-11-28T23:17:32.108Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
