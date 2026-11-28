@@ -1152,3 +1152,9 @@ Next cycle: live-check main, PRs, Actions, Production, data commit, artifact dig
 2. Keep the 12 Google-wrapper image candidates unassigned until a reviewer verifies the original article image.
 3. Keep metadata retry cooldowns; do not force retries for the explicit-publisher-URL missing-thumbnail set.
 4. Validate any direct publisher RSS feed against real XML fixtures, article URLs, image metadata, relevance, and duplication before enabling collection.
+
+
+## Measurement follow-up (2026-11-29)
+1. After PR #98 merges, use source-separated Google News RSS freshness metrics to determine whether `when:30d` improves date quality, not just volume.
+2. Compare at least the next two Production runs by Google-only candidate count, within-7/30-day rates, unknown/future dates, unique URLs, and added records; keep Bing metrics separate.
+3. If Google still returns stale dated items, inspect raw public feed samples and date parsing before changing the filter. Do not remove historical archive records.

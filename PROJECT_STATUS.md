@@ -1337,3 +1337,9 @@ Real Android/mobile visual, touch, focus and download/import QA remains unperfor
 - Main includes the Google News `when:30d` change via PR #95. Production #626 predates it; effect remains unmeasured pending the next scheduled Production run.
 - Thumbnail baseline: 638/1,004 missing; 593 wrapper records lack explicit publisher URLs; 12 wrapper-only image candidates must remain unassigned pending human review. Retry cooldowns remain in force.
 - This branch adds review-only labeling and UI warning; it does not change collectors, network requests, retry policy, archive data, or Pages behavior.
+
+
+## 2026-11-29 — Google RSS filter measurement checkpoint
+- PR #95 merged; Production #627 and #628 both succeeded after the change. Google candidate volume inferred from total fetched minus Bing candidates: baseline #626 25; #627 2; #628 2. Bing counts were 19, 20, 18 respectively.
+- Do not interpret aggregate per-query freshness as Google-only: current metric rows combine Google and Bing, and run-log Google itemsSeen previously used combined fetched. PR #98 adds source-separated query metrics and correct Google-only run-log counts; it is observability-only and must not change discovery behavior.
+- PR #97 merged; wrapper-only candidate warning is now in main. Production #628 and Pages deployment succeeded, but Android QA not yet done.

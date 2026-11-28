@@ -63,7 +63,7 @@ test('run log records Google News and Bing RSS outcomes separately from YouTube'
  assert.deepEqual(log.sources.map(source=>source.sourceId),['nmixx-youtube','google-news-rss','bing-news-rss']);
  assert.equal(log.sources[0].outcome,'success');
  assert.equal(log.sources[1].outcome,'partial');
- assert.equal(log.sources[1].itemsSeen,71);
+ assert.equal(log.sources[1].itemsSeen,53);
  assert.equal(log.sources[1].errorCode,'RSS_QUERY_FAILURES');
  assert.equal(log.sources[2].outcome,'partial');
  assert.equal(log.sources[2].itemsSeen,18);
@@ -78,7 +78,7 @@ test('run log marks RSS sources successful when all requested queries succeed',(
  assert.equal(log.status,'success');
  assert.equal(log.sources[1].outcome,'success');
  assert.equal(log.sources[2].outcome,'success');
- assert.equal(log.sources[1].itemsSeen,63);
+ assert.equal(log.sources[1].itemsSeen,33);
  assert.equal(log.sources[2].itemsSeen,30);
 });
 
@@ -110,4 +110,16 @@ test('schedule expression is omitted for non-scheduled runs',()=>{
  const log=buildRunLog({...base,trigger:'push',scheduleExpression:'17 11 * * *'});
  assert.equal(log.trigger,'github_push');
  assert.equal(Object.hasOwn(log,'scheduleExpression'),false);
+});
+
+
+test('run log reports Google candidate count separately from Bing candidates',()=>{
+ const log=buildRunLog({...base,newsStatus:{requestedQueries:4,successfulQueries:4,fetched:22,bingSuccessfulQueries:4,bingFailedQueries:[],bingCandidates:20}});
+ assert.equal(log.sources[1].itemsSeen,2,'legacy status fallback subtracts Bing candidates from total fetched');
+ assert.equal(log.sources[2].itemsSeen,20);
+});
+
+test('run log prefers explicit Google candidate count when available',()=>{
+ const log=buildRunLog({...base,newsStatus:{requestedQueries:4,successfulQueries:4,fetched:22,googleCandidates:3,bingSuccessfulQueries:4,bingFailedQueries:[],bingCandidates:20}});
+ assert.equal(log.sources[1].itemsSeen,3);
 });
