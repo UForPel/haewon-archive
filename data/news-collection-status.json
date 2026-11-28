@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "collectedAt": "2026-11-28T23:11:26.537Z",
+  "collectedAt": "2026-11-28T23:13:53.790Z",
   "searchPack": 4,
   "googleNewsRssFreshnessFilter": "when:30d",
   "queries": [
@@ -34,31 +34,31 @@
     },
     {
       "query": "NMIXX Haewon festival",
-      "candidates": 8,
+      "candidates": 6,
       "publicationFreshness": {
         "within7Days": 0,
         "within30Days": 1,
         "within90Days": 1,
-        "olderThan90Days": 6,
+        "olderThan90Days": 4,
         "unknown": 0,
         "future": 0,
         "within7DaysRate": 0,
-        "within30DaysRate": 13
+        "within30DaysRate": 17
       },
-      "uniqueCandidates": 8,
+      "uniqueCandidates": 6,
       "duplicateUrlOccurrences": 0,
       "duplicateTitleGroups": 0,
       "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 4,
-      "titleKeywordMatchRate": 50,
-      "explicitPublisherUrls": 8,
+      "titleKeywordMatches": 2,
+      "titleKeywordMatchRate": 33,
+      "explicitPublisherUrls": 6,
       "explicitPublisherUrlRate": 100,
       "crossQueryDuplicateUrls": 2,
-      "datedCandidates": 8,
+      "datedCandidates": 6,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 11336.3,
-      "p90PublicationLagHours": 22136.2
+      "medianPublicationLagHours": 11336.4,
+      "p90PublicationLagHours": 22323.9
     },
     {
       "query": "Haewon stage appearance news",
@@ -81,12 +81,12 @@
       "titleKeywordMatchRate": 100,
       "explicitPublisherUrls": 1,
       "explicitPublisherUrlRate": 100,
-      "crossQueryDuplicateUrls": 1,
+      "crossQueryDuplicateUrls": 0,
       "datedCandidates": 1,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 887.6,
-      "p90PublicationLagHours": 887.6
+      "medianPublicationLagHours": 878.7,
+      "p90PublicationLagHours": 878.7
     },
     {
       "query": "해원 공연 행사",
@@ -141,7 +141,7 @@
       "datedCandidates": 10,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 23980.4,
+      "medianPublicationLagHours": 23980.5,
       "p90PublicationLagHours": 32810.6
     },
     {
@@ -176,12 +176,12 @@
   "requestedQueries": 6,
   "successfulQueries": 6,
   "bingSuccessfulQueries": 6,
-  "bingCandidates": 20,
+  "bingCandidates": 18,
   "bingFailedQueries": [],
   "failedQueries": [],
-  "fetched": 22,
-  "uniqueIncoming": 19,
-  "added": 4,
+  "fetched": 20,
+  "uniqueIncoming": 18,
+  "added": 3,
   "rssImageSignals": {
     "items": 2,
     "sourceUrlItems": 2,
@@ -197,9 +197,9 @@
     "itemsWithImageSignals": 0
   },
   "bingRssImageSignals": {
-    "items": 20,
+    "items": 18,
     "sourceUrlItems": 0,
-    "publisherArticleUrlItems": 19,
+    "publisherArticleUrlItems": 17,
     "mediaThumbnailTags": 0,
     "mediaContentTags": 0,
     "enclosureTags": 0,
@@ -224,8 +224,8 @@
     "results": []
   },
   "deduplicationComparison": {
-    "before": 22,
-    "after": 19,
+    "before": 20,
+    "after": 17,
     "collapsed": 3,
     "method": "normalized exact headline first; canonical URL fallback"
   },

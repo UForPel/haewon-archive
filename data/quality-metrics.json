@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T23:11:29.399Z",
+  "generatedAt": "2026-11-28T23:13:56.895Z",
   "discoveryRelevance": {
     "totalCandidates": 1005,
     "articleCandidates": 817,
@@ -1186,21 +1186,21 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 20,
+    "bingNewsCandidates": 18,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 20,
     "newsCandidatesTotal": 1005,
-    "newsUniqueFetched": 19,
-    "newsAddedLastRun": 4,
-    "duplicateBeforeMergeLastRun": 3,
+    "newsUniqueFetched": 18,
+    "newsAddedLastRun": 3,
+    "duplicateBeforeMergeLastRun": 2,
     "duplicateGroupsCurrent": 1005,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 22,
-      "after": 19,
+      "before": 20,
+      "after": 17,
       "collapsed": 3,
       "method": "normalized exact headline first; canonical URL fallback"
     },
@@ -5837,7 +5837,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-11-28T23:11:29.446Z",
+    "generatedAt": "2026-11-28T23:13:56.943Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
