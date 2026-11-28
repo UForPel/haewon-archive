@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-11-28T18:58:43.352Z",
+  "generatedAt": "2026-11-28T23:11:29.399Z",
   "discoveryRelevance": {
-    "totalCandidates": 1004,
-    "articleCandidates": 816,
+    "totalCandidates": 1005,
+    "articleCandidates": 817,
     "videoCandidates": 188,
     "verifiedPublisherArticles": 121,
     "verifiedHaewonArticles": 90,
     "verifiedPublisherArticlesWithProvenanceThumbnail": 90,
     "verifiedHaewonWithProvenanceThumbnail": 66,
-    "haewonTitleMatches": 599,
+    "haewonTitleMatches": 600,
     "nmixxTitleMatches": 620,
     "otherArticleCandidates": 103,
     "defaultScope": "haewon-title-match"
   },
   "articleUrlProvenance": {
-    "totalItems": 1004,
+    "totalItems": 1005,
     "itemsWithPublisherArticleUrl": 122,
     "bingNewsItems": 126,
     "candidateSourceCounts": {
@@ -271,6 +271,7 @@
       "www.entermedia.co.kr": 1,
       "www.hankookilbo.com": 1,
       "masilwide.com": 1,
+      "www.kyongbuk.co.kr": 1,
       "www.newsnjeju.com": 1,
       "hypebae.com": 1,
       "www.ijejutoday.com": 1,
@@ -325,17 +326,17 @@
       "twitter:image:src": 1
     },
     "unverifiedLegacyAssignments": 273,
-    "missingThumbnailCount": 638,
+    "missingThumbnailCount": 639,
     "sourceProvenanceCoverage": 25
   },
   "thumbnailMissingDiagnostics": {
-    "items": 1004,
-    "missing": 638,
-    "classified": 638,
+    "items": 1005,
+    "missing": 639,
+    "classified": 639,
     "unclassified": 0,
     "byReason": {
       "publisher-fetch-failed:forbidden": 11,
-      "google-news-wrapper-without-publisher-article-url": 593,
+      "google-news-wrapper-without-publisher-article-url": 594,
       "publisher-page-no-image-candidate": 19,
       "publisher-fetch-failed:method-not-allowed": 1,
       "publisher-fetch-failed:network-error": 1,
@@ -345,12 +346,12 @@
     "bySource": [
       {
         "source": "Google News",
-        "items": 878,
-        "missing": 605,
+        "items": 879,
+        "missing": 606,
         "missingWithPublisherArticleUrl": 0,
-        "missingWithSourceSiteUrl": 535,
+        "missingWithSourceSiteUrl": 536,
         "reasons": {
-          "google-news-wrapper-without-publisher-article-url": 593,
+          "google-news-wrapper-without-publisher-article-url": 594,
           "wrapper-only-not-followed": 12
         }
       },
@@ -895,9 +896,9 @@
     ]
   },
   "thumbnailAudit": {
-    "items": 1004,
+    "items": 1005,
     "withThumbnail": 366,
-    "missing": 638,
+    "missing": 639,
     "uniqueThumbnailUrls": 94,
     "repeatedUrlGroups": 1,
     "repeatedItems": 272,
@@ -1185,21 +1186,21 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 19,
+    "bingNewsCandidates": 20,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 20,
-    "newsCandidatesTotal": 1004,
-    "newsUniqueFetched": 42,
-    "newsAddedLastRun": 8,
-    "duplicateBeforeMergeLastRun": 2,
-    "duplicateGroupsCurrent": 1004,
+    "newsCandidatesTotal": 1005,
+    "newsUniqueFetched": 19,
+    "newsAddedLastRun": 4,
+    "duplicateBeforeMergeLastRun": 3,
+    "duplicateGroupsCurrent": 1005,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 44,
-      "after": 41,
+      "before": 22,
+      "after": 19,
       "collapsed": 3,
       "method": "normalized exact headline first; canonical URL fallback"
     },
@@ -1217,11 +1218,11 @@
   "sources": [
     {
       "source": "Google News",
-      "items": 878,
-      "withUrl": 878,
+      "items": 879,
+      "withUrl": 879,
       "withPublisherArticleUrl": 0,
       "withThumbnail": 273,
-      "withDate": 878,
+      "withDate": 879,
       "urlCoverage": 100,
       "publisherArticleUrlCoverage": 0,
       "thumbnailCoverage": 31,
@@ -1993,14 +1994,14 @@
     }
   ],
   "classification": {
-    "items": 1004,
+    "items": 1005,
     "categoryCounts": {
       "video": 188,
       "interview": 73,
       "news": 603,
       "brand": 64,
       "event": 19,
-      "performance": 48,
+      "performance": 49,
       "official": 14
     },
     "reviewedSamples": 0,
@@ -3001,7 +3002,7 @@
     "broken": [],
     "rateLimited": 0,
     "unreachable": 1,
-    "thumbnailMissing": 638,
+    "thumbnailMissing": 639,
     "results": [
       {
         "kind": "article",
@@ -5836,7 +5837,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-11-28T18:58:43.398Z",
+    "generatedAt": "2026-11-28T23:11:29.446Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
