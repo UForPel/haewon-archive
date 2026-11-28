@@ -1,7 +1,7 @@
 import test from 'node:test';
 import { isExplicitPublisherArticleUrl } from '../js/discovery-kind.mjs';
 import assert from 'node:assert/strict';
-import {parseRss,parseBingNewsRss,mergeCandidates,newsFeedUrl,bingNewsFeedUrl,relevanceScore,collectFeeds,shouldRetryThumbnailFetch,enrichThumbnails,getDailySearches,SEARCH_PACKS,SEARCHES,summarizeQueryPerformance,serializeQueryFailureHistory,mergeQueryFailureHistory} from '../scripts/collect-news.mjs';
+import {parseRss,parseBingNewsRss,mergeCandidates,newsFeedUrl,bingNewsFeedUrl,relevanceScore,collectFeeds,shouldRetryThumbnailFetch,enrichThumbnails,getDailySearches,SEARCH_PACKS,SEARCHES,summarizeQueryPerformance,summarizeQueryPerformanceBySource,serializeQueryFailureHistory,mergeQueryFailureHistory} from '../scripts/collect-news.mjs';
 const fixture='<rss><channel><item><title>오해원 인터뷰</title><link>https://news.example/a</link><pubDate>Thu, 20 Nov 2026 02:00:00 GMT</pubDate><description>Haewon interview</description><source>News</source><media:thumbnail url="https://img.example/thumb.jpg" /></item></channel></rss>';
 test('RSS에서 제목, 링크, 날짜, 검색 출처 메타데이터를 추출한다',()=>{const [item]=parseRss(fixture,'오해원', '2026-11-20T00:00:00Z');assert.equal(item.title,'오해원 인터뷰');assert.equal(item.url,'https://news.example/a');assert.equal(item.sourceName,'News');assert.equal(item.status,'candidate');assert.equal(item.thumbnailUrl,'https://img.example/thumb.jpg');});
 test('중복 URL 후보는 하나로 합친다',()=>{const a=parseRss(fixture,'오해원')[0];assert.equal(mergeCandidates([a],[a]).length,1);});
@@ -265,4 +265,26 @@ test('Retry-After is recorded only from an actual response header and each query
  assert.equal(result.failures[0].retryAfter,'120');
  assert.equal(result.failures[0].retryAttempted,false);
  assert.equal(result.bingFailures.length,0);
+});
+
+
+test('per-query freshness metrics are separated by Google and Bing source',()=>{
+ const rows=[
+  {query:'q',discoverySource:'google-news-rss',url:'https://news.test/google-recent',publishedAt:'2026-11-25T00:00:00.000Z'},
+  {query:'q',discoverySource:'bing-news-rss',url:'https://news.test/bing-old',publishedAt:'2026-08-01T00:00:00.000Z'}
+ ];
+ const metrics=summarizeQueryPerformanceBySource(rows,['q'],'2026-11-28T00:00:00.000Z');
+ assert.equal(metrics.googleNewsRss[0].candidates,1);
+ assert.equal(metrics.googleNewsRss[0].publicationFreshness.within7Days,1);
+ assert.equal(metrics.googleNewsRss[0].publicationFreshness.olderThan90Days,0);
+ assert.equal(metrics.bingNewsRss[0].candidates,1);
+ assert.equal(metrics.bingNewsRss[0].publicationFreshness.olderThan90Days,1);
+});
+
+test('collector reports Google and Bing candidate counts separately',async()=>{
+ const bingUrl='https://www.bing.com/news/apiclick.aspx?url='+encodeURIComponent('https://publisher.example/bing-story');
+ const bingXml='<rss><channel><item><title>Bing story</title><link>'+bingUrl+'</link><pubDate>Thu, 20 Nov 2026 02:00:00 GMT</pubDate></item></channel></rss>';
+ const result=await collectFeeds({queries:['q'],now:'2026-11-28T00:00:00.000Z',fetchImpl:async url=>String(url).includes('bing.com')?new Response(bingXml,{status:200}):new Response(fixture,{status:200})});
+ assert.equal(result.googleCandidates,1);
+ assert.equal(result.bingCandidates,1);
 });
