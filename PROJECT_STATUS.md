@@ -1331,3 +1331,9 @@ Real Android/mobile visual, touch, focus and download/import QA remains unperfor
 - Latest snapshot baseline: 1,004 discovery records; 366 thumbnails (36%); 638 missing; 122 explicit publisher URLs; 31 explicit-URL records without thumbnails. Last run's thumbnail enrichment attempted 0 because current metadata-fetch backoff left no eligible targets.
 - Proposed code on a feature branch: apply empirical Google News RSS `when:30d` to the existing Google RSS query string; keep Bing RSS and stored historical candidates unchanged. The status file records the filter for later audit.
 - Verification: PR CI #146 (run `46198922035`, job `141146433903`) passed 228/228 unit tests with 0 failures and Validate committed archive data succeeded on code head `dd7849b76cecaa81e27e4bf97110516217906876`. This does not yet verify live Google RSS yield or Production data impact. Do not retry ineligible thumbnail targets or alter the 273 legacy shared thumbnail assignments.
+
+
+## 2026-11-29 checkpoint — thumbnail wrapper review
+- Main includes the Google News `when:30d` change via PR #95. Production #626 predates it; effect remains unmeasured pending the next scheduled Production run.
+- Thumbnail baseline: 638/1,004 missing; 593 wrapper records lack explicit publisher URLs; 12 wrapper-only image candidates must remain unassigned pending human review. Retry cooldowns remain in force.
+- This branch adds review-only labeling and UI warning; it does not change collectors, network requests, retry policy, archive data, or Pages behavior.
