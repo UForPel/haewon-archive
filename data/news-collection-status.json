@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "collectedAt": "2026-11-28T23:17:29.460Z",
+  "collectedAt": "2026-11-28T23:59:37.237Z",
   "searchPack": 4,
   "googleNewsRssFreshnessFilter": "when:30d",
   "googleCandidates": 2,
@@ -115,8 +115,8 @@
         "datedCandidates": 2,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 184.6,
-        "p90PublicationLagHours": 222
+        "medianPublicationLagHours": 185.3,
+        "p90PublicationLagHours": 222.7
       },
       {
         "query": "NMIXX Haewon showcase",
@@ -206,31 +206,31 @@
       },
       {
         "query": "NMIXX Haewon festival",
-        "candidates": 7,
+        "candidates": 6,
         "publicationFreshness": {
           "within7Days": 0,
           "within30Days": 1,
           "within90Days": 1,
-          "olderThan90Days": 5,
+          "olderThan90Days": 4,
           "unknown": 0,
           "future": 0,
           "within7DaysRate": 0,
-          "within30DaysRate": 14
+          "within30DaysRate": 17
         },
-        "uniqueCandidates": 7,
+        "uniqueCandidates": 6,
         "duplicateUrlOccurrences": 0,
         "duplicateTitleGroups": 0,
         "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 3,
-        "titleKeywordMatchRate": 43,
-        "explicitPublisherUrls": 7,
+        "titleKeywordMatches": 2,
+        "titleKeywordMatchRate": 33,
+        "explicitPublisherUrls": 6,
         "explicitPublisherUrlRate": 100,
         "crossQueryDuplicateUrls": 2,
-        "datedCandidates": 7,
+        "datedCandidates": 6,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 6692.4,
-        "p90PublicationLagHours": 22230.1
+        "medianPublicationLagHours": 11337.1,
+        "p90PublicationLagHours": 22324.7
       },
       {
         "query": "Haewon stage appearance news",
@@ -253,12 +253,12 @@
         "titleKeywordMatchRate": 100,
         "explicitPublisherUrls": 1,
         "explicitPublisherUrlRate": 100,
-        "crossQueryDuplicateUrls": 1,
+        "crossQueryDuplicateUrls": 0,
         "datedCandidates": 1,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 887.7,
-        "p90PublicationLagHours": 887.7
+        "medianPublicationLagHours": 879.5,
+        "p90PublicationLagHours": 879.5
       },
       {
         "query": "해원 공연 행사",
@@ -285,8 +285,8 @@
         "datedCandidates": 1,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 228.2,
-        "p90PublicationLagHours": 228.2
+        "medianPublicationLagHours": 228.9,
+        "p90PublicationLagHours": 228.9
       },
       {
         "query": "NMIXX Haewon showcase",
@@ -309,12 +309,12 @@
         "titleKeywordMatchRate": 73,
         "explicitPublisherUrls": 9,
         "explicitPublisherUrlRate": 82,
-        "crossQueryDuplicateUrls": 3,
+        "crossQueryDuplicateUrls": 2,
         "datedCandidates": 11,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 22793.1,
-        "p90PublicationLagHours": 32372.1
+        "medianPublicationLagHours": 22793.8,
+        "p90PublicationLagHours": 32372.8
       },
       {
         "query": "Haewon public schedule",
@@ -377,31 +377,31 @@
     },
     {
       "query": "NMIXX Haewon festival",
-      "candidates": 7,
+      "candidates": 6,
       "publicationFreshness": {
         "within7Days": 0,
         "within30Days": 1,
         "within90Days": 1,
-        "olderThan90Days": 5,
+        "olderThan90Days": 4,
         "unknown": 0,
         "future": 0,
         "within7DaysRate": 0,
-        "within30DaysRate": 14
+        "within30DaysRate": 17
       },
-      "uniqueCandidates": 7,
+      "uniqueCandidates": 6,
       "duplicateUrlOccurrences": 0,
       "duplicateTitleGroups": 0,
       "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 3,
-      "titleKeywordMatchRate": 43,
-      "explicitPublisherUrls": 7,
+      "titleKeywordMatches": 2,
+      "titleKeywordMatchRate": 33,
+      "explicitPublisherUrls": 6,
       "explicitPublisherUrlRate": 100,
       "crossQueryDuplicateUrls": 2,
-      "datedCandidates": 7,
+      "datedCandidates": 6,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 6692.4,
-      "p90PublicationLagHours": 22230.1
+      "medianPublicationLagHours": 11337.1,
+      "p90PublicationLagHours": 22324.7
     },
     {
       "query": "Haewon stage appearance news",
@@ -424,12 +424,12 @@
       "titleKeywordMatchRate": 100,
       "explicitPublisherUrls": 1,
       "explicitPublisherUrlRate": 100,
-      "crossQueryDuplicateUrls": 1,
+      "crossQueryDuplicateUrls": 0,
       "datedCandidates": 1,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 887.7,
-      "p90PublicationLagHours": 887.7
+      "medianPublicationLagHours": 879.5,
+      "p90PublicationLagHours": 879.5
     },
     {
       "query": "해원 공연 행사",
@@ -456,8 +456,8 @@
       "datedCandidates": 3,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 228.2,
-      "p90PublicationLagHours": 230.7
+      "medianPublicationLagHours": 228.9,
+      "p90PublicationLagHours": 231.4
     },
     {
       "query": "NMIXX Haewon showcase",
@@ -480,12 +480,12 @@
       "titleKeywordMatchRate": 73,
       "explicitPublisherUrls": 9,
       "explicitPublisherUrlRate": 82,
-      "crossQueryDuplicateUrls": 3,
+      "crossQueryDuplicateUrls": 2,
       "datedCandidates": 11,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 22793.1,
-      "p90PublicationLagHours": 32372.1
+      "medianPublicationLagHours": 22793.8,
+      "p90PublicationLagHours": 32372.8
     },
     {
       "query": "Haewon public schedule",
@@ -519,12 +519,12 @@
   "requestedQueries": 6,
   "successfulQueries": 6,
   "bingSuccessfulQueries": 6,
-  "bingCandidates": 20,
+  "bingCandidates": 19,
   "bingFailedQueries": [],
   "failedQueries": [],
-  "fetched": 22,
+  "fetched": 21,
   "uniqueIncoming": 19,
-  "added": 4,
+  "added": 3,
   "rssImageSignals": {
     "items": 2,
     "sourceUrlItems": 2,
@@ -540,9 +540,9 @@
     "itemsWithImageSignals": 0
   },
   "bingRssImageSignals": {
-    "items": 20,
+    "items": 19,
     "sourceUrlItems": 0,
-    "publisherArticleUrlItems": 18,
+    "publisherArticleUrlItems": 17,
     "mediaThumbnailTags": 0,
     "mediaContentTags": 0,
     "enclosureTags": 0,
@@ -567,8 +567,8 @@
     "results": []
   },
   "deduplicationComparison": {
-    "before": 22,
-    "after": 19,
+    "before": 21,
+    "after": 18,
     "collapsed": 3,
     "method": "normalized exact headline first; canonical URL fallback"
   },
