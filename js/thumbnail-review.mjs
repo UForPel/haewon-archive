@@ -1,5 +1,9 @@
 export function createThumbnailReviewKey(articleId,imageUrl){return String(articleId||'')+'|'+String(imageUrl||'');}
 const REVIEW_LABELS=['relevant','unrelated','generic','broken','rights-unclear','uncertain'];
+export function getThumbnailReviewCandidateDisposition(candidate={}){
+ const source=String(candidate?.source||'').toLowerCase();
+ return source.startsWith('google-news-wrapper:')?'review-only':'article-candidate';
+}
 export function getThumbnailReviewCandidates(item={}){
  const rows=[...(item.thumbnailCandidates||[]),...(item.thumbnailMetaCandidates||[]),...(item.thumbnailUrl?[{url:item.thumbnailUrl,source:item.thumbnailSource||'assigned-thumbnail',priority:0}]:[])];
  const seen=new Set(),out=[];
