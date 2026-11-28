@@ -111,3 +111,15 @@ test('schedule expression is omitted for non-scheduled runs',()=>{
  assert.equal(log.trigger,'github_push');
  assert.equal(Object.hasOwn(log,'scheduleExpression'),false);
 });
+
+
+test('run log reports Google candidate count separately from Bing candidates',()=>{
+ const log=buildRunLog({...base,newsStatus:{requestedQueries:4,successfulQueries:4,fetched:22,bingSuccessfulQueries:4,bingFailedQueries:[],bingCandidates:20}});
+ assert.equal(log.sources[1].itemsSeen,2,'legacy status fallback subtracts Bing candidates from total fetched');
+ assert.equal(log.sources[2].itemsSeen,20);
+});
+
+test('run log prefers explicit Google candidate count when available',()=>{
+ const log=buildRunLog({...base,newsStatus:{requestedQueries:4,successfulQueries:4,fetched:22,googleCandidates:3,bingSuccessfulQueries:4,bingFailedQueries:[],bingCandidates:20}});
+ assert.equal(log.sources[1].itemsSeen,3);
+});
