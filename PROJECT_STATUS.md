@@ -1343,3 +1343,12 @@ Real Android/mobile visual, touch, focus and download/import QA remains unperfor
 - PR #95 merged; Production #627 and #628 both succeeded after the change. Google candidate volume inferred from total fetched minus Bing candidates: baseline #626 25; #627 2; #628 2. Bing counts were 19, 20, 18 respectively.
 - Do not interpret aggregate per-query freshness as Google-only: current metric rows combine Google and Bing, and run-log Google itemsSeen previously used combined fetched. PR #98 adds source-separated query metrics and correct Google-only run-log counts; it is observability-only and must not change discovery behavior.
 - PR #97 merged; wrapper-only candidate warning is now in main. Production #628 and Pages deployment succeeded, but Android QA not yet done.
+
+
+## 2026-11-29 latest verified state
+- Main: `68e8a44f4bf30e3a18feef7b189f69e1bc5c45e9` (includes Production #629 data commit).
+- Merged: PR #95 (Google RSS `when:30d`), PR #97 (wrapper-only thumbnail candidates labeled review-only), PR #98 (Google/Bing source-separated quality metrics and accurate run-log source counts). PR #96 closed unmerged as stale duplicate. PR #94 remains open/unmerged.
+- Production #629 / run `46200854177`: success; source-specific Google candidates 2, Bing candidates 20; total fetched 22, unique incoming 19, added 4. Google freshness: 2/2 within 30 days (1 within 7 days, 1 within 8–30 days). Sample is small.
+- Thumbnail enrichment attempted 0 due existing eligibility/backoff state; no retries forced. Existing 273 legacy shared thumbnail assignments preserved.
+- Newsis official RSS index confirms an entertainment RSS endpoint, but endpoint XML could not be retrieved for schema/image-field verification; do not add it as a collector until verified.
+- Execution approval rule: “진행해” or next-development button authorizes necessary in-scope commits, PRs, CI, and merges; no redundant merge confirmation. Unrelated/destructive actions remain out of scope.
