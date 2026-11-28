@@ -1145,3 +1145,10 @@ Next cycle: live-check main, PRs, Actions, Production, data commit, artifact dig
 1. Verify PR CI for the Google News RSS 30-day recency filter.
 2. After user-approved merge and the next Production, compare candidate freshness, unique incoming URLs, newly added records, and source-specific yield against Production #626. Keep or revert the empirical filter based on measured effect.
 3. Re-audit thumbnail metadata only when targets become retry-eligible under the existing backoff; do not bypass cooldowns or overwrite the 273 legacy shared assignments.
+
+
+## Next thumbnail quality steps (2026-11-29)
+1. Inspect the review-only warning in the deployed UI after merge and Pages deployment.
+2. Keep the 12 Google-wrapper image candidates unassigned until a reviewer verifies the original article image.
+3. Keep metadata retry cooldowns; do not force retries for the explicit-publisher-URL missing-thumbnail set.
+4. Validate any direct publisher RSS feed against real XML fixtures, article URLs, image metadata, relevance, and duplication before enabling collection.
