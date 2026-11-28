@@ -1152,7 +1152,7 @@ Next cycle: live-check main, PRs, Actions, Production, data commit, artifact dig
 - Direct public Pages URL and Android Chrome real-device QA remain unverified. No new full discovery audit or retry calculation is claimed.
 
 ## Conversation workflow improvements
-1. Verify the updated PR #94 head; require Unit tests and Validate committed archive data to pass.
+1. Completed: PR #94 head 5e7b3ca09b0effd7febabf1cfc8f0c82957c16da passed Unit tests 226/226 and Validate committed archive data in CI #144 (46196898905).
 2. Review the protocol and button wording with the user; merge only after explicit approval.
 3. Apply the protocol on future meaningful project cycles: concise event summary, canonical-file updates only, exact evidence links, and no transcript dumps.
 4. Start direction interviews only when the user presses the interview button. Keep normal development available through the separate next-development button.

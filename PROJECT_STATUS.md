@@ -1340,6 +1340,6 @@ Real Android/mobile visual, touch, focus and download/import QA remains unperfor
 - **Protocol:** `CONVERSATION_RECORDING_PROTOCOL.md` defines what to record, where to record it, and the scenario test matrix. `OPEN_QUESTIONS.md` is the user-input queue.
 - **Implemented on PR branch, not yet merged:** canonical summary-only record rules; user-initiated interview button; separate next-development button; update-only-affected-documents policy.
 - **Not implemented:** background capture of every ChatGPT message, raw transcript archival, or GitHub Pages controls for these ChatGPT buttons.
-- **Verification:** 9/9 manual scenario classifications passed. PR CI and committed archive validation remain pending until the exact updated PR head is checked.
+- **Verification:** 9/9 manual scenario classifications passed; 7/7 documentation integrity assertions passed. Exact PR head 5e7b3ca09b0effd7febabf1cfc8f0c82957c16da passed PR CI run #144 (46196898905): Unit tests 226/226, 0 failures; Validate committed archive data passed. This is documentation-only verification, not a production collection or Pages deployment.
 - **Governance:** PR #94 only; do not merge without explicit user approval.
 

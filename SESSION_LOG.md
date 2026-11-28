@@ -2245,3 +2245,9 @@ The previous "Atom feed not verified" status is refined: endpoint availability r
 - **Verification state at this log entry:** documentation changes committed to the PR branch; PR CI and committed-archive validation are pending. No collector, archive data, workflow, cron, or Pages code changed. No merge performed; explicit user approval remains required.
 - Key limitation: this records project-relevant events when the assistant performs the documented end-of-cycle update; it does not automatically capture every message in the background.
 
+
+
+## 2026-11-29 — Post-commit verification
+- Exact PR head 5e7b3ca09b0effd7febabf1cfc8f0c82957c16da was checked in PR CI run #144 (46196898905): Unit tests passed 226/226 with 0 failures; Validate committed archive data passed. Job 141140053848 succeeded.
+- Documentation scenario checks also passed 7/7 structural assertions against the committed protocol/buttons/decision records; the protocol's 9-case behavior matrix remains a manual rule review, not an automated unit test.
+- PR #94 remains Open and unmerged. No production collection, archive-data change, Pages deployment, or Android QA was part of this documentation PR.
