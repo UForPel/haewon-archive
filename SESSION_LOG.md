@@ -2238,3 +2238,12 @@ The previous "Atom feed not verified" status is refined: endpoint availability r
 ## 2026-11-29 — PR CI verification
 - PR #95 exact code head `dd7849b76cecaa81e27e4bf97110516217906876` passed Actions PR run `46198922035` (job `141146433903`): Unit tests 228/228, 0 failures; Validate committed archive data succeeded. This verifies the URL construction and regression guard, not external Google RSS yield or Production data impact.
 - PR #95 remains open/unmerged. Next empirical check requires user-approved merge followed by a scheduled Production run; compare within-7-day/within-30-day freshness, unique candidates, added records, and source yield against Production #626.
+
+
+## 2026-11-29 — Thumbnail wrapper candidates separated for human review
+- Main now includes PR #95 (`3ea75b8e969d2df2c2439be84d903f00c829aa29`); its `when:30d` filter awaits next Production measurement.
+- Thumbnail evidence from Production #626: 638/1,004 discovery records missing thumbnails; 593 have no explicit publisher article URL because they are Google News wrappers; 12 wrapper-only metadata candidates remain unverified.
+- Existing 31 missing-thumbnail records with explicit publisher URLs remain subject to retry backoff; do not retry early.
+- This PR classifies `google-news-wrapper:` candidates as review-only and labels them as unverified original-article images, never auto-assigned. Candidates remain available for human review.
+- No fetches, retry dates, archive records, existing 273 shared thumbnail assignments, or Production/Pages outputs changed.
+- CI on the previous equivalent PR head passed 227/227 and committed archive data validation. This rebased branch must pass its own final-head CI before merge.
