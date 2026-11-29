@@ -53,8 +53,6 @@ jobs:
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule || '' }}
           RUN_STARTED_AT: ${{ env.RUN_STARTED_AT }}
           RUN_CREATED_AT: ${{ env.RUN_CREATED_AT }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: gemini-3.8-flash
         run: |
           set -euo pipefail
           # Normally one pass. Re-run only if main advances while this job is pushing.
@@ -66,7 +64,6 @@ jobs:
             npm run collect
             npm run collect-youtube-search
             npm run collect-news
-            if [[ -n "${GEMINI_API_KEY:-}" ]]; then npm run gemini-review; else echo "Gemini review skipped: GEMINI_API_KEY is not configured."; fi
             npm run sync-discovery-videos
             npm run improve
             npm run quality
@@ -89,6 +86,38 @@ jobs:
           done
           echo "::error::Push failed after 3 complete test-and-collection attempts."
           exit 1
+      - name: Gemini candidate review
+        id: gemini-review
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.8-flash
+        run: npm run gemini-review
+      - name: Commit sanitized Gemini review report
+        if: steps.gemini-review.outcome == 'success' && hashFiles('data/gemini-review.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add data/gemini-review.json
+          if git diff --cached --quiet; then
+            echo "No new Gemini review report to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: add sanitized Gemini candidate review"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+      - name: Report Gemini review outcome
+        if: always()
+        run: |
+          if [[ "${{ steps.gemini-review.outcome }}" == "success" ]]; then
+            echo "Gemini review step completed or safely skipped (no API key / no candidates)." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Gemini review failed; the deterministic collection and Pages deployment remain independent. See the sanitized step error." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Check whether GitHub Pages is configured
         id: pages
         env:
