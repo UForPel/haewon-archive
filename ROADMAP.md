@@ -1335,3 +1335,14 @@ Next actions: first re-check repository-wide Actions visibility and the 20:17 sc
 - PR #92/#93/#94 remain separate, open and unmerged; no auto-rebase or merge. Android Chrome physical-device QA and direct public Pages visual inspection remain unverified.
 
 Next: after 20:17 KST, inspect actual schedule event metadata and run-log expression; compare the scheduled sample with #640–#643 while keeping push/schedule groups separate. Keep retry gates and the 273-record legacy image invariant.
+
+
+## 2026-11-29 — Revised completion roadmap
+1. Finish archive UI and mobile presentation using the current data modules; validate all navigation, filters, pagination and review controls. CSS refinements are on the current feature branch; visual QA remains pending.
+2. Finalize `GEMINI_MASTER_PROMPT.md` against the protected collection/source policies and the real discovery data contract.
+3. Validate the optional Gemini client in PR CI, then configure `GEMINI_API_KEY` only through repository Actions Secrets if the maintainer elects to use it. No secret belongs in chat or source.
+4. Start hourly Production cadence at UTC minute 17 (`17 * * * *`); measure workflow queue wait, run duration, source outcomes, Gemini token usage, skipped/failed calls and newly saved data over multiple genuine scheduled runs.
+5. Evaluate Gemini query suggestions against a fixed historical sample before changing the existing search pack. Keep policy changes human-reviewed; do not automatically rewrite application code or protected files.
+6. Only after these stages pass, consider the system operational and shift development toward measured coverage gaps and archive presentation improvements.
+
+Current feature branch has not been merged or deployed. PR CI and all live/production observations are pending.
