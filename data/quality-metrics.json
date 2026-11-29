@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T00:46:16.717Z",
+  "generatedAt": "2026-11-29T00:47:50.476Z",
   "discoveryRelevance": {
     "totalCandidates": 1007,
     "articleCandidates": 819,
@@ -1204,12 +1204,12 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 19,
+    "bingNewsCandidates": 20,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 20,
     "newsCandidatesTotal": 1007,
-    "newsUniqueFetched": 19,
+    "newsUniqueFetched": 20,
     "newsAddedLastRun": 3,
     "duplicateBeforeMergeLastRun": 3,
     "duplicateGroupsCurrent": 1007,
@@ -1217,8 +1217,8 @@
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 22,
-      "after": 19,
+      "before": 23,
+      "after": 20,
       "collapsed": 3,
       "method": "normalized exact headline first; canonical URL fallback"
     },
@@ -5902,7 +5902,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-11-29T00:46:16.755Z",
+    "generatedAt": "2026-11-29T00:47:50.507Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -7939,11 +7939,11 @@
     "checked": 12,
     "total": 90,
     "counts": {
-      "http-responded": 9,
+      "http-responded": 8,
       "blocked": 1,
       "paywall": 0,
       "not-found": 2,
-      "uncertain": 0
+      "uncertain": 1
     },
     "results": [
       {
@@ -7997,10 +7997,11 @@
       {
         "articleId": "9fd39402b9d1eb79f581",
         "url": "https://sports.donga.com/ent/article/all/20260712/134281960/1",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "sports.donga.com",
-        "method": "HEAD"
+        "status": null,
+        "state": "uncertain",
+        "finalHost": "",
+        "method": "HEAD",
+        "error": "TimeoutError"
       },
       {
         "articleId": "2692af3452a13302f087",
