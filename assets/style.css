@@ -203,3 +203,50 @@ main,section,.section-heading,.controls,.date-controls,.photo-card,.video-card,.
 .official-photo-source strong{font-size:12px}
 .official-photo-source a{color:var(--accent);font-weight:700;text-decoration:none}
 .official-photo-source span{color:var(--muted);font-size:11px}
+
+
+/* Mobile QA: consistent 44px touch targets for frequently used controls. */
+.archive-nav a,
+.filter,
+.archive-filters select,
+.date-controls input,
+.search input,
+.discovery-search,
+.discovery-sort-label select,
+.discovery-relevance button,
+.discovery-categories button,
+.pagination button,
+.quick-search-form input,
+.quick-search-form select,
+.quick-search-form button,
+.thumbnail-review-tools button,
+.thumbnail-review-info button,
+.thumbnail-review-info select,
+.article-quality-review button,
+.article-quality-review select,
+.article-quality-review input,
+.photo-form input,
+.photo-actions .primary-button,
+.photo-actions .secondary-button,
+.photo-actions .import-button {
+  min-height: 44px;
+}
+.archive-nav a,
+.discovery-source-open,
+.photo-preview-open {
+  display: inline-flex;
+  align-items: center;
+}
+.discovery-source-open,
+.photo-preview-open {
+  min-height: 44px;
+}
+@media(max-width:600px) {
+  .archive-nav {
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .archive-nav a { flex: 0 0 auto; }
+}
