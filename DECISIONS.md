@@ -240,3 +240,13 @@ Never silently convert a proposal into a confirmed decision. Add dated entries w
 - Decision: do not force a Production run by making unrelated changes. #638/#639 remain the valid baseline; collect two more samples from subsequent actual Production runs. #632 remains excluded for the Google 2-vs-0 mismatch.
 - Decision: do not retry the 31 explicit-URL thumbnail candidates before 2026-12-01T06:57:55.671Z UTC. Preserve the 273 legacy shared image IDs and URL exactly.
 - Android Chrome physical-device QA remains unverified.
+
+
+## 2026-11-29 — Production #640 decisions
+- Accept #640 as one valid post-#639 sample because Actions event=schedule, run-log trigger=github_schedule, exact scheduleExpression `17 23 * * *`, successful validation, and run-log/source/per-query candidate totals agree.
+- Keep #638/#639 as baseline and #632 excluded for Google 2-vs-0 inconsistency.
+- Keep Google/Bing/Newsis separate. #640 freshness buckets (<=7d / 8–30d / 31–90d / >90d): Google 0/8/0/0; Bing 1/5/10/21; Newsis 1/0/0/0. Do not change search strategy from only one additional sample; compare at least one more valid Production first.
+- #640 fetched 46; dedup comparison 46→38 (8 collapsed); uniqueIncoming 39; added 4; query failures 0. Keep per-query unique counts distinct from globally deduplicated URL totals.
+- Explicit HTTPS missing-thumbnail cohort increased 31→32 because of one new OSEN article; the response was HTTP 200 with no image candidate. No retry before 2026-12-01T06:57:55.671Z UTC. Later use actual shouldRetryThumbnailFetch and current metadata; preserve cooldowns, six-hour offset rotation and max 12.
+- Exact legacy comparison between #639 and #640 found 273/273 identical record IDs and the same single shared image URL. Never change them.
+- Android Chrome QA and direct Pages rendering remain unverified; successful Pages deploy steps are not visual/device QA.

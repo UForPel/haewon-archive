@@ -1184,3 +1184,22 @@ Continue from latest main `0149474357f7a009195bdb77ba38311b54f29279`. Recheck li
 
 ### Next development cycle prompt
 Haewon Archive 재귀개선 계속. GitHub에서 최신 main SHA, 열린 PR, Actions, Production, 데이터 커밋, Pages 배포를 실시간 재확인하고 일곱 운영 문서를 먼저 읽어. #638/#639는 유효 기준 표본으로 유지하고, #632는 Google 2 대 0 불일치 때문에 계속 제외해. 이후 Production 두 번 이상을 추가 관측해 Google/Bing/뉴시스별 후보·고유 URL·최신성 버킷·쿼리 실패·신규 저장을 분리하고 run-log/저장 상태/쿼리 합계 일관성 검사를 적용해. #640 이후 실행이 없으면 임의 변경으로 수집을 유발하지 말고 관측 대기로 명시해. 2026-12-01T06:57:55.671Z UTC 이후 실제 shouldRetryThumbnailFetch 구현으로 31개 명시적 HTTPS 기사 URL 후보를 다시 평가하고 자격이 있는 것만 기존 쿨다운·6시간 오프셋 회전·최대 12개 제한에 따라 처리해. 273개 레거시 공유 이미지 ID와 URL은 절대 변경하지 마. PR #109/#111/#112 접근성 및 이미지 디코딩은 실제 Android Chrome 기기 세션이 있을 때만 시각·터치 QA하고, 불가능하면 미검증으로 기록해. PR #114의 같은 요소별 async decoding 테스트 강화 결과를 유지해. 관련 근거가 있을 때만 실제 코드/UI와 회귀 테스트를 개선하고, PR·CI·병합·Production·Pages를 각각 확인해. 모든 완료/미완료/미검증을 분리하고 다음 개발 버튼을 유지해.
+
+
+## 2026-11-29 — Production #640 handoff action
+- Live main is `59a5489ab8d8e4c44411e79101fbd37df1c032cc`, after scheduled Production #640.
+- #638/#639 remain valid baselines; #640 is one valid additional sample; #632 remains excluded. A second post-#639 sample is pending.
+- #640 source metrics: Google 8 (freshness 0/8/0/0), Bing 37 (1/5/10/21), Newsis 1 (1/0/0/0); failures 0; fetched 46; dedup 46→38; uniqueIncoming 39; added 4.
+- 32 explicit HTTPS missing-thumbnail records now exist, including one new OSEN HTTP 200/no-image result. Retry only after the requested threshold and only through actual shouldRetryThumbnailFetch; preserve cooldowns, six-hour rotation and max 12. Keep 273 legacy IDs/URL unchanged.
+- Android Chrome device QA and direct Pages visual rendering remain unverified.
+
+### Next development cycle prompt
+```text
+Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main SHA, 열린 PR, Actions, Production, 데이터 커밋, artifact와 Pages 배포를 GitHub에서 다시 확인하고 일곱 운영 문서를 먼저 읽어. 현재 main은 59a5489ab8d8e4c44411e79101fbd37df1c032cc다.
+
+#638/#639를 유효 기준으로 유지하고 #632는 Google 2 대 0 불일치로 제외해. #640은 유효한 추가 Production 표본 한 건이다. 다음 실제 Production을 하나 더 확보해 #638/#639/#640 및 새 표본을 Google/Bing/뉴시스별 후보·고유 URL·최신성 구간·실패·fetched·dedup·uniqueIncoming·신규 저장으로 비교하고 run-log/저장 상태/쿼리 합계 일관성을 검증해. 두 번째 추가 표본 전에는 단일 #640 결과만으로 검색 전략을 바꾸지 마.
+
+현재 32개 명시적 HTTPS 기사 URL 썸네일 누락 후보가 있다(기존 31 + 신규 OSEN 1). 2026-12-01T06:57:55.671Z UTC 이후 최신 discovery 메타데이터와 실제 shouldRetryThumbnailFetch로 재평가하고, 자격 항목만 기존 개별 쿨다운·6시간 오프셋 회전·최대 12개 제한으로 처리해. 273개 레거시 공유 이미지 ID와 URL은 절대 변경하지 마.
+
+PR #109/#111/#112 Android Chrome 실기기 QA는 실제 세션이 있을 때만 하고, 없으면 미검증으로 기록해. PR #114 테스트 강화와 #115 문서 갱신 결과를 보존해. 재현 가능한 결함 또는 추가 표본이 뒷받침할 때 코드/UI·회귀 테스트를 개선하고 PR·CI·병합·Production·Pages를 각각 검증해. #92/#93/#94는 별도 재검토하고 자동 병합하지 마. 완료·미완료·미검증을 구분하고 다음 개발 버튼을 유지해.
+```

@@ -1437,3 +1437,13 @@ Real Android/mobile visual, touch, focus and download/import QA remains unperfor
 - Open PRs #92/#93/#94 remain open and unmerged.
 ### Scope
 - PR #114 changes only tests/image-loading.test.mjs; no runtime, archive data, retry, Production or Pages output change.
+
+
+## 2026-11-29 — Status after Production #640
+- Current main: `59a5489ab8d8e4c44411e79101fbd37df1c032cc` (scheduled Production #640 data commit; parent `6487966cc4d6fdddd854a33cab61f09b2e7545ce`).
+- PR #115 merged after PR CI #172 passed Unit tests and Validate committed archive data. #92/#93/#94 remain open/unmerged. #114 merged.
+- Latest Production: #640 / run `46221737424`, schedule event, run-log trigger and cron expression matched, validation success. Google 8, Bing 37, Newsis 1; no query failures; Google 6 successful queries, Bing 6/6, Newsis 1/1. Freshness <=7d / 8–30d / 31–90d / >90d: Google 0/8/0/0; Bing 1/5/10/21; Newsis 1/0/0/0. Fetched 46, dedup 46→38, uniqueIncoming 39, added 4.
+- Archive: 1,009 candidates; 367 thumbnails assigned; 642 missing; 95 unique thumbnail URLs. Missing with explicit HTTPS publisherArticleUrl: 32 (31 previous + one new OSEN HTTP 200/no-image result).
+- Exact 273 legacy thumbnail IDs and shared URL were compared across #639/#640 with zero mismatches. Preserve unchanged.
+- Pages artifact #15293922408, 876684 bytes, SHA-256 `8af81dacda6c35dfe5c11bc1664a278c0ca915faa11af91be09e00ac9797d348`; deployment job succeeded. Direct public-page rendering not verified.
+- Android Chrome real-device QA remains UNVERIFIED. A second post-#639 Production sample remains pending. No search/runtime code change is justified by one additional sample.
