@@ -1554,3 +1554,12 @@ Stage summary: code + tests merged; exact-head CI passed; new Production regener
 - PR #92/#93/#94 remain separate, open and unmerged; no auto-rebase or merge. Android Chrome physical-device QA and direct public Pages visual inspection remain unverified.
 
 Stage summary: PR #121 code merged and deployed by Production #643; run-log, source counts, nested video audit and Pages deploy all verified. Android Chrome and direct public visual QA remain unverified. Scheduled 20:17 KST observation remains pending.
+
+
+## 2026-11-29 — Operational foundation branch (not yet merged)
+- BASE: `9dd5c207d5201a195d91b679cb09a425520ef9e0`; branch: `feat/haewon-archive-operational-foundation`.
+- IMPLEMENTED ON BRANCH: hourly cron `17 * * * *`; Actions run-created timestamp capture and optional `queueDelayMs`; Gemini master prompt; optional structured Gemini review client; candidate/label/path validation; sanitized report output; regression tests; archive CSS refinements.
+- SECURITY: Gemini key is isolated to its own workflow step. No key is configured or requested by this change. Missing key is a safe skip; API errors do not block deterministic collection/deployment. Only public metadata and aggregate metrics are sent.
+- GEMINI SCOPE: current client reviews existing RSS-discovered candidates and suggests queries. It does not independently crawl the web, enable YouTube collection, use Google Search grounding, alter canonical records or apply policy proposals.
+- NOT VERIFIED: PR CI, live Gemini API response, scheduled hourly run, Actions queue metrics, public visual rendering, Android Chrome QA, Production data commit and Pages deployment.
+- PRESERVE: 273 legacy shared thumbnail IDs/URLs, existing video/photo/discovery data, all open PRs #92/#93/#94.
