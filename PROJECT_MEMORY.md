@@ -323,3 +323,9 @@ Do not enable a five-minute production loop until the external scheduler and sec
 - Production #631 verified one relevant candidate and one image candidate; image HEAD 200 image/jpeg assigned one preview. Preserve source/feed/article/image host provenance and all 273 legacy shared thumbnail assignments.
 - Existing metadata retry cooldowns remain in force; no forced retries, no image-body downloads, no third-party image host assignment, and no Google wrapper decoding.
 - Google/Bing freshness remains source-separated. #630 Google yielded 2 candidates (both within 30 days); #631 Google yielded no sample because all six queries received HTTP 503. Next successful Google run is needed for another valid freshness observation.
+
+
+## 2026-11-29 — Production #632/#633 verified
+- Successful Google News samples #630/#632/#633 each returned 2 candidates, both within 30 days (one within 7 days); #631's six HTTP 503 failures are not freshness samples. Bing remained separate at 19 candidates per run (3 within 30 days, 5 within 31–90 days, 11 older than 90 days).
+- Newsis official RSS is enabled and source-separated. Production #631 saved one relevant article and one verified image; #632/#633 observed the existing record without retrying it. Legacy shared assignments remain 273; assigned previews 367; missing 640.
+- PR #103 sanitizes both thumbnail enrichment console summaries. Production #633 confirms aggregate-only output; no full archive items or per-item result arrays in the log. Pages deployed successfully.
