@@ -1048,3 +1048,13 @@ Operational reporting: Production #643 is a verified push run. Never use it to s
 - Finalize successful run logs after Pages deployment so duration includes deployment and outcome reflects Pages success/failure/skipped.
 - Separate push, manual and schedule observations. Multiple genuine schedule runs are required before claiming hourly reliability.
 - Keep 273 legacy shared image assignments, existing data and unreviewed candidates unchanged. Do not merge existing PR #92/#93/#94.
+
+
+## 2026-11-29 — Gemini-free implementation verification
+- PR #125 merged (`3d5fe80c51cf12c112097162784693b3257b0c9c`), CI #201 passed 284/284; PR #126 merged (`707129603b0303aab9710f09b52fcfa29f6d0223`), CI #202 passed 285/285. Both committed-data validations passed.
+- Latest main checkpoint: `2d776c657fe2c59bd44633e6c259c93829c0a687`.
+- Core workflow contains no Gemini API key reference or Gemini invocation. Gemini remains optional future tooling.
+- Production #645 and #646 push runs succeeded with Pages deploy. #645 source status partial due Google HTTP 429; #646 all Google/Bing/Newsis queries succeeded. Queue waits 4s and 5s; end-to-end durations 37.751s and 36.927s.
+- Artifacts: #645 `15303225731` SHA-256 `d25a8ca3f6e5ae199da692e4bd6a7f845f3a7b202885a1417ac80cb997bcd85a`; #646 `15303230970` SHA-256 `a12d18bf07f7bbeb2612fe64ca902f66741d28979d2de946d14efcb6679d6d26`.
+- The two Production observations are `push`, not `schedule`. Hourly reliability remains unverified until multiple post-rollout schedule events are confirmed against run-log expression and trigger.
+- Data/UI separation advanced through `js/archive-data.mjs`; visual and Android QA remain unverified. Preserve 273 shared image mappings, existing data and PR #92/#93/#94.
