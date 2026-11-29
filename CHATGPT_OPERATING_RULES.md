@@ -1031,3 +1031,10 @@ Operational reporting: Production #643 is a verified push run. Never use it to s
 - Hourly cron `17 * * * *` is on main. A merge-triggered Production and the first true scheduled run must be reported separately; the available Actions visibility in this checkpoint did not verify a new Production run.
 - Gemini code is integrated but live API use is not verified; no API key was set. Current Gemini behavior reviews existing RSS-discovered metadata and proposes queries, not independent web crawling. Do not overstate its capabilities.
 - Archive CSS polish is merged, but actual public rendering and mobile physical-device QA remain unverified.
+
+
+## 2026-11-29 — Production #644 evidence
+- Production #644 / run `46241432758` is a successful push run, not a scheduled sample. Run-log shows queue wait 5,000 ms and duration 17,111 ms; 48 fetched, 42 unique incoming, 4 added, zero query failures.
+- Data commit `da99eb3d210b114e142b270c5cbadf906c3357ca`; Pages artifact `15301944218`, 946,627 bytes, SHA-256 `cc2d4ecf018c021e62ce7135759572bea7ed8535eb13631175f20c3a4d36943a`; deploy step succeeded.
+- Gemini returned `skipped-no-api-key`; no API call occurred and no report was written. Do not call Gemini operational/live yet.
+- Wait for a true `schedule` event with `17 * * * *` and matching `github_schedule` run-log before claiming hourly schedule success. Direct public visual and Android Chrome QA remain pending.
