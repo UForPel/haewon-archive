@@ -2557,3 +2557,5 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 - Run-log queue wait 5,000 ms and duration 17,111 ms. Pages artifact `15301944218`, 946,627 bytes, SHA-256 `cc2d4ecf018c021e62ce7135759572bea7ed8535eb13631175f20c3a4d36943a`.
 - Gemini step log explicitly reports `skipped-no-api-key`; no API request or Gemini review report. The step did not block the Production run.
 - This is a push sample, not an hourly scheduled sample. First `schedule` event and direct visual/Android QA remain pending.
+
+- Exact-head PR CI #192 details: 274/274 unit tests passed and committed archive-data validation passed.
