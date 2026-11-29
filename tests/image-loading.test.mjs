@@ -11,11 +11,19 @@ const modules = [
 test('every lazily loaded archive image uses asynchronous decoding', () => {
   for (const path of modules) {
     const source = readFileSync(new URL(path, import.meta.url), 'utf8');
-    const matches = [...source.matchAll(/\\.loading\\s*=\\s*['"]lazy['"]/g)];
-    assert.ok(matches.length > 0, path + ' should contain lazy-loaded images');
-    for (const match of matches) {
-      const following = source.slice(match.index, match.index + 100);
-      assert.match(following, /\\.decoding\\s*=\\s*['"]async['"]/,
+    const markers = ["loading = 'lazy'", "loading='lazy'"];
+    const positions = [];
+    for (const marker of markers) {
+      let cursor = 0;
+      while ((cursor = source.indexOf(marker, cursor)) !== -1) {
+        positions.push(cursor);
+        cursor += marker.length;
+      }
+    }
+    assert.ok(positions.length > 0, path + ' should contain lazy-loaded images');
+    for (const position of positions) {
+      const following = source.slice(position, position + 100);
+      assert.ok(following.includes("decoding = 'async'") || following.includes("decoding='async'"),
         path + ' must set async decoding next to every lazy loading assignment');
     }
   }
