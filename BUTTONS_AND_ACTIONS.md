@@ -1248,3 +1248,26 @@ Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main, 열린 PR,
 
 #640 정상 scheduled 표본과 #641 partial push 표본을 유지하고 Google/Bing/Newsis 소스별 후보·최신성·실패·fetched·uniqueIncoming·added·dedup 비교를 유지해. 검색 전략 변경 금지. 188개 영상 후보의 nested metadata에서도 직접 HTTPS YouTube URL 0개다. Google News wrapper decoding, 추측 video ID, 접근제한 우회, YouTube Atom/Data API 사용 금지. 32개 기사 URL 썸네일 누락은 2026-12-01T06:57:55.671Z UTC 이후에만 실제 shouldRetryThumbnailFetch, 개별 cooldown, 6시간 offset, max 12로 재평가한다. OSEN 항목은 2026-12-06T03:44:56.188Z 전 재시도하지 않는다. 273개 레거시 공유 썸네일 ID/URL 보존. PR #92/#93/#94는 별도 검토, 자동 병합 금지. Android Chrome 실기기 및 public Pages 시각 QA는 실제 세션 없으면 미검증으로 남긴다. 다음 개발 버튼과 방향 인터뷰 버튼을 독립적으로 제공해.
 ```
+
+
+## 2026-11-29 — Production #642 completion and next one-tap action
+- PR #119 merged as `62eb09deeaa54c558831f72b6e583196fe0f725f`; PR CI #177 / run `46239296919` passed 263/263 tests and committed-data validation. All 213 run-log records validated (historical 1.0.0 plus new 1.1.0).
+- Production #642 / run `46239335964` completed success; event `push`, not schedule. Run-log schema 1.1.0 correctly records `countsScope=nmixx-youtube` and a separate `news` summary: fetched 46, uniqueIncoming 40, added 4, deduplication comparison 46→39. Source rows: Google 10, Bing 35, Newsis 1. Bing 6/6 queries succeeded; zero query failures. #641's two Bing HTTP 200 text/html responses from www.bing.com with redirected=true did not recur. One clean observation does not prove permanent resolution; no search strategy change.
+- #640 remains scheduled clean baseline: Google 8 (0/8/0/0), Bing 37 (1/5/10/21), Newsis 1 (1/0/0/0), zero failures, fetched 46 / uniqueIncoming 39 / added 4 / dedup 46→38. #641 remains push partial: Google 10 (0/10/0/0), Bing 29 (1/3/10/15), Newsis 1 (1/0/0/0), two Bing HTML failures, fetched 40 / uniqueIncoming 36 / added 2 / dedup 40→35. #642 push clean: Google 10 (0/9/1/0), Bing 35 (1/6/11/17), Newsis 1 (1/0/0/0), no failures, fetched 46 / uniqueIncoming 40 / added 4 / dedup 46→39. Do not conflate schedule and push events.
+- Latest data commit/main `38757ad5bcd5707eabc9007ab408159fd850b5dc`. Discovery 1,010; thumbnails 367 assigned / 643 missing / 95 unique URLs; exact 273 legacy shared image IDs and URL unchanged. Video audit: 188 discovery candidates, 0 direct HTTPS YouTube URLs after nested-field scan, 96 missing thumbnail URLs, 91 repeated unverified shared Google image, 1 article OG image; stored videos 20/20 ID-matching thumbnails.
+- 32 missing explicit-article-URL candidates (12 failed, 20 missing) remain held until earliest eligibility `2026-12-01T06:57:55.671Z UTC`; no retries yet. OSEN item own cooldown until `2026-12-06T03:44:56.188Z UTC`. Keep per-record cooldown, six-hour rotation, max 12. Other 610 missing items ineligible absent explicit URLs.
+- Pages artifact `15301071616`, 904433 bytes, SHA-256 `692a9a6aac5624f9206dcd672974b446786cc89f34e8ddb1ed0c47cf6d04f3d0`; deployment step succeeded. Public visual rendering and Android Chrome physical QA remain unverified.
+- PR #92/#93/#94 remain open and unmerged; stale-base docs/protocol proposals remain separate and untouched.
+
+### Next development cycle prompt
+```text
+Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main SHA, 열린 PR, Actions, Production, 데이터 커밋, artifact와 Pages 배포를 실시간 재확인하고 일곱 운영 문서를 먼저 읽어. 현재 data main은 38757ad5bcd5707eabc9007ab408159fd850b5dc다. PR #119은 62eb09deeaa54c558831f72b6e583196fe0f725f로 병합, CI #177은 263/263과 213개 run-log schema validation 성공, Production #642는 run 46239335964 push/success, Pages artifact 15301071616 배포 성공이다.
+
+#640 scheduled clean, #641 push partial(Bing 2개 HTTP 200 text/html, www.bing.com, redirected=true), #642 push clean(Bing 6/6, zero failures)을 구분해. #642에서 해당 실패가 재현되지 않았지만 한 번의 clean observation으로 영구 해결을 단정하거나 검색 전략을 바꾸지 않는다. 다음 20:17 KST scheduled run을 강제하지 말고 실제 Actions event=schedule, run-log trigger, cron expression을 확인해. 신규 run-log schema 1.1.0의 countsScope와 news summary가 계속 정확한지 검증한다.
+
+영상 후보 188개 nested metadata 전체에서 직접 HTTPS YouTube URL 0개, 이미지 없음 96, 반복 미검증 Google 이미지 91, 기사 OG 이미지 1개다. stored videos 20/20 ID matching 유지. Google News wrapper decoding, 추측 video ID, 접근제한 우회 금지. YouTube Atom/Data API는 별도 승인 전까지 비활성.
+
+32개 explicit publisher URL 썸네일 누락은 2026-12-01T06:57:55.671Z UTC 이후 actual shouldRetryThumbnailFetch로 재평가한다. 개별 cooldown, 6시간 offset rotation, max 12를 적용하고 OSEN item은 2026-12-06T03:44:56.188Z 이전 재시도 금지. 273개 legacy shared thumbnail ID/URL 보존. PR #92/#93/#94 별도 검토, 자동 병합 금지. Android Chrome 실기기 및 public Pages 직접 시각 QA는 실제 세션 없으면 미검증으로 남긴다. 다음 개발 주기 버튼을 계속 제공해.
+```
+
+**Clarification:** PR #94's optional direction-interview workflow remains an unmerged proposal. Do not claim that its interview button is part of current main; keep the next-development-cycle action available.
