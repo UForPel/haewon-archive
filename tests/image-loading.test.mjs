@@ -9,11 +9,11 @@ const modules = [
 ];
 
 function everyLazyImageDecodesAsync(source) {
-  const assignments = [...source.matchAll(/\\b([A-Za-z_$][\\w$]*)\\.loading\\s*=\\s*(['"])lazy\\2/g)];
+  const assignments = [...source.matchAll(/\b([A-Za-z_$][\w$]*)\.loading\s*=\s*(['"])lazy\2/g)];
   return assignments.length > 0 && assignments.every(match => {
     const following = source.slice(match.index + match[0].length);
-    const variable = match[1].replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&');
-    return new RegExp(`^\\\\s*;\\\\s*${variable}\\\\.decoding\\\\s*=\\\\s*(['"])async\\\\1`).test(following);
+    const pattern = '^\\s*;\\s*' + match[1] + '\\.decoding\\s*=\\s*([\'"])async\\1';
+    return new RegExp(pattern).test(following);
   });
 }
 
