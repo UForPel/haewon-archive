@@ -101,6 +101,9 @@ export function extractBingNewsArticleUrl(value=''){
   return article.href;
  }catch{return '';}
 }
+export function getFeedResponseHost(value=''){
+ try{return new URL(String(value||'')).hostname.toLowerCase();}catch{return '';}
+}
 export function classifyNewsFeedResponse(body='',contentType=''){
  const text=String(body||'').trimStart(),type=String(contentType||'').toLowerCase();
  if(/<rss\b/i.test(text))return 'rss';
@@ -115,6 +118,8 @@ export function serializeFeedFailure(row={}){
  if(row.contentType)output.contentType=String(row.contentType);
  if(row.responseFormat)output.responseFormat=String(row.responseFormat);
  if(row.retryAfter)output.retryAfter=String(row.retryAfter);
+ if(row.responseHost)output.responseHost=String(row.responseHost).toLowerCase();
+ if(row.redirected===true)output.redirected=true;
  return output;
 }
 
@@ -132,6 +137,8 @@ export function mergeQueryFailureHistory(existing=[],{runId,occurredAt,googleFai
    if(row.contentType)entry.contentType=String(row.contentType);
    if(row.responseFormat)entry.responseFormat=String(row.responseFormat);
    if(row.retryAfter)entry.retryAfter=String(row.retryAfter);
+   if(row.responseHost)entry.responseHost=String(row.responseHost).toLowerCase();
+   if(row.redirected===true)entry.redirected=true;
    additions.push(entry);
   }
  }
@@ -484,12 +491,14 @@ export async function collectFeeds({queries=getDailySearches(),fetchImpl=fetch,n
  const bingRssImageSignals={items:0,sourceUrlItems:0,publisherArticleUrlItems:0,mediaThumbnailTags:0,mediaContentTags:0,enclosureTags:0,imageMediaContentTags:0,imageEnclosureTags:0,contentEncodedItems:0,descriptionImageTags:0,contentEncodedImageTags:0,itemsWithImageSignals:0};
  let publisherRss={sourceId:'newsis-rss',status:'failed',requested:1,successful:0,feedHost:'nwww.newsis.com',finalHost:'',httpStatus:null,contentType:'',responseFormat:'unknown',feedItems:0,directHttpsPublisherArticleUrls:0,candidates:0,itemsWithImageCandidates:0,imageCandidates:0,errorCode:'not-attempted'};
  for(const query of queries){
-  let responseStatus=null,contentType='',responseFormat='',retryAfter='';
+  let responseStatus=null,contentType='',responseFormat='',retryAfter='',responseHost='',redirected=false;
   try{
    const response=await fetchImpl(newsFeedUrl(query),{headers:{'user-agent':'HaewonArchiveBot/0.2 (public RSS index)'},signal:AbortSignal.timeout(20000)});
    responseStatus=Number.isFinite(Number(response.status))?Number(response.status):null;
    contentType=String(response.headers?.get?.('content-type')||'');
    retryAfter=String(response.headers?.get?.('retry-after')||'');
+    responseHost=getFeedResponseHost(response.url);
+    redirected=response.redirected===true;
    if(!response.ok)throw new Error('HTTP '+response.status);
    const xml=await response.text();
    responseFormat=classifyNewsFeedResponse(xml,contentType);
@@ -500,12 +509,14 @@ export async function collectFeeds({queries=getDailySearches(),fetchImpl=fetch,n
  }
  let bingSuccessfulQueries=0;
  for(const query of queries){
-  let responseStatus=null,contentType='',responseFormat='',retryAfter='';
+  let responseStatus=null,contentType='',responseFormat='',retryAfter='',responseHost='',redirected=false;
   try{
    const response=await fetchImpl(bingNewsFeedUrl(query),{headers:{'user-agent':'HaewonArchiveBot/0.2 (public Bing News RSS)'},signal:AbortSignal.timeout(20000)});
    responseStatus=Number.isFinite(Number(response.status))?Number(response.status):null;
    contentType=String(response.headers?.get?.('content-type')||'');
    retryAfter=String(response.headers?.get?.('retry-after')||'');
+    responseHost=getFeedResponseHost(response.url);
+    redirected=response.redirected===true;
    if(!response.ok)throw new Error('HTTP '+response.status);
    const xml=await response.text();
    responseFormat=classifyNewsFeedResponse(xml,contentType);
@@ -514,7 +525,7 @@ export async function collectFeeds({queries=getDailySearches(),fetchImpl=fetch,n
    const rows=parseBingNewsRss(xml,query,now);
    incoming.push(...rows);
    bingSuccessfulQueries++;
-  }catch(error){if(!responseFormat&&contentType)responseFormat=classifyNewsFeedResponse('',contentType);bingFailures.push({query,error:String(error?.message||error),status:responseStatus,contentType,responseFormat,retryAttempted:false,...(retryAfter?{retryAfter}:{})});}
+  }catch(error){if(!responseFormat&&contentType)responseFormat=classifyNewsFeedResponse('',contentType);bingFailures.push({query,error:String(error?.message||error),status:responseStatus,contentType,responseFormat,retryAttempted:false,...(retryAfter?{retryAfter}:{}),...(responseHost?{responseHost}:{}),...(redirected?{redirected:true}:{})});}
  }
  try{
   const response=await fetchImpl(NEWSIS_ENTERTAINMENT_RSS_URL,{headers:{'user-agent':'HaewonArchiveBot/0.2 (official publisher RSS)'},signal:AbortSignal.timeout(20000)});
