@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.1.0",
+  "runId": "46243071434",
+  "startedAt": "2026-11-29T08:32:16.000Z",
+  "finishedAt": "2026-11-29T08:32:33.837Z",
+  "trigger": "github_push",
+  "queuedAt": "2026-11-29T08:32:12.000Z",
+  "queueDelayMs": 4000,
+  "mode": "production",
+  "status": "partial",
+  "countsScope": "nmixx-youtube",
+  "news": {
+    "fetched": 44,
+    "uniqueIncoming": 39,
+    "added": 3,
+    "deduplicationComparison": {
+      "before": 44,
+      "after": 38,
+      "collapsed": 6,
+      "method": "normalized exact headline first; canonical URL fallback"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "nmixx-youtube",
+      "outcome": "skipped",
+      "itemsSeen": 0
+    },
+    {
+      "sourceId": "google-news-rss",
+      "outcome": "partial",
+      "itemsSeen": 8,
+      "errorCode": "RSS_QUERY_FAILURES"
+    },
+    {
+      "sourceId": "bing-news-rss",
+      "outcome": "success",
+      "itemsSeen": 35
+    },
+    {
+      "sourceId": "newsis-rss",
+      "outcome": "success",
+      "itemsSeen": 1
+    }
+  ],
+  "queryFailures": [
+    {
+      "sourceId": "google-news-rss",
+      "query": "Haewon radio appearance",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    }
+  ],
+  "counts": {
+    "discovered": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "uncertain": 0
+  },
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "changedPaths": [
+    "data/collection-status.json",
+    "data/discovery.json",
+    "data/improvement-cycle.json",
+    "data/news-collection-status.json",
+    "data/quality-metrics.json",
+    "data/query-failure-history.json",
+    "data/run-logs"
+  ],
+  "durationMs": 17837,
+  "deployment": {
+    "outcome": "pending"
+  }
+}

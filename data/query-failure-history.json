@@ -127,6 +127,17 @@
       "responseFormat": "html",
       "responseHost": "www.bing.com",
       "redirected": true
+    },
+    {
+      "runId": "46243071434",
+      "sourceId": "google-news-rss",
+      "query": "Haewon radio appearance",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "occurredAt": "2026-11-29T08:32:20.512Z",
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
     }
   ]
 }

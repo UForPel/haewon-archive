@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T08:11:53.320Z",
+  "generatedAt": "2026-11-29T08:32:23.921Z",
   "discoveryRelevance": {
     "totalCandidates": 1011,
     "articleCandidates": 823,
@@ -1219,25 +1219,25 @@
   },
   "collection": {
     "newsQueriesRequested": 6,
-    "newsQueriesSuccessful": 6,
+    "newsQueriesSuccessful": 5,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 36,
-    "newsQuerySuccessRate": 100,
+    "bingNewsCandidates": 35,
+    "newsQuerySuccessRate": 83,
     "youtubeStatus": "disabled",
     "videosTotal": 20,
     "newsCandidatesTotal": 1011,
-    "newsUniqueFetched": 42,
-    "newsAddedLastRun": 4,
-    "duplicateBeforeMergeLastRun": 6,
+    "newsUniqueFetched": 39,
+    "newsAddedLastRun": 3,
+    "duplicateBeforeMergeLastRun": 5,
     "duplicateGroupsCurrent": 1011,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 48,
-      "after": 41,
-      "collapsed": 7,
+      "before": 44,
+      "after": 38,
+      "collapsed": 6,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 1,
@@ -2036,8 +2036,8 @@
     {
       "source": "Google News RSS",
       "requested": 6,
-      "successful": 6,
-      "successRate": 100
+      "successful": 5,
+      "successRate": 83
     },
     {
       "source": "NMIXX YouTube Atom",
@@ -3084,7 +3084,7 @@
     "sampledItems": 40,
     "checked": 41,
     "broken": [],
-    "rateLimited": 0,
+    "rateLimited": 2,
     "unreachable": 1,
     "thumbnailMissing": 644,
     "results": [
@@ -3169,8 +3169,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE95ZHNJWXdCeEVfdXp3NmktUnRydmg4N0ZkT0RqdGRyWFQwMmkxbVBTbnVqUmlVN2ROTUtvaGEwRF9XZDJSOWhpOEdzbkxxb1JWUG1RRzA4WlRtcjB5?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -3289,8 +3289,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9zLU5ySlNONmFwNm5idWRQVmlYTndWMWltRm5rRUxXeUZaU2dpVzMwazdJTG1FU1RJLVBGYk9KT1BRakpVOXNlZ2FORnBxdDlybWQ3WTBma2hkckJY?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5921,7 +5921,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-11-29T08:11:53.346Z",
+    "generatedAt": "2026-11-29T08:32:23.956Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
