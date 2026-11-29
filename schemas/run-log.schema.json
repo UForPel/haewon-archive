@@ -20,7 +20,10 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": "1.0.0"
+      "enum": [
+        "1.0.0",
+        "1.1.0"
+      ]
     },
     "runId": {
       "type": "string",
@@ -261,6 +264,61 @@
       "type": "string",
       "maxLength": 100,
       "pattern": "^([0-9*/, -]+)$"
+    },
+    "countsScope": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "news": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fetched",
+        "uniqueIncoming",
+        "added"
+      ],
+      "properties": {
+        "fetched": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uniqueIncoming": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "added": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deduplicationComparison": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "before",
+            "after",
+            "collapsed",
+            "method"
+          ],
+          "properties": {
+            "before": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "after": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "collapsed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "method": {
+              "type": "string",
+              "maxLength": 120
+            }
+          }
+        }
+      }
     }
   }
 }
