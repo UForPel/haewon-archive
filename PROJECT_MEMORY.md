@@ -513,3 +513,16 @@ Do not enable a five-minute production loop until the external scheduler and sec
 - No archive data files are modified by this branch. Preserve 273 legacy shared thumbnail IDs/URLs, all unreviewed candidates and existing collection policies. PR #92/#93/#94 remain open and untouched.
 - The public site already loads separate JSON data files (`videos.json`, `photos.json`, `sources.json`, collection status) into UI modules. This turn does not claim direct visual or Android Chrome QA.
 - Exact scheduled samples, PR CI, Production run and Pages artifact for this branch remain pending.
+
+
+## 2026-11-29 — Gemini-free core merged and Production verified
+- PR #125 merged as `3d5fe80c51cf12c112097162784693b3257b0c9c`; exact-head PR CI #201 passed 284/284 tests and committed archive validation. PR #126 merged as `707129603b0303aab9710f09b52fcfa29f6d0223`; exact-head CI #202 passed 285/285 tests and committed archive validation.
+- Current latest main at this checkpoint: `2d776c657fe2c59bd44633e6c259c93829c0a687` (post-Production #646 run-log finalization commit).
+- Core Production workflow no longer references `GEMINI_API_KEY` or invokes `gemini-review`. Gemini prompt/client remain optional future tooling only.
+- Hourly cron `17 * * * *` and non-cancelling concurrency are preserved. No five-minute external scheduler.
+- Production #645 (`push`) succeeded end-to-end; run-log source status partial because one Google News query returned HTTP 429. Queue wait 4s; end-to-end duration 37.751s; Pages deploy success; artifact `15303225731`, SHA-256 `d25a8ca3f6e5ae199da692e4bd6a7f845f3a7b202885a1417ac80cb997bcd85a`.
+- Production #646 (`push`) succeeded end-to-end; Google 6/6, Bing 6/6, Newsis 1/1; 48 fetched, 42 unique, 3 added, dedup 48→41; queue wait 5s; end-to-end duration 36.927s; Pages deploy success; artifact `15303230970`, SHA-256 `a12d18bf07f7bbeb2612fe64ca902f66741d28979d2de946d14efcb6679d6d26`.
+- Data commits: #645 `65432d12107208e381b1e3ffd530bf846cecd89d`; #646 `14c43bd23b6aa78bad918a40ef65f6c86234dbac`. Run-log finalization commits: `41bb52aa5f9bf609cdf0ba63d448c15e9503e520` and `2d776c657fe2c59bd44633e6c259c93829c0a687`.
+- `js/archive-data.mjs` now isolates JSON loading from UI rendering. `videos.json` and `photos.json` were byte-identical to pre-PR baseline; PRs did not alter thumbnail assignments. #645 discovery diff only added provenance metadata to an existing candidate; #646 did not modify discovery.json. Preserve 273 legacy shared image mappings and all unreviewed candidates.
+- No qualifying hourly schedule run has yet been observed after the cron change. The latest schedule run in the API list predates the hourly rollout; do not count historical or push runs. Need multiple true `event=schedule` runs and matching `github_schedule` log expression.
+- Existing PR #92/#93/#94 remain open and untouched. Public visual inspection/Android Chrome QA remain unverified; the public Pages URL could not be opened through the current browser inspection path.
