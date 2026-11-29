@@ -154,7 +154,7 @@ test('video thumbnail audit finds explicit YouTube URLs in nested public metadat
  const discovery=[
   {id:'nested',title:'Haewon fancam from public feed',url:'https://news.google.com/rss/articles/wrapper',metadata:{video:{url:'https://youtu.be/abcdefghijk'}} ,thumbnailUrl:'https://i2.ytimg.com/vi/abcdefghijk/hqdefault.jpg'},
   {id:'wrapper',title:'Haewon YouTube fancam wrapper',url:'https://news.google.com/rss/articles/opaque',metadata:{candidate:{url:'https://news.google.com/rss/articles/opaque'}}},
-  {id:'insecure',title:'Haewon video clip',url:'https://news.google.com/rss/articles/insecure',metadata:{videoUrl:'http://youtu.be/lmnopqrstuv'}}
+  {id:'insecure',title:'Haewon YouTube video clip',url:'https://news.google.com/rss/articles/insecure',metadata:{videoUrl:'http://youtu.be/lmnopqrstuv'}}
  ];
  const report=summarizeVideoThumbnailAudit([],discovery);
  assert.equal(report.discoveryVideoCandidates,3);
