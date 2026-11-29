@@ -6,6 +6,7 @@ const candidate = { id: 'candidate-1', title: '오해원 인터뷰', url: 'https
 const valid = {
   reviews: [{ candidateId: 'candidate-1', relevance: 'direct', contentType: 'article', category: 'interview', summaryKo: '해원 인터뷰 기사.', rationaleKo: '제목에 해원 인터뷰가 명시됨.', confidence: 0.92 }],
   duplicateGroups: [],
+  searchQuerySuggestions: [],
   searchStrategyProposal: null,
   runAssessmentKo: '제공된 후보 1건을 검토했습니다.'
 };
