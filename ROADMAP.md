@@ -1346,3 +1346,12 @@ Next: after 20:17 KST, inspect actual schedule event metadata and run-log expres
 6. Only after these stages pass, consider the system operational and shift development toward measured coverage gaps and archive presentation improvements.
 
 Current feature branch has not been merged or deployed. PR CI and all live/production observations are pending.
+
+
+## 2026-11-29 — After PR #124 merge
+1. Verify the merge-triggered Production run and Pages artifact independently; if run listing remains unavailable, record it as unverified rather than assuming failure or success.
+2. Wait for a genuine hourly cron run; require Actions event `schedule`, expression `17 * * * *`, and run-log trigger `github_schedule` to agree.
+3. Obtain multiple hourly samples for queue wait, runtime, source yield, API token use and failure rate.
+4. Only after an authorized maintainer configures `GEMINI_API_KEY`, verify one real free-tier Gemini call and the sanitized `data/gemini-review.json` output. Do not send private data.
+5. Improve independent discovery breadth by evaluating additional permitted public feeds and the Gemini query suggestions against a fixed sample. Current Gemini client is an analyzer of existing RSS candidates, not a full-web crawler.
+6. Complete direct public Pages visual inspection and Android Chrome QA; CSS merge alone does not prove the UI is finished.
