@@ -66,7 +66,8 @@ test('production workflow preserves Gemini-free hourly collection and failure re
   assert.doesNotMatch(workflow, /GEMINI_API_KEY|gemini-review|Gemini candidate review/i);
   assert.match(workflow, /Write sanitized failure run log/);
   assert.match(workflow, /Finalize run log after Pages deployment/);
-  assert.match(workflow, /queueDelayMs/);
+  assert.match(workflow, /RUN_CREATED_AT/);
+  assert.match(workflow, /RUN_STARTED_AT/);
   assert.match(workflow, /git worktree add --detach/);
   assert.match(workflow, /attempt in 1 2 3/);
 });
