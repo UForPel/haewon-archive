@@ -1379,3 +1379,12 @@ Real Android/mobile visual, touch, focus and download/import QA remains unperfor
 - Production #633 remains successful: 1,007 total candidates; source counts Google 2 / Bing 19 / Newsis 1; 22 fetched, 20 unique incoming, 3 added. #632 confirms the same source counts. Google 2/2 within 30 days; Bing 3 within 30, 5 within 31–90, 11 older than 90; Newsis 1 within 7 days.
 - Image state: 367 assigned previews, 640 missing, 95 unique thumbnail URLs; 273 legacy records still share one URL. No legacy thumbnail was changed.
 - Verification boundary: source-level mobile audit and test implementation are complete; PR CI pending. No actual Android Chrome device session or verified public Pages browser rendering was available. Keep both as unverified.
+
+
+## 2026-11-29 — Mobile deployment and Bing HTML redirect diagnostics
+- PR #105 mobile UI change is merged and shipped: 44px minimum touch targets and narrow-screen horizontal archive nav. CI #159 passed 252/252; Production #634 Pages artifact/deployment succeeded. Static source/CI verified; Android Chrome device QA not performed.
+- Source samples #633 and #634 are comparable and successful. #633: Google 2 unique (1 within 7d, 2 within 30d); Bing 19 unique (3 within 30d, 5 within 31–90d, 11 older); Newsis 1 within 7d; fetched 22, unique incoming 20, added 3. #634: Google 2 unique (1 within 7d, 2 within 30d); Bing 20 unique (3 within 30d, 5 within 31–90d, 12 older); Newsis 1 within 7d; fetched 23, unique incoming 20, added 3. #632 excluded for Google because run-log says 2 while persisted source metrics say 0.
+- PR #106 added safe feed-response diagnostics and merged at `0c0376aaa0b563b4d0e7544a4c6d9986fdfb53db`; CI #162 passed Unit tests and committed archive validation.
+- Production #635 run `46207372787`: overall Actions success, run-log partial, data validation success, Pages deployment success. Google 2 (1 <=7d, 2 <=30d); Bing 12 (1 <=30d, 4 31–90d, 7 >90d), 5/6 queries successful; Newsis 1 <=7d. Fetched 15, unique incoming 14, added 2. Failure `NMIXX Haewon festival` was HTTP 200 text/html with final response host `www.bing.com` and `redirected:true`; exact response page/cause not known.
+- Latest data main at cycle end: `b43ef918bd4bf37fe3b86a7d7486bfdd4d69eb84`. Artifact `15287937461`, 849338 bytes; deployment succeeded.
+- Thumbnail audit unchanged: 1,007 records, 367 assigned, 640 missing, 95 unique URLs, 273 legacy shared. Do not modify legacy records or force retries. Public Pages direct browser rendering and Android real-device QA remain unverified.
