@@ -51,7 +51,7 @@ test('Pages deployment failure is recorded as a partial production outcome', () 
     status: { status: 'success', source: 'nmixx-youtube', itemsFetched: 1, itemsAdded: 1, itemsDuplicate: 0 }
   });
   const final = finalizeRunRecord(initial, {
-    deploymentOutcome: 'failed',
+    deploymentOutcome: 'failure',
     finishedAt: '2026-11-29T08:03:00.000Z'
   });
   assert.equal(final.status, 'partial');
@@ -80,4 +80,21 @@ test('UI rendering consumes a separate archive data module', async () => {
   assert.ok(dataModule.includes('videos.json'));
   assert.ok(dataModule.includes('photos.json'));
   assert.ok(dataModule.includes('sources.json'));
+});
+
+test('cancelled Pages deployment normalizes to skipped', () => {
+  const initial = buildRunLog({
+    runId: '123456',
+    startedAt: '2026-11-29T08:01:00.000Z',
+    finishedAt: '2026-11-29T08:02:00.000Z',
+    trigger: 'push',
+    status: { status: 'success', source: 'nmixx-youtube', itemsFetched: 1, itemsAdded: 1, itemsDuplicate: 0 }
+  });
+  const final = finalizeRunRecord(initial, {
+    deploymentOutcome: 'cancelled',
+    finishedAt: '2026-11-29T08:03:00.000Z'
+  });
+  assert.equal(final.status, 'partial');
+  assert.equal(final.errorCode, 'PAGES_DEPLOY_SKIPPED');
+  assert.equal(final.deployment.outcome, 'skipped');
 });
