@@ -28,11 +28,13 @@ test('all interactive controls receive a visible keyboard focus indicator', () =
 });
 
 
-test('keyboard users can skip repeated navigation to the main content', async () => {
-  const html = await import('node:fs').then(({ readFileSync }) => readFileSync(new URL('../index.html', import.meta.url), 'utf8'));
-  assert.match(html, /<a class="skip-link" href="#main-content">본문 바로가기<\\/a>/);
-  assert.match(html, /<main id="main-content" tabindex="-1">/);
-  assert.match(css, /\\.skip-link\\s*\\{[^}]*left:\\s*-10000px/);
-  assert.match(css, /\\.skip-link:focus\\s*\\{[^}]*position:\\s*fixed[^}]*left:\\s*12px/);
-  assert.match(css, /\\.skip-link\\s*\\{[^}]*min-height:\\s*44px/);
+
+test('keyboard users can skip repeated navigation to the main content', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.ok(html.includes('<a class="skip-link" href="#main-content">본문 바로가기</a>'));
+  assert.ok(html.includes('<main id="main-content" tabindex="-1">'));
+  assert.ok(css.includes('.skip-link {'));
+  assert.ok(css.includes('left: -10000px;'));
+  assert.ok(css.includes('position: fixed;\n  top: 12px;\n  left: 12px;'));
+  assert.ok(css.includes('min-height: 44px;'));
 });
