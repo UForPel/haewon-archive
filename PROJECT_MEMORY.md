@@ -502,3 +502,14 @@ Do not enable a five-minute production loop until the external scheduler and sec
 - Pages artifact `15301944218`, 946,627 bytes, SHA-256 `cc2d4ecf018c021e62ce7135759572bea7ed8535eb13631175f20c3a4d36943a`; deploy step succeeded.
 - Gemini step explicitly returned `skipped-no-api-key`; no `data/gemini-review.json` was created. Live Gemini use remains unverified until an authorized maintainer adds the Actions secret.
 - First genuine hourly `schedule` sample remains pending; #644 is a push run. Public visual inspection and Android Chrome QA remain unverified.
+
+
+## 2026-11-29 — Gemini-free core operations branch
+- Started `feat/gemini-free-hourly-operations` from verified main `6b4f61e3ced4eb7ab11a32552bcfdfaea69bf161` after re-reading all seven operating documents and rechecking open PRs, Actions, Production and Pages metadata.
+- Existing production workflow already uses hourly cron `17 * * * *`, concurrency group `haewon-archive-pages`, and `cancel-in-progress: false`. Keep this schedule; do not introduce a five-minute scheduler.
+- New branch removes Gemini API invocation and `GEMINI_API_KEY` from the core Production workflow. Gemini prompt/client remain optional future tooling and are not required for collection, validation, commits or Pages deploy.
+- Added failure run-log generation with sanitized error codes, queue wait, trigger and schedule expression. Failure logs are committed from an isolated worktree with up to three push attempts and also uploaded as a run artifact.
+- Added post-Pages finalization of run logs so `durationMs` includes the Pages deployment; run logs now record deployment outcome (`pending/success/failed/skipped/not-reached`). Pages failures become partial outcomes.
+- No archive data files are modified by this branch. Preserve 273 legacy shared thumbnail IDs/URLs, all unreviewed candidates and existing collection policies. PR #92/#93/#94 remain open and untouched.
+- The public site already loads separate JSON data files (`videos.json`, `photos.json`, `sources.json`, collection status) into UI modules. This turn does not claim direct visual or Android Chrome QA.
+- Exact scheduled samples, PR CI, Production run and Pages artifact for this branch remain pending.
