@@ -1196,3 +1196,12 @@ Next cycle: live-check main, PRs, Actions, Production, data commit, artifact dig
 3. Recalculate the 31 explicit-URL missing-thumbnail records after `2026-12-01T06:57:55.671Z`; retry only records that pass the existing backoff. Do not fetch the 609 wrapper-only/no-explicit-URL records. Preserve the exact 273 legacy record IDs and shared image URL.
 4. Run real Android Chrome visual/touch QA when a physical device/browser session is available. Until then, report 44px targets, focus-visible CSS, tests and Pages deployment as verified, but physical-device QA as unverified.
 5. Keep the one-tap next-development conversation action at the end of every substantial project response.
+
+
+## 2026-11-29 — Post-#639 priorities
+1. Continue at least two additional valid Production samples, keeping Google/Bing/Newsis candidates, unique URLs, disjoint freshness buckets, failures, fetched/unique incoming and newly saved counts separate. Monitor Bing responseHost/redirected when failures occur.
+2. Keep source metric consistency guard enabled; exclude #632 and any future mismatch rather than reconciling it silently.
+3. Recalculate 31 missing explicit-URL thumbnail candidates after `2026-12-01T06:57:55.671Z` UTC with actual `shouldRetryThumbnailFetch`; process only eligible rows under existing bounded limits. Do not fetch 609 wrapper-only/no-explicit-URL rows.
+4. Preserve 273 legacy shared image assignments exactly. Compare record IDs and URL after any collection/retry cycle.
+5. Verify skip link, focus-visible, 44px targets and async image decoding on real Android Chrome when a device session is available; otherwise retain explicit UNVERIFIED status.
+6. Keep the one-tap next-development action at the end of every substantial project response.

@@ -2328,3 +2328,54 @@ Continue the research-based Haewon Archive cycle; recheck live GitHub state and 
 - Continue monitoring Bing failure diagnostics across further independent Production runs.
 - Recalculate thumbnail retry eligibility after 2026-12-01 06:57:55.671Z; process only items eligible under the existing policy.
 - Perform real Android Chrome visual/touch QA only when an actual device/browser session is available.
+
+
+## 2026-11-29 — Production #638/#639, skip navigation and async image decoding
+
+### User request
+Revalidate latest main/PRs/Actions/Production/data commit/Pages; read seven docs first; obtain at least two new valid Production samples with source-separated metrics; exclude inconsistent #632; recalculate thumbnail retry eligibility after the stated cooldown threshold without changing 273 legacy images; check Android Chrome where possible; make code/UI changes, tests, PRs, merges and deployments.
+
+### Starting verification
+- Cycle started from live main `6f718a29aa977edee23e2f7f5a9f2a90293ae74c`; open PRs #92/#93/#94 remained open and were not merged. All seven canonical operating documents were read before changes.
+- PR #111 added a keyboard skip link before the repeated header/navigation and a focusable `#main-content` main landmark. CI #167 passed 259/259; merged as `12013fcc23b274f886b78c58558078afda96a40f`.
+- Production #638 / run `46209059968` succeeded. Google 2 candidates / 2 unique (freshness buckets <=7d / 8–30d / 31–90d / >90d: 1/1/0/0); Bing 20 / 20 (0/3/5/12), 6/6 successful queries; Newsis 1 / 1 (1/0/0/0). Query failures 0; fetched 23, unique incoming 21, newly saved 3. Metric-consistency guard passed. Data commit `59f8d4c45919d3558eb0f285ac87e1b5001c6258`; Pages artifact `15288124247`, 862670 bytes; deployment succeeded.
+- PR #112 applied `decoding='async'` to every existing `loading='lazy'` archive image in `js/app.js`, `js/article-quality-review-ui.mjs` and `js/discovery-view.mjs`, with a regression test covering all image creation sites. Initial CI #168 failed due an over-escaped test regex; the test was corrected and CI #169 passed 260/260. PR merged as `9a7b166f870df6f192fdf641d976e21994fe4973`.
+- Production #639 / run `46209227698` succeeded. Google 2 / 2 unique (1/1/0/0); Bing 20 / 20 (0/3/5/12), 6/6 successful queries; Newsis 1 / 1 (1/0/0/0). Query failures 0; fetched 23, unique incoming 21, newly saved 3. Run-log/persisted source totals and per-query sums passed the consistency guard. Data commit/latest main `0149474357f7a009195bdb77ba38311b54f29279`; Pages artifact `15288871832`, 863211 bytes; deployment succeeded.
+- Bing HTML/redirect failures were not observed in either #638 or #639; both had zero query failures and all six Bing queries succeeded. This is two clean observations, not proof that intermittent HTML responses are permanently resolved.
+- #632 remains excluded: its Google run-log count and persisted source/query counts disagree (2 vs 0). Keep the consistency guard active and do not reconcile mismatched samples silently.
+- Thumbnail audit at #639: 1,007 candidates, 367 assigned previews, 640 missing, 95 unique thumbnail URLs; 31 missing items have explicit HTTPS publisher article URLs (12 failed, 19 missing). Re-evaluated with the actual `shouldRetryThumbnailFetch` cooldown rules at 2026-11-29 01:02 UTC: 0 eligible. Earliest next eligibility remains `2026-12-01T06:57:55.671Z`. Do not retry before then. The other 609 missing items lack an explicit article URL or are Google-wrapper-only and must not be fetched.
+- Exact discovery blob SHA remained `e25adae7a6f767b7e0991c4f309f6d4d07b73c89` from the #637 data baseline through #639. The 273 legacy shared-image record IDs and URL are identical; no reassignment, deletion or replacement occurred.
+- PR #109's global focus-visible and 44px touch-target rules remain deployed. PR #111 adds a keyboard skip link. PR #112 adds async decoding hints. Android Chrome physical-device interaction and visual QA remain UNVERIFIED; no remote device/browser session was available. CI/static source checks and Pages deployment are not substitutes for device QA.
+
+
+### Work shipped
+- PR #111 added skip-to-main navigation link and a focusable main landmark. Its first and final CI #167 passed 259/259; merged as `12013fcc23b274f886b78c58558078afda96a40f`.
+- Production #638 succeeded, data commit `59f8d4c45919d3558eb0f285ac87e1b5001c6258`, artifact `15288124247` (862670 bytes).
+- PR #112 added asynchronous decoding to all lazy-loaded archive images and a static regression test. CI #168 initially failed because the test regex was over-escaped; after correcting the test, CI #169 passed 260/260. Merged as `9a7b166f870df6f192fdf641d976e21994fe4973`.
+- Production #639 succeeded, latest data commit/main `0149474357f7a009195bdb77ba38311b54f29279`, artifact `15288871832` (863211 bytes). Data validation and Pages deployment succeeded.
+
+### Valid new Production samples
+| Metric | #638 | #639 |
+|---|---:|---:|
+| Google candidates / unique | 2 / 2 | 2 / 2 |
+| Google freshness <=7d / 8–30d / 31–90d / >90d | 1 / 1 / 0 / 0 | 1 / 1 / 0 / 0 |
+| Bing candidates / unique | 20 / 20 | 20 / 20 |
+| Bing freshness <=7d / 8–30d / 31–90d / >90d | 0 / 3 / 5 / 12 | 0 / 3 / 5 / 12 |
+| Bing successful queries | 6/6 | 6/6 |
+| Newsis candidates / unique | 1 / 1 | 1 / 1 |
+| Newsis freshness | 1 / 0 / 0 / 0 | 1 / 0 / 0 / 0 |
+| Query failures | 0 | 0 |
+| Fetched / unique incoming / added | 23 / 21 / 3 | 23 / 21 / 3 |
+- Both runs passed the current-run source metrics consistency check. Bing HTML/redirect errors were absent in both runs; do not infer permanent resolution.
+- #632 remains excluded due Google 2 in run log vs 0 in persisted source and per-query metrics.
+
+### Thumbnail and mobile QA
+- At #639: 1,007 candidates; 367 assigned; 640 missing; 95 unique thumbnail URLs. 31 missing candidates had explicit HTTPS publisher URLs (12 failed, 19 missing), but 0 passed the actual retry policy at 2026-11-29 01:02 UTC. Earliest next eligibility `2026-12-01T06:57:55.671Z`. No retries performed.
+- The 273 legacy shared image assignments remained unchanged. Discovery blob SHA `e25adae7a6f767b7e0991c4f309f6d4d07b73c89` was identical in #637 and #639 data trees.
+- Android Chrome physical-device QA remains unverified; no real device session available. Static CSS/HTML checks and deployment only are verified.
+
+### Next
+- After 2026-12-01T06:57:55.671Z, recompute actual retry eligibility and process only eligible explicit article URLs under the current limit/cooldown.
+- Continue at least two more source-separated valid Production samples and monitor Bing HTML diagnostics.
+- Keep 273 legacy assignments byte-for-byte unchanged; never fetch wrapper-only URLs.
+- Verify Android Chrome on an actual device session if available.
