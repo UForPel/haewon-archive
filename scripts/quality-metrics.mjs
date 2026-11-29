@@ -61,6 +61,21 @@ export function summarizeMissingThumbnailDiagnostics(items=[]) {
 }
 export function summarizeVideoThumbnailAudit(videos=[],discovery=[]){
  const videoCandidates=discovery.filter(item=>classifyDiscoveryItem(item)==='video');
+ const collectExplicitYoutubeUrls=value=>{
+  const urls=new Set();
+  const visit=(current,depth=0)=>{
+   if(depth>12||current==null)return;
+   if(typeof current==='string'){
+    const candidate=current.trim();
+    if(isExplicitYoutubeVideoUrl(candidate))urls.add(candidate);
+    return;
+   }
+   if(Array.isArray(current)){for(const entry of current)visit(entry,depth+1);return;}
+   if(typeof current==='object'){for(const entry of Object.values(current))visit(entry,depth+1);}
+  };
+  visit(value);
+  return [...urls];
+ };
  const getYoutubeId=value=>{
   try{
    const url=new URL(String(value||''));
@@ -74,15 +89,22 @@ export function summarizeVideoThumbnailAudit(videos=[],discovery=[]){
   return '';
  };
  const isMatchingYoutubeThumbnail=(item,id)=>{
-  const match=String(item.thumbnailUrl||'').match(/^https:\/\/i\d?\.ytimg\.com\/vi\/([A-Za-z0-9_-]{11})\/[^/?#]+\.(?:jpg|jpeg|webp)(?:\?.*)?$/i);
+  const match=String(item.thumbnailUrl||'').match(/^https:\/\/i\\d?\\.ytimg\\.com\\/vi\\/([A-Za-z0-9_-]{11})\\/[^/?#]+\\.(?:jpg|jpeg|webp)(?:\\?.*)?$/i);
   return Boolean(match&&match[1]===id);
  };
- const directYoutubeUrlCandidates=videoCandidates.filter(item=>isExplicitYoutubeVideoUrl(item.url)||isExplicitYoutubeVideoUrl(item.publisherArticleUrl));
- const directYoutubeUrlCandidatesWithMatchingThumbnail=directYoutubeUrlCandidates.filter(item=>isMatchingYoutubeThumbnail(item,getYoutubeId(item.url)||getYoutubeId(item.publisherArticleUrl))).length;
+ const urlsByCandidate=new Map(videoCandidates.map(item=>[item,collectExplicitYoutubeUrls(item)]));
+ const directYoutubeUrlCandidates=videoCandidates.filter(item=>urlsByCandidate.get(item).length>0);
+ const explicitYoutubeUrlCandidatesInAdditionalMetadata=videoCandidates.filter(item=>{
+  const primary=new Set([String(item.url||'').trim(),String(item.publisherArticleUrl||'').trim()].filter(Boolean));
+  return urlsByCandidate.get(item).some(url=>!primary.has(url));
+ }).length;
+ const directYoutubeUrlCandidatesWithMatchingThumbnail=directYoutubeUrlCandidates.filter(item=>
+  urlsByCandidate.get(item).some(url=>isMatchingYoutubeThumbnail(item,getYoutubeId(url)))
+ ).length;
  const imageGroups=new Map();
  for(const item of discovery){const url=String(item.thumbnailUrl||'');if(/^https:\/\//i.test(url))imageGroups.set(url,(imageGroups.get(url)||0)+1);}
  const repeatedUnverifiedUrls=new Set([...imageGroups].filter(([url,count])=>count>=10&&discovery.filter(item=>item.thumbnailUrl===url).every(item=>!item.thumbnailSource&&!item.thumbnailMetaFetch&&!item.publisherArticleUrl)).map(([url])=>url));
- const unresolved=videoCandidates.filter(item=>!isExplicitYoutubeVideoUrl(item.url)&&!isExplicitYoutubeVideoUrl(item.publisherArticleUrl));
+ const unresolved=videoCandidates.filter(item=>urlsByCandidate.get(item).length===0);
  const unresolvedWithThumbnailUrl=unresolved.filter(item=>/^https:\/\//i.test(String(item.thumbnailUrl||'')));
  const unresolvedMissingThumbnail=unresolved.length-unresolvedWithThumbnailUrl.length;
  const unresolvedRepeatedUnverifiedThumbnail=unresolved.filter(item=>item.thumbnailUrl&&repeatedUnverifiedUrls.has(item.thumbnailUrl)).length;
@@ -93,6 +115,7 @@ export function summarizeVideoThumbnailAudit(videos=[],discovery=[]){
  return {
   discoveryVideoCandidates:videoCandidates.length,
   explicitYoutubeUrlCandidates:directYoutubeUrlCandidates.length,
+  explicitYoutubeUrlCandidatesInAdditionalMetadata,
   explicitYoutubeUrlCandidatesWithMatchingThumbnail:directYoutubeUrlCandidatesWithMatchingThumbnail,
   unresolvedVideoCandidates:unresolved.length,
   unresolvedWithThumbnailUrl:unresolvedWithThumbnailUrl.length,
@@ -104,7 +127,7 @@ export function summarizeVideoThumbnailAudit(videos=[],discovery=[]){
   archivedVideosWithThumbnail,
   archivedVideosWithMatchingYoutubeThumbnail,
   archivedVideosMissingThumbnail:Math.max(0,videos.length-archivedVideosWithThumbnail),
-  interpretation:'Only explicit HTTPS YouTube URLs can identify a video for thumbnail matching. Repeated unverified wrapper images are counted but never treated as video thumbnails; opaque news-wrapper URLs are not decoded.'
+  interpretation:'Only explicit HTTPS YouTube video URLs found as complete URL values in public discovery metadata can identify a video for thumbnail matching. Repeated unverified wrapper images are counted but never treated as video thumbnails; opaque news-wrapper URLs are not decoded.'
  };
 }
 export function summarizeCollection({videos=[],discovery=[],newsStatus={},videoStatus={},reviews=[],thumbnailReviews={}}={}){
