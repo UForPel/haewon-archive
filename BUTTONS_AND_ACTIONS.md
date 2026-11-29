@@ -1347,3 +1347,12 @@ The next-development action must continue to appear at the end of every cycle. T
 ```text
 Haewon Archive 운영 완성 작업을 계속해. 최신 main, 이 feature branch, PR, CI, Production, 데이터 커밋, artifact, Pages를 실시간 재확인하고 일곱 운영 문서를 먼저 읽어. 이번 브랜치 `feat/haewon-archive-operational-foundation`의 PR CI를 확인하고 실패가 있으면 수정해. 아카이브 화면의 실제 DOM 구조와 모든 버튼·필터·페이지 이동·모바일 레이아웃을 검증하고, public Pages 및 Android Chrome 실기기 QA는 실제 확인 전까지 미검증으로 둬. Gemini master prompt와 `scripts/gemini-review.mjs`의 schema/오류/usage 검증을 완성하고, API 키가 없을 때 deterministic collection과 Pages 배포가 계속되는지 확인해. GitHub Actions 시간당 1회 cron `17 * * * *`과 `queueDelayMs`를 확인하고, 첫 실제 scheduled run의 event=schedule, scheduleExpression, run-log trigger를 교차 검증해. Gemini live execution은 `GEMINI_API_KEY` secret이 설정되고 실제 API 성공 로그가 확인되기 전까지 완료로 표시하지 마. Gemini query suggestions는 fixed sample 평가 전까지 자동 적용하지 마. 기존 데이터, 273개 레거시 공유 썸네일 ID/URL, 미검수 후보를 보존해. PR #92/#93/#94는 자동 병합하지 마. 완료·실패·미검증을 분리하고 마지막에 다음 개발 버튼을 제공해.
 ```
+
+
+## 2026-11-29 — PR #124 merged; next action
+PR #124 merged as `4c749bf7dd75edf45b1c785daae0b9ed5565d1e8`, CI #192 passed. The next one-tap development action must verify Production/Pages and the first true hourly scheduled run, then continue expanding permitted discovery breadth and finish visual/mobile QA. Gemini API use remains unverified until an authorized secret-backed run succeeds; do not claim autonomous web crawling. Keep the next-cycle button available.
+
+### Next development cycle prompt
+```text
+Haewon Archive 다음 개발 주기를 계속해. 최신 main SHA, 열린 PR, Actions, Production, 데이터 커밋, Pages와 artifact를 실시간 확인하고 일곱 운영 문서를 먼저 읽어. PR #124는 4c749bf7dd75edf45b1c785daae0b9ed5565d1e8로 병합되었고 exact-head CI #192에서 Unit tests와 Validate committed archive data가 성공했다. hourly cron 17 * * * *이 main에 반영되었다. 먼저 merge push Production과 Pages artifact를 실제 확인하고, 첫 실제 scheduled run은 event=schedule, scheduleExpression=17 * * * *, run-log trigger=github_schedule 세 조건을 확인해. GitHub Actions 조회가 제한되면 성공/실패를 추측하지 말고 미검증으로 기록해. Gemini API 키는 요청하거나 채팅으로 받지 말고, secret이 없으면 안전하게 skip되는 동작을 유지해. 현재 Gemini는 기존 RSS 후보 분석기이며 독립적인 전체 웹 검색기가 아니다. 허용된 공개 출처의 검색 범위를 넓히고 Gemini query suggestions를 고정 평가 표본으로 검증해. 아카이브의 실제 화면·모바일 QA도 계속하고 CSS 변경만으로 완료라고 하지 마. 273개 레거시 공유 썸네일 ID/URL과 기존 데이터 보존. PR #92/#93/#94는 자동 병합하지 마. 완료·실패·미검증을 분리하고 마지막에 다음 개발 버튼을 제공해.
+```
