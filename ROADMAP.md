@@ -1215,3 +1215,12 @@ Next cycle: live-check main, PRs, Actions, Production, data commit, artifact dig
 5. PR #114 merged the stricter same-element async decoding regression. Keep it and extend tests only if a concrete uncovered image creation path appears.
 6. Run real Android Chrome visual/touch QA only when an actual device/browser session exists; otherwise continue to mark it UNVERIFIED.
 7. Keep PRs #92/#93/#94 open pending their own review; keep the next-development conversation button at the end of substantial responses.
+
+
+## Next work after Production #640 (2026-11-29)
+1. Wait for and independently validate the next actual scheduled Production (expected next slot 2026-11-29 20:17 KST / 11:17 UTC; do not force a collection). This will be the second additional sample after #639 if it occurs and passes the run-log/source/per-query consistency gate.
+2. Compare #638/#639 baseline with #640 and the next valid sample: Google/Bing/Newsis candidates, unique URL evidence, disjoint freshness buckets, query failures, fetched, deduplicated, uniqueIncoming and newly added records. Do not change search pack based only on #640.
+3. After 2026-12-01T06:57:55.671Z UTC, re-read latest discovery metadata and run the actual shouldRetryThumbnailFetch predicate for the 32 explicit HTTPS missing-thumbnail records. Apply only eligible entries with existing per-record cooldowns, six-hour offset rotation and max 12. The new OSEN missing result from 2026-11-29T03:44:56.188Z has its own missing-state cooldown; do not retry it prematurely.
+4. Preserve all 273 legacy shared image record IDs and their exact shared URL; #639/#640 comparison was 273/273 unchanged.
+5. Do real Android Chrome QA only with an actual device/browser session; otherwise keep unverified. Direct Pages deployment success is not a visual rendering test.
+6. Make code/UI and regression-test changes only when a reproducible defect or multi-sample evidence supports them. No speculative code change from the single #640 sample.
