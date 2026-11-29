@@ -105,6 +105,7 @@ function renderVideos() {
       img.src = thumbnail;
       img.alt = '';
       img.loading = 'lazy';
+      img.decoding = 'async';
       img.onerror = () => {
         const fallback = document.createElement('div');
         fallback.className = 'thumbnail-fallback';
