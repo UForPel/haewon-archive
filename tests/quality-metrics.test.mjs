@@ -149,3 +149,18 @@ test('video thumbnail audit separates verified archive thumbnails from unresolve
  const report=summarizeVideoThumbnailAudit([{id:'abcdefghijk',thumbnailUrl:'https://i2.ytimg.com/vi/abcdefghijk/hqdefault.jpg'},{id:'lmnopqrstuv',thumbnailUrl:''}],discovery);
  assert.equal(report.discoveryVideoCandidates,13);assert.equal(report.explicitYoutubeUrlCandidates,1);assert.equal(report.explicitYoutubeUrlCandidatesWithMatchingThumbnail,1);assert.equal(report.unresolvedVideoCandidates,12);assert.equal(report.unresolvedWithThumbnailUrl,11);assert.equal(report.unresolvedMissingThumbnail,1);assert.equal(report.unresolvedRepeatedUnverifiedThumbnail,10);assert.equal(report.unresolvedWithProvenanceImage,0);assert.equal(report.unresolvedOtherUnverifiedThumbnail,1);assert.equal(report.archivedVideos,2);assert.equal(report.archivedVideosWithThumbnail,1);assert.equal(report.archivedVideosWithMatchingYoutubeThumbnail,1);assert.equal(report.archivedVideosMissingThumbnail,1);
 });
+
+test('video thumbnail audit finds explicit YouTube URLs in nested public metadata without decoding wrappers',()=>{
+ const discovery=[
+  {id:'nested',title:'Haewon fancam from public feed',url:'https://news.google.com/rss/articles/wrapper',metadata:{video:{url:'https://youtu.be/abcdefghijk'}} ,thumbnailUrl:'https://i2.ytimg.com/vi/abcdefghijk/hqdefault.jpg'},
+  {id:'wrapper',title:'Haewon YouTube fancam wrapper',url:'https://news.google.com/rss/articles/opaque',metadata:{candidate:{url:'https://news.google.com/rss/articles/opaque'}}},
+  {id:'insecure',title:'Haewon video clip',url:'https://news.google.com/rss/articles/insecure',metadata:{videoUrl:'http://youtu.be/lmnopqrstuv'}}
+ ];
+ const report=summarizeVideoThumbnailAudit([],discovery);
+ assert.equal(report.discoveryVideoCandidates,3);
+ assert.equal(report.explicitYoutubeUrlCandidates,1);
+ assert.equal(report.explicitYoutubeUrlCandidatesInAdditionalMetadata,1);
+ assert.equal(report.explicitYoutubeUrlCandidatesWithMatchingThumbnail,1);
+ assert.equal(report.unresolvedVideoCandidates,2);
+ assert.equal(report.unresolvedMissingThumbnail,2);
+});
