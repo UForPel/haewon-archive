@@ -1205,3 +1205,13 @@ Next cycle: live-check main, PRs, Actions, Production, data commit, artifact dig
 4. Preserve 273 legacy shared image assignments exactly. Compare record IDs and URL after any collection/retry cycle.
 5. Verify skip link, focus-visible, 44px targets and async image decoding on real Android Chrome when a device session is available; otherwise retain explicit UNVERIFIED status.
 6. Keep the one-tap next-development action at the end of every substantial project response.
+
+
+## 2026-11-29 — Post-PR #114 priorities
+1. Keep #638/#639 as valid source-separated baseline samples. Obtain at least two more valid Production runs; compare Google/Bing/Newsis candidate counts, unique URLs, disjoint freshness buckets, failures, fetched/unique incoming and newly saved counts. Preserve run-log/status/per-query consistency checks; exclude #632.
+2. No #640+ Production run is currently visible. The available GitHub connection has read-only Actions inspection and no workflow-dispatch write action. Do not make unrelated commits just to trigger a collector.
+3. After 2026-12-01T06:57:55.671Z UTC, re-read actual discovery metadata and shouldRetryThumbnailFetch; retry only eligible explicit HTTPS publisher article URLs under the existing cooldown, six-hour offset rotation and max-12 limit. Do not fetch wrapper-only/no-explicit-URL candidates.
+4. Preserve the exact 273 legacy shared-image record IDs and URL; compare before/after.
+5. PR #114 merged the stricter same-element async decoding regression. Keep it and extend tests only if a concrete uncovered image creation path appears.
+6. Run real Android Chrome visual/touch QA only when an actual device/browser session exists; otherwise continue to mark it UNVERIFIED.
+7. Keep PRs #92/#93/#94 open pending their own review; keep the next-development conversation button at the end of substantial responses.

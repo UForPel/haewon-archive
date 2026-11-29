@@ -2379,3 +2379,38 @@ Revalidate latest main/PRs/Actions/Production/data commit/Pages; read seven docs
 - Continue at least two more source-separated valid Production samples and monitor Bing HTML diagnostics.
 - Keep 273 legacy assignments byte-for-byte unchanged; never fetch wrapper-only URLs.
 - Verify Android Chrome on an actual device session if available.
+
+
+## 2026-11-29 — Live recheck and PR #114 regression hardening
+### Starting state and seven-document review
+- Re-fetched live main, open PRs, Actions, Production run log, latest data commit and Pages artifact. Latest main at start: 5eead7ba19f1a6584639fc8f53d548f5a4e2c10e; latest data commit: 0149474357f7a009195bdb77ba38311b54f29279.
+- Read all seven canonical operating documents from that main.
+- Open PRs before new work: #92, #93, #94. They remain open/unmerged.
+- Current latest Production at the recheck was #639 / run 46209227698; no #640 or newer Production run appeared in the Actions run list.
+### Production and source metrics
+- #638 / run 46209059968 and #639 / run 46209227698 remain valid; each has Google 2/2 unique (freshness 1/1/0/0), Bing 20/20 unique (0/3/5/12; six of six queries succeeded), Newsis 1/1 unique (1/0/0/0), zero query failures, fetched 23, unique incoming 21, newly saved 3.
+- #639 persisted news status confirms Google candidates 2, Bing candidates 20, Newsis candidates 1. Its run-log source rows agree and post-run guard reported OK current run source metrics (46209227698); committed data validation and Pages deployment passed.
+- #632 remains excluded because Google run-log count 2 conflicts with persisted Google source/query count 0. Never silently reconcile a mismatched sample.
+- Latest run-log generic counts discovered/accepted/rejected/duplicates/uncertain are zero; do not substitute those YouTube-oriented fields for the source-specific Google/Bing/Newsis item metrics.
+- Two additional valid Production samples requested by the user remain PENDING. No newer Production is visible. The connected GitHub tools in this session support GET/read operations for workflow runs but do not expose a workflow-dispatch write action. Do not fabricate samples or force unrelated changes to trigger collection.
+### Thumbnail preservation and retry
+- Current data/discovery.json blob SHA remains e25adae7a6f767b7e0991c4f309f6d4d07b73c89, unchanged from #639; the 273 legacy shared-image assignments remain preserved.
+- The last exact audit remains 1,007 candidates, 367 assigned, 640 missing, 95 unique thumbnail URLs; 31 missing items have explicit HTTPS publisher article URLs (12 failed, 19 missing), while 609 are excluded wrapper-only/no-explicit-URL candidates.
+- Inspected the actual shouldRetryThumbnailFetch implementation: missing 7 days; general failed 1 day; status 405 / not-found / forbidden / rate-limited / method-not-allowed 7 days; assigned/found/duplicate-rejected/wrapper-only 30 days. Existing retry cap is 12 with six-hour offset rotation.
+- System date is 2026-11-29, before 2026-12-01T06:57:55.671Z; no thumbnail retry was run.
+### Accessibility and regression test
+- PR #109 remains merged: global focus-visible treatment and 44px touch target baseline.
+- PR #111 remains merged: keyboard skip link and main-content target; CI #167 passed 259/259.
+- PR #112 remains merged: async decoding hints on all lazy archive images; final CI #169 passed 260/260 after correcting a test-only regex in CI #168.
+- Found a weakness in PR #112's regression test: a 100-character lookahead could accept a nearby different image's decoding assignment. Created PR #114 to bind the check to the same image variable and add a negative fixture.
+- Independent source check: 1 lazy image in js/app.js, 1 in js/article-quality-review-ui.mjs, and 4 in js/discovery-view.mjs all use matching async decoding; the negative fixture fails as intended.
+- PR #114 CI #171 / run 46210611672 passed 261/261; committed archive-data validation passed. PR merged as a06b5878fe047c5aab17c186ca1862832e13adae.
+- PR #114 is test-only and excluded by Production workflow paths-ignore: tests/**; no new Production sample or Pages artifact is expected from this merge.
+- Real Android Chrome physical-device visual/touch QA remains UNVERIFIED because no device/browser session was available.
+### Latest status and next actions
+- Latest main after PR #114 merge: a06b5878fe047c5aab17c186ca1862832e13adae.
+- Latest Production/data commit remains #639 / 0149474357f7a009195bdb77ba38311b54f29279; Pages artifact #639: 15288871832, 863,211 bytes, SHA-256 ba18ad18a4b8eea5a6cb05e848d1be4b2146cf16bc20d176ca50a4184a97e1e5; deployment job succeeded.
+- After the test-only merge, verify main/PR/Actions once more. Update all seven docs through a documentation-only PR. Keep #92/#93/#94 open unless separately reviewed.
+- Obtain two additional valid Production samples when scheduled runs occur; preserve source-separated metrics and the consistency guard.
+- Reassess the 31 eligible-URL candidate set only after the threshold; preserve all 273 legacy image assignments.
+- Android Chrome QA remains unverified until an actual device session is available.

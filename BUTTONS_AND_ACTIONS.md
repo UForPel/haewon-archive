@@ -1172,3 +1172,15 @@ Continue Haewon Archive from the latest main. Re-fetch the main SHA, open PRs, A
 
 ### Next development cycle prompt
 Continue from latest main `0149474357f7a009195bdb77ba38311b54f29279`. Recheck live PRs, Actions, Production, data commit and Pages deployment, then read all seven canonical docs before editing. Keep source-separated Google/Bing/Newsis measurement and run-log/source-query consistency checks. Collect at least two more valid Production samples; record candidates, unique URLs, disjoint freshness buckets, query failures, fetched/unique incoming and newly saved counts. Keep #632 excluded. Recalculate the 31 explicit-URL missing thumbnail records only after `2026-12-01T06:57:55.671Z` UTC using the actual `shouldRetryThumbnailFetch` function; retry only eligible records under existing limits. Never change the 273 legacy shared image assignments or fetch Google News wrappers. PR #109/#111/#112 mobile accessibility and image hints are shipped; verify real Android Chrome only if a device session exists, otherwise report device QA unverified. Continue evidence-based code/UI improvements with regression tests, PR, CI, merge, Production and Pages deploy. Keep the next one-tap action at the end.
+
+
+## 2026-11-29 — PR #114 merged; next cycle action
+- PR #114: test: bind async decoding coverage to each lazy image; CI #171 / run 46210611672 passed 261/261 and committed archive validation; merged as a06b5878fe047c5aab17c186ca1862832e13adae.
+- The strengthened assertion checks that each image element's loading and decoding variables are the same. A negative fixture confirms a different image's decoding assignment cannot satisfy the check.
+- This is test-only and excluded from Production workflow push paths. It did not create a new Production run or Pages artifact.
+- Keep latest Production #639 as current; #638/#639 remain valid baseline samples; #632 remains excluded for Google run-log 2 vs persisted 0.
+- The 31 explicit-HTTPS missing-thumbnail candidates remain on hold until 2026-12-01T06:57:55.671Z UTC; apply actual shouldRetryThumbnailFetch, cooldowns, six-hour offset rotation and max-12 bound after that time only. Preserve the exact 273 legacy shared image IDs and URL.
+- Android Chrome physical-device QA remains UNVERIFIED.
+
+### Next development cycle prompt
+Haewon Archive 재귀개선 계속. GitHub에서 최신 main SHA, 열린 PR, Actions, Production, 데이터 커밋, Pages 배포를 실시간 재확인하고 일곱 운영 문서를 먼저 읽어. #638/#639는 유효 기준 표본으로 유지하고, #632는 Google 2 대 0 불일치 때문에 계속 제외해. 이후 Production 두 번 이상을 추가 관측해 Google/Bing/뉴시스별 후보·고유 URL·최신성 버킷·쿼리 실패·신규 저장을 분리하고 run-log/저장 상태/쿼리 합계 일관성 검사를 적용해. #640 이후 실행이 없으면 임의 변경으로 수집을 유발하지 말고 관측 대기로 명시해. 2026-12-01T06:57:55.671Z UTC 이후 실제 shouldRetryThumbnailFetch 구현으로 31개 명시적 HTTPS 기사 URL 후보를 다시 평가하고 자격이 있는 것만 기존 쿨다운·6시간 오프셋 회전·최대 12개 제한에 따라 처리해. 273개 레거시 공유 이미지 ID와 URL은 절대 변경하지 마. PR #109/#111/#112 접근성 및 이미지 디코딩은 실제 Android Chrome 기기 세션이 있을 때만 시각·터치 QA하고, 불가능하면 미검증으로 기록해. PR #114의 같은 요소별 async decoding 테스트 강화 결과를 유지해. 관련 근거가 있을 때만 실제 코드/UI와 회귀 테스트를 개선하고, PR·CI·병합·Production·Pages를 각각 확인해. 모든 완료/미완료/미검증을 분리하고 다음 개발 버튼을 유지해.
