@@ -1166,3 +1166,10 @@ Next cycle: live-check main, PRs, Actions, Production, data commit, artifact dig
 3. Keep Google and Bing metrics separate. #630 supplied one valid post-#629 Google sample (2 candidates, both within 30 days); #631 Google requests failed with HTTP 503, so it is not a valid freshness sample. Recheck at the next successful Google RSS Production run.
 4. Keep the RSS image HEAD sample bounded, use the existing cooldowns, reject duplicates, and preserve all 273 legacy shared thumbnail assignments.
 5. Reduce Production console output to aggregate RSS image-enrichment counts only; keep per-item provenance in the data status file, not the job log.
+
+
+## 2026-11-29 measurement update
+- Three successful post-filter Google samples (#630, #632, #633) each returned two candidates, both published within 30 days; one of each pair was within 7 days. The intervening #631 run had six Google HTTP 503 failures and contributes no freshness sample.
+- Bing is independent: #630–#633 each returned 19 candidates, 3 within 30 days, 5 within 31–90 days, 11 older than 90 days.
+- Newsis RSS is enabled after live XML and image checks. One relevant candidate and one verified image were saved in #631; #632/#633 did not retry the already assigned image.
+- Production console output is now aggregate-only and verified in #633. Continue scheduled observation; do not infer Google freshness from failed runs or force thumbnail retries.

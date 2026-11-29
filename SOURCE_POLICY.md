@@ -158,3 +158,10 @@ YouTube's Terms prohibit automated access except public search engines following
 - Reuse existing thumbnail backoff state; no GET fallback after HEAD failures and no blind retries. Reject duplicate image URLs without replacing prior assignments. Preserve the 273 legacy shared thumbnail assignments and transactional save/move/restore behavior.
 - Production #631 verified 79 feed items and direct HTTPS article URLs, one relevant candidate, and one article-specific image candidate; HEAD 200 image/jpeg resulted in one new assignment. Existing metadata retry path attempted zero items because its cooldown was not bypassed.
 - This source is publisher provenance only; it does not mark the artist or a broadcaster as official, and it does not change YouTube collection policy.
+
+
+## 2026-11-29 — Production #632/#633 confirmation
+- Newsis RSS remains enabled as a distinct source. Production #633 observed 80 RSS items, 80 explicit HTTPS Newsis article URLs, one relevant Haewon/NMIXX candidate, and one image candidate. The verified image was assigned in #631; later runs did not retry it.
+- Google freshness filter: successful post-filter runs #630, #632, and #633 each returned two candidates, both within 30 days; #631 had six HTTP 503 failures and is excluded from freshness inference. Bing metrics remain independent (19 candidates; 3 within 30 days, 5 within 31–90 days, 11 older than 90 days).
+- Image safety: bounded HEAD-only validation, HTTPS Newsis-owned final host, image/* content type, existing retry/backoff, duplicate rejection, no image-body download, no Google wrapper decoding. Keep all 273 legacy shared assignments unchanged.
+- Production #633 console summary is aggregate-only; Pages artifact 15286579858 deployed successfully.

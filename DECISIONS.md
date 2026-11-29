@@ -192,3 +192,9 @@ Never silently convert a proposal into a confirmed decision. Add dated entries w
 - Accept only relevant Haewon/NMIXX entries with explicit HTTPS article URLs on Newsis-owned hosts. Record source/feed/article/publisher-host provenance separately from Google and Bing metrics.
 - RSS image candidates may be assigned only after bounded HTTPS HEAD validation confirms image/* and a Newsis-owned HTTPS final host. Reuse existing retry/backoff state, no GET fallback, no blind retry, no image-body download, and no overwrite of duplicate or legacy shared images.
 - This does not authorize YouTube Atom/API collection, broadcaster-official classification, Google News wrapper decoding, or other publisher collectors without equivalent evidence.
+
+
+## 2026-11-29 — Aggregate-only Production log summaries
+- Decision: Production console output for thumbnail enrichment must contain aggregate counters only. Do not serialize the full archive array or per-item result objects into Actions logs.
+- Per-item publisher/article/image provenance remains in validated data files. The console log should contain no `items` or `results` arrays.
+- PR #103 implemented the final fix; 250/250 CI tests passed. Production #633 verified the emitted summary has only aggregate keys and is approximately 1.4 KB.
