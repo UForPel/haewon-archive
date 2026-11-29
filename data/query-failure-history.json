@@ -88,6 +88,19 @@
       "status": 200,
       "contentType": "text/html",
       "responseFormat": "html"
+    },
+    {
+      "runId": "46207372787",
+      "sourceId": "bing-news-rss",
+      "query": "NMIXX Haewon festival",
+      "error": "Bing RSS 응답이 아닙니다",
+      "retryAttempted": false,
+      "occurredAt": "2026-11-29T00:38:50.986Z",
+      "status": 200,
+      "contentType": "text/html",
+      "responseFormat": "html",
+      "responseHost": "www.bing.com",
+      "redirected": true
     }
   ]
 }
