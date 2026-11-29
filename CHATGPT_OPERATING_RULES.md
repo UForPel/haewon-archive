@@ -1015,3 +1015,12 @@ Operational distinction: a merged code change is not the same as a regenerated q
 - PR #92/#93/#94 remain separate, open and unmerged; no auto-rebase or merge. Android Chrome physical-device QA and direct public Pages visual inspection remain unverified.
 
 Operational reporting: Production #643 is a verified push run. Never use it to satisfy the pending scheduled observation.
+
+
+## 2026-11-29 — New development priority
+- Optimize for an operational, continuously updated Haewon Archive rather than repeated low-impact isolated collector fixes.
+- Work order: (1) archive information architecture, visual hierarchy and mobile usability; (2) complete and test the Gemini master prompt; (3) integrate a gated Gemini review client and hourly GitHub Actions.
+- Hourly cron target: `17 * * * *` UTC. Do not build a five-minute external scheduler. Measure GitHub run queue wait from workflow `created_at` to `startedAt`; keep unavailable values explicitly omitted.
+- Gemini receives only public candidate metadata and aggregate metrics. It reviews at most 40 candidates, proposes up to eight search queries and at most one constrained policy proposal, and writes only a sanitized report. It must not autonomously alter canonical archive records or protected policy/code/workflow files.
+- The free-tier Gemini API may use prompts/responses to improve Google products; never send private or sensitive data. Search grounding is not enabled, and existing approved RSS collectors remain the actual search inputs.
+- Never claim live Gemini execution, hourly reliability, visual QA or deployment until a real run/artifact proves it. Keep completed, failed and unverified stages separate.
