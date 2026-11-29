@@ -2296,3 +2296,35 @@ The previous "Atom feed not verified" status is refined: endpoint availability r
 - Production #635 run `46207372787` completed with Actions success, run-log partial, committed data validation success and Pages deploy success. Google 2 (1 <=7d, 2 <=30d); Bing 12 (1 <=30d, 4 31–90d, 7 >90d), 5/6 successful queries; Newsis 1 <=7d. Fetched 15, unique incoming 14, added 2. Bing failure `NMIXX Haewon festival`: HTTP 200 `text/html`, final host `www.bing.com`, redirected true. This confirms a same-host redirect to HTML, not the exact cause.
 - Production #635 Pages artifact `15287937461`, 849338 bytes. Latest data main `b43ef918bd4bf37fe3b86a7d7486bfdd4d69eb84`.
 - Thumbnail state unchanged: 367 assigned, 640 missing, 95 unique URLs, 273 legacy shared. No record or thumbnail mutation. Android Chrome real-device QA and direct public Pages browser rendering remain unverified.
+
+
+## 2026-11-29 09:48 KST — Two new Production samples, metric integrity guard and mobile focus UI
+
+### User request
+Continue the research-based Haewon Archive cycle; recheck live GitHub state and all seven canonical docs; inspect Bing HTML response diagnostics; obtain at least two new source-separated Production samples; audit 640 missing thumbnails under retry policy; preserve all 273 legacy shared images; verify mobile behavior where actual Android Chrome is available; make code/UI improvements, tests, PRs, merges and deployments; retain the next-cycle action.
+
+### Starting state and investigation
+- Starting live main: `0822832b4ee8f8304b7c0e6a30f95233408d8667`. Open PRs #92, #93, #94 remained open and were not merged.
+- Re-read all seven canonical documents before editing. Latest Production at start was #635. PR #106 diagnostics showed one Bing HTTP 200 HTML response with final host `www.bing.com` and `redirected:true`; #634 had a separate HTML failure without host/redirect detail.
+- #632 was independently confirmed inconsistent: run-log Google `itemsSeen=2`, persisted `googleCandidates=0`, and all six Google query rows at zero. It remains excluded from freshness analysis.
+
+### Code and UI changes
+- PR #108 added `js/news-run-consistency.mjs`, tests and a post-run check in `scripts/validate-data.mjs`. It verifies Google/Bing/Newsis source totals against the current run log and Google/Bing per-query sums against source totals. PR #108 CI #164 passed 257/257; merged as `e3a42894ca30c2234a712d9a8425ac233a4c403a`.
+- Production #636 successfully executed the new current-run consistency guard.
+- PR #109 added a global visible keyboard-focus outline for links, buttons, inputs, selects, textareas and disclosure summaries, retaining the existing 44px touch targets and horizontal mobile nav. CI #165 passed 258/258; merged as `0314587e6251830f8eef7ef1e21aba3d437320d3`.
+
+### Two new valid Production measurements
+- #636 / run `46207968730`: Google 2 unique (1 <=7d, 1 days 8–30); Bing 19 unique (0 <=7d, 3 days 8–30, 5 days 31–90, 12 >90), 6/6 queries successful; Newsis 1 within 7d. Fetched 22, unique incoming 19, added 3, query failures 0. Run-log status success, committed-data validation and Pages deployment succeeded. Artifact `15288622440`, 855245 bytes.
+- #637 / run `46208081911`: Google 2 unique (1 <=7d, 1 days 8–30); Bing 20 unique (0 <=7d, 3 days 8–30, 5 days 31–90, 12 >90), 6/6 queries successful; Newsis 1 within 7d. Fetched 23, unique incoming 20, added 3, query failures 0. Run-log status success; 258 tests passed; current-run metric consistency, committed-data validation and Pages deployment succeeded. Artifact `15288687123`, 853147 bytes. Latest data main `84a4bf8af211b8dcfc433c86e2d67f4e309f26e7`.
+- Bing HTML redirect was not observed in either new sample. Treat prior failures as intermittent; exact response cause remains unknown. No retries, user-agent changes or access bypass were added.
+
+### Thumbnail and mobile QA
+- Latest audit: 1,007 candidates, 367 assigned, 640 missing, 95 unique thumbnail URLs, 273 legacy shared assignments.
+- Among missing records, 31 had explicit HTTPS publisher article URLs (12 failed, 19 missing); 0 retry-eligible at 2026-11-29 09:48 KST. Earliest next eligible: `2026-12-01T06:57:55.671Z`. Remaining 609 are wrapper-only or lack explicit article URLs. No retry or assignment was performed.
+- Compared #635 data commit `b43ef918bd4bf37fe3b86a7d7486bfdd4d69eb84` with #637 data commit; all 273 legacy shared URL record IDs and URL were identical.
+- Android Chrome physical-device QA remains unverified. Public Pages direct retrieval was inaccessible; only workflow deployment success and static CSS/CI checks are verified.
+
+### Next
+- Continue monitoring Bing failure diagnostics across further independent Production runs.
+- Recalculate thumbnail retry eligibility after 2026-12-01 06:57:55.671Z; process only items eligible under the existing policy.
+- Perform real Android Chrome visual/touch QA only when an actual device/browser session is available.
