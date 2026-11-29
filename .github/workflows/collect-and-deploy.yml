@@ -11,8 +11,8 @@ on:
       - '.github/workflows/cloudflare-dispatch-dry-run.yml'
       - '.github/workflows/pull-request-verification.yml'
   schedule:
-    - cron: "17 23 * * *"
-    - cron: "17 11 * * *"
+    # One run per hour, offset from the top of the hour to reduce peak-minute contention.
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -46,6 +46,8 @@ jobs:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule || '' }}
           RUN_STARTED_AT: ${{ env.RUN_STARTED_AT }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.8-flash
         run: |
           set -euo pipefail
           # Normally one pass. Re-run only if main advances while this job is pushing.
@@ -57,6 +59,7 @@ jobs:
             npm run collect
             npm run collect-youtube-search
             npm run collect-news
+            if [[ -n "${GEMINI_API_KEY:-}" ]]; then npm run gemini-review; else echo "Gemini review skipped: GEMINI_API_KEY is not configured."; fi
             npm run sync-discovery-videos
             npm run improve
             npm run quality
