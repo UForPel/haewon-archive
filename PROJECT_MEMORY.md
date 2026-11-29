@@ -494,3 +494,11 @@ Do not enable a five-minute production loop until the external scheduler and sec
 - Hourly Production cron `17 * * * *` is now on main. No genuine hourly scheduled run has yet been verified; do not treat the merge push as a scheduled sample.
 - Gemini master prompt and optional review client are on main. Live API execution remains unverified because no `GEMINI_API_KEY` was configured or used. The client analyzes current RSS-discovered candidates; it does not independently crawl the web or use Search grounding.
 - CSS refinements are merged; public visual and Android Chrome QA remain unverified. Preserve 273 legacy shared thumbnail IDs/URLs and all open PRs #92/#93/#94.
+
+
+## 2026-11-29 — Production #644 verified
+- Merge-triggered Production #644 / run `46241432758` completed successfully (`event=push`, not schedule). Test/collect/validate/commit and GitHub Pages configure/upload/deploy steps all succeeded.
+- Data commit: `da99eb3d210b114e142b270c5cbadf906c3357ca`. Run-log schema 1.1.0: 48 news fetched, 42 unique incoming, 4 added, dedup 48→41; Google 11, Bing 36, Newsis 1; zero query failures. Queue wait 5,000 ms; job duration 17,111 ms.
+- Pages artifact `15301944218`, 946,627 bytes, SHA-256 `cc2d4ecf018c021e62ce7135759572bea7ed8535eb13631175f20c3a4d36943a`; deploy step succeeded.
+- Gemini step explicitly returned `skipped-no-api-key`; no `data/gemini-review.json` was created. Live Gemini use remains unverified until an authorized maintainer adds the Actions secret.
+- First genuine hourly `schedule` sample remains pending; #644 is a push run. Public visual inspection and Android Chrome QA remain unverified.
