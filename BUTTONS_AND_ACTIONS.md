@@ -1314,3 +1314,27 @@ Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main SHA, 열린
 
 32개 explicit article URL 썸네일 후보는 2026-12-01T06:57:55.671Z UTC 이후 actual shouldRetryThumbnailFetch와 개별 cooldown·6시간 offset·max 12로만 재평가해. OSEN은 2026-12-06T03:44:56.188Z UTC 이전 재시도 금지. 273개 레거시 공유 썸네일 ID/URL 보존. PR #92/#93/#94는 별도 검토하고 자동 병합하지 마. Android Chrome 실기기와 public Pages 직접 시각 QA는 실제 세션 없으면 미검증으로 기록해. 다음 개발 버튼과 일곱 운영 문서를 계속 유지해.
 ```
+
+## 2026-11-29 — Production #643 verified after PR #121
+- Latest main at documentation checkpoint: `9dd5c207d5201a195d91b679cb09a425520ef9e0`. PR #121 code merge is `d137dde7ae589a5f8ae900a4b5c3fe9bf2ffd150`; documentation correction PR #122 is merged as the current main ancestor. PR #122 CI #187 / run `46240203984` passed Unit tests 264/264 and committed archive validation.
+- Production #643 / run `46240124074` is confirmed by persisted run-log `data/run-logs/46240124074.json`: schema 1.1.0, trigger `github_push`, status success, countsScope `nmixx-youtube`, separate news fetched 48, uniqueIncoming 41, added 3, dedup comparison 48→40 (8 collapsed). Source rows Google 7, Bing 40, Newsis 1. Query failures 0. This is a push Production, not the 20:17 scheduled run.
+- Cross-check with `news-collection-status.json`: Google 6/6 successful queries and 7 candidates; Bing 6/6 and 40 candidates; Newsis 1/1 and 1 candidate. News summary 48/41/3 and dedup 48→40 agrees with run-log 1.1.0. YouTube collector remains skipped/disabled and legacy counts remain scoped to `nmixx-youtube`.
+- New `quality-metrics.json` generated at `2026-11-29T07:54:48.014Z` now includes `explicitYoutubeUrlCandidatesInAdditionalMetadata=0`. It confirms 188 video candidates, 0 direct HTTPS YouTube URLs across nested public metadata, 0 matching direct URL candidates, 96 missing thumbnails, 91 repeated unverified Google images, 1 article OG image, and stored videos 20/20 with matching YouTube thumbnails. This is the first persisted Production result for the recursive audit merged in PR #121.
+- Production #643 run job `verify-collect-deploy` succeeded, including Test/collect/validate/commit, Pages configure, artifact upload and Deploy to GitHub Pages. Artifact `15302001147`, 920828 bytes, SHA-256 `499ffdd48c07107ecfe0d436cfe819cbaab7ff4d635db28b840917b6cc74c52a`; artifact head SHA is PR #121 merge `d137dde7ae589a5f8ae900a4b5c3fe9bf2ffd150`.
+- Production #643 `changedPaths` do not include `data/discovery.json`; this run did not alter discovery records or the 273 legacy shared thumbnail IDs/URLs. Preserve them exactly.
+- Baselines remain separate: #640 scheduled clean, #641 push partial with two Bing HTTP 200 text/html responses from www.bing.com and redirected=true, #642 push clean with Bing 6/6 and zero failures, #643 push success. #642/#643 are not scheduled samples; no search strategy change.
+- Next 20:17 KST scheduled slot remains pending at this checkpoint. Do not force a run. After the slot, require Actions event `schedule`, run-log trigger `github_schedule`, and scheduleExpression `17 11 * * *` to agree. Keep the scheduled-run listing observability limitation explicit if the repository-wide Actions list is unavailable.
+- Thumbnail retry gates remain unchanged: 32 explicit publisher-article URL candidates only after `2026-12-01T06:57:55.671Z UTC`, with actual `shouldRetryThumbnailFetch`, per-record cooldown, six-hour offset rotation and max 12. OSEN remains held until `2026-12-06T03:44:56.188Z UTC`. No retries before eligibility.
+- PR #92/#93/#94 remain separate, open and unmerged; no auto-rebase or merge. Android Chrome physical-device QA and direct public Pages visual inspection remain unverified.
+
+
+### Next development cycle prompt
+```text
+Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main SHA, 열린 PR, Actions, Production, 데이터 커밋, artifact와 Pages를 실시간 재확인하고 일곱 운영 문서를 먼저 읽어. 현재 main은 9dd5c207d5201a195d91b679cb09a425520ef9e0이다. PR #121은 d137dde7ae589a5f8ae900a4b5c3fe9bf2ffd150로 병합되었고 CI #186은 264/264 및 committed-data validation 성공, 후속 Production #643 run 46240124074도 push/success로 완료되었다. Pages artifact 15302001147, 920828 bytes, SHA-256 499ffdd48c07107ecfe0d436cfe819cbaab7ff4d635db28b840917b6cc74c52a 배포가 성공했다.
+
+#640 scheduled clean, #641 push partial, #642 push clean, #643 push success를 구분해. #643은 scheduled 표본이 아니다. run-log 1.1.0 countsScope=nmixx-youtube와 news summary fetched 48, uniqueIncoming 41, added 3, dedup 48→40을 source status Google 7, Bing 40, Newsis 1과 대조해. videoThumbnailAudit nested metadata는 188개 후보, direct HTTPS YouTube URL 0, additionalMetadata 0, stored videos 20/20 ID-matching이다. 검색 전략은 변경하지 마.
+
+다음 20:17 KST scheduled run은 강제하지 말고 실제 Actions event=schedule, run-log trigger=github_schedule, scheduleExpression=17 11 * * *를 모두 확인해. 이후 Google/Bing/Newsis별 후보·고유 URL·최신성·실패·신규 저장과 run-log 일관성을 비교해.
+
+32개 explicit article URL 썸네일 후보는 2026-12-01T06:57:55.671Z UTC 이후 actual shouldRetryThumbnailFetch, 개별 cooldown, 6시간 offset, max 12로만 재평가해. OSEN은 2026-12-06T03:44:56.188Z UTC 이전 재시도하지 마. 273개 레거시 공유 썸네일 ID/URL 보존. PR #92/#93/#94 자동 병합 금지. Android Chrome 실기기 및 public Pages 시각 QA는 실제 세션 없으면 미검증으로 기록해. 다음 개발 버튼과 일곱 운영 문서를 유지해.
+```
