@@ -487,3 +487,10 @@ Do not enable a five-minute production loop until the external scheduler and sec
 - Gemini API key is scoped to the isolated Gemini step only. Missing key skips safely; API failure does not block deterministic collection or Pages deployment. Live API execution is not yet verified; no key was added or requested.
 - The site stylesheet received hierarchy, navigation and mobile touch-target refinements. Actual public Pages rendering and physical-device QA remain unverified.
 - Preserve the 273 legacy shared thumbnail IDs/URLs and all existing unreviewed candidates. PR #92/#93/#94 remain untouched.
+
+
+## 2026-11-29 — PR #124 merged; Production observation pending
+- PR #124 merged as `4c749bf7dd75edf45b1c785daae0b9ed5565d1e8`; exact-head PR CI #192 passed Unit tests and committed archive-data validation. Latest main is this merge commit.
+- Hourly Production cron `17 * * * *` is now on main. No genuine hourly scheduled run has yet been verified; do not treat the merge push as a scheduled sample.
+- Gemini master prompt and optional review client are on main. Live API execution remains unverified because no `GEMINI_API_KEY` was configured or used. The client analyzes current RSS-discovered candidates; it does not independently crawl the web or use Search grounding.
+- CSS refinements are merged; public visual and Android Chrome QA remain unverified. Preserve 273 legacy shared thumbnail IDs/URLs and all open PRs #92/#93/#94.
