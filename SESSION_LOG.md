@@ -2414,3 +2414,22 @@ Revalidate latest main/PRs/Actions/Production/data commit/Pages; read seven docs
 - Obtain two additional valid Production samples when scheduled runs occur; preserve source-separated metrics and the consistency guard.
 - Reassess the 31 eligible-URL candidate set only after the threshold; preserve all 273 legacy image assignments.
 - Android Chrome QA remains unverified until an actual device session is available.
+
+
+## 2026-11-29 — Recursive improvement cycle: Production #640 audit
+### Live state
+- User-supplied starting main `6487966cc4d6fdddd854a33cab61f09b2e7545ce` was confirmed in GitHub. After scheduled Production #640, the workflow committed refreshed data as `59a5489ab8d8e4c44411e79101fbd37df1c032cc`, now main HEAD; parent is the starting SHA.
+- PR #115 (seven-document update after PR #114) is merged. Its PR CI #172 / run `46210768985` completed successfully; Unit tests and Validate committed archive data both passed. PR #92/#93/#94 remain open/unmerged. PR #114 remains merged.
+### Production #640
+- Actions run `46221737424`, event=schedule, created_at/run_started_at `2026-11-29T03:44:47Z`; run-log `data/run-logs/46221737424.json` records trigger=github_schedule, scheduleExpression=`17 23 * * *`, startedAt `03:44:52Z`, finishedAt `03:45:16.062Z`, status=success, validation passed, queryFailures empty.
+- Google 8 candidates, Bing 37, Newsis 1. Source totals agree with run-log and sourceQueries. Google successfulQueries 6; Bing 6/6; Newsis RSS requested/successful 1/1. Freshness buckets <=7d / 8–30d / 31–90d / >90d: Google 0/8/0/0; Bing 1/5/10/21; Newsis 1/0/0/0.
+- Fetched 46; deduplicationComparison before 46 / after 38 / collapsed 8; uniqueIncoming 39; added 4; total archive candidates 1,009. No query failures. Generic run-log counts remain YouTube-derived and are not news totals.
+- Data commit `59a5489ab8d8e4c44411e79101fbd37df1c032cc`; discovery blob `b3d9031c7d7c034d8ff22d8610118a7a7c56a448`. Quality metrics: 367 assigned thumbnails, 642 missing, 95 unique thumbnail URLs. Artifact `15293922408`, 876684 bytes, SHA-256 `8af81dacda6c35dfe5c11bc1664a278c0ca915faa11af91be09e00ac9797d348`; workflow steps Configure Pages, Upload Pages artifact and Deploy to GitHub Pages succeeded.
+### Preservation and retry
+- Compared #639 and #640 thumbnailReview records: 273/273 legacy IDs retained exactly, all mapped to the same shared image URL; zero ID/URL mismatches.
+- Missing records with explicit HTTPS publisherArticleUrl: 32, up from 31. One new OSEN item has explicit HTTPS article URL and metadata status missing after HTTP 200/no image candidate. Its fetchedAt is `2026-11-29T03:44:56.188Z`.
+- Current cycle time is 2026-11-29 13:07 KST, before `2026-12-01T06:57:55.671Z` UTC. No retry was run. After the threshold, re-evaluate the latest 32 records with the actual shouldRetryThumbnailFetch implementation; per-record cooldowns, six-hour offset rotation and max-12 cap remain mandatory. The new OSEN missing result has its own seven-day missing cooldown.
+### Quality decisions and remaining work
+- #638/#639 remain valid baseline; #632 remains excluded for Google run-log 2 vs persisted 0. #640 is one additional valid sample; a second post-#639 Production sample remains pending.
+- Do not modify search pack/query behavior based on one sample even though Bing has 21/37 candidates older than 90 days and Google has zero within 7 days. Compare another valid Production first.
+- No code/UI defect was demonstrated by #640; no speculative runtime change was made. Android Chrome physical-device QA and direct public Pages visual inspection remain unverified.
