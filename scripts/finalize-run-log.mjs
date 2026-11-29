@@ -9,16 +9,17 @@ const SCHEMA = JSON.parse(await readFile(resolve(ROOT, 'schemas/run-log.schema.j
 
 export function finalizeRunRecord(record, { deploymentOutcome, finishedAt = new Date().toISOString() }) {
   if (!record || typeof record !== 'object' || !record.runId || !record.startedAt) throw new Error('Existing run log is invalid.');
-  if (!['success', 'failed', 'skipped'].includes(deploymentOutcome)) throw new Error('Invalid deployment outcome.');
+  const normalizedOutcome = deploymentOutcome === 'failure' ? 'failed' : deploymentOutcome === 'cancelled' ? 'skipped' : deploymentOutcome;
+  if (!['success', 'failed', 'skipped'].includes(normalizedOutcome)) throw new Error('Invalid deployment outcome.');
   const next = {
     ...record,
     finishedAt,
     durationMs: Math.max(0, Date.parse(finishedAt) - Date.parse(record.startedAt)),
-    deployment: { outcome: deploymentOutcome }
+    deployment: { outcome: normalizedOutcome }
   };
-  if (deploymentOutcome !== 'success' && next.status === 'success') {
+  if (normalizedOutcome !== 'success' && next.status === 'success') {
     next.status = 'partial';
-    next.errorCode = deploymentOutcome === 'failed' ? 'PAGES_DEPLOY_FAILED' : 'PAGES_DEPLOY_SKIPPED';
+    next.errorCode = normalizedOutcome === 'failed' ? 'PAGES_DEPLOY_FAILED' : 'PAGES_DEPLOY_SKIPPED';
   }
   assertMatchesSchema(next, SCHEMA, 'finalizedRunLog');
   return next;
