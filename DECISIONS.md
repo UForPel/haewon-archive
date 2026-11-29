@@ -221,3 +221,13 @@ Never silently convert a proposal into a confirmed decision. Add dated entries w
 - Decision: global `:focus-visible` outline complements, but does not replace, 44px mobile touch targets. PR #109 shipped and passed CSS regression CI.
 - Decision: no thumbnail retries while 0 of 31 missing explicit-URL records are eligible; next eligibility begins `2026-12-01T06:57:55.671Z`. Preserve the 273 legacy shared assignments exactly; no wrapper decoding or access bypass.
 - Android Chrome device QA and direct public Pages visual verification remain unverified until performed in a real session.
+
+
+## 2026-11-29 — Skip navigation, async decoding and retry threshold
+- Decision: add a skip-to-main link because the archive had no keyboard bypass for repeated header/navigation. PR #111 shipped with 259/259 tests.
+- Decision: set async image decoding alongside existing lazy loading across dynamic image lists; regression test covers every current lazy image assignment. PR #112 final CI passed 260/260. This is an optimization hint, not a measured performance claim.
+- Decision: keep Google/Bing/Newsis metrics source-separated and require run-log/status/per-query agreement. #638 and #639 are valid; #632 remains excluded (Google 2 vs 0).
+- Decision: #638/#639 each had Google 2 unique, Bing 20 unique (0/3/5/12 freshness), Newsis 1 unique, zero failures and 3 newly saved records. No Bing HTML redirect reproduced in these samples.
+- Decision: 31 explicit-URL missing thumbnail records (12 failed, 19 missing) were re-evaluated with actual cooldown policy; 0 eligible on 2026-11-29. Next eligibility begins `2026-12-01T06:57:55.671Z`. No early retries.
+- Decision: preserve the exact 273 legacy shared image assignments. The discovery blob SHA is unchanged through #639.
+- Android Chrome physical-device QA remains unverified. Do not equate static tests or Pages deploy with actual touch/visual verification.
