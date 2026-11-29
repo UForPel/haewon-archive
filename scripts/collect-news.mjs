@@ -525,7 +525,7 @@ export async function collectFeeds({queries=getDailySearches(),fetchImpl=fetch,n
    const rows=parseBingNewsRss(xml,query,now);
    incoming.push(...rows);
    bingSuccessfulQueries++;
-  }catch(error){if(!responseFormat&&contentType)responseFormat=classifyNewsFeedResponse('',contentType);bingFailures.push({query,error:String(error?.message||error),status:responseStatus,contentType,responseFormat,retryAttempted:false,...(retryAfter?{retryAfter}:{})});}
+  }catch(error){if(!responseFormat&&contentType)responseFormat=classifyNewsFeedResponse('',contentType);bingFailures.push({query,error:String(error?.message||error),status:responseStatus,contentType,responseFormat,retryAttempted:false,...(retryAfter?{retryAfter}:{}),...(responseHost?{responseHost}:{}),...(redirected?{redirected:true}:{})});}
  }
  try{
   const response=await fetchImpl(NEWSIS_ENTERTAINMENT_RSS_URL,{headers:{'user-agent':'HaewonArchiveBot/0.2 (official publisher RSS)'},signal:AbortSignal.timeout(20000)});
