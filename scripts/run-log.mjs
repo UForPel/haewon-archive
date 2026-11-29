@@ -57,7 +57,9 @@ export function buildRunLog({ runId, startedAt, finishedAt, trigger, scheduleExp
     ...(Number.isFinite(row.status) ? { status: row.status } : {}),
     ...(row.contentType ? { contentType: String(row.contentType) } : {}),
     ...(row.responseFormat ? { responseFormat: String(row.responseFormat) } : {}),
-    ...(row.retryAfter ? { retryAfter: String(row.retryAfter) } : {})
+    ...(row.retryAfter ? { retryAfter: String(row.retryAfter) } : {}),
+    ...(row.responseHost ? { responseHost: String(row.responseHost).toLowerCase() } : {}),
+    ...(row.redirected === true ? { redirected: true } : {})
   }));
   const record = {
     schemaVersion: '1.0.0',
