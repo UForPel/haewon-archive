@@ -1590,3 +1590,15 @@ Stage summary: PR #121 code merged and deployed by Production #643; run-log, sou
 - PRESERVED: no `data/` archive records edited; 273 legacy shared thumbnail IDs/URLs and all unreviewed candidates untouched; PR #92/#93/#94 untouched.
 - UI/DATA: existing UI loads separate JSON data files. This branch has not yet completed public visual inspection or Android Chrome QA.
 - NOT VERIFIED YET: local/CI test execution, exact-head PR CI, Production run, Pages artifact, first genuine scheduled run, multiple hourly samples and direct mobile visual QA.
+
+
+## 2026-11-29 — Gemini-free Production implementation merged
+- DONE: PR #125 merged as `3d5fe80c51cf12c112097162784693b3257b0c9c`; exact-head CI #201 passed 284/284 tests and committed archive-data validation.
+- DONE: PR #126 merged as `707129603b0303aab9710f09b52fcfa29f6d0223`; exact-head CI #202 passed 285/285 tests and committed archive-data validation.
+- CURRENT MAIN: `2d776c657fe2c59bd44633e6c259c93829c0a687`.
+- DONE: Production workflow has no Gemini API dependency, preserves hourly cron `17 * * * *`, serializes runs, writes failure logs with bounded retry, and finalizes end-to-end duration/deployment outcome after Pages.
+- DONE: Production #645 push run deployed Pages; source status partial due one Google 429; queue 4s, duration 37.751s, artifact `15303225731` (SHA-256 `d25a8ca3f6e5ae199da692e4bd6a7f845f3a7b202885a1417ac80cb997bcd85a`).
+- DONE: Production #646 push run deployed Pages; Google/Bing/Newsis all succeeded; 48 fetched, 42 unique, 3 added; queue 5s, duration 36.927s, artifact `15303230970` (SHA-256 `a12d18bf07f7bbeb2612fe64ca902f66741d28979d2de946d14efcb6679d6d26`).
+- DONE: UI/data separation improved with `js/archive-data.mjs`; optional metadata fetch failures do not block the required video archive.
+- PRESERVED: `videos.json` and `photos.json` unchanged; no existing thumbnail assignments changed in reviewed Production diffs; 273 legacy shared image mappings and unreviewed candidates retained. PR #92/#93/#94 remain open.
+- NOT VERIFIED: first post-rollout hourly `event=schedule` run and multiple hourly samples; direct public visual inspection and Android Chrome QA; real hard-failure end-to-end exercise. Unit tests cover failure-log creation and outcome normalization.
