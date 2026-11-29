@@ -75,9 +75,9 @@ test('production workflow preserves Gemini-free hourly collection and failure re
 test('UI rendering consumes a separate archive data module', async () => {
   const app = await readFile(new URL('../js/app.js', import.meta.url), 'utf8');
   const dataModule = await readFile(new URL('../js/archive-data.mjs', import.meta.url), 'utf8');
-  assert.match(app, /import \\{ loadArchiveData \\} from '\\.\\/archive-data\\.mjs'/);
-  assert.match(app, /const data = await loadArchiveData\\(\\)/);
-  assert.match(dataModule, /videos\\.json/);
-  assert.match(dataModule, /photos\\.json/);
-  assert.match(dataModule, /sources\\.json/);
+  assert.ok(app.includes("import { loadArchiveData } from './archive-data.mjs';"));
+  assert.ok(app.includes('const data = await loadArchiveData();'));
+  assert.ok(dataModule.includes('videos.json'));
+  assert.ok(dataModule.includes('photos.json'));
+  assert.ok(dataModule.includes('sources.json'));
 });
