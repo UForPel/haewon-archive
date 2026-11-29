@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T00:38:54.092Z",
+  "generatedAt": "2026-11-29T00:46:16.717Z",
   "discoveryRelevance": {
     "totalCandidates": 1007,
     "articleCandidates": 819,
@@ -1203,23 +1203,23 @@
     "newsQueriesRequested": 6,
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
-    "bingNewsQueriesSuccessful": 5,
-    "bingNewsCandidates": 12,
+    "bingNewsQueriesSuccessful": 6,
+    "bingNewsCandidates": 19,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 20,
     "newsCandidatesTotal": 1007,
-    "newsUniqueFetched": 14,
-    "newsAddedLastRun": 2,
-    "duplicateBeforeMergeLastRun": 1,
+    "newsUniqueFetched": 19,
+    "newsAddedLastRun": 3,
+    "duplicateBeforeMergeLastRun": 3,
     "duplicateGroupsCurrent": 1007,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 15,
-      "after": 14,
-      "collapsed": 1,
+      "before": 22,
+      "after": 19,
+      "collapsed": 3,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 1,
@@ -2030,8 +2030,8 @@
     {
       "source": "Bing News RSS",
       "requested": 6,
-      "successful": 5,
-      "successRate": 83
+      "successful": 6,
+      "successRate": 100
     },
     {
       "source": "Newsis Entertainment RSS",
@@ -5902,7 +5902,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-11-29T00:38:54.120Z",
+    "generatedAt": "2026-11-29T00:46:16.755Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
