@@ -1271,3 +1271,25 @@ Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main SHA, 열린
 ```
 
 **Clarification:** PR #94's optional direction-interview workflow remains an unmerged proposal. Do not claim that its interview button is part of current main; keep the next-development-cycle action available.
+
+## 2026-11-29 — Recursive public-metadata video URL audit cycle
+- Cycle started from main `19b44ae5be5d2752412c03d224262d50d52d5d1b`; the live default branch was independently resolved with GitHub as the same SHA. Seven operating documents were read from main before this cycle's changes.
+- Production #640 remains the scheduled-clean baseline; #641 remains push-partial with two Bing HTTP 200 text/html responses from www.bing.com and redirected=true; #642 remains push-clean with Bing 6/6 and zero query failures. Keep all three distinct. #642 is one clean observation only; do not change search strategy or infer permanent resolution.
+- #642 persisted run-log `46239335964` is schema 1.1.0, trigger `github_push`, countsScope `nmixx-youtube`; separate news summary agrees with news-collection-status: fetched 46, uniqueIncoming 40, added 4, dedup comparison 46→39. Source rows are Google 10, Bing 35, Newsis 1; Google 6/6, Bing 6/6, Newsis 1/1, zero query failures. It is not a scheduled sample.
+- Next 20:17 KST scheduled slot is still pending at this checkpoint; do not dispatch a manual Production. After the slot, accept it as scheduled only when Actions event is `schedule`, persisted run-log trigger is `github_schedule`, and scheduleExpression is exactly `17 11 * * *`. The available commit-run connector does not provide a repository-wide schedule listing, so absence cannot be inferred from an empty PR-run query.
+- Existing video audit: 188 discovery candidates, 0 direct HTTPS YouTube URLs in the recorded audit, 96 without thumbnail URLs, 91 repeated unverified Google-hosted images, 1 article OG image; archived videos 20/20 have ID-matching YouTube thumbnails. The code previously checked only top-level `url` and `publisherArticleUrl`, while the project requirement is to continue checking permitted nested public metadata. PR #121 adds a bounded-depth recursive scan of complete string URL values, accepts only the existing strict HTTPS YouTube-video validator, and reports additional-metadata matches separately. It does not extract URLs from prose, decode Google News wrappers, guess IDs, scrape, or bypass access controls. Regression tests cover nested valid URLs, opaque wrappers, and insecure HTTP URLs. PR #121 CI is pending exact-head verification at this checkpoint.
+- Keep the 32 explicit publisher-article URL thumbnail candidates on hold until `2026-12-01T06:57:55.671Z UTC`; thereafter use actual `shouldRetryThumbnailFetch`, per-record cooldowns, six-hour offset rotation and max 12. OSEN remains ineligible before `2026-12-06T03:44:56.188Z UTC`. Preserve all 273 legacy shared thumbnail IDs and URLs exactly.
+- PR #92/#93/#94 were reviewed separately as documentation-only historical proposals. Their exact heads have successful historical PR CI (#122/#142/#145 respectively), but all remain open/unmerged and their bases are stale relative to current main. Do not merge, rebase, or combine them automatically.
+- Production #642 Pages artifact `15301071616`, 904433 bytes, SHA-256 `692a9a6aac5624f9206dcd672974b446786cc89f34e8ddb1ed0c47cf6d04f3d0`; deploy job and Pages deploy step succeeded. Direct public Pages visual inspection and Android Chrome physical-device QA remain unverified.
+
+
+### Next development cycle button prompt
+```text
+Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main SHA, 열린 PR, Actions, Production, 데이터 커밋, artifact와 Pages 배포를 다시 확인하고 일곱 운영 문서를 먼저 읽어. PR #121의 정확한 최신 HEAD에서 Unit tests와 Validate committed archive data CI를 확인해. 둘 다 성공하면 이번 주기 승인 범위에서 병합하고, 후속 push Production의 event, run-log schema 1.1.0 countsScope/news summary, Google/Bing/Newsis source counts, validation, data commit, Pages artifact SHA-256과 deploy step을 확인해. push를 scheduled 표본으로 오인하지 마.
+
+#640 scheduled clean, #641 push partial, #642 push clean을 구분하고 검색 전략을 바꾸지 마. 다음 20:17 KST scheduled run은 강제하지 말고 실제 Actions event=schedule, run-log trigger=github_schedule, scheduleExpression=17 11 * * *를 모두 확인해. #642의 countsScope/news summary가 다음 Production에서도 news-collection-status 및 source rows와 일치하는지 검증해.
+
+videoThumbnailAudit의 중첩 공개 메타데이터 직접 HTTPS YouTube URL 감사를 검증해. Google News wrapper decoding, 추측 video ID, scraping, 접근제한 우회 금지. 현재 188개 영상 후보와 273개 레거시 공유 썸네일은 보존해. 32개 explicit article URL 썸네일 후보는 2026-12-01T06:57:55.671Z UTC 이후 actual shouldRetryThumbnailFetch와 개별 cooldown·6시간 offset·max 12로만 재평가하고, OSEN은 2026-12-06T03:44:56.188Z UTC 이전 재시도하지 마.
+
+PR #92/#93/#94는 별도 검토하고 자동 병합하지 마. Android Chrome 실기기 및 public Pages 직접 시각 QA는 실제 세션 없으면 미검증으로 기록해. 일곱 운영 문서와 다음 개발 버튼을 유지해.
+```
