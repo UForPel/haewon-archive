@@ -45,7 +45,7 @@ export function buildFailureRunLog({
 
 async function main() {
   const runId = process.env.GITHUB_RUN_ID;
-  if (!runId || !/^\\d+$/.test(runId)) throw new Error('GITHUB_RUN_ID must be numeric.');
+  if (!runId || !/^\d+$/.test(runId)) throw new Error('GITHUB_RUN_ID must be numeric.');
   const result = buildFailureRunLog({
     runId,
     runAttempt: process.env.GITHUB_RUN_ATTEMPT || '1',
