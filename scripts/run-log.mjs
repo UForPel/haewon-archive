@@ -100,7 +100,8 @@ export function buildRunLog({ runId, startedAt, finishedAt, queuedAt = '', trigg
     },
     validation: { passed: true, errors: [] },
     changedPaths: [...new Set([...changedPaths, 'data/run-logs'])].slice(0, 30),
-    durationMs: Math.max(0, Date.parse(finishedAt) - Date.parse(startedAt))
+    durationMs: Math.max(0, Date.parse(finishedAt) - Date.parse(startedAt)),
+    deployment: { outcome: 'pending' }
   };
   assertMatchesSchema(record, RUN_SCHEMA, 'runLog');
   return record;
