@@ -358,3 +358,10 @@ Decision: retain existing search pack and retry policies; the new nested audit r
 - Isolate `GEMINI_API_KEY` to the Gemini-only workflow step. Missing key or Gemini failure must not stop deterministic collectors or Pages deployment.
 - Record Actions queue wait as `queueDelayMs` from workflow run `created_at` to actual start when available. This is queue wait, not the entire cron delivery delay.
 - No live API call, hourly scheduled sample, PR CI result, Production run or new Pages artifact is confirmed by this branch-only change.
+
+
+## 2026-11-29 — PR #124 merge decision and status
+- PR #124 was merged after exact-head PR CI #192 passed Unit tests and committed-data validation. Merge/main SHA: `4c749bf7dd75edf45b1c785daae0b9ed5565d1e8`.
+- Keep the hourly cron `17 * * * *`; do not reintroduce a five-minute external scheduler.
+- Gemini API integration remains optional and key-gated. No secret or live call is confirmed. Gemini currently reviews RSS-discovered candidates and suggests search terms; it is not a full-web crawler.
+- Do not mark Production, Pages deployment, first scheduled hourly sample, or mobile QA complete until separately verified.
