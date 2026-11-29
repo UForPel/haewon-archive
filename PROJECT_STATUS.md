@@ -1571,3 +1571,11 @@ Stage summary: PR #121 code merged and deployed by Production #643; run-log, sou
 - NOT VERIFIED: new push Production run, Pages artifact/deployment, first true hourly scheduled run, queue-delay observation, live Gemini API response, public visual rendering and Android Chrome QA.
 - GEMINI LIMIT: current client analyzes existing approved RSS discovery candidates and aggregate metrics. It does not independently crawl the web or use Google Search grounding. `GEMINI_API_KEY` has not been configured or used in this cycle.
 - PRESERVE: 273 legacy shared thumbnail IDs/URLs; PR #92/#93/#94 remain open and untouched.
+
+
+## 2026-11-29 — Production #644 post-merge verification
+- DONE: Production #644 / run `46241432758` (`push`) succeeded. Test/collect/validate/commit, Pages configure, artifact upload and deploy steps succeeded.
+- DONE: data commit `da99eb3d210b114e142b270c5cbadf906c3357ca`; run-log 1.1.0 reports 48 fetched, 42 unique incoming, 4 added, dedup 48→41, Google 11/Bing 36/Newsis 1, zero query failures.
+- DONE: queue wait 5,000 ms; workflow duration 17,111 ms. Pages artifact `15301944218`, 946,627 bytes, SHA-256 `cc2d4ecf018c021e62ce7135759572bea7ed8535eb13631175f20c3a4d36943a`.
+- GEMINI: step result `skipped-no-api-key`; no API request or report file. Live Gemini execution is not complete.
+- PENDING: first genuine hourly schedule event and run-log confirmation (`schedule`, `17 * * * *`, `github_schedule`); direct public visual inspection and Android Chrome QA.
