@@ -1579,3 +1579,5 @@ Stage summary: PR #121 code merged and deployed by Production #643; run-log, sou
 - DONE: queue wait 5,000 ms; workflow duration 17,111 ms. Pages artifact `15301944218`, 946,627 bytes, SHA-256 `cc2d4ecf018c021e62ce7135759572bea7ed8535eb13631175f20c3a4d36943a`.
 - GEMINI: step result `skipped-no-api-key`; no API request or report file. Live Gemini execution is not complete.
 - PENDING: first genuine hourly schedule event and run-log confirmation (`schedule`, `17 * * * *`, `github_schedule`); direct public visual inspection and Android Chrome QA.
+
+- PR CI #192 exact head: Unit tests 274/274 passed; committed archive-data validation passed.
