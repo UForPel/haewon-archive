@@ -21,3 +21,8 @@ test('mobile archive navigation remains horizontally scrollable without wrapping
   assert.match(mobileRule, /@media\s*\(max-width:\s*600px\)[\s\S]*?\.archive-nav\s*\{[^}]*overflow-x:\s*auto/);
   assert.match(mobileRule, /\.archive-nav a\s*\{\s*flex:\s*0 0 auto/);
 });
+
+test('all interactive controls receive a visible keyboard focus indicator', () => {
+  assert.match(css, /:where\(a,button,input,select,textarea,summary\):focus-visible\s*\{[^}]*outline:\s*3px solid var\(--accent\)/);
+  assert.match(css, /outline-offset:\s*2px/);
+});
