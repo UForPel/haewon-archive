@@ -1355,3 +1355,10 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 4. Only after an authorized maintainer configures `GEMINI_API_KEY`, verify one real free-tier Gemini call and the sanitized `data/gemini-review.json` output. Do not send private data.
 5. Improve independent discovery breadth by evaluating additional permitted public feeds and the Gemini query suggestions against a fixed sample. Current Gemini client is an analyzer of existing RSS candidates, not a full-web crawler.
 6. Complete direct public Pages visual inspection and Android Chrome QA; CSS merge alone does not prove the UI is finished.
+
+
+## 2026-11-29 — Production #644 verified; next gates
+- Production #644 push run succeeded and Pages deploy step succeeded. Data commit `da99eb3d210b114e142b270c5cbadf906c3357ca`; artifact `15301944218` with SHA-256 `cc2d4ecf018c021e62ce7135759572bea7ed8535eb13631175f20c3a4d36943a`.
+- Observed queue wait 5 seconds, run duration 17.111 seconds. This is one push sample, not proof of hourly schedule reliability.
+- Gemini was skipped because no Actions secret was configured; next gate is an authorized secret-backed smoke test, with public metadata only.
+- Next: verify the first true hourly scheduled run, accumulate multiple queue/runtime samples, inspect the live site visually and on Android Chrome, then evaluate search query suggestions and additional permitted public sources.
