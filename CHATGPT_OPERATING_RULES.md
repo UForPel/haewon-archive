@@ -1024,3 +1024,10 @@ Operational reporting: Production #643 is a verified push run. Never use it to s
 - Gemini receives only public candidate metadata and aggregate metrics. It reviews at most 40 candidates, proposes up to eight search queries and at most one constrained policy proposal, and writes only a sanitized report. It must not autonomously alter canonical archive records or protected policy/code/workflow files.
 - The free-tier Gemini API may use prompts/responses to improve Google products; never send private or sensitive data. Search grounding is not enabled, and existing approved RSS collectors remain the actual search inputs.
 - Never claim live Gemini execution, hourly reliability, visual QA or deployment until a real run/artifact proves it. Keep completed, failed and unverified stages separate.
+
+
+## 2026-11-29 — PR #124 merged status
+- PR #124 merged as `4c749bf7dd75edf45b1c785daae0b9ed5565d1e8`; exact-head PR CI #192 passed Unit tests and committed archive validation.
+- Hourly cron `17 * * * *` is on main. A merge-triggered Production and the first true scheduled run must be reported separately; the available Actions visibility in this checkpoint did not verify a new Production run.
+- Gemini code is integrated but live API use is not verified; no API key was set. Current Gemini behavior reviews existing RSS-discovered metadata and proposes queries, not independent web crawling. Do not overstate its capabilities.
+- Archive CSS polish is merged, but actual public rendering and mobile physical-device QA remain unverified.
