@@ -16,6 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
@@ -31,8 +32,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Record workflow start time
-        run: echo "RUN_STARTED_AT=$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" >> "$GITHUB_ENV"
+      - name: Record workflow queue and start timestamps
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "RUN_STARTED_AT=$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" >> "$GITHUB_ENV"
+          created_at="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" --jq .created_at 2>/dev/null || true)"
+          if [[ -n "$created_at" ]]; then echo "RUN_CREATED_AT=$created_at" >> "$GITHUB_ENV"; else echo "::notice::Workflow creation timestamp unavailable; queue delay will be omitted."; fi
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Node
@@ -46,6 +52,7 @@ jobs:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule || '' }}
           RUN_STARTED_AT: ${{ env.RUN_STARTED_AT }}
+          RUN_CREATED_AT: ${{ env.RUN_CREATED_AT }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.8-flash
         run: |
