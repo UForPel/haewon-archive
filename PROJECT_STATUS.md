@@ -1563,3 +1563,11 @@ Stage summary: PR #121 code merged and deployed by Production #643; run-log, sou
 - GEMINI SCOPE: current client reviews existing RSS-discovered candidates and suggests queries. It does not independently crawl the web, enable YouTube collection, use Google Search grounding, alter canonical records or apply policy proposals.
 - NOT VERIFIED: PR CI, live Gemini API response, scheduled hourly run, Actions queue metrics, public visual rendering, Android Chrome QA, Production data commit and Pages deployment.
 - PRESERVE: 273 legacy shared thumbnail IDs/URLs, existing video/photo/discovery data, all open PRs #92/#93/#94.
+
+
+## 2026-11-29 — PR #124 merged
+- DONE: PR #124 merged as `4c749bf7dd75edf45b1c785daae0b9ed5565d1e8`; exact-head PR CI #192 passed Unit tests and Validate committed archive data.
+- DONE: hourly cron `17 * * * *` on main; queue timing fields added to run-log schema; Gemini prompt/client and secret-isolated optional step merged; CSS polish and regression tests merged.
+- NOT VERIFIED: new push Production run, Pages artifact/deployment, first true hourly scheduled run, queue-delay observation, live Gemini API response, public visual rendering and Android Chrome QA.
+- GEMINI LIMIT: current client analyzes existing approved RSS discovery candidates and aggregate metrics. It does not independently crawl the web or use Google Search grounding. `GEMINI_API_KEY` has not been configured or used in this cycle.
+- PRESERVE: 273 legacy shared thumbnail IDs/URLs; PR #92/#93/#94 remain open and untouched.
