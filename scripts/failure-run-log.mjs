@@ -40,7 +40,7 @@ export function buildFailureRunLog({
     deployment: { outcome: 'not-reached' }
   };
   assertMatchesSchema(record, SCHEMA, 'failureRunLog');
-  return { ...record, filename: \`\${runId}-attempt-\${runAttempt}-failure.json\` };
+  return { ...record, filename: String(runId) + '-attempt-' + String(runAttempt) + '-failure.json' };
 }
 
 async function main() {
