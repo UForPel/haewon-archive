@@ -380,3 +380,12 @@ Decision: retain existing search pack and retry policies; the new nested audit r
 - Preserve single concurrency group `haewon-archive-pages` with `cancel-in-progress: false`.
 - Record end-to-end duration after Pages deployment, queue wait from GitHub run creation to first step, deployment outcome, and sanitized failure logs. Failure log persistence uses a clean worktree and up to three push attempts to avoid mixing uncommitted collector data into the failure commit.
 - Existing archive data and collection policies are unchanged. No data file is modified by the implementation branch.
+
+
+## 2026-11-29 — Gemini-free rollout results
+- PR #125 and #126 are merged; CI #201 passed 284/284 and CI #202 passed 285/285, with archive-data validation passing in both.
+- Latest main checkpoint `2d776c657fe2c59bd44633e6c259c93829c0a687`.
+- Production no longer depends on Gemini or an AI API key. Gemini files remain optional only.
+- Production #645 and #646 push runs both deployed Pages successfully. Queue waits 4s/5s; total durations 37.751s/36.927s. #645 source result partial due one Google HTTP 429; #646 all enabled RSS sources succeeded.
+- Hourly cron remains `17 * * * *`, but no post-rollout schedule event is yet visible. Multiple true schedule samples remain a release gate.
+- Data/UI separation now has a dedicated JSON loader module. Existing videos/photos and thumbnail assignments are preserved; do not delete or rewrite the 273 legacy shared-image mappings.
