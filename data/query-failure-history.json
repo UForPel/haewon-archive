@@ -151,6 +151,32 @@
       "responseFormat": "html",
       "responseHost": "www.bing.com",
       "redirected": true
+    },
+    {
+      "runId": "46321800635",
+      "sourceId": "bing-news-rss",
+      "query": "Haewon NMIXX news",
+      "error": "Bing RSS 응답이 아닙니다",
+      "retryAttempted": false,
+      "occurredAt": "2026-11-29T23:10:12.605Z",
+      "status": 200,
+      "contentType": "text/html",
+      "responseFormat": "html",
+      "responseHost": "www.bing.com",
+      "redirected": true
+    },
+    {
+      "runId": "46321800635",
+      "sourceId": "bing-news-rss",
+      "query": "Haewon latest news",
+      "error": "Bing RSS 응답이 아닙니다",
+      "retryAttempted": false,
+      "occurredAt": "2026-11-29T23:10:12.605Z",
+      "status": 200,
+      "contentType": "text/html",
+      "responseFormat": "html",
+      "responseHost": "www.bing.com",
+      "redirected": true
     }
   ]
 }
