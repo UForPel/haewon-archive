@@ -1224,3 +1224,22 @@ Next cycle: live-check main, PRs, Actions, Production, data commit, artifact dig
 4. Preserve all 273 legacy shared image record IDs and their exact shared URL; #639/#640 comparison was 273/273 unchanged.
 5. Do real Android Chrome QA only with an actual device/browser session; otherwise keep unverified. Direct Pages deployment success is not a visual rendering test.
 6. Make code/UI and regression-test changes only when a reproducible defect or multi-sample evidence supports them. No speculative code change from the single #640 sample.
+
+
+## 2026-11-29 — Video/fancam thumbnail provenance audit
+1. Keep official/archive video thumbnails and unresolved fancam discovery metrics separate; never use the global article thumbnail coverage as a proxy for fancam image coverage.
+2. Complete CI verification for the video-thumbnail audit helper and UI diagnostic. If a failure occurs, fix only the evidenced regression and rerun PR CI.
+3. After merge, verify the new quality metrics in the next legitimate Production run and confirm that the 20/20 stored video thumbnail match count and 188 unresolved candidate breakdown are represented accurately.
+4. Improve acquisition only through explicit public HTTPS YouTube URLs found in permitted source metadata or a separately approved optional API integration. No wrapper decoding, scraping or access-control bypass.
+5. Re-evaluate explicit publisher-article thumbnail retries only after `2026-12-01T06:57:55.671Z UTC`, using the actual cooldown predicate, six-hour rotation and max-12 bound. Preserve all 273 legacy shared image records.
+6. Keep PR #92/#93/#94 separate. Android Chrome and direct Pages visual QA remain unverified unless a real session is available.
+
+- Live main at cycle start: `71f3a649fdb882eeca3f03dae40af803ca073869`; latest verified Production remains #640 (Actions run `46221737424`), successful tests/collection/archive validation/Pages deployment. Artifact `15293922408` (876,684 bytes). No newer Production run was present in the inspected Actions list.
+- Re-read all seven canonical operating documents before changes. Open PRs #92, #93 and #94 remain open and are not part of this change; do not auto-merge them.
+- Fresh audit of main data: `data/videos.json` has 20/20 stored videos with HTTPS YouTube thumbnail URLs matching their video IDs. This is the official/archive video pipeline, not the separate unresolved fancam-discovery list.
+- `data/discovery.json` has 188 video-like discovery candidates: 187 Google News results and 1 Maeil Business article. None has an explicit HTTPS YouTube watch/shorts/embed URL or youtu.be URL in `url` / `publisherArticleUrl`. Therefore no video ID is available to derive or validate a video-specific thumbnail.
+- Of those 188 candidates, 96 have no thumbnail URL; 91 reuse the same legacy Google-hosted image URL (the existing 273-record shared image group); 1 has an MK article OG image, not a confirmed YouTube video thumbnail. None of these is accepted as a verified fancam thumbnail. The 273 legacy shared assignments remain unchanged.
+- Root cause is not merely missing frontend rendering: the unresolved-candidate UI intentionally excludes explicit YouTube URLs from this list and currently displays title/provenance only. The collector only promotes explicit HTTPS YouTube URLs. YouTube Data API search remains disabled; no API key was supplied. Google News opaque wrapper decoding, redirect-token extraction and access-control bypass remain prohibited.
+- Added a distinct `videoThumbnailAudit` metric to separate stored-video YouTube-thumbnail matching from unresolved discovery-video candidates, missing image URLs, repeated unverified shared images and other unverified candidate images. The discovery quality panel now displays these separate counts and explains that wrappers are not decoded. Added a regression test fixture. This is diagnostics/UI transparency, not a new image fetcher and not a claim that new fancam images have been collected.
+- Thumbnail retry gate remains `2026-12-01T06:57:55.671Z UTC`; do not retry earlier. Preserve per-record cooldowns, six-hour offset rotation, max 12 and the 273 legacy shared image assignments.
+- Real Android Chrome QA and direct public Pages visual inspection remain unverified. CI, static source inspection and Pages deployment are reported separately.
