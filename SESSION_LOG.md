@@ -2531,7 +2531,7 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 
 
 ## 2026-11-29 — Operational archive foundation implementation
-- Created branch `feat/haewon-archive-operational-foundation` from main checkpoint `9dd5c207d5201a195d91b679cb09a425520ef9e0`; no merge or deployment in this cycle yet.
+- Created branch `feat/haewon-archive-operational-foundation` from main checkpoint `446b05fcb8381255fb45b2a5c42ca114af7709e4`; no merge or deployment in this cycle yet.
 - Added a governed Gemini master prompt and an optional Node.js Gemini review client using structured JSON output. The client reviews at most 40 bounded public candidates and aggregate news/quality metrics, validates all candidate IDs, labels, lengths, duplicate groups and policy proposal paths, records token usage when supplied, and writes only `data/gemini-review.json`.
 - Added up to eight evidence-backed search-query suggestions to Gemini output. Suggestions remain advisory and are not executed or applied to policy automatically.
 - Isolated `GEMINI_API_KEY` to a dedicated workflow step. Missing key safely skips; Gemini API errors do not block deterministic collection or Pages deployment. Live API execution remains unverified because no secret was configured or used.
