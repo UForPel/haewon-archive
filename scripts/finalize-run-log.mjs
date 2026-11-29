@@ -27,7 +27,7 @@ export function finalizeRunRecord(record, { deploymentOutcome, finishedAt = new 
 async function main() {
   const runId = process.env.GITHUB_RUN_ID;
   if (!runId || !/^\\d+$/.test(runId)) throw new Error('GITHUB_RUN_ID must be numeric.');
-  const path = resolve(LOG_DIR, `${runId}.json`);
+  const path = resolve(LOG_DIR, \`\${runId}.json\`);
   let record;
   try { record = JSON.parse(await readFile(path, 'utf8')); }
   catch (error) {
@@ -39,7 +39,7 @@ async function main() {
   }
   const outcome = process.env.DEPLOYMENT_OUTCOME || 'skipped';
   const finalized = finalizeRunRecord(record, { deploymentOutcome: outcome });
-  await writeFile(path, JSON.stringify(finalized, null, 2) + '\\n');
+  await writeFile(path, JSON.stringify(finalized, null, 2) + '\n');
   console.log(JSON.stringify({ runLog: path, deployment: outcome, durationMs: finalized.durationMs, status: finalized.status }));
 }
 
