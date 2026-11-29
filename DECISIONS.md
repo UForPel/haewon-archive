@@ -365,3 +365,10 @@ Decision: retain existing search pack and retry policies; the new nested audit r
 - Keep the hourly cron `17 * * * *`; do not reintroduce a five-minute external scheduler.
 - Gemini API integration remains optional and key-gated. No secret or live call is confirmed. Gemini currently reviews RSS-discovered candidates and suggests search terms; it is not a full-web crawler.
 - Do not mark Production, Pages deployment, first scheduled hourly sample, or mobile QA complete until separately verified.
+
+
+## 2026-11-29 — Production #644 result
+- Production #644 (`46241432758`) succeeded on `push`, with Pages deploy step success. This confirms the merged workflow can run deterministic collection and deploy; it does not confirm the hourly schedule.
+- Data commit `da99eb3d210b114e142b270c5cbadf906c3357ca`; Pages artifact `15301944218` (946,627 bytes, SHA-256 `cc2d4ecf018c021e62ce7135759572bea7ed8535eb13631175f20c3a4d36943a`).
+- Observed queue wait: 5 seconds; workflow duration: 17.111 seconds. News: 48 fetched, 42 unique incoming, 4 added; Google 11, Bing 36, Newsis 1; zero query failures.
+- Gemini was safely skipped because `GEMINI_API_KEY` is absent. Do not enable any paid fallback or claim live Gemini use.
