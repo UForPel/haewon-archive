@@ -256,3 +256,27 @@ main,section,.section-heading,.controls,.date-controls,.photo-card,.video-card,.
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
+
+
+/* Keyboard users can bypass repeated archive navigation and jump to the main content. */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: -10000px;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+}
