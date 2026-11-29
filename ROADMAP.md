@@ -1371,3 +1371,12 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 4. Collect multiple hourly samples of queue wait, end-to-end duration, source outcomes, additions, duplicates and deployment status. Do not infer reliability from a push or workflow_dispatch run.
 5. Test a controlled failure path in PR CI using fixtures/unit tests; use a real failure run only if a naturally occurring failure or explicitly safe test fixture can be used without disrupting Production.
 6. Complete direct public Pages visual review and Android Chrome QA. Keep the JSON data layer independent from UI rendering and preserve all legacy/unreviewed data.
+
+
+## 2026-11-29 — Post-merge operational gates
+1. Confirm the first true hourly schedule event after rollout. Require Actions `event=schedule`, run-log `trigger=github_schedule`, and exact `scheduleExpression=17 * * * *` to agree.
+2. Accumulate multiple consecutive hourly schedule samples; report queue wait, full duration, Google/Bing/Newsis outcomes, additions, duplicates and Pages result separately. Do not count #645/#646 because they are push runs.
+3. Inspect the real public Pages rendering and complete Android Chrome QA; browser inspection of the Pages URL was unavailable in the previous check.
+4. Safely exercise failure-log persistence and artifact fallback in a non-production/test workflow or controlled fixture without intentionally disrupting the production archive.
+5. Continue UI completion and data/UI separation using `js/archive-data.mjs`; do not rewrite the 273 legacy shared-image mappings or discard unreviewed candidates.
+6. Gemini stays optional; no key or AI service is required for normal operations.
