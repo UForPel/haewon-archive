@@ -1362,3 +1362,12 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 - Observed queue wait 5 seconds, run duration 17.111 seconds. This is one push sample, not proof of hourly schedule reliability.
 - Gemini was skipped because no Actions secret was configured; next gate is an authorized secret-backed smoke test, with public metadata only.
 - Next: verify the first true hourly scheduled run, accumulate multiple queue/runtime samples, inspect the live site visually and on Android Chrome, then evaluate search query suggestions and additional permitted public sources.
+
+
+## 2026-11-29 — Gemini-free operations rollout
+1. Complete PR CI for `feat/gemini-free-hourly-operations`; fix workflow/schema/test failures before merge.
+2. Verify a push-triggered Production run and Pages artifact after merge. Confirm Gemini is absent from the core workflow and no API secret is needed.
+3. Wait for genuine scheduled runs only; require Actions `event=schedule`, cron `17 * * * *`, and run-log `trigger=github_schedule` plus matching `scheduleExpression`.
+4. Collect multiple hourly samples of queue wait, end-to-end duration, source outcomes, additions, duplicates and deployment status. Do not infer reliability from a push or workflow_dispatch run.
+5. Test a controlled failure path in PR CI using fixtures/unit tests; use a real failure run only if a naturally occurring failure or explicitly safe test fixture can be used without disrupting Production.
+6. Complete direct public Pages visual review and Android Chrome QA. Keep the JSON data layer independent from UI rendering and preserve all legacy/unreviewed data.
