@@ -149,3 +149,15 @@ test('run log keeps YouTube collector counts scoped and adds independent news to
  assert.equal(log.sources.find(source=>source.sourceId==='bing-news-rss').itemsSeen,29);
  assert.equal(log.sources.find(source=>source.sourceId==='newsis-rss').itemsSeen,1);
 });
+
+
+test('scheduled run records GitHub queue delay when workflow creation time is available',()=>{
+ const log=buildRunLog({...base,queuedAt:'2026-11-20T07:59:30.000Z'});
+ assert.equal(log.queuedAt,'2026-11-20T07:59:30.000Z');
+ assert.equal(log.queueDelayMs,30000);
+});
+
+test('queue delay is omitted when creation timestamp is unavailable',()=>{
+ const log=buildRunLog({...base,queuedAt:''});
+ assert.equal(Object.hasOwn(log,'queueDelayMs'),false);
+});
