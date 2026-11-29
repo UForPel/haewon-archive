@@ -148,3 +148,13 @@ YouTube's Terms prohibit automated access except public search engines following
 - PR #75 changed only operational observability by recording the schedule expression; it did not change source permissions or activate collectors.
 - Production #623 confirms NMIXX Atom skipped, 0 network requests, 20 existing videos retained, and YouTube Data API disabled-policy. Keep YOUTUBE_API_KEY out of the Production workflow.
 - Broadcaster channel IDs remain provenance-only; JYP/NMIXX Gallery and Notice remain non-automated; SBSKPOP ZOOM ownership remains unverified.
+
+
+## Newsis official publisher RSS — verified and enabled 2026-11-29
+- Official RSS index: https://pub.newsis.com/_new/section_rss.html . Entertainment feed: https://nwww.newsis.com/RSS/entertain.xml .
+- Production #630 read-only probe verified HTTP 200, text/xml, RSS, 76 items, 76 explicit HTTPS Newsis article URLs, and 95 item-level image candidates. Two sampled Newsis article pages exposed og:image; two RSS image candidates returned HEAD 200 with image/jpeg.
+- PR #101 enables this feed as sourceId `newsis-rss`, separate from Google News and Bing. Keep only relevant Haewon/NMIXX items with explicit HTTPS article URLs whose host is Newsis-owned. Preserve feed URL, publisher article URL, publisher host, candidate source, and resolved image host.
+- RSS image candidates are eligible only when HTTPS and Newsis-hosted. Verify a bounded rotating sample with HEAD; assign only for a successful response with an image/* content type and HTTPS Newsis-owned final host. Do not download image bodies, accept arbitrary third-party image hosts, or decode Google News wrappers.
+- Reuse existing thumbnail backoff state; no GET fallback after HEAD failures and no blind retries. Reject duplicate image URLs without replacing prior assignments. Preserve the 273 legacy shared thumbnail assignments and transactional save/move/restore behavior.
+- Production #631 verified 79 feed items and direct HTTPS article URLs, one relevant candidate, and one article-specific image candidate; HEAD 200 image/jpeg resulted in one new assignment. Existing metadata retry path attempted zero items because its cooldown was not bypassed.
+- This source is publisher provenance only; it does not mark the artist or a broadcaster as official, and it does not change YouTube collection policy.

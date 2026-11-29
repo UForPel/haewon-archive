@@ -185,3 +185,10 @@ Never silently convert a proposal into a confirmed decision. Add dated entries w
 - The user explicitly authorized that saying “진행해” or pressing the assistant's next-development button means approval to execute the active development cycle, including necessary commits, PR creation, verification, and merging of in-scope PRs. Do not ask for a redundant merge approval for those in-scope changes.
 - This is not blanket approval for unrelated PRs or unrelated destructive operations. Preserve existing explicit project constraints, especially the 273 legacy shared thumbnail assignments and the no-bypass/no-paid-core-dependency rules.
 - Code can usually be reverted with a revert commit/PR; production side effects and data changes may need separate recovery. Continue to preserve data and report rollback limits honestly.
+
+
+## 2026-11-29 — Enable verified Newsis entertainment RSS
+- Decision: enable the official Newsis entertainment RSS feed as an independent publisher source after live XML verification in Production #630.
+- Accept only relevant Haewon/NMIXX entries with explicit HTTPS article URLs on Newsis-owned hosts. Record source/feed/article/publisher-host provenance separately from Google and Bing metrics.
+- RSS image candidates may be assigned only after bounded HTTPS HEAD validation confirms image/* and a Newsis-owned HTTPS final host. Reuse existing retry/backoff state, no GET fallback, no blind retry, no image-body download, and no overwrite of duplicate or legacy shared images.
+- This does not authorize YouTube Atom/API collection, broadcaster-official classification, Google News wrapper decoding, or other publisher collectors without equivalent evidence.

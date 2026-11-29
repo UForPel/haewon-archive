@@ -1158,3 +1158,11 @@ Next cycle: live-check main, PRs, Actions, Production, data commit, artifact dig
 1. After PR #98 merges, use source-separated Google News RSS freshness metrics to determine whether `when:30d` improves date quality, not just volume.
 2. Compare at least the next two Production runs by Google-only candidate count, within-7/30-day rates, unknown/future dates, unique URLs, and added records; keep Bing metrics separate.
 3. If Google still returns stale dated items, inspect raw public feed samples and date parsing before changing the filter. Do not remove historical archive records.
+
+
+## 2026-11-29 — Newsis RSS enabled; next measurement
+1. PR #101 enabled Newsis RSS after Production #630 verified the actual XML, explicit HTTPS article URLs, item-level image candidates, article-page og:image, and image HEAD responses.
+2. Production #631 stored one relevant Newsis candidate and assigned one verified Newsis-hosted image. Verify source-specific freshness, candidate volume, unique URLs, added records, and image assignment on subsequent runs.
+3. Keep Google and Bing metrics separate. #630 supplied one valid post-#629 Google sample (2 candidates, both within 30 days); #631 Google requests failed with HTTP 503, so it is not a valid freshness sample. Recheck at the next successful Google RSS Production run.
+4. Keep the RSS image HEAD sample bounded, use the existing cooldowns, reject duplicates, and preserve all 273 legacy shared thumbnail assignments.
+5. Reduce Production console output to aggregate RSS image-enrichment counts only; keep per-item provenance in the data status file, not the job log.

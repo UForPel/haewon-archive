@@ -1352,3 +1352,13 @@ Real Android/mobile visual, touch, focus and download/import QA remains unperfor
 - Thumbnail enrichment attempted 0 due existing eligibility/backoff state; no retries forced. Existing 273 legacy shared thumbnail assignments preserved.
 - Newsis official RSS index confirms an entertainment RSS endpoint, but endpoint XML could not be retrieved for schema/image-field verification; do not add it as a collector until verified.
 - Execution approval rule: “진행해” or next-development button authorizes necessary in-scope commits, PRs, CI, and merges; no redundant merge confirmation. Unrelated/destructive actions remain out of scope.
+
+
+## 2026-11-29 — Newsis RSS collector and Production #631
+- PR #100 added a read-only live feed probe; Production #630 verified the official Newsis entertainment RSS: HTTP 200, text/xml, RSS, 76 feed items, 76 explicit HTTPS Newsis article URLs, 95 per-item image candidates. Two sampled article pages exposed og:image; two image HEAD checks returned 200 image/jpeg.
+- PR #101 added Newsis as an independent third source. Final-head PR CI #46205000043 passed 248/248 tests and committed-data validation; merged as `53547c15104d6158edbec2db10703bfe533ed9fa`.
+- Production #631 / run `46205031738` completed successfully at the Actions level; its run-log status is partial because all six Google RSS queries returned HTTP 503. Bing succeeded with 19 candidates; Newsis succeeded with 79 feed items, 79 direct HTTPS article URLs, one relevant candidate, and one RSS image candidate.
+- Newsis image HEAD returned 200 image/jpeg and assigned one article-specific preview. RSS-specific thumbnail enrichment: attempted 1, assigned 1. Existing article metadata retry enrichment attempted 0 under cooldown. Existing 273 shared legacy thumbnail assignments remain unchanged; total assigned previews 367, missing 640.
+- #630 Google-only sample: 2 candidates, 1 within 7 days and 2/2 within 30 days. #631 Google sample is unavailable (0 candidates because of HTTP 503 failures), not evidence that the recency filter removed all results. Bing remains separate: #630/#631 each 19 candidates, 3 within 30 days, 5 within 31–90 days, 11 older than 90 days.
+- #631 fetched 20 candidates across sources, 17 unique incoming, 4 added; total discovery candidates 1,007. Pages artifact `15287416815` uploaded and deployment succeeded. Main at the data commit: `ecf3ddd948037b1e63751e5edad0eceabb01de43`.
+- Follow-up: the next successful Google RSS run is needed for another valid freshness sample after #631's HTTP 503. Do not force thumbnail retries or overwrite the 273 legacy assignments.
