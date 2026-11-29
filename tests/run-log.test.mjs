@@ -60,7 +60,7 @@ test('run log records Google News and Bing RSS outcomes separately from YouTube'
   bingSuccessfulQueries:2,bingFailedQueries:[{query:'q1'},{query:'q2'}],bingCandidates:18
  }});
  assert.equal(log.status,'partial');
- assert.deepEqual(log.sources.map(source=>source.sourceId),['nmixx-youtube','google-news-rss','bing-news-rss']);
+ assert.deepEqual(log.sources.map(source=>source.sourceId),['nmixx-youtube','google-news-rss','bing-news-rss','newsis-rss']);
  assert.equal(log.sources[0].outcome,'success');
  assert.equal(log.sources[1].outcome,'partial');
  assert.equal(log.sources[1].itemsSeen,53);
@@ -122,4 +122,13 @@ test('run log reports Google candidate count separately from Bing candidates',()
 test('run log prefers explicit Google candidate count when available',()=>{
  const log=buildRunLog({...base,newsStatus:{requestedQueries:4,successfulQueries:4,fetched:22,googleCandidates:3,bingSuccessfulQueries:4,bingFailedQueries:[],bingCandidates:20}});
  assert.equal(log.sources[1].itemsSeen,3);
+});
+
+test('run log records Newsis RSS separately from Google and Bing',()=>{
+ const log=buildRunLog({...base,newsStatus:{requestedQueries:2,successfulQueries:2,googleCandidates:3,bingSuccessfulQueries:2,bingFailedQueries:[],bingCandidates:4,publisherRss:{status:'success',requested:1,successful:1,candidates:6}}});
+ assert.equal(log.sources[1].itemsSeen,3);assert.equal(log.sources[2].itemsSeen,4);assert.equal(log.sources[3].sourceId,'newsis-rss');assert.equal(log.sources[3].outcome,'success');assert.equal(log.sources[3].itemsSeen,6);
+});
+test('failed Newsis RSS is visible as its own source outcome',()=>{
+ const log=buildRunLog({...base,newsStatus:{requestedQueries:2,successfulQueries:2,googleCandidates:3,bingSuccessfulQueries:2,bingFailedQueries:[],bingCandidates:4,publisherRss:{status:'failed',requested:1,successful:0,candidates:0,errorCode:'HTTP_503'}}});
+ assert.equal(log.status,'partial');assert.equal(log.sources[3].outcome,'failed');assert.equal(log.sources[3].errorCode,'HTTP_503');
 });

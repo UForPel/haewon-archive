@@ -22,6 +22,9 @@ export function buildRunLog({ runId, startedAt, finishedAt, trigger, scheduleExp
   const bingFailedCount = Array.isArray(newsStatus.bingFailedQueries) ? newsStatus.bingFailedQueries.length : 0;
   const bingSuccessful = Math.max(0, Number(newsStatus.bingSuccessfulQueries) || 0);
   const bingRequested = bingSuccessful + bingFailedCount;
+  const publisherStatus = newsStatus.publisherRss || {};
+  const publisherOutcome = publisherStatus.status === 'success' ? 'success' : publisherStatus.status === 'failed' ? 'failed' : 'skipped';
+  const publisherCandidates = Math.max(0, Number(publisherStatus.candidates) || 0);
   const googleCandidates = Number.isFinite(Number(newsStatus.googleCandidates))
     ? Math.max(0, Number(newsStatus.googleCandidates))
     : Math.max(0, (Number(newsStatus.fetched) || 0) - (Number(newsStatus.bingCandidates) || 0));
@@ -35,7 +38,8 @@ export function buildRunLog({ runId, startedAt, finishedAt, trigger, scheduleExp
   const sources = [
     sourceRow(status.source || 'nmixx-youtube', sourceOutcome, itemsFetched, status.status === 'error' ? 'COLLECTOR_FAILED' : ''),
     sourceRow('google-news-rss', newsOutcome, googleCandidates, newsOutcome === 'partial' || newsOutcome === 'failed' ? 'RSS_QUERY_FAILURES' : ''),
-    sourceRow('bing-news-rss', bingOutcome, newsStatus.bingCandidates, bingOutcome === 'partial' || bingOutcome === 'failed' ? 'BING_RSS_QUERY_FAILURES' : '')
+    sourceRow('bing-news-rss', bingOutcome, newsStatus.bingCandidates, bingOutcome === 'partial' || bingOutcome === 'failed' ? 'BING_RSS_QUERY_FAILURES' : ''),
+    sourceRow('newsis-rss', publisherOutcome, publisherCandidates, publisherOutcome === 'failed' ? String(publisherStatus.errorCode || 'PUBLISHER_RSS_FAILED') : '')
   ];
   const hasSuccess = sources.some(source => source.outcome === 'success' || source.outcome === 'partial');
   const hasFailure = sources.some(source => source.outcome === 'failed' || source.outcome === 'blocked');
