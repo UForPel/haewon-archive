@@ -1188,3 +1188,11 @@ Next cycle: live-check main, PRs, Actions, Production, data commit, artifact dig
 3. Keep PR #105's 44px mobile touch-target baseline and run actual Android Chrome QA only in a real device/browser session. Public Pages direct browser access was unavailable in this session.
 4. Thumbnail quality remains 367 assigned / 640 missing / 95 unique URLs; 273 legacy shared assignments preserved. Continue only when existing cooldowns make a record eligible; no blind retries or wrapper decoding.
 5. After PR #106, inspect `responseHost` and `redirected` in future failure history; if Bing redirects to same-host HTML again, preserve the distinction between observed redirect facts and an unverified explanation.
+
+
+## 2026-11-29 09:48 KST — Post-#637 priorities
+1. Continue collecting at least two more valid Production samples over the next observation cycle; keep Google/Bing/Newsis candidates, unique URLs, disjoint freshness buckets, query failures and added records separate. Use `responseHost`/`redirected` if Bing HTML failures recur; do not change request behavior from an isolated failure.
+2. Keep the source metric consistency guard in the post-run validation path; investigate any future mismatch rather than reconciling counts silently. #632 remains excluded.
+3. Recalculate the 31 explicit-URL missing-thumbnail records after `2026-12-01T06:57:55.671Z`; retry only records that pass the existing backoff. Do not fetch the 609 wrapper-only/no-explicit-URL records. Preserve the exact 273 legacy record IDs and shared image URL.
+4. Run real Android Chrome visual/touch QA when a physical device/browser session is available. Until then, report 44px targets, focus-visible CSS, tests and Pages deployment as verified, but physical-device QA as unverified.
+5. Keep the one-tap next-development conversation action at the end of every substantial project response.
