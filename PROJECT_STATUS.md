@@ -1447,3 +1447,21 @@ Real Android/mobile visual, touch, focus and download/import QA remains unperfor
 - Exact 273 legacy thumbnail IDs and shared URL were compared across #639/#640 with zero mismatches. Preserve unchanged.
 - Pages artifact #15293922408, 876684 bytes, SHA-256 `8af81dacda6c35dfe5c11bc1664a278c0ca915faa11af91be09e00ac9797d348`; deployment job succeeded. Direct public-page rendering not verified.
 - Android Chrome real-device QA remains UNVERIFIED. A second post-#639 Production sample remains pending. No search/runtime code change is justified by one additional sample.
+
+
+## 2026-11-29 — Video/fancam thumbnail provenance audit
+Implemented in the current branch (pending PR CI):
+- Added `videoThumbnailAudit` to quality metrics. It validates stored YouTube thumbnails against video IDs and separately counts unresolved video discovery candidates, explicit YouTube URLs, missing image URLs, repeated unverified shared images, provenance-bearing images and other unverified images.
+- Added a quality-panel row explaining the video/fancam thumbnail pipeline and made the unresolved-candidate note explicit about the no-wrapper-decoding rule.
+- Added a unit test covering direct video URLs, matching YouTube thumbnail URLs, missing thumbnails, repeated shared images and unrelated unverified article images.
+- Not implemented: automated fan-video URL acquisition, YouTube API search, wrapper resolution, image downloads/rehosting. The 188 discovery candidates still do not have direct YouTube URLs. Android Chrome QA and live public Pages visual QA remain unverified.
+
+- Live main at cycle start: `71f3a649fdb882eeca3f03dae40af803ca073869`; latest verified Production remains #640 (Actions run `46221737424`), successful tests/collection/archive validation/Pages deployment. Artifact `15293922408` (876,684 bytes). No newer Production run was present in the inspected Actions list.
+- Re-read all seven canonical operating documents before changes. Open PRs #92, #93 and #94 remain open and are not part of this change; do not auto-merge them.
+- Fresh audit of main data: `data/videos.json` has 20/20 stored videos with HTTPS YouTube thumbnail URLs matching their video IDs. This is the official/archive video pipeline, not the separate unresolved fancam-discovery list.
+- `data/discovery.json` has 188 video-like discovery candidates: 187 Google News results and 1 Maeil Business article. None has an explicit HTTPS YouTube watch/shorts/embed URL or youtu.be URL in `url` / `publisherArticleUrl`. Therefore no video ID is available to derive or validate a video-specific thumbnail.
+- Of those 188 candidates, 96 have no thumbnail URL; 91 reuse the same legacy Google-hosted image URL (the existing 273-record shared image group); 1 has an MK article OG image, not a confirmed YouTube video thumbnail. None of these is accepted as a verified fancam thumbnail. The 273 legacy shared assignments remain unchanged.
+- Root cause is not merely missing frontend rendering: the unresolved-candidate UI intentionally excludes explicit YouTube URLs from this list and currently displays title/provenance only. The collector only promotes explicit HTTPS YouTube URLs. YouTube Data API search remains disabled; no API key was supplied. Google News opaque wrapper decoding, redirect-token extraction and access-control bypass remain prohibited.
+- Added a distinct `videoThumbnailAudit` metric to separate stored-video YouTube-thumbnail matching from unresolved discovery-video candidates, missing image URLs, repeated unverified shared images and other unverified candidate images. The discovery quality panel now displays these separate counts and explains that wrappers are not decoded. Added a regression test fixture. This is diagnostics/UI transparency, not a new image fetcher and not a claim that new fancam images have been collected.
+- Thumbnail retry gate remains `2026-12-01T06:57:55.671Z UTC`; do not retry earlier. Preserve per-record cooldowns, six-hour offset rotation, max 12 and the 273 legacy shared image assignments.
+- Real Android Chrome QA and direct public Pages visual inspection remain unverified. CI, static source inspection and Pages deployment are reported separately.
