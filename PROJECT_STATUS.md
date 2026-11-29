@@ -1557,7 +1557,7 @@ Stage summary: PR #121 code merged and deployed by Production #643; run-log, sou
 
 
 ## 2026-11-29 — Operational foundation branch (not yet merged)
-- BASE: `9dd5c207d5201a195d91b679cb09a425520ef9e0`; branch: `feat/haewon-archive-operational-foundation`.
+- BASE: `446b05fcb8381255fb45b2a5c42ca114af7709e4`; branch: `feat/haewon-archive-operational-foundation`.
 - IMPLEMENTED ON BRANCH: hourly cron `17 * * * *`; Actions run-created timestamp capture and optional `queueDelayMs`; Gemini master prompt; optional structured Gemini review client; candidate/label/path validation; sanitized report output; regression tests; archive CSS refinements.
 - SECURITY: Gemini key is isolated to its own workflow step. No key is configured or requested by this change. Missing key is a safe skip; API errors do not block deterministic collection/deployment. Only public metadata and aggregate metrics are sent.
 - GEMINI SCOPE: current client reviews existing RSS-discovered candidates and suggests queries. It does not independently crawl the web, enable YouTube collection, use Google Search grounding, alter canonical records or apply policy proposals.
