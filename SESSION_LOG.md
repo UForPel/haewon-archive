@@ -2559,3 +2559,14 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 - This is a push sample, not an hourly scheduled sample. First `schedule` event and direct visual/Android QA remain pending.
 
 - Exact-head PR CI #192 details: 274/274 unit tests passed and committed archive-data validation passed.
+
+
+## 2026-11-29 — Gemini-free independent operations implementation
+- Re-read seven operating documents and rechecked live repository state. Main was `6b4f61e3ced4eb7ab11a32552bcfdfaea69bf161`; open PRs #92/#93/#94. Latest Production #644 was successful on `push`; no true hourly schedule sample was visible in the recent run list.
+- Created branch `feat/gemini-free-hourly-operations`.
+- Removed Gemini API invocation and `GEMINI_API_KEY` from the core Production workflow while preserving Gemini scripts and prompt as optional future tooling.
+- Added schema-backed failure run logs with sanitized error codes, queue and trigger metadata, isolated-worktree commits with up to three push attempts, and a workflow artifact fallback.
+- Added finalization after Pages deployment to capture full workflow duration and Pages deployment outcome; failed/skipped Pages deployment is recorded as partial.
+- Preserved hourly cron and non-cancelling concurrency. No archive data files changed. 273 legacy shared thumbnail IDs/URLs, unreviewed candidates and PR #92/#93/#94 remain untouched.
+- Existing app loads JSON data separately from presentation modules. Public visual inspection and Android Chrome QA remain pending.
+- Next: run exact-head PR CI, fix all failures, open/verify PR, then observe Production and multiple real schedule events. No merge or deployment claimed yet.
