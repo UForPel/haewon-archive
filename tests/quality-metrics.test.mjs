@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { summarizeCollection, auditLinks, summarizeThumbnailUrls, auditThumbnailResponses, summarizeThumbnailEnrichmentByHost, classifyMissingThumbnailReason, summarizeMissingThumbnailDiagnostics } from '../scripts/quality-metrics.mjs';
+import { summarizeCollection, summarizeVideoThumbnailAudit, auditLinks, summarizeThumbnailUrls, auditThumbnailResponses, summarizeThumbnailEnrichmentByHost, classifyMissingThumbnailReason, summarizeMissingThumbnailDiagnostics } from '../scripts/quality-metrics.mjs';
 test('source coverage and classification metrics are based on candidate data',()=>{
  const report=summarizeCollection({videos:[{id:'v1'}],discovery:[{title:'Haewon official interview',sourceName:'A',url:'https://example.com/a',thumbnailUrl:'https://example.com/t',publishedAt:'2026-11-23'},{title:'Haewon event',sourceName:'A',url:'https://example.com/b'}],newsStatus:{requestedQueries:4,successfulQueries:3,fetched:5,uniqueIncoming:4,added:2,totalCandidates:10},videoStatus:{status:'success'},reviews:[]});
  assert.equal(report.sources[0].source,'A');assert.equal(report.sources[0].items,2);assert.equal(report.sources[0].thumbnailCoverage,50);assert.equal(report.collection.newsQuerySuccessRate,75);assert.equal(report.sourceCollectionStatus[0].successRate,75);assert.equal(report.sourceCollectionStatus[1].successRate,100);assert.equal(report.collection.videosTotal,1);assert.equal(report.collection.duplicateGroupsCurrent,2);assert.equal(report.collection.duplicateItemsCollapsedCurrent,0);assert.equal(report.classification.reviewedSamples,0);assert.equal(report.classification.accuracy,null);assert.equal(report.classification.accuracyLabel,'not measured (no category review labels)');
@@ -140,4 +140,12 @@ test('Newsis RSS candidate and verified image metrics remain separate from Googl
   newsStatus:{publisherCandidates:1,publisherRss:{status:'success',requested:1,successful:1,candidates:1},publisherRssThumbnailEnrichment:{attempted:1,processed:1,found:1,assigned:1,duplicateRejected:0,missing:0,failed:0}}
  });
  assert.equal(report.articleUrlProvenance.newsisRssItems,1);assert.equal(report.collection.publisherRssCandidates,1);assert.equal(report.collection.publisherRssStatus,'success');assert.equal(report.collection.publisherRssThumbnailEnrichment.assigned,1);assert.equal(report.sourceCollectionStatus[3].source,'Newsis Entertainment RSS');assert.equal(report.sourceCollectionStatus[3].successRate,100);
+});
+
+test('video thumbnail audit separates verified archive thumbnails from unresolved fancam candidates',()=>{
+ const shared='https://lh3.googleusercontent.com/shared-video-image=s0-w300';
+ const discovery=Array.from({length:10},(_,i)=>({id:'shared-'+i,title:'Haewon fancam '+i,url:'https://news.google.com/rss/articles/wrapper-'+i,thumbnailUrl:shared}));
+ discovery.push({id:'missing',title:'Haewon fancam missing image',url:'https://news.google.com/rss/articles/missing'},{id:'other',title:'NMIXX Haewon YouTube clip',url:'https://news.google.com/rss/articles/other',thumbnailUrl:'https://cdn.example/article-card.jpg'},{id:'direct',title:'Haewon fancam direct video',url:'https://youtu.be/abcdefghijk',thumbnailUrl:'https://i2.ytimg.com/vi/abcdefghijk/hqdefault.jpg'});
+ const report=summarizeVideoThumbnailAudit([{id:'abcdefghijk',thumbnailUrl:'https://i2.ytimg.com/vi/abcdefghijk/hqdefault.jpg'},{id:'lmnopqrstuv',thumbnailUrl:''}],discovery);
+ assert.equal(report.discoveryVideoCandidates,13);assert.equal(report.explicitYoutubeUrlCandidates,1);assert.equal(report.explicitYoutubeUrlCandidatesWithMatchingThumbnail,1);assert.equal(report.unresolvedVideoCandidates,12);assert.equal(report.unresolvedWithThumbnailUrl,11);assert.equal(report.unresolvedMissingThumbnail,1);assert.equal(report.unresolvedRepeatedUnverifiedThumbnail,10);assert.equal(report.unresolvedWithProvenanceImage,0);assert.equal(report.unresolvedOtherUnverifiedThumbnail,1);assert.equal(report.archivedVideos,2);assert.equal(report.archivedVideosWithThumbnail,1);assert.equal(report.archivedVideosWithMatchingYoutubeThumbnail,1);assert.equal(report.archivedVideosMissingThumbnail,1);
 });
