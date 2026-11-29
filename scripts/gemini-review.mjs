@@ -30,13 +30,21 @@ export function selectGeminiCandidates(records, limit = MAX_CANDIDATES) {
     }));
 }
 
+function onlyKeys(value, allowed, label) {
+  if (Object.keys(value).some(key => !allowed.includes(key))) throw new Error(label+' contains unexpected fields.');
+}
+
 export function validateGeminiReview(value, candidateIds) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Gemini output must be an object.');
+  onlyKeys(value, ['reviews','duplicateGroups','searchStrategyProposal','runAssessmentKo'], 'Gemini output');
+  if (!Object.hasOwn(value, 'searchStrategyProposal')) throw new Error('Gemini proposal field is required.');
   if (!Array.isArray(value.reviews) || !Array.isArray(value.duplicateGroups)) throw new Error('Gemini output arrays are missing.');
   const allowed = new Set(candidateIds);
   const seen = new Set();
   for (const row of value.reviews) {
-    if (!row || typeof row !== 'object' || !allowed.has(row.candidateId) || seen.has(row.candidateId)) throw new Error('Gemini returned an unknown or duplicate candidate ID.');
+    if (!row || typeof row !== 'object' || Array.isArray(row)) throw new Error('Gemini review must be an object.');
+    onlyKeys(row, ['candidateId','relevance','contentType','category','summaryKo','rationaleKo','confidence'], 'Gemini review');
+    if (!allowed.has(row.candidateId) || seen.has(row.candidateId)) throw new Error('Gemini returned an unknown or duplicate candidate ID.');
     seen.add(row.candidateId);
     if (!['direct','indirect','unrelated','uncertain'].includes(row.relevance)) throw new Error('Invalid relevance label.');
     if (!['article','video','social-post','other'].includes(row.contentType)) throw new Error('Invalid content type.');
@@ -47,11 +55,13 @@ export function validateGeminiReview(value, candidateIds) {
   }
   if (value.reviews.length > candidateIds.length) throw new Error('Gemini returned more reviews than supplied candidates.');
   for (const group of value.duplicateGroups) {
-    if (!Array.isArray(group) || group.length < 2 || group.some(id => !allowed.has(id))) throw new Error('Invalid duplicate group.');
+    if (!Array.isArray(group) || group.length < 2 || new Set(group).size !== group.length || group.some(id => !allowed.has(id))) throw new Error('Invalid duplicate group.');
   }
   const proposal = value.searchStrategyProposal;
-  if (proposal !== null && proposal !== undefined) {
-    if (!proposal || !['SEARCH_STRATEGY.md','CLASSIFICATION_RULES.md'].includes(proposal.target)) throw new Error('Proposal targets a protected path.');
+  if (proposal !== null) {
+    if (!proposal || typeof proposal !== 'object' || Array.isArray(proposal)) throw new Error('Proposal must be an object or null.');
+    onlyKeys(proposal, ['target','changeKo','evidenceCandidateIds','rationaleKo','expectedEffectKo','riskKo','evaluationKo'], 'Gemini proposal');
+    if (!['SEARCH_STRATEGY.md','CLASSIFICATION_RULES.md'].includes(proposal.target)) throw new Error('Proposal targets a protected path.');
     if (!Array.isArray(proposal.evidenceCandidateIds) || proposal.evidenceCandidateIds.some(id => !allowed.has(id))) throw new Error('Proposal evidence IDs are invalid.');
     for (const key of ['changeKo','rationaleKo','expectedEffectKo','riskKo','evaluationKo']) {
       if (typeof proposal[key] !== 'string' || proposal[key].length > 500) throw new Error('Invalid proposal field: '+key);
@@ -113,6 +123,11 @@ export async function runGeminiReview({ apiKey = process.env.GEMINI_API_KEY, mod
     status: 'completed',
     candidateCount: candidates.length,
     reviewedCount: parsed.reviews.length,
+    usage: {
+      promptTokens: Number(payload.usageMetadata?.promptTokenCount) || 0,
+      responseTokens: Number(payload.usageMetadata?.candidatesTokenCount) || 0,
+      totalTokens: Number(payload.usageMetadata?.totalTokenCount) || 0
+    },
     reviews: parsed.reviews,
     duplicateGroups: parsed.duplicateGroups,
     searchStrategyProposal: parsed.searchStrategyProposal || null,
