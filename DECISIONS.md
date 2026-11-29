@@ -231,3 +231,12 @@ Never silently convert a proposal into a confirmed decision. Add dated entries w
 - Decision: 31 explicit-URL missing thumbnail records (12 failed, 19 missing) were re-evaluated with actual cooldown policy; 0 eligible on 2026-11-29. Next eligibility begins `2026-12-01T06:57:55.671Z`. No early retries.
 - Decision: preserve the exact 273 legacy shared image assignments. The discovery blob SHA is unchanged through #639.
 - Android Chrome physical-device QA remains unverified. Do not equate static tests or Pages deploy with actual touch/visual verification.
+
+
+## 2026-11-29 — Tighten same-element image decoding regression
+- Decision: replace the 100-character lookahead with a same-element assertion matching each lazy-loading variable to its own immediately following async-decoding assignment. Add a negative fixture proving a different element's decoding hint does not pass.
+- Rationale: arbitrary lookahead can accidentally accept a neighboring image's assignment. Current runtime code was already correct; this improves test specificity without changing behavior.
+- PR #114 CI #171 passed 261/261 and committed-data validation, then merged as a06b5878fe047c5aab17c186ca1862832e13adae.
+- Decision: do not force a Production run by making unrelated changes. #638/#639 remain the valid baseline; collect two more samples from subsequent actual Production runs. #632 remains excluded for the Google 2-vs-0 mismatch.
+- Decision: do not retry the 31 explicit-URL thumbnail candidates before 2026-12-01T06:57:55.671Z UTC. Preserve the 273 legacy shared image IDs and URL exactly.
+- Android Chrome physical-device QA remains unverified.

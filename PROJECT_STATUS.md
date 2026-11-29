@@ -1417,3 +1417,23 @@ Real Android/mobile visual, touch, focus and download/import QA remains unperfor
 - PR #109's global focus-visible and 44px touch-target rules remain deployed. PR #111 adds a keyboard skip link. PR #112 adds async decoding hints. Android Chrome physical-device interaction and visual QA remain UNVERIFIED; no remote device/browser session was available. CI/static source checks and Pages deployment are not substitutes for device QA.
 
 - PR #111 and #112 merged. PR #111 CI #167: 259/259. PR #112 final CI #169: 260/260 (initial #168 failed due test-only regex and was corrected). Production #638/#639 both succeeded, including metric consistency validation, data validation and Pages deployment. Latest main/data commit `0149474357f7a009195bdb77ba38311b54f29279`.
+
+
+## 2026-11-29 — Live checkpoint after PR #114
+### Verified
+- Live main SHA: a06b5878fe047c5aab17c186ca1862832e13adae.
+- Open PRs at the start of the cycle: #92, #93, #94. PR #114 is now merged.
+- PR #114 CI #171 / run 46210611672: 261/261 unit tests passed; Validate committed archive data passed. Merge SHA equals latest main above.
+- Latest Production: #639 / run 46209227698, success. Latest data commit: 0149474357f7a009195bdb77ba38311b54f29279.
+- Latest Pages artifact: 15288871832, 863,211 bytes, SHA-256 ba18ad18a4b8eea5a6cb05e848d1be4b2146cf16bc20d176ca50a4184a97e1e5; Pages deployment step succeeded.
+- #638/#639 valid baseline; per-run source metrics and query sums agree. #632 excluded due Google 2 vs 0.
+- Current discovery blob unchanged at e25adae7a6f767b7e0991c4f309f6d4d07b73c89; 273 legacy shared-image assignments unchanged.
+- PR #109/#111/#112 merged. PR #114 hardens the test for same-element lazy/async image assignments.
+### Pending / unverified
+- Two additional valid Production samples: PENDING; no #640+ run visible.
+- 31 explicit-URL missing thumbnails: wait until 2026-12-01T06:57:55.671Z UTC and recalculate with actual retry policy.
+- Android Chrome physical-device visual/touch QA: UNVERIFIED.
+- Public Pages direct visual access from a real Android session: UNVERIFIED.
+- Open PRs #92/#93/#94 remain open and unmerged.
+### Scope
+- PR #114 changes only tests/image-loading.test.mjs; no runtime, archive data, retry, Production or Pages output change.

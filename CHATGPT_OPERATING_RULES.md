@@ -901,3 +901,12 @@ Do not decode wrappers or infer images. Keep 273 legacy shared-thumbnail assignm
 
 - Keep the retry threshold date explicit: the system date for this cycle is 2026-11-29, before the next eligibility instant. Never treat the user's future threshold as already elapsed.
 - New UI work is evidence-led: skip navigation because the page had no skip link; async decode hints because image-heavy lists already use lazy loading. Do not claim measured performance gains without browser measurements.
+
+
+## 2026-11-29 — Precise lazy-image decoding regression
+- PR #114 hardened the async image-decoding regression test. It now matches each lazy-loading assignment to the immediately following async-decoding assignment on the same element, and includes a negative fixture where a different image element has the decoding hint.
+- Evidence: the previous test searched an arbitrary 100-character window, which could accept a nearby but unrelated image's decoding assignment. Runtime code was already correct; this is a test-quality improvement only.
+- CI #171 passed 261/261 tests and committed archive-data validation. PR #114 merged as a06b5878fe047c5aab17c186ca1862832e13adae.
+- The Production workflow ignores tests/**; this test-only merge does not create a new Production sample or change Pages assets. Do not count it as one of the two requested additional samples.
+- As of 2026-11-29, the latest Production remains #639. The next thumbnail retry threshold 2026-12-01T06:57:55.671Z has not elapsed. Do not retry early or mutate the 273 legacy shared assignments.
+- The connected GitHub actions expose read-only workflow-run inspection but no workflow-dispatch write action in this session. Do not manufacture a code change merely to trigger Production; continue using scheduled Production runs and record missing observations honestly.

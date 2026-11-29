@@ -373,3 +373,14 @@ Do not enable a five-minute production loop until the external scheduler and sec
 - PR #109's global focus-visible and 44px touch-target rules remain deployed. PR #111 adds a keyboard skip link. PR #112 adds async decoding hints. Android Chrome physical-device interaction and visual QA remain UNVERIFIED; no remote device/browser session was available. CI/static source checks and Pages deployment are not substitutes for device QA.
 
 - Latest public app: https://uforpel.github.io/haewon-archive/ . Production #639 and Pages deployment are successful; direct real-device rendering remains unverified.
+
+
+## 2026-11-29 — Current checkpoint after PR #114
+- Latest main: a06b5878fe047c5aab17c186ca1862832e13adae (PR #114 test-only merge).
+- Latest Production remains #639 / run 46209227698; latest data commit 0149474357f7a009195bdb77ba38311b54f29279; Pages artifact 15288871832 (863,211 bytes, SHA-256 ba18ad18a4b8eea5a6cb05e848d1be4b2146cf16bc20d176ca50a4184a97e1e5), deployment succeeded.
+- #638/#639 are valid source-separated baseline samples. Each: Google 2/2 unique (1/1/0/0), Bing 20/20 unique (0/3/5/12; 6/6 successful queries), Newsis 1/1 unique (1/0/0/0), 0 failures, fetched 23 / unique incoming 21 / added 3. #632 remains excluded (Google 2 in run log vs 0 in persisted status).
+- No #640 or newer Production run was visible. Two additional valid Production samples remain pending; current GitHub tool connection exposes workflow-run reads but no workflow dispatch write action. Do not fabricate or force unrelated changes.
+- Latest discovery blob SHA remains e25adae7a6f767b7e0991c4f309f6d4d07b73c89; 273 legacy shared image assignments unchanged.
+- The 31 missing records with explicit HTTPS publisher article URLs (12 failed, 19 missing) remain unprocessed. Actual retry policy: missing 7d; general failed 1d; 405/not-found/forbidden/rate-limited/method-not-allowed 7d; assigned/found/duplicate-rejected/wrapper-only 30d. Earliest threshold 2026-12-01T06:57:55.671Z; current date 2026-11-29, so no retries yet. 609 wrapper-only/no-explicit-URL items remain ineligible.
+- PR #109/#111/#112 remain merged. Android Chrome device QA remains UNVERIFIED.
+- PR #114 strengthened the async decoding regression test to bind lazy loading and async decoding to the same element, with a negative fixture. CI #171 passed 261/261 and committed-data validation; merged as a06b5878fe047c5aab17c186ca1862832e13adae. Test-only; no Production or Pages artifact expected.
