@@ -57,7 +57,6 @@ jobs:
             npm run collect
             npm run collect-youtube-search
             npm run collect-news
-            npm run audit-publisher-rss
             npm run sync-discovery-videos
             npm run improve
             npm run quality

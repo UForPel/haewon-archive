@@ -252,6 +252,7 @@ test('append-only query failure history preserves earlier failures, appends a di
 test('Retry-After is recorded only from an actual response header and each query is requested once',async()=>{
  let googleCalls=0,bingCalls=0;
  const result=await collectFeeds({queries:['retry-after diagnostic'],fetchImpl:async url=>{
+  if(String(url).includes('nwww.newsis.com'))return new Response('',{status:503});
   if(String(url).includes('bing.com')){
    bingCalls++;
    return new Response(fixture,{status:200,headers:{'content-type':'application/rss+xml'}});
@@ -271,7 +272,8 @@ test('Retry-After is recorded only from an actual response header and each query
 test('per-query freshness metrics are separated by Google and Bing source',()=>{
  const rows=[
   {query:'q',discoverySource:'google-news-rss',url:'https://news.test/google-recent',publishedAt:'2026-11-25T00:00:00.000Z'},
-  {query:'q',discoverySource:'bing-news-rss',url:'https://news.test/bing-old',publishedAt:'2026-08-01T00:00:00.000Z'}
+  {query:'q',discoverySource:'bing-news-rss',url:'https://news.test/bing-old',publishedAt:'2026-08-01T00:00:00.000Z'},
+  {query:'newsis-entertainment',discoverySource:'newsis-rss',url:'https://www.newsis.com/view/1',publishedAt:'2026-11-26T00:00:00.000Z'}
  ];
  const metrics=summarizeQueryPerformanceBySource(rows,['q'],'2026-11-28T00:00:00.000Z');
  assert.equal(metrics.googleNewsRss[0].candidates,1);
@@ -279,6 +281,8 @@ test('per-query freshness metrics are separated by Google and Bing source',()=>{
  assert.equal(metrics.googleNewsRss[0].publicationFreshness.olderThan90Days,0);
  assert.equal(metrics.bingNewsRss[0].candidates,1);
  assert.equal(metrics.bingNewsRss[0].publicationFreshness.olderThan90Days,1);
+ assert.equal(metrics.newsisRss[0].candidates,1);
+ assert.equal(metrics.newsisRss[0].publicationFreshness.within7Days,1);
 });
 
 test('collector reports Google and Bing candidate counts separately',async()=>{

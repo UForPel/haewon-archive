@@ -133,3 +133,11 @@ test('missing thumbnail diagnostics separate source-site links from publisher ar
  const publisher=report.bySource.find(row=>row.source==='Publisher');
  assert.equal(publisher.missing,2);assert.equal(publisher.missingWithPublisherArticleUrl,2);assert.equal(publisher.missingWithSourceSiteUrl,0,'source-site URL must not be counted as source-only when a publisher article URL is explicit');
 });
+
+test('Newsis RSS candidate and verified image metrics remain separate from Google and Bing',()=>{
+ const report=summarizeCollection({
+  discovery:[{id:'n',title:'오해원 뉴시스 기사',sourceName:'뉴시스',url:'https://www.newsis.com/view/NISX1',publisherArticleUrl:'https://www.newsis.com/view/NISX1',publisherHost:'www.newsis.com',discoverySource:'newsis-rss',thumbnailUrl:'https://image.newsis.com/n.jpg',thumbnailSource:'newsis-rss:rss-description-html'}],
+  newsStatus:{publisherCandidates:1,publisherRss:{status:'success',requested:1,successful:1,candidates:1},publisherRssThumbnailEnrichment:{attempted:1,processed:1,found:1,assigned:1,duplicateRejected:0,missing:0,failed:0}}
+ });
+ assert.equal(report.articleUrlProvenance.newsisRssItems,1);assert.equal(report.collection.publisherRssCandidates,1);assert.equal(report.collection.publisherRssStatus,'success');assert.equal(report.collection.publisherRssThumbnailEnrichment.assigned,1);assert.equal(report.sourceCollectionStatus[3].source,'Newsis Entertainment RSS');assert.equal(report.sourceCollectionStatus[3].successRate,100);
+});

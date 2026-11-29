@@ -1,13 +1,14 @@
 import {
   classifyNewsFeedResponse,
   extractOpenGraphImageCandidates,
-  parseRss
+  parseRss,
+  NEWSIS_ENTERTAINMENT_RSS_URL
 } from './collect-news.mjs';
 
 export const PUBLISHER_FEEDS = [
   {
     sourceId: 'newsis-entertainment',
-    feedUrl: 'https://nwww.newsis.com/RSS/entertain.xml',
+    feedUrl: NEWSIS_ENTERTAINMENT_RSS_URL,
     publisherDomain: 'newsis.com'
   }
 ];
