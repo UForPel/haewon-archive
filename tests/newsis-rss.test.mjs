@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseNewsisRss, collectFeeds, verifyPublisherRssThumbnails, shouldRetryThumbnailFetch, NEWSIS_ENTERTAINMENT_RSS_URL, summarizeQueryPerformanceBySource, summarizePublisherRssThumbnailEnrichment } from '../scripts/collect-news.mjs';
+import { parseNewsisRss, collectFeeds, verifyPublisherRssThumbnails, shouldRetryThumbnailFetch, NEWSIS_ENTERTAINMENT_RSS_URL, summarizeQueryPerformanceBySource, summarizePublisherRssThumbnailEnrichment, summarizeThumbnailEnrichment } from '../scripts/collect-news.mjs';
 const xml=`<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
  <item><title>오해원 인터뷰 현장</title><link>https://www.newsis.com/view/NISX20261129_0000000001</link><guid>https://www.newsis.com/view/NISX20261129_0000000001</guid><pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate><description><![CDATA[<img src="https://image.newsis.com/haewon-article.jpg">]]></description></item>
@@ -56,6 +56,13 @@ test('Newsis image candidates are not assigned when HEAD reports a non-image con
 test('publisher RSS console summary excludes the full archive and raw result list',()=>{
  const summary=summarizePublisherRssThumbnailEnrichment({items:Array.from({length:1000},()=>({id:'archive-record'})),results:[{url:'https://image.newsis.com/private-path.jpg'}],attempted:2,processed:3,found:2,assigned:1,duplicateRejected:1,missing:0,failed:0});
  assert.deepEqual(summary,{attempted:2,processed:3,found:2,assigned:1,duplicateRejected:1,missing:0,failed:0});
+ assert.equal(Object.hasOwn(summary,'items'),false);
+ assert.equal(Object.hasOwn(summary,'results'),false);
+});
+
+test('article-page thumbnail console summary omits archive items and candidate results',()=>{
+ const summary=summarizeThumbnailEnrichment({items:Array.from({length:1000},()=>({id:'archive-record'})),results:[{url:'https://example.test/image.jpg'}],attempted:2,found:1,assigned:1,duplicateRejected:0,wrapperOnly:0,missing:1,failed:0});
+ assert.deepEqual(summary,{attempted:2,found:1,assigned:1,duplicateRejected:0,wrapperOnly:0,missing:1,failed:0});
  assert.equal(Object.hasOwn(summary,'items'),false);
  assert.equal(Object.hasOwn(summary,'results'),false);
 });
