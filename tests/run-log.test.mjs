@@ -132,3 +132,20 @@ test('failed Newsis RSS is visible as its own source outcome',()=>{
  const log=buildRunLog({...base,newsStatus:{requestedQueries:2,successfulQueries:2,googleCandidates:3,bingSuccessfulQueries:2,bingFailedQueries:[],bingCandidates:4,publisherRss:{status:'failed',requested:1,successful:0,candidates:0,errorCode:'HTTP_503'}}});
  assert.equal(log.status,'partial');assert.equal(log.sources[3].outcome,'failed');assert.equal(log.sources[3].errorCode,'HTTP_503');
 });
+
+test('run log keeps YouTube collector counts scoped and adds independent news totals',()=>{
+ const log=buildRunLog({...base,status:{status:'skipped',source:'nmixx-youtube',itemsFetched:0,itemsAdded:0,itemsDuplicate:0},newsStatus:{
+  fetched:40,uniqueIncoming:36,added:2,
+  deduplicationComparison:{before:40,after:35,collapsed:5,method:'normalized exact headline first; canonical URL fallback'},
+  requestedQueries:6,successfulQueries:6,googleCandidates:10,
+  bingSuccessfulQueries:4,bingFailedQueries:[{query:'q1'},{query:'q2'}],bingCandidates:29,
+  publisherRss:{status:'success',requested:1,successful:1,candidates:1}
+ }});
+ assert.equal(log.schemaVersion,'1.1.0');
+ assert.equal(log.countsScope,'nmixx-youtube');
+ assert.deepEqual(log.counts,{discovered:0,accepted:0,rejected:0,duplicates:0,uncertain:0});
+ assert.deepEqual(log.news,{fetched:40,uniqueIncoming:36,added:2,deduplicationComparison:{before:40,after:35,collapsed:5,method:'normalized exact headline first; canonical URL fallback'}});
+ assert.equal(log.sources.find(source=>source.sourceId==='google-news-rss').itemsSeen,10);
+ assert.equal(log.sources.find(source=>source.sourceId==='bing-news-rss').itemsSeen,29);
+ assert.equal(log.sources.find(source=>source.sourceId==='newsis-rss').itemsSeen,1);
+});
