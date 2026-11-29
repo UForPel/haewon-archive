@@ -1371,3 +1371,11 @@ Real Android/mobile visual, touch, focus and download/import QA remains unperfor
 - After the #626 baseline (25 Google candidates), successful post-filter runs #630/#632/#633 each returned 2 Google candidates, both within 30 days. #631 had six Google HTTP 503 failures and is excluded from freshness-rate inference. Bing remains independently measured and was not filtered by the Google freshness operator.
 - Production #633 verified the console JSON summary is 1,377 characters and contains aggregate counters only—no archive `items` or per-item `results`. Pages artifact 15286579858 uploaded and deployed successfully. Latest data main SHA: `b60b8dda4378e4b1f275c0589c72cfa22f2d321f`.
 - Newsis RSS-specific thumbnail attempt was 1/1 assigned in #631; #632/#633 correctly made zero additional attempts because the existing Newsis item already had its verified preview. Legacy shared assignments remain 273; assigned previews 367; missing 640. Android/manual visual QA remains unverified.
+
+
+## 2026-11-29 — Mobile touch-target improvement in review
+- Code branch `ui/mobile-touch-target-qa-20261129` adds a 44px minimum target baseline for the principal mobile navigation, search/filter, pagination, category/relevance and review controls; narrow archive navigation remains horizontally scrollable.
+- Regression test `tests/mobile-touch-targets.test.mjs` checks required selector coverage and horizontal scrolling behavior.
+- Production #633 remains successful: 1,007 total candidates; source counts Google 2 / Bing 19 / Newsis 1; 22 fetched, 20 unique incoming, 3 added. #632 confirms the same source counts. Google 2/2 within 30 days; Bing 3 within 30, 5 within 31–90, 11 older than 90; Newsis 1 within 7 days.
+- Image state: 367 assigned previews, 640 missing, 95 unique thumbnail URLs; 273 legacy records still share one URL. No legacy thumbnail was changed.
+- Verification boundary: source-level mobile audit and test implementation are complete; PR CI pending. No actual Android Chrome device session or verified public Pages browser rendering was available. Keep both as unverified.

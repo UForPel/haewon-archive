@@ -2278,3 +2278,10 @@ The previous "Atom feed not verified" status is refined: endpoint availability r
 - PR #103 added aggregate-only summaries for both publisher RSS and article-page thumbnail enrichment. CI #46205582869 passed 250/250 tests; Production #633 confirmed the emitted collection JSON contains neither full archive items nor per-item result arrays.
 - Newsis thumbnail assigned once in #631; subsequent runs respected cooldown and did not retry. 273 legacy shared assignments preserved; 367 total assigned previews, 640 missing. Production #633 Pages artifact 15286579858 deployed successfully.
 - Next cycle: continue monitoring Google/Bing/Newsis source-separated quality on scheduled runs; investigate new publisher feeds only after live XML/article/image evidence. Keep mobile/Android QA as an explicit unverified item until performed.
+
+
+## 2026-11-29 — Mobile touch-target implementation
+- Live main rechecked at `399630c5d77f1f3100528d8059d1afbe9b1ec8c4`; latest merged PR #104. Production #633 run `46205630392` succeeded; archive validation passed; Pages artifact `15286579858` (843,246 bytes) uploaded and deployment job succeeded.
+- Production #632/#633 source counts: Google 2 each, Bing 19 each, Newsis 1 each. Google freshness 2/2 within 30 days, one within 7; Bing freshness 3 within 30, 5 within 31–90, 11 older than 90; Newsis 1 within 7. #633 fetched 22, unique incoming 20, added 3. Google #631 failures are excluded from freshness inference.
+- Added 44px minimum touch targets to mobile archive navigation, filters, date/search controls, pagination, review controls and photo import/export. Added `tests/mobile-touch-targets.test.mjs` to check CSS selector coverage and narrow-screen nav scrolling.
+- Android Chrome real-device QA and direct public Pages URL access remain unverified. This branch is an actual CSS/test change, not documentation-only; await PR CI before merge.

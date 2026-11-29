@@ -854,3 +854,10 @@ Do not decode wrappers or infer images. Keep 273 legacy shared-thumbnail assignm
 - Treat “진행해” and the next-development action button as execution approval for the active cycle, including in-scope code commits, PRs, CI verification, and merge when CI and safety checks pass.
 - Do not stop to request a second approval for those in-scope merges. Do not expand this into approval for unrelated PRs, destructive archive changes, or actions that conflict with recorded constraints.
 - Report what was merged, what was reverted if needed, and what production/data effects cannot be automatically rolled back.
+
+
+## 2026-11-29 — Mobile QA implementation cycle
+- Latest main at cycle start: `399630c5d77f1f3100528d8059d1afbe9b1ec8c4`; latest Production #633 success. Read all seven operating documents before editing.
+- Source-separated Production #632/#633: Google 2 each (both within 30 days; one within 7), Bing 19 each (3 within 30 days, 5 within 31–90, 11 older than 90), Newsis 1 each. #631 Google six-query HTTP 503 remains excluded from freshness samples. #633 fetched 22, unique incoming 20, added 3, total candidates 1,007.
+- Mobile source audit identified a consistent touch-target gap: several compact filter, navigation, pagination and review controls had no shared 44px baseline. Added a scoped CSS baseline and regression tests on `ui/mobile-touch-target-qa-20261129`.
+- No Android device/browser automation is available in this session; public Pages URL retrieval also failed. Report only static HTML/CSS/JS review and CI as verified, not physical-device QA. Preserve 273 legacy shared thumbnails and all collection/backoff/source restrictions.

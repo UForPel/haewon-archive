@@ -1118,3 +1118,13 @@ Android Chrome 실기기 QA와 공개 Pages URL 직접 접속은 미검증. 이�
 - The user may also type “진행해” with the same meaning.
 - The optional direction-interview action starts an interview only; do not schedule or force interviews.
 - Never interpret this as approval for unrelated PRs or destructive data changes outside the active cycle.
+
+
+## 2026-11-29 — Mobile controls QA and next-cycle handoff
+- Added a 44px minimum touch target baseline for archive navigation, search/filter/date controls, category/relevance buttons, pagination, review tools and photo import/export actions. The sticky archive navigation remains horizontally scrollable on narrow screens.
+- Added regression tests for touch-target selector coverage and narrow-screen navigation behavior. These tests do not prove real-device touch behavior.
+- Latest verified Production #633: Google 2, Bing 19, Newsis 1; #632 had the same source counts. Google 2/2 within 30 days, Bing 3 within 30 / 5 within 31–90 / 11 older than 90, Newsis 1 within 7. Total candidates 1,007; #633 fetched 22, unique incoming 20, added 3.
+- Android Chrome physical-device QA and public Pages browser rendering remain unverified. Next cycle must recheck main, PR/CI, latest Production and deployed Pages; then perform actual device QA if the device/browser is accessible.
+
+### Next development cycle prompt
+Continue Haewon Archive from the latest main. Recheck GitHub main SHA, open PRs, Actions, Production, data commit, Pages artifact/deployment and the seven operating documents. Verify the mobile touch-target PR and its CI; merge only after tests and archive validation pass. Continue source-separated Google/Bing/Newsis freshness, candidate, unique URL and added-record measurements across at least two successful Production runs. Inspect the deployed mobile page and Android Chrome behavior where a real device/browser session is available; distinguish static checks from physical-device QA. Preserve all 273 legacy shared thumbnail assignments, retry cooldowns, source restrictions and no-wrapper-decoding policy. Make an actual code improvement when evidence supports it; update the operating documents and keep a clickable next-cycle action at the end.

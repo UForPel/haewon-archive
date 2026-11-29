@@ -1173,3 +1173,10 @@ Next cycle: live-check main, PRs, Actions, Production, data commit, artifact dig
 - Bing is independent: #630–#633 each returned 19 candidates, 3 within 30 days, 5 within 31–90 days, 11 older than 90 days.
 - Newsis RSS is enabled after live XML and image checks. One relevant candidate and one verified image were saved in #631; #632/#633 did not retry the already assigned image.
 - Production console output is now aggregate-only and verified in #633. Continue scheduled observation; do not infer Google freshness from failed runs or force thumbnail retries.
+
+
+## 2026-11-29 — Next mobile and source-quality steps
+1. Complete PR CI for the 44px mobile touch-target baseline and merge only if tests plus committed archive validation pass.
+2. Verify the deployed Pages build after merge; perform Android Chrome visual/touch QA when a real device/browser session is available, checking narrow widths, horizontal nav, filter controls, pagination and article review actions.
+3. Continue at least two more successful Production samples with Google, Bing and Newsis kept separate. Track within-7/30-day freshness, unique URLs, new records, query failures and per-source image signals. Do not treat Google HTTP 503 runs as freshness samples.
+4. Preserve the 273 legacy shared thumbnail assignments and existing retry cooldowns. Reassess missing thumbnails only when an item becomes retry-eligible; do not decode Google News wrappers or force retries.

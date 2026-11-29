@@ -198,3 +198,10 @@ Never silently convert a proposal into a confirmed decision. Add dated entries w
 - Decision: Production console output for thumbnail enrichment must contain aggregate counters only. Do not serialize the full archive array or per-item result objects into Actions logs.
 - Per-item publisher/article/image provenance remains in validated data files. The console log should contain no `items` or `results` arrays.
 - PR #103 implemented the final fix; 250/250 CI tests passed. Production #633 verified the emitted summary has only aggregate keys and is approximately 1.4 KB.
+
+
+## 2026-11-29 — Mobile touch target baseline
+- Adopt 44px minimum height for interactive controls used in mobile archive browsing and review: navigation links, quick filters, type/source/date/search controls, category/relevance selectors, pagination, review inputs/buttons, and photo import/export controls.
+- Preserve horizontal scrolling for the sticky archive navigation on narrow screens; do not force all nav items to wrap into multiple rows.
+- Validate the CSS contract with Node tests. Automated CSS assertions are not equivalent to Android Chrome rendering or touch QA; keep real-device status unverified until actually tested.
+- Do not alter article records or thumbnails as part of this UI-only change. Preserve all 273 legacy shared assignments.
