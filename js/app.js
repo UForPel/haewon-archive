@@ -1,5 +1,6 @@
 import { normalizePhotoEntry, validatePhotoEntries, mergePhotoEntries } from './photo-links.mjs';
 import { filterArchiveItems } from './archive-filters.mjs';
+import { loadArchiveData } from './archive-data.mjs';
 
 const grid = document.querySelector('#video-grid');
 const search = document.querySelector('#search');
@@ -251,24 +252,25 @@ document.querySelector('#import-photos').addEventListener('change', async event 
 });
 async function start() {
   try {
-    const responses = await Promise.all([
-      fetch('./data/videos.json', { cache: 'no-store' }), fetch('./data/collection-status.json', { cache: 'no-store' }),
-      fetch('./data/photos.json', { cache: 'no-store' }), fetch('./data/sources.json', { cache: 'no-store' })
-    ]);
-    if (!responses[0].ok) throw new Error('영상 데이터를 불러오지 못했습니다.');
-    videos = await responses[0].json(); count.textContent = videos.length.toLocaleString('ko-KR');
-    if (responses[1].ok) {
-      const status = await responses[1].json();
+    const data = await loadArchiveData();
+    videos = data.videos;
+    count.textContent = videos.length.toLocaleString('ko-KR');
+    if (data.collectionStatus) {
+      const status = data.collectionStatus;
       updated.textContent = status.lastSuccessAt ? '마지막 수집 ' + new Date(status.lastSuccessAt).toLocaleString('ko-KR') : '첫 수집 대기 중';
-      const coverage=document.querySelector('#video-coverage-note');
-      if(coverage)coverage.textContent='아카이브 보관 '+videos.length+'개 · 마지막 공식 피드 확인 '+Number(status.itemsFetched||0)+'개 · 이번 신규 '+Number(status.itemsAdded||0)+'개. 최신 공개 피드 누적분이며 채널 전체 업로드 목록은 아닙니다.';
+      const coverage = document.querySelector('#video-coverage-note');
+      if (coverage) coverage.textContent = '아카이브 보관 ' + videos.length + '개 · 마지막 공식 피드 확인 ' + Number(status.itemsFetched || 0) + '개 · 이번 신규 ' + Number(status.itemsAdded || 0) + '개. 최신 공개 피드 누적분이며 채널 전체 업로드 목록은 아닙니다.';
     }
-    if (responses[2].ok) publishedPhotos = validatePhotoEntries(await responses[2].json());
-    if (responses[3].ok) sources = await responses[3].json();
+    publishedPhotos = validatePhotoEntries(data.photos);
+    sources = data.sources;
     localPhotos = readLocalPhotos().filter(local => !publishedPhotos.some(item => item.url.toLowerCase() === local.url.toLowerCase()));
-    updateSourceOptions(); renderAll();
+    updateSourceOptions();
+    renderAll();
   } catch (error) {
-    empty.hidden = false; empty.textContent = error.message; resultCount.textContent = '데이터를 불러오지 못했습니다'; renderPhotos();
+    empty.hidden = false;
+    empty.textContent = error.message;
+    resultCount.textContent = '데이터를 불러오지 못했습니다';
+    renderPhotos();
   }
 }
 function applyFilters() { renderAll(); }
