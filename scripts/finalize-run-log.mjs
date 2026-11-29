@@ -26,7 +26,7 @@ export function finalizeRunRecord(record, { deploymentOutcome, finishedAt = new 
 
 async function main() {
   const runId = process.env.GITHUB_RUN_ID;
-  if (!runId || !/^\\d+$/.test(runId)) throw new Error('GITHUB_RUN_ID must be numeric.');
+  if (!runId || !/^\d+$/.test(runId)) throw new Error('GITHUB_RUN_ID must be numeric.');
   const path = resolve(LOG_DIR, \`\${runId}.json\`);
   let record;
   try { record = JSON.parse(await readFile(path, 'utf8')); }
