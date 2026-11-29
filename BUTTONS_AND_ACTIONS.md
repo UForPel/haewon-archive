@@ -1356,3 +1356,12 @@ PR #124 merged as `4c749bf7dd75edf45b1c785daae0b9ed5565d1e8`, CI #192 passed. Th
 ```text
 Haewon Archive 다음 개발 주기를 계속해. 최신 main SHA, 열린 PR, Actions, Production, 데이터 커밋, Pages와 artifact를 실시간 확인하고 일곱 운영 문서를 먼저 읽어. PR #124는 4c749bf7dd75edf45b1c785daae0b9ed5565d1e8로 병합되었고 exact-head CI #192에서 Unit tests와 Validate committed archive data가 성공했다. hourly cron 17 * * * *이 main에 반영되었다. 먼저 merge push Production과 Pages artifact를 실제 확인하고, 첫 실제 scheduled run은 event=schedule, scheduleExpression=17 * * * *, run-log trigger=github_schedule 세 조건을 확인해. GitHub Actions 조회가 제한되면 성공/실패를 추측하지 말고 미검증으로 기록해. Gemini API 키는 요청하거나 채팅으로 받지 말고, secret이 없으면 안전하게 skip되는 동작을 유지해. 현재 Gemini는 기존 RSS 후보 분석기이며 독립적인 전체 웹 검색기가 아니다. 허용된 공개 출처의 검색 범위를 넓히고 Gemini query suggestions를 고정 평가 표본으로 검증해. 아카이브의 실제 화면·모바일 QA도 계속하고 CSS 변경만으로 완료라고 하지 마. 273개 레거시 공유 썸네일 ID/URL과 기존 데이터 보존. PR #92/#93/#94는 자동 병합하지 마. 완료·실패·미검증을 분리하고 마지막에 다음 개발 버튼을 제공해.
 ```
+
+
+## 2026-11-29 — Production #644 verified; next action
+Production #644 (`46241432758`) succeeded as a push run and deployed Pages artifact `15301944218` (SHA-256 `cc2d4ecf018c021e62ce7135759572bea7ed8535eb13631175f20c3a4d36943a`). Queue wait 5 seconds. Gemini skipped safely because `GEMINI_API_KEY` is absent. The next action is to verify the first true hourly scheduled run, then continue UI visual/mobile QA and prepare a safe Gemini secret-backed smoke test.
+
+### Next development cycle prompt
+```text
+Haewon Archive 다음 개발 주기를 계속해. 최신 main SHA, 열린 PR, Actions, Production, 데이터 커밋, Pages 배포와 artifact를 실시간 확인하고 일곱 운영 문서를 먼저 읽어. Production #644 run 46241432758은 push event로 성공했고 data commit da99eb3d210b114e142b270c5cbadf906c3357ca, Pages artifact 15301944218, SHA-256 cc2d4ecf018c021e62ce7135759572bea7ed8535eb13631175f20c3a4d36943a, queue wait 5초, run duration 17.111초다. Gemini는 GEMINI_API_KEY가 없어 skipped-no-api-key였고 실제 API 요청은 없었다. 첫 진짜 hourly schedule run은 아직 확인되지 않았다. Actions event=schedule, scheduleExpression=17 * * * *, run-log trigger=github_schedule을 교차 확인하고 여러 차례 queue/runtime 표본을 모아. 사이트의 public Pages 실제 화면과 Android Chrome 모바일 QA를 수행하고, 데이터와 UI 분리 및 사진·영상·뉴스 정보구조가 완성됐는지 점검해. Gemini master prompt와 API client는 무료 사용 조건·Google 데이터 이용 조건을 확인하고, 승인된 secret이 설정된 경우에만 공개 metadata로 소량 smoke test를 해. Search grounding이나 유료 기능을 자동 활성화하지 마. Gemini query suggestions를 fixed sample로 평가하고 허용된 검색 출처 확대를 진행해. 기존 데이터, 273개 레거시 공유 썸네일 ID/URL, 미검수 후보를 보존하고 PR #92/#93/#94를 자동 병합하지 마. 완료·실패·미검증을 분리하고 마지막에 다음 개발 버튼을 제공해.
+```
