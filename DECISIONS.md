@@ -372,3 +372,11 @@ Decision: retain existing search pack and retry policies; the new nested audit r
 - Data commit `da99eb3d210b114e142b270c5cbadf906c3357ca`; Pages artifact `15301944218` (946,627 bytes, SHA-256 `cc2d4ecf018c021e62ce7135759572bea7ed8535eb13631175f20c3a4d36943a`).
 - Observed queue wait: 5 seconds; workflow duration: 17.111 seconds. News: 48 fetched, 42 unique incoming, 4 added; Google 11, Bing 36, Newsis 1; zero query failures.
 - Gemini was safely skipped because `GEMINI_API_KEY` is absent. Do not enable any paid fallback or claim live Gemini use.
+
+
+## 2026-11-29 — Gemini-free production core
+- Core Production must be fully functional without Gemini. Remove API invocation and secret dependency from `collect-and-deploy.yml`; retain Gemini scripts/prompts only as optional future/manual tooling.
+- Keep GitHub Actions hourly schedule `17 * * * *`; no external five-minute scheduler.
+- Preserve single concurrency group `haewon-archive-pages` with `cancel-in-progress: false`.
+- Record end-to-end duration after Pages deployment, queue wait from GitHub run creation to first step, deployment outcome, and sanitized failure logs. Failure log persistence uses a clean worktree and up to three push attempts to avoid mixing uncommitted collector data into the failure commit.
+- Existing archive data and collection policies are unchanged. No data file is modified by the implementation branch.
