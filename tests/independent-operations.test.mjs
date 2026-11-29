@@ -71,3 +71,13 @@ test('production workflow preserves Gemini-free hourly collection and failure re
   assert.match(workflow, /git worktree add --detach/);
   assert.match(workflow, /attempt in 1 2 3/);
 });
+
+test('UI rendering consumes a separate archive data module', async () => {
+  const app = await readFile(new URL('../js/app.js', import.meta.url), 'utf8');
+  const dataModule = await readFile(new URL('../js/archive-data.mjs', import.meta.url), 'utf8');
+  assert.match(app, /import \\{ loadArchiveData \\} from '\\.\\/archive-data\\.mjs'/);
+  assert.match(app, /const data = await loadArchiveData\\(\\)/);
+  assert.match(dataModule, /videos\\.json/);
+  assert.match(dataModule, /photos\\.json/);
+  assert.match(dataModule, /sources\\.json/);
+});
