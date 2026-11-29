@@ -18,17 +18,17 @@
     "nextDayPackIndex": 3
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 1010,
+    "cumulativeDiscoveryCandidates": 1011,
     "currentRunCandidates": 48,
     "uniqueVideoRecords": 20,
     "queryYield": [
       {
         "query": "NMIXX Haewon Japan news",
-        "candidates": 11
+        "candidates": 9
       },
       {
         "query": "오해원 해외 활동",
-        "candidates": 5
+        "candidates": 8
       },
       {
         "query": "Haewon international interview",
@@ -44,13 +44,13 @@
       },
       {
         "query": "NMIXX Haewon television",
-        "candidates": 11
+        "candidates": 10
       }
     ],
     "highestYieldQueries": [
       "엔믹스 해원 활동 소식",
-      "NMIXX Haewon Japan news",
-      "NMIXX Haewon television"
+      "NMIXX Haewon television",
+      "NMIXX Haewon Japan news"
     ]
   },
   "evaluation": {
