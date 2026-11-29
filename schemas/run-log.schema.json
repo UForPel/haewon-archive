@@ -319,6 +319,14 @@
           }
         }
       }
+    },
+    "queuedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "queueDelayMs": {
+      "type": "integer",
+      "minimum": 0
     }
   }
 }
