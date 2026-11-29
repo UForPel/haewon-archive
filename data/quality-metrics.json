@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T07:44:20.270Z",
+  "generatedAt": "2026-11-29T07:54:48.014Z",
   "discoveryRelevance": {
     "totalCandidates": 1010,
     "articleCandidates": 822,
@@ -16,6 +16,7 @@
   "videoThumbnailAudit": {
     "discoveryVideoCandidates": 188,
     "explicitYoutubeUrlCandidates": 0,
+    "explicitYoutubeUrlCandidatesInAdditionalMetadata": 0,
     "explicitYoutubeUrlCandidatesWithMatchingThumbnail": 0,
     "unresolvedVideoCandidates": 188,
     "unresolvedWithThumbnailUrl": 92,
@@ -27,7 +28,7 @@
     "archivedVideosWithThumbnail": 20,
     "archivedVideosWithMatchingYoutubeThumbnail": 20,
     "archivedVideosMissingThumbnail": 0,
-    "interpretation": "Only explicit HTTPS YouTube URLs can identify a video for thumbnail matching. Repeated unverified wrapper images are counted but never treated as video thumbnails; opaque news-wrapper URLs are not decoded."
+    "interpretation": "Only explicit HTTPS YouTube video URLs found as complete URL values in public discovery metadata can identify a video for thumbnail matching. Repeated unverified wrapper images are counted but never treated as video thumbnails; opaque news-wrapper URLs are not decoded."
   },
   "articleUrlProvenance": {
     "totalItems": 1010,
@@ -1221,22 +1222,22 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 35,
+    "bingNewsCandidates": 40,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 20,
     "newsCandidatesTotal": 1010,
-    "newsUniqueFetched": 40,
-    "newsAddedLastRun": 4,
-    "duplicateBeforeMergeLastRun": 6,
+    "newsUniqueFetched": 41,
+    "newsAddedLastRun": 3,
+    "duplicateBeforeMergeLastRun": 7,
     "duplicateGroupsCurrent": 1010,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 46,
-      "after": 39,
-      "collapsed": 7,
+      "before": 48,
+      "after": 40,
+      "collapsed": 8,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 1,
@@ -3083,7 +3084,7 @@
     "sampledItems": 40,
     "checked": 41,
     "broken": [],
-    "rateLimited": 0,
+    "rateLimited": 1,
     "unreachable": 1,
     "thumbnailMissing": 643,
     "results": [
@@ -3222,8 +3223,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBsdUxKcmlBSkJLcWdBSGlQTEZtMVlia29GQ0hfYlh6YjNVcFpoU3dtWGI1Si1zeWJnRGZJRzQ4QzM1RW9YSENwOFNsTnltRnRWUlVySGtPUHoxMkZN?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5920,7 +5921,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-11-29T07:44:20.302Z",
+    "generatedAt": "2026-11-29T07:54:48.060Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [

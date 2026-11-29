@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.1.0",
+  "runId": "46240124074",
+  "startedAt": "2026-11-29T07:54:40.000Z",
+  "finishedAt": "2026-11-29T07:54:56.312Z",
+  "trigger": "github_push",
+  "mode": "production",
+  "status": "success",
+  "countsScope": "nmixx-youtube",
+  "news": {
+    "fetched": 48,
+    "uniqueIncoming": 41,
+    "added": 3,
+    "deduplicationComparison": {
+      "before": 48,
+      "after": 40,
+      "collapsed": 8,
+      "method": "normalized exact headline first; canonical URL fallback"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "nmixx-youtube",
+      "outcome": "skipped",
+      "itemsSeen": 0
+    },
+    {
+      "sourceId": "google-news-rss",
+      "outcome": "success",
+      "itemsSeen": 7
+    },
+    {
+      "sourceId": "bing-news-rss",
+      "outcome": "success",
+      "itemsSeen": 40
+    },
+    {
+      "sourceId": "newsis-rss",
+      "outcome": "success",
+      "itemsSeen": 1
+    }
+  ],
+  "queryFailures": [],
+  "counts": {
+    "discovered": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "uncertain": 0
+  },
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "changedPaths": [
+    "data/collection-status.json",
+    "data/improvement-cycle.json",
+    "data/news-collection-status.json",
+    "data/quality-metrics.json",
+    "data/run-logs"
+  ],
+  "durationMs": 16312
+}
