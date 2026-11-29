@@ -101,6 +101,32 @@
       "responseFormat": "html",
       "responseHost": "www.bing.com",
       "redirected": true
+    },
+    {
+      "runId": "46227866077",
+      "sourceId": "bing-news-rss",
+      "query": "오해원 해외 활동",
+      "error": "Bing RSS 응답이 아닙니다",
+      "retryAttempted": false,
+      "occurredAt": "2026-11-29T05:09:07.549Z",
+      "status": 200,
+      "contentType": "text/html",
+      "responseFormat": "html",
+      "responseHost": "www.bing.com",
+      "redirected": true
+    },
+    {
+      "runId": "46227866077",
+      "sourceId": "bing-news-rss",
+      "query": "Haewon international interview",
+      "error": "Bing RSS 응답이 아닙니다",
+      "retryAttempted": false,
+      "occurredAt": "2026-11-29T05:09:07.549Z",
+      "status": 200,
+      "contentType": "text/html",
+      "responseFormat": "html",
+      "responseHost": "www.bing.com",
+      "redirected": true
     }
   ]
 }
