@@ -8,49 +8,49 @@
     "packIndex": 2,
     "packCount": 6,
     "activeQueries": [
-      "오해원 팬미팅 기사",
-      "NMIXX Haewon festival",
-      "Haewon stage appearance news",
-      "해원 공연 행사",
-      "NMIXX Haewon showcase",
-      "Haewon public schedule"
+      "NMIXX Haewon Japan news",
+      "오해원 해외 활동",
+      "Haewon international interview",
+      "엔믹스 해원 활동 소식",
+      "Haewon radio appearance",
+      "NMIXX Haewon television"
     ],
     "nextDayPackIndex": 3
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 1007,
-    "currentRunCandidates": 23,
+    "cumulativeDiscoveryCandidates": 1009,
+    "currentRunCandidates": 46,
     "uniqueVideoRecords": 20,
     "queryYield": [
       {
-        "query": "오해원 팬미팅 기사",
-        "candidates": 0
+        "query": "NMIXX Haewon Japan news",
+        "candidates": 9
       },
       {
-        "query": "NMIXX Haewon festival",
-        "candidates": 7
+        "query": "오해원 해외 활동",
+        "candidates": 5
       },
       {
-        "query": "Haewon stage appearance news",
+        "query": "Haewon international interview",
         "candidates": 1
       },
       {
-        "query": "해원 공연 행사",
-        "candidates": 3
+        "query": "엔믹스 해원 활동 소식",
+        "candidates": 17
       },
       {
-        "query": "NMIXX Haewon showcase",
+        "query": "Haewon radio appearance",
+        "candidates": 2
+      },
+      {
+        "query": "NMIXX Haewon television",
         "candidates": 11
-      },
-      {
-        "query": "Haewon public schedule",
-        "candidates": 0
       }
     ],
     "highestYieldQueries": [
-      "NMIXX Haewon showcase",
-      "NMIXX Haewon festival",
-      "해원 공연 행사"
+      "엔믹스 해원 활동 소식",
+      "NMIXX Haewon television",
+      "NMIXX Haewon Japan news"
     ]
   },
   "evaluation": {
