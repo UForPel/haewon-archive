@@ -205,3 +205,11 @@ Never silently convert a proposal into a confirmed decision. Add dated entries w
 - Preserve horizontal scrolling for the sticky archive navigation on narrow screens; do not force all nav items to wrap into multiple rows.
 - Validate the CSS contract with Node tests. Automated CSS assertions are not equivalent to Android Chrome rendering or touch QA; keep real-device status unverified until actually tested.
 - Do not alter article records or thumbnails as part of this UI-only change. Preserve all 273 legacy shared assignments.
+
+
+## 2026-11-29 — Bounded feed redirect diagnostics
+- For failed Google/Bing RSS requests, persist only the normalized final response hostname and `redirected:true` when applicable. Never persist full response URLs, query strings, tokens, cookies or response bodies.
+- Do not automatically retry HTML responses or change user-agent/query behavior based on a single event. No access-limit bypass. Production #635 showed HTTP 200 `text/html`, final host `www.bing.com`, redirected true for one Bing query; cause remains unconfirmed. Collect more evidence before changing feed request behavior.
+- Preserve append-only query-failure history. Keep Google/Bing/Newsis freshness and candidate metrics separate. Exclude samples whose run-log and persisted source counts disagree (e.g., #632 Google 2 vs 0).
+- Mobile baseline: 44px minimum interactive targets shipped in PR #105; automated CSS tests do not replace Android Chrome touch QA. Keep real-device status unverified until tested.
+- Preserve 640 missing thumbnails, 273 legacy shared assignments and all existing retry cooldowns.

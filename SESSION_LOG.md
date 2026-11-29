@@ -2285,3 +2285,14 @@ The previous "Atom feed not verified" status is refined: endpoint availability r
 - Production #632/#633 source counts: Google 2 each, Bing 19 each, Newsis 1 each. Google freshness 2/2 within 30 days, one within 7; Bing freshness 3 within 30, 5 within 31–90, 11 older than 90; Newsis 1 within 7. #633 fetched 22, unique incoming 20, added 3. Google #631 failures are excluded from freshness inference.
 - Added 44px minimum touch targets to mobile archive navigation, filters, date/search controls, pagination, review controls and photo import/export. Added `tests/mobile-touch-targets.test.mjs` to check CSS selector coverage and narrow-screen nav scrolling.
 - Android Chrome real-device QA and direct public Pages URL access remain unverified. This branch is an actual CSS/test change, not documentation-only; await PR CI before merge.
+
+
+## 2026-11-29 — PR #106, Production #635 and mobile verification checkpoint
+- Started from main `7bb9e24ce1cb01d339df6d9abd522d615211cb01`; re-read seven operating docs.
+- PR #105 merged `99f0e5a77ecb9f3ee8f88bee507ea91616196701`; CI #159 passed 252/252. Production #634 deployed mobile 44px target CSS; artifact `15288107205`.
+- Source samples: #633 Google 2 unique (1 <=7d, 2 <=30d), Bing 19 unique (3 <=30d, 5 31–90d, 11 >90d), Newsis 1 <=7d; fetched 22, unique incoming 20, added 3. #634 Google 2 (1 <=7d, 2 <=30d), Bing 20 (3 <=30d, 5 31–90d, 12 >90d), Newsis 1 <=7d; fetched 23, unique incoming 20, added 3. Excluded #632 from Google freshness due run-log/persisted status mismatch (2 vs 0).
+- Investigated #634 Bing failure for `Haewon public schedule`: HTTP 200, `text/html`, no retry. Existing code correctly classifies HTML and preserves successful query results; no retry or bypass was added.
+- PR #106 implemented safe response host/redirect diagnostics, with body/full URL/query token exclusion. Initial PR CI attempts #160/#161 failed due incomplete test expectations; corrected final-head CI #162 passed Unit tests and Validate committed archive data. PR #106 merged as `0c0376aaa0b563b4d0e7544a4c6d9986fdfb53db`.
+- Production #635 run `46207372787` completed with Actions success, run-log partial, committed data validation success and Pages deploy success. Google 2 (1 <=7d, 2 <=30d); Bing 12 (1 <=30d, 4 31–90d, 7 >90d), 5/6 successful queries; Newsis 1 <=7d. Fetched 15, unique incoming 14, added 2. Bing failure `NMIXX Haewon festival`: HTTP 200 `text/html`, final host `www.bing.com`, redirected true. This confirms a same-host redirect to HTML, not the exact cause.
+- Production #635 Pages artifact `15287937461`, 849338 bytes. Latest data main `b43ef918bd4bf37fe3b86a7d7486bfdd4d69eb84`.
+- Thumbnail state unchanged: 367 assigned, 640 missing, 95 unique URLs, 273 legacy shared. No record or thumbnail mutation. Android Chrome real-device QA and direct public Pages browser rendering remain unverified.
