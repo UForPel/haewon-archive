@@ -910,3 +910,12 @@ Do not decode wrappers or infer images. Keep 273 legacy shared-thumbnail assignm
 - The Production workflow ignores tests/**; this test-only merge does not create a new Production sample or change Pages assets. Do not count it as one of the two requested additional samples.
 - As of 2026-11-29, the latest Production remains #639. The next thumbnail retry threshold 2026-12-01T06:57:55.671Z has not elapsed. Do not retry early or mutate the 273 legacy shared assignments.
 - The connected GitHub actions expose read-only workflow-run inspection but no workflow-dispatch write action in this session. Do not manufacture a code change merely to trigger Production; continue using scheduled Production runs and record missing observations honestly.
+
+
+## 2026-11-29 — Live checkpoint after scheduled Production #640
+- Re-fetch main before each cycle; current main at this checkpoint is `59a5489ab8d8e4c44411e79101fbd37df1c032cc`, a data commit whose parent is the user-supplied `6487966cc4d6fdddd854a33cab61f09b2e7545ce`.
+- All seven canonical documents were read before this cycle. PR #115 merged after CI #172 passed Unit tests and Validate committed archive data; #92/#93/#94 remain open and unmerged.
+- Production #640 is valid: event=schedule; run-log trigger=github_schedule; scheduleExpression=`17 23 * * *`; run-log validation passed. Source counts: Google 8, Bing 37, Newsis 1; source totals match the run-log and per-query sums; query failures empty. Freshness buckets (<=7d / 8–30d / 31–90d / >90d): Google 0/8/0/0, Bing 1/5/10/21, Newsis 1/0/0/0. Fetched 46; dedup 46→38; uniqueIncoming 39; added 4.
+- Do not change search terms or promote the search pack based on this single additional sample. Obtain another valid scheduled Production and compare the same source-separated measures first.
+- Thumbnail audit: 1,009 total; 367 assigned; 642 missing; 95 unique URLs. Compare #639 and #640 review-record evidence: the exact 273 legacy IDs and shared URL are unchanged. Explicit HTTPS publisher-URL missing cohort is now 32 (previously 31) due one new OSEN item; its HTTP 200 response had no image candidate. No retry before 2026-12-01T06:57:55.671Z UTC; after then call the actual retry predicate against latest metadata, retaining cooldowns, six-hour offset rotation and max-12 cap.
+- Production artifact #15293922408 (876684 bytes; SHA-256 `8af81dacda6c35dfe5c11bc1664a278c0ca915faa11af91be09e00ac9797d348`) uploaded and deployed successfully. Public Pages visual rendering and physical Android Chrome QA are not verified.
