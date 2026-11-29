@@ -480,7 +480,7 @@ Do not enable a five-minute production loop until the external scheduler and sec
 
 
 ## 2026-11-29 — Operational archive foundation started
-- Branch `feat/haewon-archive-operational-foundation` was created from current `main` checkpoint `9dd5c207d5201a195d91b679cb09a425520ef9e0`; no merge or production deployment has occurred in this cycle.
+- Branch `feat/haewon-archive-operational-foundation` was created from current `main` checkpoint `446b05fcb8381255fb45b2a5c42ca114af7709e4`; no merge or production deployment has occurred in this cycle.
 - Priority changed from repeated isolated collector fixes to finishing the archive presentation, a governed Gemini master prompt, and hourly GitHub Actions operation.
 - Production workflow schedule is proposed as UTC minute 17 every hour (`17 * * * *`); external five-minute dispatch is out of scope. GitHub queue delay is captured as `queuedAt`→`startedAt` when run metadata is available.
 - Added `GEMINI_MASTER_PROMPT.md` and a bounded optional `scripts/gemini-review.mjs` client. It reviews at most 40 public discovery candidates plus aggregate metrics, returns structured labels and up to eight evidence-backed query suggestions, and writes only `data/gemini-review.json`. It cannot write canonical records, policies, code, workflows or site assets.
