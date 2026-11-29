@@ -1203,3 +1203,14 @@ Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main SHA, 열린
 
 PR #109/#111/#112 Android Chrome 실기기 QA는 실제 세션이 있을 때만 하고, 없으면 미검증으로 기록해. PR #114 테스트 강화와 #115 문서 갱신 결과를 보존해. 재현 가능한 결함 또는 추가 표본이 뒷받침할 때 코드/UI·회귀 테스트를 개선하고 PR·CI·병합·Production·Pages를 각각 검증해. #92/#93/#94는 별도 재검토하고 자동 병합하지 마. 완료·미완료·미검증을 구분하고 다음 개발 버튼을 유지해.
 ```
+
+
+## 2026-11-29 — Video/fancam thumbnail provenance audit
+### Next development cycle prompt
+```text
+Haewon Archive 다음 주기를 이어서 진행해. 최신 main SHA, 열린 PR, Actions, Production, 데이터 커밋, artifact와 Pages 배포를 다시 확인하고 일곱 운영 문서를 먼저 읽어. 현재 영상 썸네일 감사는 main 기준 20/20 보관 영상이 영상 ID와 일치하는 YouTube 썸네일을 보유하지만, 188개 직캠/영상 발견 후보는 명시적 YouTube URL이 0개다. 96개는 이미지 URL 없음, 91개는 동일한 Google News 공유 이미지, 1개는 기사 OG 이미지라 실제 영상 썸네일로 취급하지 않는다.
+
+이번 PR의 videoThumbnailAudit, 품질 패널, 회귀 테스트를 CI와 committed-data validation으로 검증하고 성공 시 승인된 주기 범위에서 병합한다. 다음 Production에서 지표가 실제 품질 대시보드에 반영되는지 확인한다. 실제 직캠 썸네일 수집은 공개 메타데이터에 명시된 HTTPS YouTube URL이 확보되어야 가능하다. Google News 래퍼 해독/우회, 추측한 video ID, 기사 OG 이미지를 영상 썸네일로 자동 할당하지 않는다. YouTube Data API는 사용자 별도 승인/설정 전까지 비활성 상태로 유지한다.
+
+2026-12-01T06:57:55.671Z UTC 전에는 기사 썸네일 재시도 금지. 이후 실제 shouldRetryThumbnailFetch, 개별 쿨다운, 6시간 오프셋, 최대 12개 제한을 적용한다. 273개 레거시 공유 썸네일 ID와 URL은 그대로 보존한다. #92/#93/#94는 별도 검토하며 자동 병합하지 않는다. Android Chrome 실기기와 공개 Pages 시각 QA는 실제 세션이 없으면 미검증으로 남긴다. 완료/미완료/미검증을 분리하고 다음 한 번 실행 버튼을 끝에 둔다.
+```
