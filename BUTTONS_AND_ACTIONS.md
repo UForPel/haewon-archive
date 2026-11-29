@@ -1214,3 +1214,25 @@ Haewon Archive 다음 주기를 이어서 진행해. 최신 main SHA, 열린 PR,
 
 2026-12-01T06:57:55.671Z UTC 전에는 기사 썸네일 재시도 금지. 이후 실제 shouldRetryThumbnailFetch, 개별 쿨다운, 6시간 오프셋, 최대 12개 제한을 적용한다. 273개 레거시 공유 썸네일 ID와 URL은 그대로 보존한다. #92/#93/#94는 별도 검토하며 자동 병합하지 않는다. Android Chrome 실기기와 공개 Pages 시각 QA는 실제 세션이 없으면 미검증으로 남긴다. 완료/미완료/미검증을 분리하고 다음 한 번 실행 버튼을 끝에 둔다.
 ```
+
+## 2026-11-29 — Completed cycle and next one-tap action
+- PR #117 (`feat: audit video and fancam thumbnail provenance separately`) merged as `cc2543f654fa3296ece42d361ed12fdd94dbb1f4`. Final PR CI #175 / run `46227835576` passed 262/262 unit tests and committed archive data validation. The new UI diagnostic also explicitly distinguishes article OG images from video thumbnails.
+- Production #641 / run `46227866077` completed successfully at Actions level; run-log status is `partial`, validation passed with no validation errors, and the GitHub Pages deploy step succeeded. Production data commit/latest main: `88f6e910dd4f7bf01e348b6a30c21c19fcbc2afe`.
+- Pages artifact `15296512713`, 889701 bytes, SHA-256 `bd0115614918cfff236dcabbc1dac31d0cd97ba8621b2dd0306b16a33f08d54b`. Workflow reports Pages deployment success. Direct public URL visual rendering and physical Android Chrome QA remain unverified.
+- #641 source metrics: Google News 6/6 successful queries, 10 candidates, freshness buckets <=7d / 8–30d / 31–90d / >90d = 0/10/0/0; Bing 4/6 successful queries, 29 candidates, buckets 1/3/10/15, with two HTML responses (HTTP 200, content-type text/html, final host `www.bing.com`, redirected=true, retryAttempted=false); Newsis 1/1 successful, 1 candidate, buckets 1/0/0/0. Run-log and persisted source/per-query metrics agree; validation passed. Overall fetched 40, uniqueIncoming 36, added 2, dedup comparison 40→35.
+- #640 remains the first additional sample after #639: Google 8 (0/8/0/0), Bing 37 (1/5/10/21), Newsis 1 (1/0/0/0), failures 0, fetched 46, uniqueIncoming 39, added 4, dedup 46→38. #641 is the second additional valid-but-partial sample. Do not change search strategy based on one clean and one partial sample; continue monitoring Bing same-host HTML failures. #632 remains excluded for Google 2-vs-0 mismatch.
+- Latest video thumbnail audit: `videos.json` 20/20 stored videos have HTTPS YouTube thumbnails matching their video IDs. Discovery contains 188 video-like candidates (187 Google News, 1 Maeil Business), 0 explicit HTTPS YouTube URLs, 96 without any thumbnail URL, 91 with the same unverified Google-hosted image, and 1 with a Maeil article OG image (not a video thumbnail). Quality metrics now expose these as `videoThumbnailAudit`; the 188 candidates remain unresolved until explicit public YouTube URLs are present.
+- Global article thumbnail audit remains 367/1009 assigned, 642 missing, 95 unique thumbnail URLs; the 273-record legacy shared image group is byte-for-byte unchanged (same 273 IDs and same URL before/after #641).
+- 32 missing records still have explicit HTTPS publisher article URLs (12 failed, 20 missing). Do not retry before `2026-12-01T06:57:55.671Z UTC`; afterward use actual `shouldRetryThumbnailFetch`, per-record cooldowns, six-hour offset rotation and max 12. The other 610 missing records remain ineligible absent explicit article URLs or permitted source evidence.
+- Open PRs #92, #93 and #94 remain open and were not merged. Android Chrome physical-device QA remains unverified.
+
+### Next development cycle prompt
+```text
+Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main SHA, 열린 PR, Actions, Production, 데이터 커밋, Pages artifact/deployment를 실시간 재확인하고 일곱 운영 문서를 먼저 읽어. 현재 main은 88f6e910dd4f7bf01e348b6a30c21c19fcbc2afe다. PR #117은 cc2543f654fa3296ece42d361ed12fdd94dbb1f4로 병합, CI #175는 262/262 및 committed-data validation 성공, Production #641은 run 46227866077에서 partial(검증 통과, Bing HTML 실패 2건)로 완료, Pages artifact 15296512713 배포 성공이다.
+
+#638/#639 기준과 #640/#641 추가 표본을 Google/Bing/뉴시스별 후보·고유 URL·최신성 버킷·실패·fetched·uniqueIncoming·신규 저장으로 비교해. #641 Bing 두 건은 HTTP 200 text/html, final host www.bing.com, redirected=true, retryAttempted=false다. 이 원인에 대해 추측하거나 요청 우회/재시도를 추가하지 말고 추가 관측을 계속해. #632는 Google 2-vs-0 불일치로 제외한다.
+
+videoThumbnailAudit를 기준으로 영상 파이프라인을 계속 개선해. 보관 영상 20/20은 ID 일치 YouTube 썸네일이 있지만, 발견 후보 188개는 명시적 HTTPS YouTube URL 0개, 썸네일 URL 없음 96개, 동일한 미검증 Google 이미지 91개, 기사 OG 이미지 1개다. 실제 직캠 썸네일을 얻으려면 허용된 공개 메타데이터의 직접 YouTube URL이 먼저 필요하다. Google News 래퍼 해독, 추측한 video ID, YouTube 접근제한 우회는 금지하고 Data API는 별도 사용자 승인 전까지 비활성 상태로 유지한다.
+
+32개 명시적 기사 URL 썸네일 누락 후보는 2026-12-01T06:57:55.671Z UTC 이후 실제 shouldRetryThumbnailFetch로만 재평가하고, 기존 개별 쿨다운·6시간 오프셋 회전·최대 12개 제한을 지킨다. 273개 레거시 공유 이미지 ID/URL은 절대 변경하지 않는다. #92/#93/#94는 별도 검토하며 자동 병합하지 않는다. Android Chrome 실기기 및 public Pages 시각 QA는 실제 세션 없으면 미검증으로 남긴다. 증거가 있는 코드/테스트 개선만 PR·CI·병합·Production·Pages까지 진행하고 다음 한 번 실행 버튼을 유지해.
+```
