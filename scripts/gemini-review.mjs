@@ -36,7 +36,8 @@ function onlyKeys(value, allowed, label) {
 
 export function validateGeminiReview(value, candidateIds) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Gemini output must be an object.');
-  onlyKeys(value, ['reviews','duplicateGroups','searchStrategyProposal','runAssessmentKo'], 'Gemini output');
+  onlyKeys(value, ['reviews','duplicateGroups','searchQuerySuggestions','searchStrategyProposal','runAssessmentKo'], 'Gemini output');
+  if (!Array.isArray(value.searchQuerySuggestions) || value.searchQuerySuggestions.length > 8) throw new Error('Invalid search query suggestions.');
   if (!Object.hasOwn(value, 'searchStrategyProposal')) throw new Error('Gemini proposal field is required.');
   if (!Array.isArray(value.reviews) || !Array.isArray(value.duplicateGroups)) throw new Error('Gemini output arrays are missing.');
   const allowed = new Set(candidateIds);
@@ -57,6 +58,13 @@ export function validateGeminiReview(value, candidateIds) {
   for (const group of value.duplicateGroups) {
     if (!Array.isArray(group) || group.length < 2 || new Set(group).size !== group.length || group.some(id => !allowed.has(id))) throw new Error('Invalid duplicate group.');
   }
+  for (const suggestion of value.searchQuerySuggestions) {
+    if (!suggestion || typeof suggestion !== 'object' || Array.isArray(suggestion)) throw new Error('Search suggestion must be an object.');
+    onlyKeys(suggestion, ['queryKo','purposeKo','evidenceCandidateIds','expectedSignalKo'], 'Search suggestion');
+    if (typeof suggestion.queryKo !== 'string' || !suggestion.queryKo.trim() || suggestion.queryKo.length > 160) throw new Error('Invalid suggested query.');
+    for (const key of ['purposeKo','expectedSignalKo']) if (typeof suggestion[key] !== 'string' || suggestion[key].length > 240) throw new Error('Invalid search suggestion field.');
+    if (!Array.isArray(suggestion.evidenceCandidateIds) || suggestion.evidenceCandidateIds.some(id => !allowed.has(id))) throw new Error('Search suggestion evidence IDs are invalid.');
+  }
   const proposal = value.searchStrategyProposal;
   if (proposal !== null) {
     if (!proposal || typeof proposal !== 'object' || Array.isArray(proposal)) throw new Error('Proposal must be an object or null.');
@@ -73,18 +81,48 @@ export function validateGeminiReview(value, candidateIds) {
 
 export async function runGeminiReview({ apiKey = process.env.GEMINI_API_KEY, model = process.env.GEMINI_MODEL || 'gemini-3.8-flash', fetchImpl = fetch } = {}) {
   if (!apiKey) return { status: 'skipped-no-api-key', written: false };
-  const [prompt, raw] = await Promise.all([
+  const [prompt, raw, newsRaw, qualityRaw] = await Promise.all([
     readFile(PROMPT_PATH, 'utf8'),
-    readFile(DISCOVERY_PATH, 'utf8')
+    readFile(DISCOVERY_PATH, 'utf8'),
+    readFile(resolve(ROOT, 'data/news-collection-status.json'), 'utf8').catch(() => '{}'),
+    readFile(resolve(ROOT, 'data/quality-metrics.json'), 'utf8').catch(() => '{}')
   ]);
   const records = JSON.parse(raw);
+  const news = JSON.parse(newsRaw);
+  const quality = JSON.parse(qualityRaw);
   const candidates = selectGeminiCandidates(records);
   if (!candidates.length) return { status: 'skipped-no-candidates', written: false };
-  const input = JSON.stringify({ candidates, runSummary: { runId: process.env.GITHUB_RUN_ID || 'local', event: process.env.GITHUB_EVENT_NAME || 'local' } });
+  const runSummary = {
+    runId: process.env.GITHUB_RUN_ID || 'local',
+    event: process.env.GITHUB_EVENT_NAME || 'local',
+    news: {
+      fetched: Number(news.fetched) || 0,
+      uniqueIncoming: Number(news.uniqueIncoming) || 0,
+      added: Number(news.added) || 0,
+      googleCandidates: Number(news.googleCandidates) || 0,
+      bingCandidates: Number(news.bingCandidates) || 0,
+      requestedQueries: Number(news.requestedQueries) || 0,
+      successfulQueries: Number(news.successfulQueries) || 0,
+      bingSuccessfulQueries: Number(news.bingSuccessfulQueries) || 0,
+      failedQueryCount: Array.isArray(news.failedQueries) ? news.failedQueries.length : 0,
+      bingFailedQueryCount: Array.isArray(news.bingFailedQueries) ? news.bingFailedQueries.length : 0
+    },
+    quality: {
+      discoveryItems: Number(quality.collection?.discoveryItems) || 0,
+      thumbnailItems: Number(quality.thumbnailAudit?.items) || 0,
+      thumbnailsMissing: Number(quality.thumbnailAudit?.missing) || 0,
+      uniqueThumbnailUrls: Number(quality.thumbnailAudit?.uniqueThumbnailUrls) || 0,
+      directPublisherArticleUrls: Number(quality.articleUrlProvenance?.itemsWithPublisherArticleUrl) || 0,
+      videoCandidates: Number(quality.videoThumbnailAudit?.candidates) || 0,
+      explicitVideoUrls: Number(quality.videoThumbnailAudit?.explicitYoutubeUrlCandidates) || 0
+    }
+  };
+  const input = JSON.stringify({ candidates, runSummary });
   if (input.length > MAX_INPUT_CHARS) throw new Error('Candidate input exceeded the bounded request size.');
   const schema = {
     type: 'OBJECT',
     properties: {
+      searchQuerySuggestions: { type: 'ARRAY', items: { type: 'OBJECT', properties: { queryKo: { type: 'STRING' }, purposeKo: { type: 'STRING' }, evidenceCandidateIds: { type: 'ARRAY', items: { type: 'STRING' } }, expectedSignalKo: { type: 'STRING' } }, required: ['queryKo','purposeKo','evidenceCandidateIds','expectedSignalKo'] } },
       reviews: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
         candidateId: { type: 'STRING' }, relevance: { type: 'STRING', enum: ['direct','indirect','unrelated','uncertain'] },
         contentType: { type: 'STRING', enum: ['article','video','social-post','other'] },
@@ -99,7 +137,7 @@ export async function runGeminiReview({ apiKey = process.env.GEMINI_API_KEY, mod
       }, required: ['target','changeKo','evidenceCandidateIds','rationaleKo','expectedEffectKo','riskKo','evaluationKo'] },
       runAssessmentKo: { type: 'STRING' }
     },
-    required: ['reviews','duplicateGroups','searchStrategyProposal','runAssessmentKo']
+    required: ['reviews','duplicateGroups','searchQuerySuggestions','searchStrategyProposal','runAssessmentKo']
   };
   const response = await fetchImpl('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent', {
     method: 'POST',
@@ -130,6 +168,7 @@ export async function runGeminiReview({ apiKey = process.env.GEMINI_API_KEY, mod
     },
     reviews: parsed.reviews,
     duplicateGroups: parsed.duplicateGroups,
+    searchQuerySuggestions: parsed.searchQuerySuggestions,
     searchStrategyProposal: parsed.searchStrategyProposal || null,
     runAssessmentKo: parsed.runAssessmentKo
   };
