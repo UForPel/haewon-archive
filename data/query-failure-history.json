@@ -11,6 +11,72 @@
       "responseFormat": "html",
       "retryAttempted": false,
       "occurredAt": "2026-11-27T00:21:13.000Z"
+    },
+    {
+      "runId": "46205031738",
+      "sourceId": "google-news-rss",
+      "query": "오해원 팬미팅 기사",
+      "error": "HTTP 503",
+      "retryAttempted": false,
+      "occurredAt": "2026-11-29T00:09:50.984Z",
+      "status": 503,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "runId": "46205031738",
+      "sourceId": "google-news-rss",
+      "query": "NMIXX Haewon festival",
+      "error": "HTTP 503",
+      "retryAttempted": false,
+      "occurredAt": "2026-11-29T00:09:50.984Z",
+      "status": 503,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "runId": "46205031738",
+      "sourceId": "google-news-rss",
+      "query": "Haewon stage appearance news",
+      "error": "HTTP 503",
+      "retryAttempted": false,
+      "occurredAt": "2026-11-29T00:09:50.984Z",
+      "status": 503,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "runId": "46205031738",
+      "sourceId": "google-news-rss",
+      "query": "해원 공연 행사",
+      "error": "HTTP 503",
+      "retryAttempted": false,
+      "occurredAt": "2026-11-29T00:09:50.984Z",
+      "status": 503,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "runId": "46205031738",
+      "sourceId": "google-news-rss",
+      "query": "NMIXX Haewon showcase",
+      "error": "HTTP 503",
+      "retryAttempted": false,
+      "occurredAt": "2026-11-29T00:09:50.984Z",
+      "status": 503,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "runId": "46205031738",
+      "sourceId": "google-news-rss",
+      "query": "Haewon public schedule",
+      "error": "HTTP 503",
+      "retryAttempted": false,
+      "occurredAt": "2026-11-29T00:09:50.984Z",
+      "status": 503,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
     }
   ]
 }
