@@ -7,7 +7,7 @@ const read = path => readFile(new URL('../'+path, import.meta.url), 'utf8');
 test('Production collection is scheduled hourly and not through a five-minute dispatcher', async () => {
   const workflow = await read('.github/workflows/collect-and-deploy.yml');
   assert.match(workflow, /cron:\s*"17 \* \* \* \*"/);
-  assert.doesNotMatch(workflow, /\*/);
+  assert.equal(workflow.includes('*/5'), false);
   assert.match(workflow, /group: haewon-archive-pages/);
 });
 
