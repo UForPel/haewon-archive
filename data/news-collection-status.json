@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "collectedAt": "2026-11-29T00:14:33.630Z",
+  "collectedAt": "2026-11-29T00:17:07.038Z",
   "searchPack": 4,
   "googleNewsRssFreshnessFilter": "when:30d",
   "googleCandidates": 2,
@@ -15,8 +15,8 @@
     "httpStatus": 200,
     "contentType": "text/xml",
     "responseFormat": "rss",
-    "feedItems": 79,
-    "directHttpsPublisherArticleUrls": 79,
+    "feedItems": 80,
+    "directHttpsPublisherArticleUrls": 80,
     "candidates": 1,
     "itemsWithImageCandidates": 1,
     "imageCandidates": 1,
@@ -275,8 +275,8 @@
         "datedCandidates": 1,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 879.7,
-        "p90PublicationLagHours": 879.7
+        "medianPublicationLagHours": 879.8,
+        "p90PublicationLagHours": 879.8
       },
       {
         "query": "해원 공연 행사",
@@ -303,8 +303,8 @@
         "datedCandidates": 1,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 229.1,
-        "p90PublicationLagHours": 229.1
+        "medianPublicationLagHours": 229.2,
+        "p90PublicationLagHours": 229.2
       },
       {
         "query": "NMIXX Haewon showcase",
@@ -331,8 +331,8 @@
         "datedCandidates": 11,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 22794,
-        "p90PublicationLagHours": 32373
+        "medianPublicationLagHours": 22794.1,
+        "p90PublicationLagHours": 32373.1
       },
       {
         "query": "Haewon public schedule",
@@ -389,8 +389,8 @@
         "datedCandidates": 1,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 24.8,
-        "p90PublicationLagHours": 24.8
+        "medianPublicationLagHours": 24.9,
+        "p90PublicationLagHours": 24.9
       }
     ]
   },
@@ -476,8 +476,8 @@
       "datedCandidates": 1,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 879.7,
-      "p90PublicationLagHours": 879.7
+      "medianPublicationLagHours": 879.8,
+      "p90PublicationLagHours": 879.8
     },
     {
       "query": "해원 공연 행사",
@@ -504,8 +504,8 @@
       "datedCandidates": 3,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 229.1,
-      "p90PublicationLagHours": 231.6
+      "medianPublicationLagHours": 229.2,
+      "p90PublicationLagHours": 231.7
     },
     {
       "query": "NMIXX Haewon showcase",
@@ -532,8 +532,8 @@
       "datedCandidates": 11,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 22794,
-      "p90PublicationLagHours": 32373
+      "medianPublicationLagHours": 22794.1,
+      "p90PublicationLagHours": 32373.1
     },
     {
       "query": "Haewon public schedule",
