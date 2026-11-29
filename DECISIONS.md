@@ -213,3 +213,11 @@ Never silently convert a proposal into a confirmed decision. Add dated entries w
 - Preserve append-only query-failure history. Keep Google/Bing/Newsis freshness and candidate metrics separate. Exclude samples whose run-log and persisted source counts disagree (e.g., #632 Google 2 vs 0).
 - Mobile baseline: 44px minimum interactive targets shipped in PR #105; automated CSS tests do not replace Android Chrome touch QA. Keep real-device status unverified until tested.
 - Preserve 640 missing thumbnails, 273 legacy shared assignments and all existing retry cooldowns.
+
+
+## 2026-11-29 09:48 KST — Source metrics and mobile focus
+- Decision: a Production sample is valid for source comparisons only when each source total agrees with its current run-log source row and Google/Bing per-query candidate sums. PR #108 enforces this in post-run validation. Keep #632 excluded due Google 2 vs 0 discrepancy.
+- Decision: keep Google, Bing and Newsis measurements separate; use disjoint freshness buckets (<=7d, 8–30d, 31–90d, >90d) plus unique URL and newly saved counts. Two new samples #636/#637 passed with no query failures; do not claim the intermittent Bing HTML issue is solved.
+- Decision: global `:focus-visible` outline complements, but does not replace, 44px mobile touch targets. PR #109 shipped and passed CSS regression CI.
+- Decision: no thumbnail retries while 0 of 31 missing explicit-URL records are eligible; next eligibility begins `2026-12-01T06:57:55.671Z`. Preserve the 273 legacy shared assignments exactly; no wrapper decoding or access bypass.
+- Android Chrome device QA and direct public Pages visual verification remain unverified until performed in a real session.
