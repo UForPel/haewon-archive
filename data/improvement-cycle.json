@@ -2,55 +2,55 @@
   "schemaVersion": "1.0.0",
   "algorithm": "bounded-recursive-imitation",
   "algorithmVersion": "1.2.0",
-  "day": "2026-11-29",
+  "day": "2026-11-30",
   "timeZone": "Asia/Seoul",
   "cycle": {
-    "packIndex": 2,
+    "packIndex": 3,
     "packCount": 6,
     "activeQueries": [
-      "NMIXX Haewon Japan news",
-      "오해원 해외 활동",
-      "Haewon international interview",
-      "엔믹스 해원 활동 소식",
-      "Haewon radio appearance",
-      "NMIXX Haewon television"
+      "오해원 NMIXX",
+      "해원 엔믹스",
+      "NMIXX Haewon news",
+      "Haewon NMIXX news",
+      "오해원 근황",
+      "Haewon latest news"
     ],
-    "nextDayPackIndex": 3
+    "nextDayPackIndex": 4
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 1011,
-    "currentRunCandidates": 48,
+    "cumulativeDiscoveryCandidates": 1027,
+    "currentRunCandidates": 84,
     "uniqueVideoRecords": 20,
     "queryYield": [
       {
-        "query": "NMIXX Haewon Japan news",
+        "query": "오해원 NMIXX",
+        "candidates": 4
+      },
+      {
+        "query": "해원 엔믹스",
+        "candidates": 43
+      },
+      {
+        "query": "NMIXX Haewon news",
+        "candidates": 13
+      },
+      {
+        "query": "Haewon NMIXX news",
         "candidates": 10
       },
       {
-        "query": "오해원 해외 활동",
-        "candidates": 7
+        "query": "오해원 근황",
+        "candidates": 14
       },
       {
-        "query": "Haewon international interview",
-        "candidates": 1
-      },
-      {
-        "query": "엔믹스 해원 활동 소식",
-        "candidates": 17
-      },
-      {
-        "query": "Haewon radio appearance",
-        "candidates": 2
-      },
-      {
-        "query": "NMIXX Haewon television",
-        "candidates": 10
+        "query": "Haewon latest news",
+        "candidates": 0
       }
     ],
     "highestYieldQueries": [
-      "엔믹스 해원 활동 소식",
-      "NMIXX Haewon Japan news",
-      "NMIXX Haewon television"
+      "해원 엔믹스",
+      "오해원 근황",
+      "NMIXX Haewon news"
     ]
   },
   "evaluation": {
