@@ -1180,3 +1180,11 @@ Next cycle: live-check main, PRs, Actions, Production, data commit, artifact dig
 2. Verify the deployed Pages build after merge; perform Android Chrome visual/touch QA when a real device/browser session is available, checking narrow widths, horizontal nav, filter controls, pagination and article review actions.
 3. Continue at least two more successful Production samples with Google, Bing and Newsis kept separate. Track within-7/30-day freshness, unique URLs, new records, query failures and per-source image signals. Do not treat Google HTTP 503 runs as freshness samples.
 4. Preserve the 273 legacy shared thumbnail assignments and existing retry cooldowns. Reassess missing thumbnails only when an item becomes retry-eligible; do not decode Google News wrappers or force retries.
+
+
+## 2026-11-29 — Bing HTML redirect follow-up
+1. Gather at least two additional valid Production observations for Bing. Compare the specific query, response status/content type, normalized final host, redirect flag, successful query count, unique candidate URLs and freshness. Do not add retries or bypass behavior from a single failure.
+2. Keep Google, Bing and Newsis metrics separate. Exclude #632 from Google freshness because its run-log count (2) conflicts with persisted source metrics (0). #633/#634 are the current consistent baseline; #635 is a partial run but contains useful diagnostic evidence.
+3. Keep PR #105's 44px mobile touch-target baseline and run actual Android Chrome QA only in a real device/browser session. Public Pages direct browser access was unavailable in this session.
+4. Thumbnail quality remains 367 assigned / 640 missing / 95 unique URLs; 273 legacy shared assignments preserved. Continue only when existing cooldowns make a record eligible; no blind retries or wrapper decoding.
+5. After PR #106, inspect `responseHost` and `redirected` in future failure history; if Bing redirects to same-host HTML again, preserve the distinction between observed redirect facts and an unverified explanation.
