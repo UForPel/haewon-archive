@@ -1,11 +1,11 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertMatchesSchema } from './json-schema.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const LOG_DIR = resolve(ROOT, 'data/run-logs');
-const SCHEMA = JSON.parse(await (await import('node:fs/promises')).readFile(resolve(ROOT, 'schemas/run-log.schema.json'), 'utf8'));
+const SCHEMA = JSON.parse(await readFile(resolve(ROOT, 'schemas/run-log.schema.json'), 'utf8'));
 
 export function buildFailureRunLog({
   runId,
