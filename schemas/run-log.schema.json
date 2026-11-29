@@ -327,6 +327,24 @@
     "queueDelayMs": {
       "type": "integer",
       "minimum": 0
+    },
+    "deployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcome"
+      ],
+      "properties": {
+        "outcome": {
+          "enum": [
+            "pending",
+            "success",
+            "failed",
+            "skipped",
+            "not-reached"
+          ]
+        }
+      }
     }
   }
 }
