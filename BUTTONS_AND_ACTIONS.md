@@ -1338,3 +1338,12 @@ Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main SHA, 열린
 
 32개 explicit article URL 썸네일 후보는 2026-12-01T06:57:55.671Z UTC 이후 actual shouldRetryThumbnailFetch, 개별 cooldown, 6시간 offset, max 12로만 재평가해. OSEN은 2026-12-06T03:44:56.188Z UTC 이전 재시도하지 마. 273개 레거시 공유 썸네일 ID/URL 보존. PR #92/#93/#94 자동 병합 금지. Android Chrome 실기기 및 public Pages 시각 QA는 실제 세션 없으면 미검증으로 기록해. 다음 개발 버튼과 일곱 운영 문서를 유지해.
 ```
+
+
+## 2026-11-29 — Updated next-cycle action
+The next-development action must continue to appear at the end of every cycle. This cycle's new one-tap prompt should continue the operational foundation branch, inspect PR CI, correct any failures, complete UI interaction/visual QA, and verify the first genuine hourly scheduled run. Do not claim Gemini is live until a secret-backed successful API run is evidenced. Keep PR #92/#93/#94 separate and preserve the 273 legacy thumbnail assignments.
+
+### Next development cycle prompt
+```text
+Haewon Archive 운영 완성 작업을 계속해. 최신 main, 이 feature branch, PR, CI, Production, 데이터 커밋, artifact, Pages를 실시간 재확인하고 일곱 운영 문서를 먼저 읽어. 이번 브랜치 `feat/haewon-archive-operational-foundation`의 PR CI를 확인하고 실패가 있으면 수정해. 아카이브 화면의 실제 DOM 구조와 모든 버튼·필터·페이지 이동·모바일 레이아웃을 검증하고, public Pages 및 Android Chrome 실기기 QA는 실제 확인 전까지 미검증으로 둬. Gemini master prompt와 `scripts/gemini-review.mjs`의 schema/오류/usage 검증을 완성하고, API 키가 없을 때 deterministic collection과 Pages 배포가 계속되는지 확인해. GitHub Actions 시간당 1회 cron `17 * * * *`과 `queueDelayMs`를 확인하고, 첫 실제 scheduled run의 event=schedule, scheduleExpression, run-log trigger를 교차 검증해. Gemini live execution은 `GEMINI_API_KEY` secret이 설정되고 실제 API 성공 로그가 확인되기 전까지 완료로 표시하지 마. Gemini query suggestions는 fixed sample 평가 전까지 자동 적용하지 마. 기존 데이터, 273개 레거시 공유 썸네일 ID/URL, 미검수 후보를 보존해. PR #92/#93/#94는 자동 병합하지 마. 완료·실패·미검증을 분리하고 마지막에 다음 개발 버튼을 제공해.
+```
