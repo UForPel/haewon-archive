@@ -61,8 +61,24 @@ export function buildRunLog({ runId, startedAt, finishedAt, trigger, scheduleExp
     ...(row.responseHost ? { responseHost: String(row.responseHost).toLowerCase() } : {}),
     ...(row.redirected === true ? { redirected: true } : {})
   }));
+  const deduplication = newsStatus.deduplicationComparison && typeof newsStatus.deduplicationComparison === 'object'
+    ? newsStatus.deduplicationComparison
+    : null;
+  const newsMetrics = {
+    fetched: Math.max(0, Number(newsStatus.fetched) || 0),
+    uniqueIncoming: Math.max(0, Number(newsStatus.uniqueIncoming) || 0),
+    added: Math.max(0, Number(newsStatus.added) || 0),
+    ...(deduplication && ['before', 'after', 'collapsed'].every(key => Number.isFinite(Number(deduplication[key])))
+      ? { deduplicationComparison: {
+          before: Math.max(0, Number(deduplication.before)),
+          after: Math.max(0, Number(deduplication.after)),
+          collapsed: Math.max(0, Number(deduplication.collapsed)),
+          method: String(deduplication.method || 'unspecified').slice(0, 120)
+        } }
+      : {})
+  };
   const record = {
-    schemaVersion: '1.0.0',
+    schemaVersion: '1.1.0',
     runId: String(runId),
     startedAt,
     finishedAt,
@@ -70,6 +86,8 @@ export function buildRunLog({ runId, startedAt, finishedAt, trigger, scheduleExp
     ...(trigger === 'schedule' && typeof scheduleExpression === 'string' && scheduleExpression.trim() ? { scheduleExpression: scheduleExpression.trim() } : {}),
     mode: 'production',
     status: overallStatus,
+    countsScope: String(status.source || 'nmixx-youtube'),
+    news: newsMetrics,
     sources,
     queryFailures,
     counts: {

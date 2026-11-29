@@ -1236,3 +1236,15 @@ videoThumbnailAudit를 기준으로 영상 파이프라인을 계속 개선해. 
 
 32개 명시적 기사 URL 썸네일 누락 후보는 2026-12-01T06:57:55.671Z UTC 이후 실제 shouldRetryThumbnailFetch로만 재평가하고, 기존 개별 쿨다운·6시간 오프셋 회전·최대 12개 제한을 지킨다. 273개 레거시 공유 이미지 ID/URL은 절대 변경하지 않는다. #92/#93/#94는 별도 검토하며 자동 병합하지 않는다. Android Chrome 실기기 및 public Pages 시각 QA는 실제 세션 없으면 미검증으로 남긴다. 증거가 있는 코드/테스트 개선만 PR·CI·병합·Production·Pages까지 진행하고 다음 한 번 실행 버튼을 유지해.
 ```
+
+## 2026-11-29 — Run-log source-scope correction and next one-tap action
+- Live main at cycle start: `75afc91570ac5ad002a818e0886c63878b450343`; seven operating documents read before changes. Current scheduled latest remains #640; #641 is a push partial Production. Next scheduled slot is 20:17 KST.
+- #641 run-log generic `counts` are sourced from disabled YouTube Atom collector only and show zero despite news fetched=40, uniqueIncoming=36, added=2, dedup 40→35. PR `fix/run-log-news-summary-20261129` corrects the scope label and adds independent news summary, schema 1.1.0, backward compatibility for historical 1.0.0 logs, and regression coverage. CI/merge/Production remain pending.
+- 188 video-like candidates contain no explicit HTTPS YouTube URL, including recursive metadata scan. 32 missing explicit publisher URL candidates remain held until 2026-12-01T06:57:55.671Z UTC. 273 legacy shared image records remain unchanged. PR #92/#93/#94 stay open and separate. Android Chrome and direct public Pages visual QA remain unverified.
+
+### Next development cycle prompt
+```text
+Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main, 열린 PR, Actions, Production, 데이터 커밋, artifact와 Pages 배포를 실시간 확인하고 일곱 운영 문서를 먼저 읽어. 현재 진행 중 PR fix/run-log-news-summary-20261129의 CI에서 Unit tests와 Validate committed archive data를 확인해. 과거 run-log schema 1.0.0 검증 호환과 신규 1.1.0 countsScope/news summary를 함께 검증해. 통과하면 병합하고 후속 push Production에서 Bing HTML 실패 재현 여부와 새 run-log 필드를 확인해. 이 push run을 scheduled sample로 오인하지 말고, 다음 20:17 KST scheduled Production은 별도로 관찰해.
+
+#640 정상 scheduled 표본과 #641 partial push 표본을 유지하고 Google/Bing/Newsis 소스별 후보·최신성·실패·fetched·uniqueIncoming·added·dedup 비교를 유지해. 검색 전략 변경 금지. 188개 영상 후보의 nested metadata에서도 직접 HTTPS YouTube URL 0개다. Google News wrapper decoding, 추측 video ID, 접근제한 우회, YouTube Atom/Data API 사용 금지. 32개 기사 URL 썸네일 누락은 2026-12-01T06:57:55.671Z UTC 이후에만 실제 shouldRetryThumbnailFetch, 개별 cooldown, 6시간 offset, max 12로 재평가한다. OSEN 항목은 2026-12-06T03:44:56.188Z 전 재시도하지 않는다. 273개 레거시 공유 썸네일 ID/URL 보존. PR #92/#93/#94는 별도 검토, 자동 병합 금지. Android Chrome 실기기 및 public Pages 시각 QA는 실제 세션 없으면 미검증으로 남긴다. 다음 개발 버튼과 방향 인터뷰 버튼을 독립적으로 제공해.
+```
