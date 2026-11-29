@@ -477,3 +477,13 @@ Do not enable a five-minute production loop until the external scheduler and sec
 - Next 20:17 KST scheduled slot remains pending at this checkpoint. Do not force a run. After the slot, require Actions event `schedule`, run-log trigger `github_schedule`, and scheduleExpression `17 11 * * *` to agree. Keep the scheduled-run listing observability limitation explicit if the repository-wide Actions list is unavailable.
 - Thumbnail retry gates remain unchanged: 32 explicit publisher-article URL candidates only after `2026-12-01T06:57:55.671Z UTC`, with actual `shouldRetryThumbnailFetch`, per-record cooldown, six-hour offset rotation and max 12. OSEN remains held until `2026-12-06T03:44:56.188Z UTC`. No retries before eligibility.
 - PR #92/#93/#94 remain separate, open and unmerged; no auto-rebase or merge. Android Chrome physical-device QA and direct public Pages visual inspection remain unverified.
+
+
+## 2026-11-29 — Operational archive foundation started
+- Branch `feat/haewon-archive-operational-foundation` was created from current `main` checkpoint `446b05fcb8381255fb45b2a5c42ca114af7709e4`; no merge or production deployment has occurred in this cycle.
+- Priority changed from repeated isolated collector fixes to finishing the archive presentation, a governed Gemini master prompt, and hourly GitHub Actions operation.
+- Production workflow schedule is proposed as UTC minute 17 every hour (`17 * * * *`); external five-minute dispatch is out of scope. GitHub queue delay is captured as `queuedAt`→`startedAt` when run metadata is available.
+- Added `GEMINI_MASTER_PROMPT.md` and a bounded optional `scripts/gemini-review.mjs` client. It reviews at most 40 public discovery candidates plus aggregate metrics, returns structured labels and up to eight evidence-backed query suggestions, and writes only `data/gemini-review.json`. It cannot write canonical records, policies, code, workflows or site assets.
+- Gemini API key is scoped to the isolated Gemini step only. Missing key skips safely; API failure does not block deterministic collection or Pages deployment. Live API execution is not yet verified; no key was added or requested.
+- The site stylesheet received hierarchy, navigation and mobile touch-target refinements. Actual public Pages rendering and physical-device QA remain unverified.
+- Preserve the 273 legacy shared thumbnail IDs/URLs and all existing unreviewed candidates. PR #92/#93/#94 remain untouched.

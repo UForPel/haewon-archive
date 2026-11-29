@@ -12,7 +12,7 @@ function readJson(path) {
   return readFile(resolve(ROOT, path), 'utf8').then(JSON.parse);
 }
 
-export function buildRunLog({ runId, startedAt, finishedAt, trigger, scheduleExpression = '', status, newsStatus = {}, videoCount, photoCount, changedPaths = [] }) {
+export function buildRunLog({ runId, startedAt, finishedAt, queuedAt = '', trigger, scheduleExpression = '', status, newsStatus = {}, videoCount, photoCount, changedPaths = [] }) {
   const itemsFetched = Number(status.itemsFetched) || 0;
   const itemsAdded = Number(status.itemsAdded) || 0;
   const itemsDuplicate = Number(status.itemsDuplicate) || 0;
@@ -84,6 +84,7 @@ export function buildRunLog({ runId, startedAt, finishedAt, trigger, scheduleExp
     finishedAt,
     trigger: trigger === 'schedule' ? 'github_schedule' : trigger === 'workflow_dispatch' ? 'workflow_dispatch' : trigger === 'push' ? 'github_push' : trigger === 'manual' ? 'manual' : trigger === 'external_scheduler' ? 'external_scheduler' : 'unknown',
     ...(trigger === 'schedule' && typeof scheduleExpression === 'string' && scheduleExpression.trim() ? { scheduleExpression: scheduleExpression.trim() } : {}),
+    ...(queuedAt && !Number.isNaN(Date.parse(queuedAt)) ? { queuedAt: new Date(queuedAt).toISOString(), queueDelayMs: Math.max(0, Date.parse(startedAt) - Date.parse(queuedAt)) } : {}),
     mode: 'production',
     status: overallStatus,
     countsScope: String(status.source || 'nmixx-youtube'),
@@ -118,7 +119,7 @@ async function main() {
   const changedPaths = execFileSync('git', ['status', '--porcelain', '--', 'data'], { cwd: ROOT, encoding: 'utf8' })
     .split('\n').filter(Boolean).map(line => line.slice(3));
   const record = buildRunLog({
-    runId, startedAt, finishedAt,
+    runId, startedAt, finishedAt, queuedAt: process.env.RUN_CREATED_AT || '',
     trigger: process.env.GITHUB_EVENT_NAME || 'unknown',
     scheduleExpression: process.env.GITHUB_EVENT_SCHEDULE || '',
     status, newsStatus, videoCount: videos.length, photoCount: photos.length, changedPaths

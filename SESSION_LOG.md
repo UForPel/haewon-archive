@@ -2528,3 +2528,16 @@ Evidence links: PR #121 https://github.com/UForPel/haewon-archive/pull/121 ; mer
 - PR #92/#93/#94 remain separate, open and unmerged; no auto-rebase or merge. Android Chrome physical-device QA and direct public Pages visual inspection remain unverified.
 
 Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/46240124074 ; data commit https://github.com/UForPel/haewon-archive/commit/237492ca93130fd096901d88907cafd3650b83ad ; Pages artifact 15302001147.
+
+
+## 2026-11-29 — Operational archive foundation implementation
+- Created branch `feat/haewon-archive-operational-foundation` from main checkpoint `446b05fcb8381255fb45b2a5c42ca114af7709e4`; no merge or deployment in this cycle yet.
+- Added a governed Gemini master prompt and an optional Node.js Gemini review client using structured JSON output. The client reviews at most 40 bounded public candidates and aggregate news/quality metrics, validates all candidate IDs, labels, lengths, duplicate groups and policy proposal paths, records token usage when supplied, and writes only `data/gemini-review.json`.
+- Added up to eight evidence-backed search-query suggestions to Gemini output. Suggestions remain advisory and are not executed or applied to policy automatically.
+- Isolated `GEMINI_API_KEY` to a dedicated workflow step. Missing key safely skips; Gemini API errors do not block deterministic collection or Pages deployment. Live API execution remains unverified because no secret was configured or used.
+- Changed scheduled collection target to UTC minute 17 every hour (`17 * * * *`). External five-minute dispatch is removed from active scope.
+- Added optional `queuedAt` and `queueDelayMs` to run-log schema 1.1.0; the workflow captures GitHub run creation time through the Actions API when available. This measures creation-to-start queue wait, not the full cron delivery delay.
+- Added regression tests for Gemini candidate boundaries, protected policy targets, no-key skip, hourly cron, secret isolation and queue-delay serialization.
+- Added CSS refinements for sticky navigation, archive hierarchy, image cards, keyboard focus and mobile touch targets. Public rendering and physical-device QA remain unverified.
+- Updated all seven operating documents and automation/Gemini guides. Existing data, 273 legacy shared thumbnail IDs/URLs, unreviewed candidates and PR #92/#93/#94 remain preserved.
+- Next verification: open PR, run exact-head CI, fix any failures, then verify merge/deployment only after checks pass and confirm a genuine hourly scheduled run separately from push runs.

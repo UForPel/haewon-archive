@@ -13,7 +13,8 @@
     "validate": "node scripts/validate-data.mjs",
     "log": "node scripts/run-log.mjs",
     "quality": "node scripts/quality-metrics.mjs",
-    "collect-youtube-search": "node scripts/collect-youtube-search.mjs"
+    "collect-youtube-search": "node scripts/collect-youtube-search.mjs",
+    "gemini-review": "node scripts/gemini-review.mjs"
   },
   "engines": {
     "node": ">=20"
