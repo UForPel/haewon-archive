@@ -1,6 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { validatePhotoEntries } from './photo-links.mjs';
 import { assertMatchesSchema } from './json-schema.mjs';
+import { getNewsSourceMetricMismatches } from '../js/news-run-consistency.mjs';
 
 const root = new URL('../', import.meta.url);
 const schema = JSON.parse(await readFile(new URL('schemas/archive-record.schema.json', root), 'utf8'));
@@ -63,6 +64,13 @@ try {
   for (const name of names) {
     const record = JSON.parse(await readFile(new URL(name, runLogDir), 'utf8'));
     assertMatchesSchema(record, runLogSchema, `data/run-logs/${name}`);
+  }
+  const currentRunId = process.env.GITHUB_RUN_ID;
+  if (currentRunId && names.includes(`${currentRunId}.json`)) {
+    const currentRunLog = JSON.parse(await readFile(new URL(`${currentRunId}.json`, runLogDir), 'utf8'));
+    const mismatches = getNewsSourceMetricMismatches(newsStatus, currentRunLog);
+    if (mismatches.length) throw new Error(`News source metrics do not match current run log: ${mismatches.join('; ')}`);
+    console.log(`OK current run source metrics (${currentRunId})`);
   }
   console.log(`OK data/run-logs (${names.length} schema-valid entries)`);
 
