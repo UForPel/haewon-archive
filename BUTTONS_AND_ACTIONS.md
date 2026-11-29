@@ -1374,3 +1374,12 @@ The active production path is to run without Gemini. Keep the hourly GitHub Acti
 ```text
 Haewon Archive Gemini-free 운영 완성을 계속해. 최신 main, 열린 PR, Actions, Production, 데이터 커밋, Pages와 일곱 운영 문서를 먼저 실시간 확인해. 현재 작업 브랜치 feat/gemini-free-hourly-operations의 exact-head CI를 확인하고 실패를 수정해. Gemini secret이나 API 호출 없이 시간당 cron 17 * * * *으로 수집·분류·중복 제거·검증·저장·Pages 배포가 되는지 검증해. failure log가 collection/test/push 실패를 schema-valid sanitized log로 기록하고, clean worktree에서 최대 3회 push retry하며 artifact로도 보존되는지 테스트해. successful run log는 Pages 배포 후 finalize되어 queueDelayMs, 전체 durationMs와 deployment outcome을 기록해야 해. PR 병합 후 Production push와 Pages artifact를 확인하고, 여러 실제 schedule run은 event=schedule, scheduleExpression=17 * * * *, trigger=github_schedule로 구분해 관찰해. push 실행으로 schedule 성공을 대체하지 마. UI의 사진·영상·뉴스 구조와 데이터/UI 분리를 점검하고 public Pages 및 Android Chrome QA를 수행해. 기존 데이터, 273개 레거시 공유 이미지 ID/URL, 미검수 후보를 보존하고 PR #92/#93/#94는 절대 임의 병합하지 마. 완료·실패·미검증을 분리하고 마지막에 다음 개발 버튼을 제공해.
 ```
+
+
+## 2026-11-29 — Gemini-free Production merged and deployed
+PR #125 and #126 merged with CI #201 (284/284) and #202 (285/285) passing. Production #645 and #646 both succeeded through Pages deployment. Core workflow no longer requires Gemini. Hourly cron remains `17 * * * *`. #645 had one Google 429 and partial source status; #646 had all enabled RSS sources successful. Both were push runs, not hourly schedule samples. Latest main: `2d776c657fe2c59bd44633e6c259c93829c0a687`.
+
+### Next development cycle prompt
+```text
+Haewon Archive 독립 운영 검증을 계속해. 최신 main SHA, 열린 PR, Actions, Production, 데이터 커밋, Pages artifact와 일곱 운영 문서를 먼저 실시간 확인해. 최신 main checkpoint는 2d776c657fe2c59bd44633e6c259c93829c0a687이다. PR #125/#126은 병합되었고 CI #201 284/284, CI #202 285/285 통과했다. Production #645/#646은 push 이벤트로 Pages 배포까지 성공했으며 #645는 Google 429로 partial, #646은 Google/Bing/Newsis 전체 성공이었다. hourly cron 17 * * * *의 첫 실제 post-rollout schedule 실행을 확인하고, Actions event=schedule, run-log trigger=github_schedule, scheduleExpression=17 * * * *을 교차 검증해. push 실행은 schedule 표본으로 계산하지 마. 여러 시간의 실제 schedule 표본을 누적해 queueDelayMs, durationMs, source yield, duplicate, added, Pages success를 비교해. failure-run-log은 테스트에서만 검증되었으므로 운영 중단 없이 별도 안전한 테스트 workflow/fixture에서 clean worktree retry와 artifact fallback을 검증해. UI의 실제 public Pages 화면과 Android Chrome QA를 수행하고, js/archive-data.mjs를 기준으로 JSON data/UI separation 및 모든 검색·필터·페이지 이동·사진·영상·뉴스 동작을 점검해. Gemini API는 핵심 운영에서 제외된 상태로 유지해. 기존 273개 공유 이미지 매핑, 영상·사진 데이터, 미검수 후보를 보존하고 PR #92/#93/#94는 임의 병합하지 마. 완료·실패·미검증을 분리해 보고하고 마지막에 다음 개발 버튼을 제공해.
+```
