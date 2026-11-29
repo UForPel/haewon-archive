@@ -14,7 +14,7 @@ test('Production collection is scheduled hourly and not through a five-minute di
 test('core production workflow has no Gemini secret, API call or Gemini failure dependency', async () => {
   const workflow = await read('.github/workflows/collect-and-deploy.yml');
   assert.doesNotMatch(workflow, /GEMINI_API_KEY|gemini-review|Gemini candidate review/i);
-  assert.match(workflow, /cron:\\s*"17 \\* \\* \\* \\*"/);
+  assert.match(workflow, /cron:\s*"17 \* \* \* \*"/);
   assert.match(workflow, /group: haewon-archive-pages/);
   assert.match(workflow, /cancel-in-progress: false/);
 });
