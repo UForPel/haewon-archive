@@ -2541,3 +2541,11 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 - Added CSS refinements for sticky navigation, archive hierarchy, image cards, keyboard focus and mobile touch targets. Public rendering and physical-device QA remain unverified.
 - Updated all seven operating documents and automation/Gemini guides. Existing data, 273 legacy shared thumbnail IDs/URLs, unreviewed candidates and PR #92/#93/#94 remain preserved.
 - Next verification: open PR, run exact-head CI, fix any failures, then verify merge/deployment only after checks pass and confirm a genuine hourly scheduled run separately from push runs.
+
+
+## 2026-11-29 — PR #124 merged
+- PR #124 merged as `4c749bf7dd75edf45b1c785daae0b9ed5565d1e8`; exact-head PR CI #192 completed successfully: Unit tests passed and Validate committed archive data passed.
+- Main now contains hourly cron `17 * * * *`, run-created/queue-delay logging, optional Gemini structured review, governed master prompt, search-query suggestions, isolated secret step, CSS refinements and regression tests.
+- No `GEMINI_API_KEY` was configured or used. Live API response and Gemini report remain unverified. The client reviews current RSS-discovered candidates; it does not crawl independently or use Search grounding.
+- The merge-triggered Production run and Pages deployment could not be verified from the available Actions run listing in this checkpoint. Do not claim deployment. The first genuine scheduled hourly run remains pending.
+- Public Pages visual inspection and Android Chrome physical QA remain unverified. Preserve the 273 legacy shared thumbnail IDs/URLs and leave PR #92/#93/#94 unchanged.
