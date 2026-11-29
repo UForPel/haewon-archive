@@ -2549,3 +2549,11 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 - No `GEMINI_API_KEY` was configured or used. Live API response and Gemini report remain unverified. The client reviews current RSS-discovered candidates; it does not crawl independently or use Search grounding.
 - The merge-triggered Production run and Pages deployment could not be verified from the available Actions run listing in this checkpoint. Do not claim deployment. The first genuine scheduled hourly run remains pending.
 - Public Pages visual inspection and Android Chrome physical QA remain unverified. Preserve the 273 legacy shared thumbnail IDs/URLs and leave PR #92/#93/#94 unchanged.
+
+
+## 2026-11-29 — Production #644 post-merge run
+- Production #644 / run `46241432758` triggered by `push` and completed successfully. All collection, validation, data commit, Pages artifact upload and deploy steps passed.
+- Data commit `da99eb3d210b114e142b270c5cbadf906c3357ca`; news fetched 48, unique incoming 42, added 4, dedup 48→41; Google 11, Bing 36, Newsis 1; zero query failures.
+- Run-log queue wait 5,000 ms and duration 17,111 ms. Pages artifact `15301944218`, 946,627 bytes, SHA-256 `cc2d4ecf018c021e62ce7135759572bea7ed8535eb13631175f20c3a4d36943a`.
+- Gemini step log explicitly reports `skipped-no-api-key`; no API request or Gemini review report. The step did not block the Production run.
+- This is a push sample, not an hourly scheduled sample. First `schedule` event and direct visual/Android QA remain pending.
