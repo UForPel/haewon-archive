@@ -348,3 +348,13 @@ Decision: do not manually dispatch Production merely to imitate the scheduled sl
 - PR #92/#93/#94 remain separate, open and unmerged; no auto-rebase or merge. Android Chrome physical-device QA and direct public Pages visual inspection remain unverified.
 
 Decision: retain existing search pack and retry policies; the new nested audit returned zero and does not justify broader collection or API activation.
+
+
+## 2026-11-29 — Operational direction reset
+- Prioritize completing the existing archive UI and data/UI separation before expanding isolated collector fixes.
+- Adopt one GitHub Actions scheduled run per hour at UTC minute 17 (`17 * * * *`). The five-minute external scheduler and Cloudflare gateway are removed from the active plan.
+- Add optional Gemini 3.8 Flash structured review using only the existing approved discovery feed results and public metadata. Do not enable Google Search grounding in the free-tier setup; do not describe Gemini as a full-web crawler.
+- Gemini output is advisory: candidate relevance/category/summary, duplicate suggestions, up to eight search-query suggestions and at most one limited policy proposal. Only a deterministic validator may write a sanitized report to `data/gemini-review.json`; no automatic canonical-record or policy promotion yet.
+- Isolate `GEMINI_API_KEY` to the Gemini-only workflow step. Missing key or Gemini failure must not stop deterministic collectors or Pages deployment.
+- Record Actions queue wait as `queueDelayMs` from workflow run `created_at` to actual start when available. This is queue wait, not the entire cron delivery delay.
+- No live API call, hourly scheduled sample, PR CI result, Production run or new Pages artifact is confirmed by this branch-only change.
