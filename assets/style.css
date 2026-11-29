@@ -250,3 +250,9 @@ main,section,.section-heading,.controls,.date-controls,.photo-card,.video-card,.
   }
   .archive-nav a { flex: 0 0 auto; }
 }
+
+/* Make keyboard focus visible across archive navigation, filters, forms and review controls. */
+:where(a,button,input,select,textarea,summary):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
