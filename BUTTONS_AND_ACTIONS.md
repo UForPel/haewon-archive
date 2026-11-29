@@ -1293,3 +1293,24 @@ videoThumbnailAudit의 중첩 공개 메타데이터 직접 HTTPS YouTube URL �
 
 PR #92/#93/#94는 별도 검토하고 자동 병합하지 마. Android Chrome 실기기 및 public Pages 직접 시각 QA는 실제 세션 없으면 미검증으로 기록해. 일곱 운영 문서와 다음 개발 버튼을 유지해.
 ```
+
+## 2026-11-29 — PR #121 merged; post-merge observation pending
+- PR #121 merged by squash as `d137dde7ae589a5f8ae900a4b5c3fe9bf2ffd150`. Exact final head `869a7dc283d026582514bda187cd39afff2a5708`; PR CI #186 / run `46240082720` completed successfully: Unit tests 264/264, Validate committed archive data passed. Initial CI #185 exposed a test-fixture classification mistake; the fixture was corrected before the successful exact-head run.
+- The code now recursively checks complete string values in nested public discovery metadata (bounded depth 12) with the existing strict HTTPS YouTube-video URL validator. Additional-metadata matches are reported separately. It does not parse URLs from prose, decode Google News wrappers, infer IDs, scrape, or bypass access controls.
+- The current persisted `data/quality-metrics.json` is still generated at `2026-11-29T07:44:20.270Z` by Production #642 and therefore does not yet contain the new nested-metadata metric. Latest persisted Production evidence remains #642 / run `46239335964`, a `push` run. No post-merge Production run-log, data commit, or Pages artifact has been verified yet; do not claim the new metric is deployed until a later real Production confirms it.
+- #642 run-log 1.1.0 remains internally consistent: countsScope `nmixx-youtube`; news fetched 46, uniqueIncoming 40, added 4, dedup 46→39; Google/Bing/Newsis 10/35/1; Google 6/6, Bing 6/6, Newsis 1/1; zero query failures. #640 scheduled clean, #641 push partial, #642 push clean remain distinct; no search strategy change.
+- The next 20:17 KST scheduled slot is pending, not forced. After the slot, verify Actions event `schedule`, run-log trigger `github_schedule`, and exact scheduleExpression `17 11 * * *` together. If no accessible schedule listing exists, record that observability limitation rather than inferring no run.
+- Video baseline remains 188 candidates and zero direct HTTPS YouTube URLs in the last persisted audit; 96 missing thumbnails, 91 repeated unverified Google images, 1 article OG image; archived videos 20/20 ID-matching thumbnails. The merged code's new nested-field result awaits Production regeneration.
+- Keep 32 explicit publisher-article URL thumbnail candidates held until `2026-12-01T06:57:55.671Z UTC`; after that, only actual `shouldRetryThumbnailFetch`, individual cooldown, six-hour offset and max 12. OSEN stays held until `2026-12-06T03:44:56.188Z UTC`. Preserve the exact 273 legacy shared thumbnail IDs/URLs.
+- PR #92/#93/#94 remain separate, open and unmerged; do not rebase or merge them automatically. Their historical exact-head PR CI runs #122/#142/#145 succeeded, but those checks do not make the stale-base proposals current-main verified.
+- Production #642 Pages artifact `15301071616`, 904433 bytes, SHA-256 `692a9a6aac5624f9206dcd672974b446786cc89f34e8ddb1ed0c47cf6d04f3d0` remains the latest verified artifact. Direct public Pages visual inspection and Android Chrome physical-device QA remain unverified.
+
+
+### Next development cycle prompt
+```text
+Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main SHA, 열린 PR, Actions, Production, 데이터 커밋, artifact와 Pages 배포를 다시 확인하고 일곱 운영 문서를 먼저 읽어. 현재 main은 d137dde7ae589a5f8ae900a4b5c3fe9bf2ffd150이다. PR #121은 병합되었고 exact-head CI #186 / run 46240082720에서 264/264 테스트와 committed archive data validation이 성공했다. 단, 새 nested video audit 결과는 아직 Production 데이터에 반영됐다고 단정하지 마. 현재 최신 persisted Production은 #642 push, run 46239335964이며 quality-metrics는 2026-11-29T07:44:20.270Z다.
+
+#640 scheduled clean, #641 push partial, #642 push clean을 구분하고 검색 전략은 바꾸지 마. 다음 20:17 KST scheduled run은 강제하지 말고 Actions event=schedule, run-log trigger=github_schedule, scheduleExpression=17 11 * * *를 실제로 확인해. 이후 새 Production의 run-log schema 1.1.0 countsScope/news summary와 Google/Bing/Newsis source metrics가 status data와 일치하는지 검증하고, videoThumbnailAudit의 nested public metadata 결과를 확인해.
+
+32개 explicit article URL 썸네일 후보는 2026-12-01T06:57:55.671Z UTC 이후 actual shouldRetryThumbnailFetch와 개별 cooldown·6시간 offset·max 12로만 재평가해. OSEN은 2026-12-06T03:44:56.188Z UTC 이전 재시도 금지. 273개 레거시 공유 썸네일 ID/URL 보존. PR #92/#93/#94는 별도 검토하고 자동 병합하지 마. Android Chrome 실기기와 public Pages 직접 시각 QA는 실제 세션 없으면 미검증으로 기록해. 다음 개발 버튼과 일곱 운영 문서를 계속 유지해.
+```
