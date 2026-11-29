@@ -40,7 +40,7 @@ export function buildFailureRunLog({
     deployment: { outcome: 'not-reached' }
   };
   assertMatchesSchema(record, SCHEMA, 'failureRunLog');
-  return { ...record, filename: `${runId}-attempt-${runAttempt}-failure.json` };
+  return { ...record, filename: \`\${runId}-attempt-\${runAttempt}-failure.json\` };
 }
 
 async function main() {
@@ -57,7 +57,7 @@ async function main() {
   await mkdir(LOG_DIR, { recursive: true });
   const path = resolve(LOG_DIR, result.filename);
   const { filename, ...record } = result;
-  await writeFile(path, JSON.stringify(record, null, 2) + '\\n');
+  await writeFile(path, JSON.stringify(record, null, 2) + '\n');
   console.log(JSON.stringify({ failureRunLog: path, status: record.status, errorCode: record.errorCode }));
 }
 
