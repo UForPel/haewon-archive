@@ -89,7 +89,7 @@ export function summarizeVideoThumbnailAudit(videos=[],discovery=[]){
   return '';
  };
  const isMatchingYoutubeThumbnail=(item,id)=>{
-  const match=String(item.thumbnailUrl||'').match(/^https:\/\/i\\d?\\.ytimg\\.com\\/vi\\/([A-Za-z0-9_-]{11})\\/[^/?#]+\\.(?:jpg|jpeg|webp)(?:\\?.*)?$/i);
+  const match=String(item.thumbnailUrl||'').match(/^https:\/\/i\d?\.ytimg\.com\/vi\/([A-Za-z0-9_-]{11})\/[^/?#]+\.(?:jpg|jpeg|webp)(?:\?.*)?$/i);
   return Boolean(match&&match[1]===id);
  };
  const urlsByCandidate=new Map(videoCandidates.map(item=>[item,collectExplicitYoutubeUrls(item)]));
