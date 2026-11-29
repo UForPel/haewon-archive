@@ -2570,3 +2570,15 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 - Preserved hourly cron and non-cancelling concurrency. No archive data files changed. 273 legacy shared thumbnail IDs/URLs, unreviewed candidates and PR #92/#93/#94 remain untouched.
 - Existing app loads JSON data separately from presentation modules. Public visual inspection and Android Chrome QA remain pending.
 - Next: run exact-head PR CI, fix all failures, open/verify PR, then observe Production and multiple real schedule events. No merge or deployment claimed yet.
+
+
+## 2026-11-29 — Gemini-free rollout, PRs #125/#126 and Production #645/#646
+- PR #125 merged as `3d5fe80c51cf12c112097162784693b3257b0c9c`; exact-head CI #201: 284/284 passed, committed archive validation passed.
+- PR #126 merged as `707129603b0303aab9710f09b52fcfa29f6d0223`; exact-head CI #202: 285/285 passed, committed archive validation passed. It normalizes GitHub `failure`/`cancelled` outcomes for the run-log schema.
+- Latest main checkpoint after Production #646 run-log finalization: `2d776c657fe2c59bd44633e6c259c93829c0a687`.
+- Core workflow no longer references Gemini API keys or runs Gemini review. Gemini prompt/client remain optional future tooling. Hourly cron `17 * * * *` unchanged.
+- Production #645 (`push`) succeeded through Pages deploy. News fetched 44, unique 39, added 3; Google had one HTTP 429 so run-log status was partial; Bing and Newsis succeeded. Queue wait 4s; duration 37.751s; artifact `15303225731`, SHA-256 `d25a8ca3f6e5ae199da692e4bd6a7f845f3a7b202885a1417ac80cb997bcd85a`. Data commit `65432d12107208e381b1e3ffd530bf846cecd89d`.
+- Production #646 (`push`) succeeded through Pages deploy. Google 6/6, Bing 6/6, Newsis 1/1; fetched 48, unique 42, added 3; queue wait 5s; duration 36.927s; artifact `15303230970`, SHA-256 `a12d18bf07f7bbeb2612fe64ca902f66741d28979d2de946d14efcb6679d6d26`. Data commit `14c43bd23b6aa78bad918a40ef65f6c86234dbac`.
+- `js/archive-data.mjs` isolates JSON loading from UI. Existing videos/photos files were byte-identical to baseline; reviewed discovery diffs did not change thumbnail assignments. Preserve 273 legacy shared-image mappings and unreviewed candidates.
+- Historical scheduled runs exist, but the latest one predates the hourly rollout. No post-rollout hourly schedule sample is confirmed; multiple scheduled observations remain pending.
+- Open PR #92/#93/#94 unchanged. Public visual inspection, Android Chrome QA and real hard-failure end-to-end exercise remain unverified.
