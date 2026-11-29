@@ -330,7 +330,7 @@ export function parseNewsisRss(xml,now=new Date().toISOString()){
   const thumbnailCandidates=(Array.isArray(item.thumbnailCandidates)?item.thumbnailCandidates:[]).filter(candidate=>isNewsisHttpsArticleUrl(candidate.url)).map(candidate=>({...candidate,source:'newsis-rss:'+String(candidate.source||'rss-image')}));
   return {...item,url:articleUrl,publisherArticleUrl:articleUrl,publisherHost:host,sourceUrl:'https://www.newsis.com/',sourceName:'뉴시스',discoveryUrl:articleUrl,candidateSource:'newsis-rss-explicit-https-link',candidateSources:[{source:'newsis-rss-explicit-https-link',feedUrl:NEWSIS_ENTERTAINMENT_RSS_URL,articleUrl,host}],discoverySource:'newsis-rss',query:'newsis-entertainment',thumbnailUrl:'',thumbnailSource:'',thumbnailCandidates};
  });
- return {items,feedItems:[...String(xml).matchAll(/<item\\b/gi)].length,directHttpsPublisherArticleUrls:direct.length,relevantCandidates:items.length,itemsWithImageCandidates:items.filter(item=>item.thumbnailCandidates.length>0).length,imageCandidates:items.reduce((sum,item)=>sum+item.thumbnailCandidates.length,0)};
+ return {items,feedItems:[...String(xml).matchAll(/<item(?:\s|>)/gi)].length,directHttpsPublisherArticleUrls:direct.length,relevantCandidates:items.length,itemsWithImageCandidates:items.filter(item=>item.thumbnailCandidates.length>0).length,imageCandidates:items.reduce((sum,item)=>sum+item.thumbnailCandidates.length,0)};
 }
 export async function verifyPublisherRssThumbnails(items,{fetchImpl=fetch,limit=8,timeoutMs=5000,concurrency=3,offset=0,now=new Date().toISOString()}={}){
  const eligible=items.filter(item=>{
