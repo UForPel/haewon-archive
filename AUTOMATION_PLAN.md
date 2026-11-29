@@ -1,11 +1,11 @@
-# Automation Plan — External Scheduler + Gemini
+# Automation Plan — GitHub Actions Hourly, Gemini Optional
 
-Status: PHASED IMPLEMENTATION. The hourly GitHub Actions path and Gemini master prompt/client are being introduced behind an optional secret gate; production Gemini execution remains unverified until a maintainer configures the key and confirms a successful run.
+Status: GEMINI-FREE CORE. Production collection, validation, run logging and Pages deployment must operate without Gemini or an API secret. Gemini prompt/client are optional future tools and are not invoked by the core workflow.
 
 ## Agreed target
-- External scheduler preferred because the user observed GitHub Actions scheduled runs being delayed.
+- GitHub Actions is the only Production scheduler; external schedulers and five-minute dispatch are out of scope.
 - Target cadence: once per hour at minute 17 KST-independent UTC schedule (`17 * * * *`), subject to GitHub Actions queue delays, concurrency, provider limits and run duration. No external scheduler is in scope.
-- Gemini API is the AI tool; the user will add the key directly to GitHub Actions Secrets.
+- Gemini is optional future tooling and is not required for the Production pipeline.
 - Gemini reads repository guidance, assists permitted discovery/analysis/metadata organization and proposes improvements to designated search/classification guidance.
 - Gemini does not improve or rewrite application code and does not directly write repository files.
 - GitHub stores archive data, policy files, sanitized logs and version history.
@@ -89,3 +89,13 @@ Status: PHASED IMPLEMENTATION. The hourly GitHub Actions path and Gemini master 
 - `scripts/gemini-review.mjs` sends at most 40 bounded public discovery candidates to the configured Gemini model, requests structured JSON, validates candidate IDs and allowed labels, and writes only `data/gemini-review.json`. It does not alter canonical discovery records, policies, code, workflows or site files. The report includes model usage token counts when supplied by the API.
 - Default model is `gemini-3.8-flash`; model can be changed via `GEMINI_MODEL`. Search grounding is not enabled. Existing Google/Bing RSS collectors remain the actual discovery inputs. Free-tier prompt/response data may be used by Google to improve products, so only public, non-sensitive archive metadata is sent.
 - Live API execution remains unverified until a maintainer configures `GEMINI_API_KEY` as a repository Actions secret and observes a successful hourly run. No secret was requested or added in this change.
+
+
+## 2026-11-29 — Gemini-free Production baseline
+
+- The Production workflow has no `GEMINI_API_KEY` reference and does not call `npm run gemini-review`.
+- The hourly cron remains `17 * * * *` UTC. No external five-minute scheduler or Cloudflare dispatch is part of the active plan.
+- The pipeline remains deterministic: approved RSS/video discovery inputs, deduplication, metadata classification hints, validation, archive data commit and Pages deployment.
+- Success run logs are finalized after Pages deployment. Failure logs capture sanitized workflow failure status and queue/runtime metadata; they are persisted with bounded retries from a clean worktree and uploaded as artifacts.
+- Gemini scripts and prompt remain optional future tools only. They are not part of core Production availability, cost or reliability.
+- Multiple genuine hourly schedule observations are still required before claiming schedule reliability. Push and manual runs do not count as schedule samples.

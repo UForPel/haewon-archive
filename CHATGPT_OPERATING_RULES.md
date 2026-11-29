@@ -1038,3 +1038,13 @@ Operational reporting: Production #643 is a verified push run. Never use it to s
 - Data commit `da99eb3d210b114e142b270c5cbadf906c3357ca`; Pages artifact `15301944218`, 946,627 bytes, SHA-256 `cc2d4ecf018c021e62ce7135759572bea7ed8535eb13631175f20c3a4d36943a`; deploy step succeeded.
 - Gemini returned `skipped-no-api-key`; no API call occurred and no report was written. Do not call Gemini operational/live yet.
 - Wait for a true `schedule` event with `17 * * * *` and matching `github_schedule` run-log before claiming hourly schedule success. Direct public visual and Android Chrome QA remain pending.
+
+
+## 2026-11-29 — Gemini-free operations rule
+- The production collection path must not require Gemini, `GEMINI_API_KEY`, any paid AI service or an external five-minute scheduler.
+- Preserve hourly GitHub Actions cron `17 * * * *`, single concurrency group and `cancel-in-progress: false`.
+- Deterministic collectors, duplicate checks, classification hints, validators, data commits and Pages deployment remain the core system. Gemini scripts/prompts may remain optional but must not be called by Production.
+- On hard workflow failure, write a schema-validated sanitized failure run log, persist it with bounded push retries from a clean worktree, and upload a run artifact. Never store secrets or raw provider responses in logs.
+- Finalize successful run logs after Pages deployment so duration includes deployment and outcome reflects Pages success/failure/skipped.
+- Separate push, manual and schedule observations. Multiple genuine schedule runs are required before claiming hourly reliability.
+- Keep 273 legacy shared image assignments, existing data and unreviewed candidates unchanged. Do not merge existing PR #92/#93/#94.

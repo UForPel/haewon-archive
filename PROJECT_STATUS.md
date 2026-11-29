@@ -1581,3 +1581,12 @@ Stage summary: PR #121 code merged and deployed by Production #643; run-log, sou
 - PENDING: first genuine hourly schedule event and run-log confirmation (`schedule`, `17 * * * *`, `github_schedule`); direct public visual inspection and Android Chrome QA.
 
 - PR CI #192 exact head: Unit tests 274/274 passed; committed archive-data validation passed.
+
+
+## 2026-11-29 — Gemini-free independent operations implementation (branch only)
+- BASE: main `6b4f61e3ced4eb7ab11a32552bcfdfaea69bf161`; branch `feat/gemini-free-hourly-operations`.
+- IMPLEMENTED ON BRANCH: removed Gemini API and secret from Production workflow; preserved hourly cron `17 * * * *`; retained serialized non-cancelling concurrency; added schema-backed failure run logs, isolated-worktree persistence with bounded retries, failure artifact, and post-Pages duration/deployment finalization.
+- RUN LOG: queue wait remains `created_at` to first workflow step; `durationMs` now finalized after Pages; deployment outcome is explicit. Failure logs include only sanitized error codes.
+- PRESERVED: no `data/` archive records edited; 273 legacy shared thumbnail IDs/URLs and all unreviewed candidates untouched; PR #92/#93/#94 untouched.
+- UI/DATA: existing UI loads separate JSON data files. This branch has not yet completed public visual inspection or Android Chrome QA.
+- NOT VERIFIED YET: local/CI test execution, exact-head PR CI, Production run, Pages artifact, first genuine scheduled run, multiple hourly samples and direct mobile visual QA.

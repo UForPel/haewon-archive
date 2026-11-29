@@ -4,8 +4,8 @@
 
 - 사이트: https://uforpel.github.io/haewon-archive/
 - 저장소: https://github.com/UForPel/haewon-archive
-- 현재 자동 수집: Google News/Bing News RSS 기반 후보 발견만 활성화; YouTube 자동 수집은 정책 검토로 비활성화
-- 기존 자동 실행: 매일 한국 시간 08:17 / 20:17 (GitHub Actions)
+- 현재 자동 수집: 승인된 Google News/Bing News/Newsis RSS 후보 발견과 기존 영상·사진 데이터 검증. YouTube Atom 자동 수집은 정책 검토로 비활성화
+- 기존 자동 실행: GitHub Actions 시간당 1회 목표 (UTC 매시 17분, 실제 실행은 Actions 대기열에 따라 지연될 수 있음)
 
 ## 자동 발견 및 개선 루프
 
@@ -50,7 +50,7 @@
 
 ## 현재 자동화 상태 — 주의
 
-외부 스케줄러, Cloudflare Worker, Gemini API 연동, 5분 주기 워크플로, 팬 영상 자동 검색, 사진 자동 크롤러 및 정책 자동 업데이트는 아직 구현되지 않았습니다. 현재 스케줄은 기존 GitHub Actions의 하루 2회입니다.
+Gemini API는 핵심 수집·검증·배포의 필수 의존성이 아닙니다. Production은 GitHub Actions 시간당 1회(UTC 매시 17분)를 목표로 실행하며, 외부 5분 스케줄러는 사용하지 않습니다. 실제 시간당 안정성은 여러 번의 event=schedule 실행과 run-log로 별도 검증해야 합니다. YouTube 팬 영상 자동 검색, 사진 자동 크롤러 및 정책 자동 업데이트는 활성화되어 있지 않습니다.
 
 아카이브 레코드 스키마는 `npm run validate`에서 영상·사진 링크 항목에 실제 적용됩니다. 실행 로그 스키마는 향후 자동화 로그 기능을 만들 때 적용할 예정입니다.
 
@@ -85,3 +85,11 @@ npm run validate
 ## UI action inventory
 
 Every user-facing button/control must be present, functional, accessible, tested where feasible, and documented. See [BUTTONS_AND_ACTIONS.md](BUTTONS_AND_ACTIONS.md); future UI work must update this inventory and session/status records.
+
+
+## Gemini-free Production architecture
+
+- Production workflow does not require `GEMINI_API_KEY` or any paid AI service.
+- Deterministic collectors, deduplication, classification hints, validation, sanitized run logs and GitHub Pages deployment run as one hourly Actions pipeline.
+- Run logs are finalized after Pages deployment and record queue wait, end-to-end duration and deployment outcome. Hard failures produce sanitized failure logs with bounded push retries and an Actions artifact fallback.
+- Gemini prompt/client files are optional future tooling only and are not invoked by the Production workflow.

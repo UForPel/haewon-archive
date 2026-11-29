@@ -1365,3 +1365,12 @@ Production #644 (`46241432758`) succeeded as a push run and deployed Pages artif
 ```text
 Haewon Archive 다음 개발 주기를 계속해. 최신 main SHA, 열린 PR, Actions, Production, 데이터 커밋, Pages 배포와 artifact를 실시간 확인하고 일곱 운영 문서를 먼저 읽어. Production #644 run 46241432758은 push event로 성공했고 data commit da99eb3d210b114e142b270c5cbadf906c3357ca, Pages artifact 15301944218, SHA-256 cc2d4ecf018c021e62ce7135759572bea7ed8535eb13631175f20c3a4d36943a, queue wait 5초, run duration 17.111초다. Gemini는 GEMINI_API_KEY가 없어 skipped-no-api-key였고 실제 API 요청은 없었다. 첫 진짜 hourly schedule run은 아직 확인되지 않았다. Actions event=schedule, scheduleExpression=17 * * * *, run-log trigger=github_schedule을 교차 확인하고 여러 차례 queue/runtime 표본을 모아. 사이트의 public Pages 실제 화면과 Android Chrome 모바일 QA를 수행하고, 데이터와 UI 분리 및 사진·영상·뉴스 정보구조가 완성됐는지 점검해. Gemini master prompt와 API client는 무료 사용 조건·Google 데이터 이용 조건을 확인하고, 승인된 secret이 설정된 경우에만 공개 metadata로 소량 smoke test를 해. Search grounding이나 유료 기능을 자동 활성화하지 마. Gemini query suggestions를 fixed sample로 평가하고 허용된 검색 출처 확대를 진행해. 기존 데이터, 273개 레거시 공유 썸네일 ID/URL, 미검수 후보를 보존하고 PR #92/#93/#94를 자동 병합하지 마. 완료·실패·미검증을 분리하고 마지막에 다음 개발 버튼을 제공해.
 ```
+
+
+## 2026-11-29 — Gemini-free automation cycle
+The active production path is to run without Gemini. Keep the hourly GitHub Actions schedule and make deterministic collection, validation, deduplication, data commits, failure recovery, run logging and Pages deployment independent of all AI keys. Gemini remains optional future tooling. Preserve all existing data, 273 legacy shared thumbnail IDs/URLs, unreviewed candidates and open PRs #92/#93/#94.
+
+### Next development cycle prompt
+```text
+Haewon Archive Gemini-free 운영 완성을 계속해. 최신 main, 열린 PR, Actions, Production, 데이터 커밋, Pages와 일곱 운영 문서를 먼저 실시간 확인해. 현재 작업 브랜치 feat/gemini-free-hourly-operations의 exact-head CI를 확인하고 실패를 수정해. Gemini secret이나 API 호출 없이 시간당 cron 17 * * * *으로 수집·분류·중복 제거·검증·저장·Pages 배포가 되는지 검증해. failure log가 collection/test/push 실패를 schema-valid sanitized log로 기록하고, clean worktree에서 최대 3회 push retry하며 artifact로도 보존되는지 테스트해. successful run log는 Pages 배포 후 finalize되어 queueDelayMs, 전체 durationMs와 deployment outcome을 기록해야 해. PR 병합 후 Production push와 Pages artifact를 확인하고, 여러 실제 schedule run은 event=schedule, scheduleExpression=17 * * * *, trigger=github_schedule로 구분해 관찰해. push 실행으로 schedule 성공을 대체하지 마. UI의 사진·영상·뉴스 구조와 데이터/UI 분리를 점검하고 public Pages 및 Android Chrome QA를 수행해. 기존 데이터, 273개 레거시 공유 이미지 ID/URL, 미검수 후보를 보존하고 PR #92/#93/#94는 절대 임의 병합하지 마. 완료·실패·미검증을 분리하고 마지막에 다음 개발 버튼을 제공해.
+```

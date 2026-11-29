@@ -14,7 +14,9 @@
     "log": "node scripts/run-log.mjs",
     "quality": "node scripts/quality-metrics.mjs",
     "collect-youtube-search": "node scripts/collect-youtube-search.mjs",
-    "gemini-review": "node scripts/gemini-review.mjs"
+    "gemini-review": "node scripts/gemini-review.mjs",
+    "log:failure": "node scripts/failure-run-log.mjs",
+    "log:finalize": "node scripts/finalize-run-log.mjs"
   },
   "engines": {
     "node": ">=20"
