@@ -177,6 +177,19 @@
       "responseFormat": "html",
       "responseHost": "www.bing.com",
       "redirected": true
+    },
+    {
+      "runId": "46453864987",
+      "sourceId": "bing-news-rss",
+      "query": "오해원 방송",
+      "error": "Bing RSS 응답이 아닙니다",
+      "retryAttempted": false,
+      "occurredAt": "2026-11-30T15:45:02.192Z",
+      "status": 200,
+      "contentType": "text/html",
+      "responseFormat": "html",
+      "responseHost": "www.bing.com",
+      "redirected": true
     }
   ]
 }

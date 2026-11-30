@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.1.0",
+  "runId": "46453864987",
+  "startedAt": "2026-11-30T15:44:58.000Z",
+  "finishedAt": "2026-11-30T15:45:18.931Z",
+  "trigger": "github_schedule",
+  "scheduleExpression": "17 * * * *",
+  "queuedAt": "2026-11-30T15:44:54.000Z",
+  "queueDelayMs": 4000,
+  "mode": "production",
+  "status": "partial",
+  "countsScope": "nmixx-youtube",
+  "news": {
+    "fetched": 53,
+    "uniqueIncoming": 49,
+    "added": 13,
+    "deduplicationComparison": {
+      "before": 53,
+      "after": 48,
+      "collapsed": 5,
+      "method": "normalized exact headline first; canonical URL fallback"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "nmixx-youtube",
+      "outcome": "skipped",
+      "itemsSeen": 0
+    },
+    {
+      "sourceId": "google-news-rss",
+      "outcome": "success",
+      "itemsSeen": 19
+    },
+    {
+      "sourceId": "bing-news-rss",
+      "outcome": "partial",
+      "itemsSeen": 33,
+      "errorCode": "BING_RSS_QUERY_FAILURES"
+    },
+    {
+      "sourceId": "newsis-rss",
+      "outcome": "success",
+      "itemsSeen": 1
+    }
+  ],
+  "queryFailures": [
+    {
+      "sourceId": "bing-news-rss",
+      "query": "오해원 방송",
+      "error": "Bing RSS 응답이 아닙니다",
+      "retryAttempted": false,
+      "status": 200,
+      "contentType": "text/html",
+      "responseFormat": "html",
+      "responseHost": "www.bing.com",
+      "redirected": true
+    }
+  ],
+  "counts": {
+    "discovered": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "uncertain": 0
+  },
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "changedPaths": [
+    "data/collection-status.json",
+    "data/discovery.json",
+    "data/improvement-cycle.json",
+    "data/news-collection-status.json",
+    "data/quality-metrics.json",
+    "data/query-failure-history.json",
+    "data/run-logs"
+  ],
+  "durationMs": 20931,
+  "deployment": {
+    "outcome": "pending"
+  }
+}

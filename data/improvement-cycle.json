@@ -2,55 +2,55 @@
   "schemaVersion": "1.0.0",
   "algorithm": "bounded-recursive-imitation",
   "algorithmVersion": "1.2.0",
-  "day": "2026-11-30",
+  "day": "2026-12-01",
   "timeZone": "Asia/Seoul",
   "cycle": {
-    "packIndex": 3,
+    "packIndex": 4,
     "packCount": 6,
     "activeQueries": [
-      "Haewon NMIXX interview",
-      "오해원 인터뷰",
-      "NMIXX Haewon magazine",
-      "Haewon NMIXX editorial",
-      "해원 화보 인터뷰",
-      "Haewon profile interview"
+      "오해원 방송",
+      "해원 엔믹스 기사",
+      "NMIXX Haewon appearance",
+      "Haewon NMIXX event",
+      "오해원 예능 출연",
+      "Haewon broadcast appearance"
     ],
-    "nextDayPackIndex": 4
+    "nextDayPackIndex": 5
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 1027,
-    "currentRunCandidates": 38,
+    "cumulativeDiscoveryCandidates": 1038,
+    "currentRunCandidates": 53,
     "uniqueVideoRecords": 20,
     "queryYield": [
       {
-        "query": "Haewon NMIXX interview",
-        "candidates": 11
+        "query": "오해원 방송",
+        "candidates": 5
       },
       {
-        "query": "오해원 인터뷰",
+        "query": "해원 엔믹스 기사",
+        "candidates": 19
+      },
+      {
+        "query": "NMIXX Haewon appearance",
+        "candidates": 9
+      },
+      {
+        "query": "Haewon NMIXX event",
+        "candidates": 13
+      },
+      {
+        "query": "오해원 예능 출연",
         "candidates": 4
       },
       {
-        "query": "NMIXX Haewon magazine",
-        "candidates": 11
-      },
-      {
-        "query": "Haewon NMIXX editorial",
-        "candidates": 12
-      },
-      {
-        "query": "해원 화보 인터뷰",
-        "candidates": 0
-      },
-      {
-        "query": "Haewon profile interview",
-        "candidates": 0
+        "query": "Haewon broadcast appearance",
+        "candidates": 2
       }
     ],
     "highestYieldQueries": [
-      "Haewon NMIXX editorial",
-      "Haewon NMIXX interview",
-      "NMIXX Haewon magazine"
+      "해원 엔믹스 기사",
+      "Haewon NMIXX event",
+      "NMIXX Haewon appearance"
     ]
   },
   "evaluation": {
