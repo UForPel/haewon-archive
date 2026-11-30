@@ -1513,14 +1513,16 @@ Gemini-free Production과 cron 17 * * * * 유지. PR #92/#93/#94 자동 병합·
 - Keep prohibitions: no Google News wrapper decoding, scraping, guessed video IDs, or access-limit bypass. Direct public Pages visual QA and physical Android Chrome QA remain unverified because no actual browser/device session was performed.
 
 
-### Next development cycle — observe 20:17, 21:17 and 22:17 KST slots
+### Next development cycle — verify hourly schedule windows from current main
 
 ```text
-Haewon Archive 다음 개발 주기를 계속 진행해. 직전 main은 105a6b44150fb677177caeed9e78b60a23f6b9b7이다. GitHub에서 최신 main, 열린 PR, 전체 Actions 목록을 모든 페이지 끝까지 재조회하고 Production #649, 데이터 커밋 dbabc8bb06583d1214014813dfd08830f22c4568 및 d7a24929e7ec52c6475189f90d5065d603803270, Pages artifact 15346078759와 SHA-256을 확인한 뒤 일곱 운영 문서를 먼저 읽어.
+Haewon Archive 다음 개발 주기를 계속 진행해. 직전 확인된 main은 039e7aeab60214cae8187f3d666643b16f291fe8이다. 반드시 GitHub에서 현재 main, 열린 PR, 전체 Actions 목록을 모든 페이지 끝까지 재조회하고 Production, 데이터 커밋, Pages artifact를 확인한 뒤 일곱 운영 문서를 먼저 읽어. PR #129/#130/#131/#132는 각각 exact-head CI 성공 후 병합되었으며, #132 merge SHA는 039e7aeab60214cae8187f3d666643b16f291fe8이다. PR #92/#93/#94는 자동 병합·리베이스하지 마.
 
-19:49 KST checkpoint 기준 전체 Actions 888개를 9페이지 모두 조회했다(8×100 + 88). 최신 overall #207은 pull_request이며 schedule 표본이 아니다. Production 최신은 #649(46352203809), event=schedule, success다. cron은 17 * * * *다. 20:17, 21:17, 22:17 KST 각각 이후 전체 Actions를 재조회하고 Production event=schedule, run-log trigger=github_schedule, scheduleExpression=17 * * * *를 모두 대조해. 실행이 없으면 미관측/미실행으로만 기록하고 원인을 추측하지 마. push/pull_request는 제외해. 실제 schedule별 queueDelayMs, durationMs, Google/Bing/Newsis 성공률·후보 수, fetched/uniqueIncoming/added/deduplicationComparison, validation, Pages 배포 및 artifact SHA-256을 비교해.
+19:50 KST post-merge 확인에서 Actions 전체 889개를 9페이지(8×100 + 89) 조회했다. 최신 overall #208(run 46404040429)은 pull_request success이며 exact head b909f70d7714236c6316c59dcfbcbad06842dccf다. Production 최신은 #649(run 46352203809), event=schedule, success다. cron은 17 * * * *다. 20:17, 21:17, 22:17 KST 각각 이후 전체 Actions를 재조회해 Production event=schedule, run-log trigger=github_schedule, scheduleExpression=17 * * * *를 모두 대조해. 실행이 없으면 미관측/미실행으로 기록하고 원인을 추측하지 마. push/pull_request는 schedule 표본에서 제외해. 각 실제 schedule의 queueDelayMs, durationMs, Google/Bing/Newsis 성공률과 후보 수, fetched/uniqueIncoming/added/deduplicationComparison, validation, Pages deployment, artifact SHA-256을 비교해.
+
+Production #649의 데이터 커밋은 dbabc8bb06583d1214014813dfd08830f22c4568, run-log 최종화 커밋은 d7a24929e7ec52c6475189f90d5065d603803270이다. Pages artifact 15346078759의 SHA-256은 c0a7c5b5000e8193d3e0bd8615733f453f01e779dd1f9026c6d50c7e09b9843e다.
 
 32개 썸네일 후보는 2026-12-01T06:57:55.671Z UTC 이전 재시도 금지, OSEN은 2026-12-06T03:44:56.188Z UTC 이전 재시도 금지. 이후 실제 shouldRetryThumbnailFetch, 개별 cooldown, 6시간 offset, max12 적용. 273개 레거시 공유 썸네일 ID/URL 및 1,011개 기존 레코드의 thumbnailUrl/thumbnailMetaFetch 보존. Google News wrapper decoding, scraping, 추측 video ID, 접근제한 우회 금지.
 
-Gemini-free Production과 cron 유지. PR #92/#93/#94 자동 병합·리베이스 금지. 실제 세션이 없으면 public Pages 시각 QA와 Android Chrome 실기기 QA는 미검증으로 기록해. 근거 있는 개선은 PR, exact-head CI, 병합, Production, Pages까지 확인하고 일곱 운영 문서 및 다음 개발 버튼을 유지해.
+Gemini-free Production과 cron 유지. 실제 세션이 없으면 public Pages 시각 QA와 Android Chrome 실기기 QA는 미검증으로 기록해. 근거 있는 개선은 PR, exact-head CI, 병합, Production, Pages까지 확인하고 일곱 운영 문서 및 다음 개발 버튼을 유지해.
 ```
