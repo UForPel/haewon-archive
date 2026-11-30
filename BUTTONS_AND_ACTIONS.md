@@ -1458,3 +1458,16 @@ Gemini-free Production과 cron 17 * * * *를 유지해. PR #92/#93/#94는 자동
 - Current latest committed data still reports videoThumbnailAudit 189 candidates, direct HTTPS YouTube URLs 0, nested additional-metadata URLs 0, missing thumbnails 97, repeated unverified wrapper thumbnails 91, provenance image 1, archived videos 20/20 matching. Legacy shared thumbnail group remains 273 IDs/URLs; the #647→current comparison showed no changes to any of the 1,011 pre-existing thumbnailUrl or thumbnailMetaFetch fields.
 - Retry gates remain closed at 19:06 KST: 32 designated candidates are not eligible before `2026-12-01T06:57:55.671Z UTC`; OSEN is not eligible before `2026-12-06T03:44:56.188Z UTC`. No retry was attempted. After each gate opens, use actual `shouldRetryThumbnailFetch`, each record's cooldown, six-hour offset rotation and max 12. Do not override the gates.
 - Physical Android Chrome QA and direct public Pages visual inspection remain unverified; no physical-device or browser visual session was performed in this cycle.
+
+
+### Next development cycle — hourly schedule observation
+
+```text
+Haewon Archive 다음 개발 주기를 계속 진행해. 기준 main은 035a77bdcf219f9c1a3b1cacc1367c7efd2a0c77이다. GitHub에서 최신 main, 열린 PR, 전체 Actions run 목록(페이지를 끝까지 조회), Production, 데이터 커밋, Pages artifact를 다시 확인하고 일곱 운영 문서를 먼저 읽어. PR #129는 exact HEAD 421b5b0a28d54f37d0125cb29154be96b6bb8bc2에서 CI #205가 285/285 및 committed archive validation 성공 후 merge SHA 035a77bdcf219f9c1a3b1cacc1367c7efd2a0c77로 병합되었다.
+
+현재 cron은 17 * * * *이며, 19:06 KST checkpoint 기준 최신 Production은 #649(46352203809) schedule success다. 요청된 20:17, 21:17, 22:17 KST 슬롯을 각각 지나고 나서 전체 Actions 목록을 다시 확인하고, 실제 Production workflow event=schedule, run-log trigger=github_schedule, scheduleExpression=17 * * * *를 모두 대조해. 실행이 없으면 해당 슬롯을 미실행으로 기록하되 원인을 추측하지 마. push와 pull_request 실행은 scheduled 표본으로 세지 마. 각 schedule 표본의 queueDelayMs, durationMs, Google/Bing/Newsis 쿼리 성공률·후보 수, fetched/uniqueIncoming/added/deduplicationComparison, validation, Pages deployment와 artifact SHA-256을 비교해.
+
+32개 썸네일 후보는 2026-12-01T06:57:55.671Z UTC 이전 재시도 금지, OSEN은 2026-12-06T03:44:56.188Z UTC 이전 재시도 금지. 이후 actual shouldRetryThumbnailFetch, 개별 cooldown, 6시간 offset, max12를 적용해. 273개 레거시 공유 썸네일 ID/URL을 보존하고, 1,011개 기존 discovery 레코드의 thumbnailUrl 및 thumbnailMetaFetch를 임의 변경하지 마. videoThumbnailAudit 189 후보, 직접 URL 0, nested URL 0, missing 97, repeated unverified 91, provenance 1, archived 20/20을 추적해. Google News wrapper decoding, scraping, 추측 video ID, 접근제한 우회 금지.
+
+Gemini-free Production과 hourly cron 유지. PR #92/#93/#94 자동 병합·리베이스 금지. public Pages 직접 시각 QA와 Android Chrome 실기기 QA는 실제 세션이 없으면 미검증으로 기록해. 근거 있는 개선은 PR, exact-head CI, 병합, Production, Pages까지 확인하고 일곱 운영 문서와 다음 개발 버튼을 유지해.
+```
