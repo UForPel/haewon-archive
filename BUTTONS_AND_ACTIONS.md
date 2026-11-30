@@ -1555,10 +1555,20 @@ Gemini-free Production과 cron 유지. PR #92/#93/#94는 그대로 둔다. 실�
 - Gemini-free Production and cron `17 * * * *` remain unchanged. PR #92/#93/#94 remain open and unmerged; no auto-merge, rebase, or branch update was performed. Public Pages direct visual QA and physical Android Chrome QA remain unverified because no actual browser/device session was performed.
 
 
+
+
+## 2026-12-01 — post-Production #650 preservation comparison
+
+- Compared `data/discovery.json` at pre-Production main `9352e31d962ccf32742096793ca514b5cffb3179` (blob `9217e20fd055a06a5d3719bdcac0f7a454859d58`) with the post-Production #650 dataset (blob `4077da36dbcad31979756ac29d015c3472d682bf`).
+- Previous dataset: 1,027 records. Current dataset: 1,038 records. All 1,027 previous IDs remain; 11 records were added; 0 were removed.
+- Across all 1,027 shared records, `thumbnailUrl` and `thumbnailMetaFetch` are byte-for-byte value-equivalent (0 changed records). This includes the 1,011 user-designated existing records.
+- The legacy shared-thumbnail group remains exactly 273 records with the same URL and the same 273 record IDs. The Production refresh did not alter that legacy group.
+- These are verified field-level comparisons, not assumptions based only on the collector's no-delete policy.
+
 ### Next development cycle — observe the next hourly schedule
 
 ```text
-Haewon Archive 다음 개발 주기를 계속 진행해. 기준 main은 1684383f97cf67634188b319675b63e04c8198e1이다. 시작할 때 GitHub에서 최신 main, 열린 PR, 전체 Actions run 목록을 모든 페이지 끝까지 다시 조회하고 Production, 데이터 커밋, Pages artifact를 확인한 뒤 일곱 운영 문서를 먼저 읽어. PR #92/#93/#94는 자동 병합·리베이스·브랜치 갱신하지 마.
+Haewon Archive 다음 개발 주기를 계속 진행해. 기준 main은 d99e23d2dee512a1050172ac620c6306cb0bca83이다. 시작할 때 GitHub에서 최신 main, 열린 PR, 전체 Actions run 목록을 모든 페이지 끝까지 다시 조회하고 Production, 데이터 커밋, Pages artifact를 확인한 뒤 일곱 운영 문서를 먼저 읽어. PR #92/#93/#94는 자동 병합·리베이스·브랜치 갱신하지 마.
 
 2026-12-01 08:13 KST 감사에서 전체 Actions 894개를 9페이지(8×100 + 94) 모두 조회했다. 20:17, 21:17, 22:17 KST의 Production event=schedule 실행은 모두 관측되지 않아 미실행/미관측으로 기록했다. 원인은 추측하지 마. 최신 관측 Production #650(run 46453864987)은 event=schedule, run-log trigger=github_schedule, scheduleExpression=17 * * * *이며 00:44:54 KST에 생성되었다. 이 run을 누락된 세 슬롯 중 하나에 임의 배정하지 마. #650은 queueDelayMs 4000, durationMs 42343, Google success 19, Bing partial 33(오해원 방송 쿼리 HTTP 200 text/html, www.bing.com, redirected), Newsis success 1, fetched 53, uniqueIncoming 49, added 13, deduplicationComparison 53→48/collapsed 5, validation pass, Pages deployment success다. Artifact 15395755864, 1,022,750 bytes, SHA-256 6535d8dd11e753ad12fa32927f4b41efb4e84d2648eacd680885643c9ed91667.
 
