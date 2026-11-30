@@ -1530,11 +1530,11 @@ Gemini-free Production과 cron 17 * * * * 유지. PR #92/#93/#94 자동 병합·
 ### Next development cycle — verify the 22:17 KST schedule slot
 
 ```text
-Haewon Archive 다음 개발 주기를 계속 진행해. 직전 확인된 main은 a1947dc25bd24769bcf65b3c2e48f7544c127a55이다. GitHub에서 현재 main, 열린 PR, 전체 Actions 목록을 모든 페이지 끝까지 재조회하고 Production, 데이터 커밋, Pages artifact를 확인한 뒤 일곱 운영 문서를 먼저 읽어. PR #92/#93/#94는 자동 병합·리베이스하지 마. cron은 17 * * * *이다.
+Haewon Archive 다음 개발 주기를 계속 진행해. 직전 확인된 main은 9c35d05927540f8cba24c3d1bcc517b487c2fe3b이다. GitHub에서 현재 main, 열린 PR, 전체 Actions 목록을 모든 페이지 끝까지 재조회하고 Production, 데이터 커밋, Pages artifact를 확인한 뒤 일곱 운영 문서를 먼저 읽어. PR #92/#93/#94는 자동 병합·리베이스하지 마. cron은 17 * * * *이다.
 
-22:10 KST 확인에서 전체 Actions 891개를 9페이지(8×100 + 91) 모두 조회했다. 20:17 및 21:17 KST Production event=schedule 실행은 전체 목록에서 관측되지 않아 미실행/미관측으로 기록했다. 원인은 추측하지 마. 22:17 KST 슬롯은 아직 미래이므로 해당 시각 이후 전체 Actions를 다시 조회해 Production event=schedule, run-log trigger=github_schedule, scheduleExpression=17 * * * *를 대조해. 실행이 없으면 미실행으로만 기록해. push/pull_request는 표본에서 제외해.
+22:12 KST 확인에서 전체 Actions 892개를 9페이지(8×100 + 92) 모두 조회했다. 20:17 및 21:17 KST Production event=schedule 실행은 전체 목록에서 관측되지 않아 미실행/미관측으로 기록했다. 원인은 추측하지 마. 22:17 KST 슬롯은 아직 미래이므로 해당 시각 이후 전체 Actions를 다시 조회해 Production event=schedule, run-log trigger=github_schedule, scheduleExpression=17 * * * *를 대조해. 실행이 없으면 미실행으로만 기록해. push/pull_request는 표본에서 제외해.
 
-마지막 실제 schedule #649(46352203809)는 success이며 queueDelayMs=6000, durationMs=44094, Google success 3건, Bing success 35건, Newsis success 0건, fetched=38, uniqueIncoming=30, added=2, deduplicationComparison 38→30/collapsed 8, validation 및 Pages 배포 성공이다. #648/#647의 run-log와 비교한 결과도 일곱 운영 문서에 기록되어 있다. #649 data commit dbabc8bb06583d1214014813dfd08830f22c4568, run-log commit d7a24929e7ec52c6475189f90d5065d603803270, Pages artifact 15346078759 SHA-256 c0a7c5b5000e8193d3e0bd8615733f453f01e779dd1f9026c6d50c7e09b9843e다.
+마지막 실제 schedule #649(46352203809)는 success이며 queueDelayMs=6000, durationMs=44094, Google success 3건, Bing success 35건, Newsis success 0건, fetched=38, uniqueIncoming=30, added=2, deduplicationComparison 38→30/collapsed 8, validation 및 Pages 배포 성공이다. #648/#647 run-log 비교 결과는 일곱 운영 문서에 기록되어 있다. #649 data commit dbabc8bb06583d1214014813dfd08830f22c4568, run-log commit d7a24929e7ec52c6475189f90d5065d603803270, Pages artifact 15346078759 SHA-256 c0a7c5b5000e8193d3e0bd8615733f453f01e779dd1f9026c6d50c7e09b9843e다.
 
 32개 썸네일 후보는 2026-12-01T06:57:55.671Z UTC 이전 재시도 금지, OSEN은 2026-12-06T03:44:56.188Z UTC 이전 재시도 금지. 이후 실제 shouldRetryThumbnailFetch, 개별 cooldown, 6시간 offset, max12 적용. 273개 레거시 공유 썸네일 ID/URL 및 1,011개 기존 레코드의 thumbnailUrl/thumbnailMetaFetch 보존. Google News wrapper decoding, scraping, 추측 video ID, 접근제한 우회 금지.
 
