@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "runId": "46352203809",
   "startedAt": "2026-11-30T04:16:36.000Z",
-  "finishedAt": "2026-11-30T04:16:57.615Z",
+  "finishedAt": "2026-11-30T04:17:20.094Z",
   "trigger": "github_schedule",
   "scheduleExpression": "17 * * * *",
   "queuedAt": "2026-11-30T04:16:30.000Z",
@@ -63,8 +63,8 @@
     "data/quality-metrics.json",
     "data/run-logs"
   ],
-  "durationMs": 21615,
+  "durationMs": 44094,
   "deployment": {
-    "outcome": "pending"
+    "outcome": "success"
   }
 }
