@@ -1471,3 +1471,30 @@ Haewon Archive 다음 개발 주기를 계속 진행해. 기준 main은 035a77bd
 
 Gemini-free Production과 hourly cron 유지. PR #92/#93/#94 자동 병합·리베이스 금지. public Pages 직접 시각 QA와 Android Chrome 실기기 QA는 실제 세션이 없으면 미검증으로 기록해. 근거 있는 개선은 PR, exact-head CI, 병합, Production, Pages까지 확인하고 일곱 운영 문서와 다음 개발 버튼을 유지해.
 ```
+
+
+## 2026-11-30 19:09 KST — PR #129/#130 merge verification and full Actions refresh
+
+- Live main immediately before this documentation checkpoint: `2d3fb4da1d51f1ebc4c3b5b5ff03613d3c3488d4` (PR #130 merge). All seven operating documents were re-read from this main.
+- Re-fetched all repository Actions pages after PR #129 and #130 CI completed: 887 unique run IDs across 9 pages (8×100 + final 87). Latest overall Actions run is PR verification #206 (run ID `46397235719`, event `pull_request`, success, exact head `98dd0aa864dd51ebcc97a8477107ce655fdf16d9`). Latest Production remains #649 (run ID `46352203809`, event `schedule`, success). There is no later Production event in the complete 887-run inventory.
+- PR #129: exact head `421b5b0a28d54f37d0125cb29154be96b6bb8bc2`; CI #205 / run ID `46397074066` succeeded, Unit tests 285/285, fail 0, Validate committed archive data succeeded (1,027 discovery candidates; 220 schema-valid run logs; 64 source summaries and 41 checked links). Squash merge SHA `035a77bdcf219f9c1a3b1cacc1367c7efd2a0c77`.
+- PR #130: exact head `98dd0aa864dd51ebcc97a8477107ce655fdf16d9`; CI #206 / run ID `46397235719` succeeded, Unit tests 285/285, fail 0, Validate committed archive data succeeded (1,027 discovery candidates; 220 schema-valid run logs; 64 source summaries and 41 checked links). Squash merge SHA `2d3fb4da1d51f1ebc4c3b5b5ff03613d3c3488d4`.
+- Final live main after those merges is `2d3fb4da1d51f1ebc4c3b5b5ff03613d3c3488d4`. Cron is still `17 * * * *`. PR #92/#93/#94 remain open, unmerged and untouched.
+- Local time at this refresh was `2026-11-30T19:09:38+09:00`. Requested schedule slots 20:17, 21:17 and 22:17 KST have not yet occurred. Keep them pending; after each slot re-read all Actions pages and require Production event=schedule plus run-log trigger=github_schedule and scheduleExpression=17 * * * *. If absent, record the slot as no run observed, without inferring cause. Never count push or pull_request runs as schedule evidence.
+- Latest Production #649 details remain: queueDelayMs 6,000; durationMs 44,094; Google/Bing/Newsis items 3/35/0; fetched 38; uniqueIncoming 30; added 2; dedup 38→30; validation and Pages deployment success. Pages artifact `15346078759`, 977,257 bytes, SHA-256 `c0a7c5b5000e8193d3e0bd8615733f453f01e779dd1f9026c6d50c7e09b9843e`.
+- Thumbnail retry gates remain closed: 32 candidates before `2026-12-01T06:57:55.671Z UTC`, OSEN before `2026-12-06T03:44:56.188Z UTC`. No retry attempted. After the gates, require actual `shouldRetryThumbnailFetch`, per-record cooldown, six-hour offset and max 12.
+- Preserve 273 legacy shared thumbnail IDs/URLs and all 1,011 existing discovery records' `thumbnailUrl` and `thumbnailMetaFetch` fields. Current videoThumbnailAudit: 189 candidates, direct URL 0, nested URL 0, missing 97, repeated unverified wrapper 91, provenance image 1, archived videos 20/20 matching.
+- Direct public Pages visual QA and Android Chrome physical-device QA remain unverified; no real browser or physical-device session was performed.
+
+
+### Next development cycle — verify the three requested hourly slots
+
+```text
+Haewon Archive 다음 개발 주기를 계속 진행해. 직전 확인된 main은 2d3fb4da1d51f1ebc4c3b5b5ff03613d3c3488d4이며, 반드시 GitHub에서 현재 main SHA, 열린 PR, 전체 Actions 목록(모든 페이지), Production, 데이터 커밋, Pages artifact를 다시 확인한 뒤 일곱 운영 문서를 먼저 읽어. PR #129는 CI #205(285/285 및 committed archive validation 성공) 후 035a77bdcf219f9c1a3b1cacc1367c7efd2a0c77로 병합되었고, PR #130은 CI #206(285/285 및 validation 성공) 후 2d3fb4da1d51f1ebc4c3b5b5ff03613d3c3488d4로 병합되었다.
+
+19:09 KST checkpoint에서 전체 887 Actions run을 9페이지 모두 조회했으며 최신 Production은 #649(46352203809) schedule success다. cron은 17 * * * *다. 20:17, 21:17, 22:17 KST를 각각 지난 뒤 전체 Actions 페이지를 다시 조회해 Production event=schedule, run-log trigger=github_schedule, scheduleExpression=17 * * * *가 모두 일치하는지 검증해. 실행이 없으면 해당 슬롯을 미관측/미실행으로 기록하고 원인을 추측하지 마. push와 pull_request는 schedule 표본으로 계산하지 마. 각 schedule 표본의 queueDelayMs, durationMs, Google/Bing/Newsis 성공률·후보 수, fetched/uniqueIncoming/added/deduplicationComparison, validation, Pages deployment 및 artifact SHA-256을 비교해.
+
+32개 썸네일 후보는 2026-12-01T06:57:55.671Z UTC 이전 재시도 금지, OSEN은 2026-12-06T03:44:56.188Z UTC 이전 재시도 금지. 이후 actual shouldRetryThumbnailFetch, 개별 cooldown, 6시간 offset, max12 적용. 273개 레거시 공유 썸네일 ID/URL 및 1,011개 기존 discovery 레코드의 thumbnailUrl/thumbnailMetaFetch를 보존해. videoThumbnailAudit 189 후보, 직접 URL 0, nested URL 0, missing 97, repeated unverified 91, provenance 1, archived 20/20을 추적해. Google News wrapper decoding, scraping, 추측 video ID, 접근제한 우회 금지.
+
+Gemini-free Production과 cron 17 * * * * 유지. PR #92/#93/#94 자동 병합·리베이스 금지. public Pages 직접 시각 QA와 Android Chrome 실기기 QA는 실제 세션이 없으면 미검증으로 기록해. 근거 있는 개선은 PR, exact-head CI, 병합, Production, Pages까지 확인하고 일곱 운영 문서와 다음 개발 버튼을 유지해.
+```
