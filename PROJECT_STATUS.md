@@ -1707,3 +1707,12 @@ Stage summary: PR #121 code merged and deployed by Production #643; run-log, sou
 - Current quality metrics report 1,038 discovery candidates; videoThumbnailAudit: 190 discovery video candidates, 0 explicit YouTube URL candidates, 0 nested explicit URL candidates, 98 unresolved missing thumbnails, 91 unresolved repeated unverified thumbnails, 1 unresolved provenance image, and 20/20 archived videos with matching YouTube thumbnails. The prior baseline was 189 candidates / 97 missing; keep the new observed metrics distinct rather than treating the one-record increase as a retry result.
 - Thumbnail protections remain in force. The 32-candidate retry gate is `2026-12-01T06:57:55.671Z UTC`; OSEN remains blocked until `2026-12-06T03:44:56.188Z UTC`. No designated video-thumbnail retry was initiated in this audit. After each gate, use actual `shouldRetryThumbnailFetch`, each record's cooldown, six-hour offset rotation and max 12; do not override. Production #650's five thumbnail enrichment attempts belong to news-article metadata enrichment, not the designated 32 video-thumbnail retry set. Preserve the 273-record legacy shared-thumbnail group and the 1,011 pre-existing records' `thumbnailUrl` / `thumbnailMetaFetch` fields; this audit did not manually edit those records.
 - Gemini-free Production and cron `17 * * * *` remain unchanged. PR #92/#93/#94 remain open and unmerged; no auto-merge, rebase, or branch update was performed. Public Pages direct visual QA and physical Android Chrome QA remain unverified because no actual browser/device session was performed.
+
+
+## 2026-12-01 — post-Production #650 preservation comparison
+
+- Compared `data/discovery.json` at pre-Production main `9352e31d962ccf32742096793ca514b5cffb3179` (blob `9217e20fd055a06a5d3719bdcac0f7a454859d58`) with the post-Production #650 dataset (blob `4077da36dbcad31979756ac29d015c3472d682bf`).
+- Previous dataset: 1,027 records. Current dataset: 1,038 records. All 1,027 previous IDs remain; 11 records were added; 0 were removed.
+- Across all 1,027 shared records, `thumbnailUrl` and `thumbnailMetaFetch` are byte-for-byte value-equivalent (0 changed records). This includes the 1,011 user-designated existing records.
+- The legacy shared-thumbnail group remains exactly 273 records with the same URL and the same 273 record IDs. The Production refresh did not alter that legacy group.
+- These are verified field-level comparisons, not assumptions based only on the collector's no-delete policy.
