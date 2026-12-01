@@ -1502,3 +1502,13 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 - [ ] Investigate the Newsis RSS 100-item / 0 relevant-candidate result and zero image candidates using permitted public metadata only.
 - [ ] Improve video discovery provenance and thumbnail coverage only from explicit public URLs; preserve all legacy assignments.
 - [ ] Verify the next hourly schedule event independently from push-triggered Production runs.
+
+## Next cycle after PR #142
+
+1. Re-run exact-head PR CI after the operating-document update; merge only if Unit tests and Validate committed archive data pass.
+2. Verify the next hourly Production run as a genuine event=schedule with persisted trigger=github_schedule and cron 17 * * * *; distinguish push-triggered runs.
+3. Compare Google/Bing query-level results for the photo/fansite/Newsis query pack; measure publisher-host and image-host diversity, explicit article URLs, unique images, and verified relevance. Do not claim improvement from query terms alone.
+4. Inspect Newsis relevanceDiagnostics from a live Production run. If title/description matches remain zero, retain the evidence and investigate only documented public search metadata; do not save unrelated entertainment RSS items.
+5. Re-evaluate video candidates using explicit HTTPS URL extraction. Promote only records with a real explicit video URL; report remaining unresolved counts separately. Do not decode wrappers or guess IDs.
+6. Compare pre/post discovery.json and thumbnail metadata; verify all existing thumbnailUrl and thumbnailMetaFetch values and the 273-record shared-image group remain unchanged.
+7. Update SESSION_LOG and BUTTONS_AND_ACTIONS with exact SHAs, CI, Production, data commit, artifact digest, and next-step prompt.
