@@ -1,6 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { summarizeCollection, summarizeVideoThumbnailAudit, auditLinks, summarizeThumbnailUrls, auditThumbnailResponses, summarizeThumbnailEnrichmentByHost, classifyMissingThumbnailReason, summarizeMissingThumbnailDiagnostics } from '../scripts/quality-metrics.mjs';
+test('video audit recognizes only explicit YouTube URLs embedded in public metadata',()=>{
+ const report=summarizeVideoThumbnailAudit([], [{title:'Haewon fancam',url:'https://news.google.com/rss/articles/opaque',description:'<a href="https://youtu.be/abcdefghijk">original</a>',thumbnailUrl:'https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg'}]);
+ assert.equal(report.discoveryVideoCandidates,1);
+ assert.equal(report.explicitYoutubeUrlCandidates,1);
+ assert.equal(report.explicitYoutubeUrlCandidatesInAdditionalMetadata,1);
+ assert.equal(report.explicitYoutubeUrlCandidatesWithMatchingThumbnail,1);
+ assert.equal(report.unresolvedVideoCandidates,0);
+});
+
 test('source coverage and classification metrics are based on candidate data',()=>{
  const report=summarizeCollection({videos:[{id:'v1'}],discovery:[{title:'Haewon official interview',sourceName:'A',url:'https://example.com/a',thumbnailUrl:'https://example.com/t',publishedAt:'2026-11-23'},{title:'Haewon event',sourceName:'A',url:'https://example.com/b'}],newsStatus:{requestedQueries:4,successfulQueries:3,fetched:5,uniqueIncoming:4,added:2,totalCandidates:10},videoStatus:{status:'success'},reviews:[]});
  assert.equal(report.sources[0].source,'A');assert.equal(report.sources[0].items,2);assert.equal(report.sources[0].thumbnailCoverage,50);assert.equal(report.collection.newsQuerySuccessRate,75);assert.equal(report.sourceCollectionStatus[0].successRate,75);assert.equal(report.sourceCollectionStatus[1].successRate,100);assert.equal(report.collection.videosTotal,1);assert.equal(report.collection.duplicateGroupsCurrent,2);assert.equal(report.collection.duplicateItemsCollapsedCurrent,0);assert.equal(report.classification.reviewedSamples,0);assert.equal(report.classification.accuracy,null);assert.equal(report.classification.accuracyLabel,'not measured (no category review labels)');

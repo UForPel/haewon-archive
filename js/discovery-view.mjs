@@ -220,7 +220,7 @@ if(list&&count){
   candidates.slice((videoDiscoveryPage-1)*12,videoDiscoveryPage*12).forEach(item=>{
    const row=document.createElement('article');row.className='video-discovery-candidate';
    const title=document.createElement('a');title.href=item.url;title.target='_blank';title.rel='noopener noreferrer';title.textContent=cleanDiscoveryText(item.title)||'제목 미상';
-   const meta=document.createElement('p');meta.className='photo-meta';meta.textContent=(item.sourceName||'출처 미상')+(item.publishedAt?' · '+new Date(item.publishedAt).toLocaleDateString('ko-KR'):' · 날짜 미확인')+' · 원본 YouTube 주소 미확인';
+   const meta=document.createElement('p');meta.className='photo-meta';const metaParts=[item.sourceName||'출처 미상',item.publishedAt?new Date(item.publishedAt).toLocaleDateString('ko-KR'):'날짜 미확인'];try{const sourceUrl=new URL(String(item.sourceUrl||''));if(sourceUrl.protocol==='https:'&&sourceUrl.pathname==='/'&&!sourceUrl.search&&!sourceUrl.hash)metaParts.push('출처 도메인 힌트 '+sourceUrl.hostname.toLowerCase()+' (개별 영상 주소 아님)');}catch{}if(item.query)metaParts.push('검색어 '+item.query);metaParts.push('원본 YouTube 주소 미확인');meta.textContent=metaParts.join(' · ');
    const note=document.createElement('p');note.className='photo-description';note.textContent='공개 메타데이터에서 원본 YouTube 주소가 명시적으로 확인되기 전에는 영상 아카이브 등록과 영상별 썸네일 연결을 보류합니다. Google News 중계 주소는 해독하거나 우회하지 않습니다.';
    row.append(title,meta,note);videoDiscoveryList.append(row);
   });

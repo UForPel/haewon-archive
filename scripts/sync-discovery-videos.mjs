@@ -2,6 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mergeVideos } from './collect-youtube.mjs';
+import { extractExplicitYoutubeVideoUrls } from '../js/discovery-kind.mjs';
 
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 export function youtubeId(value=''){
@@ -27,7 +28,7 @@ export function youtubeId(value=''){
 export function resolveYoutubeCandidates(items=[]){
  const direct=[];
  for(const item of items){
-  const explicit=[item.publisherArticleUrl,item.url].find(value=>youtubeId(value));
+  const explicit=extractExplicitYoutubeVideoUrls(item).find(value=>youtubeId(value));
   if(explicit)direct.push({...item,url:explicit});
  }
  return direct;

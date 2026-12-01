@@ -12,6 +12,7 @@ function fakeResponse({body='',status=200,contentType='text/xml',url=NEWSIS_ENTE
 test('Newsis RSS parser keeps only relevant direct HTTPS publisher articles and per-item image candidates',()=>{
  const parsed=parseNewsisRss(xml,'2026-11-29T00:00:00.000Z');
  assert.equal(parsed.feedItems,3);assert.equal(parsed.directHttpsPublisherArticleUrls,2);assert.equal(parsed.relevantCandidates,1);assert.equal(parsed.itemsWithImageCandidates,1);assert.equal(parsed.imageCandidates,1);
+ assert.deepEqual(parsed.relevanceDiagnostics,{titleKeywordMatches:1,descriptionKeywordMatches:0,titleOrDescriptionMatches:1,excludedWithoutKeyword:1,directItemsWithImageCandidates:1,directImageCandidates:1});
  const [item]=parsed.items;
  assert.equal(item.sourceName,'뉴시스');assert.equal(item.discoverySource,'newsis-rss');assert.equal(item.url,'https://www.newsis.com/view/NISX20261129_0000000001');assert.equal(item.publisherArticleUrl,item.url);assert.equal(item.publisherHost,'www.newsis.com');assert.equal(item.sourceUrl,'https://www.newsis.com/');assert.equal(item.thumbnailUrl,'');assert.equal(item.thumbnailCandidates[0].source,'newsis-rss:rss-description-html');
 });
@@ -21,6 +22,15 @@ test('collectFeeds records Newsis as a separate source and never folds it into G
  assert.equal(result.publisherRss.status,'success');assert.equal(result.publisherRss.feedItems,3);assert.equal(result.publisherRss.directHttpsPublisherArticleUrls,2);assert.equal(result.publisherCandidates,1);assert.equal(result.googleCandidates,0);assert.equal(result.bingCandidates,0);assert.equal(result.incoming.length,1);
  const metrics=summarizeQueryPerformanceBySource(result.incoming,[],'2026-11-29T00:00:00.000Z');
  assert.equal(metrics.googleNewsRss.length,0);assert.equal(metrics.bingNewsRss.length,0);assert.equal(metrics.newsisRss[0].candidates,1);
+});
+
+test('Newsis relevance can be established from description metadata even when title has no member keyword',()=>{
+ const xml='<rss><channel><item><title>방송 현장 사진</title><link>https://www.newsis.com/view/NISX20261129_0000000004</link><description>엔믹스 해원 인터뷰가 공개됐다</description></item></channel></rss>';
+ const parsed=parseNewsisRss(xml,'2026-11-29T00:00:00.000Z');
+ assert.equal(parsed.relevantCandidates,1);
+ assert.equal(parsed.relevanceDiagnostics.titleKeywordMatches,0);
+ assert.equal(parsed.relevanceDiagnostics.descriptionKeywordMatches,1);
+ assert.equal(parsed.relevanceDiagnostics.excludedWithoutKeyword,0);
 });
 
 test('Newsis feed redirects outside its official HTTPS domain are rejected',async()=>{

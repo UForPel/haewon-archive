@@ -2,13 +2,13 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { isExplicitPublisherArticleUrl as isPublisherArticleUrl } from '../js/discovery-kind.mjs';
+import { isExplicitPublisherArticleUrl as isPublisherArticleUrl, cleanDiscoveryText } from '../js/discovery-kind.mjs';
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 export const SEARCH_PACKS = [
   ['오해원 NMIXX','해원 엔믹스','NMIXX Haewon news','Haewon NMIXX news','오해원 근황','Haewon latest news'],
-  ['Haewon NMIXX interview','오해원 인터뷰','NMIXX Haewon magazine','Haewon NMIXX editorial','해원 화보 인터뷰','Haewon profile interview'],
+  ['Haewon NMIXX interview','오해원 인터뷰','NMIXX Haewon magazine','Haewon NMIXX editorial','해원 화보 인터뷰','Haewon brand campaign'],
   ['오해원 방송','해원 엔믹스 기사','NMIXX Haewon appearance','Haewon NMIXX event','오해원 예능 출연','Haewon broadcast appearance'],
-  ['오해원 광고','NMIXX Haewon brand','Haewon campaign','해원 브랜드 화보','NMIXX Haewon endorsement','Haewon magazine pictorial'],
+  ['오해원 사진','NMIXX Haewon photos','해원 팬사이트 프리뷰','Haewon fansite preview','site:newsis.com 오해원','site:newsis.com 엔믹스 해원'],
   ['오해원 팬미팅 기사','NMIXX Haewon festival','Haewon stage appearance news','해원 공연 행사','NMIXX Haewon showcase','Haewon public schedule'],
   ['NMIXX Haewon Japan news','오해원 해외 활동','Haewon international interview','엔믹스 해원 활동 소식','Haewon radio appearance','NMIXX Haewon television']
 ];
@@ -332,12 +332,17 @@ export function parseNewsisRss(xml,now=new Date().toISOString()){
  if(classifyNewsFeedResponse(xml)!=='rss')throw new Error('뉴시스 RSS 응답이 아닙니다');
  const parsed=parseRss(xml,'newsis-entertainment',now);
  const direct=parsed.filter(item=>isNewsisHttpsArticleUrl(item.publisherArticleUrl||item.url));
- const items=direct.filter(item=>/(오해원|해원|haewon|nmixx|엔믹스)/i.test(String(item.title||'')+' '+String(item.description||''))).map(item=>{
-  const articleUrl=item.publisherArticleUrl||item.url,host=new URL(articleUrl).hostname.toLowerCase();
-  const thumbnailCandidates=(Array.isArray(item.thumbnailCandidates)?item.thumbnailCandidates:[]).filter(candidate=>isNewsisHttpsArticleUrl(candidate.url)).map(candidate=>({...candidate,source:'newsis-rss:'+String(candidate.source||'rss-image')}));
-  return {...item,url:articleUrl,publisherArticleUrl:articleUrl,publisherHost:host,sourceUrl:'https://www.newsis.com/',sourceName:'뉴시스',discoveryUrl:articleUrl,candidateSource:'newsis-rss-explicit-https-link',candidateSources:[{source:'newsis-rss-explicit-https-link',feedUrl:NEWSIS_ENTERTAINMENT_RSS_URL,articleUrl,host}],discoverySource:'newsis-rss',query:'newsis-entertainment',thumbnailUrl:'',thumbnailSource:'',thumbnailCandidates};
- });
- return {items,feedItems:[...String(xml).matchAll(/<item(?:\s|>)/gi)].length,directHttpsPublisherArticleUrls:direct.length,relevantCandidates:items.length,itemsWithImageCandidates:items.filter(item=>item.thumbnailCandidates.length>0).length,imageCandidates:items.reduce((sum,item)=>sum+item.thumbnailCandidates.length,0)};
+ const relevancePattern=/(오해원|해원|haewon|nmixx|엔믹스)/i;
+  const titleMatches=direct.filter(item=>relevancePattern.test(cleanDiscoveryText(String(item.title||'')))).length;
+  const descriptionMatches=direct.filter(item=>relevancePattern.test(cleanDiscoveryText(String(item.description||'')))).length;
+  const withImages=direct.map(item=>({item,thumbnailCandidates:(Array.isArray(item.thumbnailCandidates)?item.thumbnailCandidates:[]).filter(candidate=>isNewsisHttpsArticleUrl(candidate.url)).map(candidate=>({...candidate,source:'newsis-rss:'+String(candidate.source||'rss-image')}))}));
+  const items=withImages.filter(row=>relevancePattern.test(cleanDiscoveryText(String(row.item.title||'')+' '+String(row.item.description||'')))).map(({item,thumbnailCandidates})=>{
+   const articleUrl=item.publisherArticleUrl||item.url,host=new URL(articleUrl).hostname.toLowerCase();
+   return {...item,url:articleUrl,publisherArticleUrl:articleUrl,publisherHost:host,sourceUrl:'https://www.newsis.com/',sourceName:'뉴시스',discoveryUrl:articleUrl,candidateSource:'newsis-rss-explicit-https-link',candidateSources:[{source:'newsis-rss-explicit-https-link',feedUrl:NEWSIS_ENTERTAINMENT_RSS_URL,articleUrl,host}],discoverySource:'newsis-rss',query:'newsis-entertainment',thumbnailUrl:'',thumbnailSource:'',thumbnailCandidates};
+  });
+  const directItemsWithImageCandidates=withImages.filter(row=>row.thumbnailCandidates.length>0).length;
+  const directImageCandidates=withImages.reduce((sum,row)=>sum+row.thumbnailCandidates.length,0);
+  return {items,feedItems:[...String(xml).matchAll(/<item(?:\s|>)/gi)].length,directHttpsPublisherArticleUrls:direct.length,relevantCandidates:items.length,itemsWithImageCandidates:items.filter(item=>item.thumbnailCandidates.length>0).length,imageCandidates:items.reduce((sum,item)=>sum+item.thumbnailCandidates.length,0),relevanceDiagnostics:{titleKeywordMatches:titleMatches,descriptionKeywordMatches:descriptionMatches,titleOrDescriptionMatches:items.length,excludedWithoutKeyword:Math.max(0,direct.length-items.length),directItemsWithImageCandidates,directImageCandidates}};
 }
 export function summarizeThumbnailEnrichment(report={}){return {attempted:Number(report.attempted||0),found:Number(report.found||0),assigned:Number(report.assigned||0),duplicateRejected:Number(report.duplicateRejected||0),wrapperOnly:Number(report.wrapperOnly||0),missing:Number(report.missing||0),failed:Number(report.failed||0)};}
 
@@ -489,7 +494,7 @@ export async function collectFeeds({queries=getDailySearches(),fetchImpl=fetch,n
  const incoming=[],failures=[],bingFailures=[];
  const rssImageSignals={items:0,sourceUrlItems:0,publisherArticleUrlItems:0,mediaThumbnailTags:0,mediaContentTags:0,enclosureTags:0,imageMediaContentTags:0,imageEnclosureTags:0,contentEncodedItems:0,descriptionImageTags:0,contentEncodedImageTags:0,itemsWithImageSignals:0};
  const bingRssImageSignals={items:0,sourceUrlItems:0,publisherArticleUrlItems:0,mediaThumbnailTags:0,mediaContentTags:0,enclosureTags:0,imageMediaContentTags:0,imageEnclosureTags:0,contentEncodedItems:0,descriptionImageTags:0,contentEncodedImageTags:0,itemsWithImageSignals:0};
- let publisherRss={sourceId:'newsis-rss',status:'failed',requested:1,successful:0,feedHost:'nwww.newsis.com',finalHost:'',httpStatus:null,contentType:'',responseFormat:'unknown',feedItems:0,directHttpsPublisherArticleUrls:0,candidates:0,itemsWithImageCandidates:0,imageCandidates:0,errorCode:'not-attempted'};
+ let publisherRss={sourceId:'newsis-rss',status:'failed',requested:1,successful:0,feedHost:'nwww.newsis.com',finalHost:'',httpStatus:null,contentType:'',responseFormat:'unknown',feedItems:0,directHttpsPublisherArticleUrls:0,candidates:0,itemsWithImageCandidates:0,imageCandidates:0,relevanceDiagnostics:{titleKeywordMatches:0,descriptionKeywordMatches:0,titleOrDescriptionMatches:0,excludedWithoutKeyword:0,directItemsWithImageCandidates:0,directImageCandidates:0},errorCode:'not-attempted'};
  for(const query of queries){
   let responseStatus=null,contentType='',responseFormat='',retryAfter='',responseHost='',redirected=false;
   try{
@@ -537,7 +542,7 @@ export async function collectFeeds({queries=getDailySearches(),fetchImpl=fetch,n
   if(finalFeed.protocol!=='https:'||!isNewsisHost(finalFeed.hostname))throw Object.assign(new Error('Newsis RSS redirected outside its HTTPS publisher host'),{errorCode:'OFF_PUBLISHER_FEED_REDIRECT'});
   const xml=await response.text();publisherRss.responseFormat=classifyNewsFeedResponse(xml,publisherRss.contentType);
   const parsed=parseNewsisRss(xml,now);
-  publisherRss={...publisherRss,status:'success',successful:1,errorCode:'',feedItems:parsed.feedItems,directHttpsPublisherArticleUrls:parsed.directHttpsPublisherArticleUrls,candidates:parsed.relevantCandidates,itemsWithImageCandidates:parsed.itemsWithImageCandidates,imageCandidates:parsed.imageCandidates};
+  publisherRss={...publisherRss,status:'success',successful:1,errorCode:'',feedItems:parsed.feedItems,directHttpsPublisherArticleUrls:parsed.directHttpsPublisherArticleUrls,candidates:parsed.relevantCandidates,itemsWithImageCandidates:parsed.itemsWithImageCandidates,imageCandidates:parsed.imageCandidates,relevanceDiagnostics:parsed.relevanceDiagnostics};
   incoming.push(...parsed.items);
  }catch(error){
   const statusCode=Number(error?.statusCode||publisherRss.httpStatus)||null;
