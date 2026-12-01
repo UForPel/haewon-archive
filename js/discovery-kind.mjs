@@ -19,7 +19,7 @@ export function extractExplicitYoutubeVideoUrls(value = {}) {
   const visit = (current, depth = 0) => {
     if (depth > 12 || current == null) return;
     if (typeof current === 'string') {
-      for (const match of current.matchAll(/https:\/\/[^\\s\"'<>]+/gi)) {
+      for (const match of current.matchAll(/https:\/\/[^\s"'<>]+/gi)) {
         const candidate = match[0].replace(/&amp;/gi, '&').replace(/[),.;!?}\\]]+$/g, '');
         if (isExplicitYoutubeVideoUrl(candidate)) urls.add(candidate);
       }
