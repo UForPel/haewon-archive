@@ -1646,3 +1646,9 @@ Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main과 열린 P
 **Copyable next prompt**
 
 Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main, 열린 PR, Actions 전체 페이지, Production, 데이터 커밋, Pages 및 일곱 운영 문서를 다시 실시간 확인해. PR #92/#93/#94는 절대 건드리지 마. PR #143은 `98ac65399f6d8ffa82a6e05bce34f50ca159943`로 병합됐고 exact-head CI #46769526283은 294/294 및 archive validation 통과, Production #654도 성공했다. 현재 main을 다시 확인하고 2026-12-02 17:17 KST schedule을 Actions `event=schedule`, run-log `trigger=github_schedule`, cron `17 * * * *` 세 조건으로 검증해. Production #654에서 1,042개 기존 레코드의 `thumbnailUrl`/`thumbnailMetaFetch` 변경 0건, discovery blob SHA 동일, 273개 공유 이미지 그룹 보존을 확인했다. Newsis 100개 중 관련 후보 0, 원시 이미지 신호 130, 현재 photo pack 미실행, 영상 후보 190개 중 명시적 HTTPS YouTube URL 0건이다. 사진 검색어별 후보와 출처 호스트 다양성을 실제 Production 표본으로 측정하고, 개선은 코드·테스트·PR·정확한 HEAD CI·병합·Production·데이터 커밋·Pages까지 검증해. 미확인 사항은 성공으로 기록하지 말고 SESSION_LOG와 운영 문서를 갱신하고 다음 개발 버튼을 유지해.
+
+## 2026-12-02 — next development button: scheduled photo pack
+
+- No new website button is introduced. The existing ChatGPT conversation follow-up action remains the next-cycle control.
+- The next production measurement must use the exact 17:17 KST schedule-only photo pack and verify Actions event, persisted run-log trigger, and cron expression before counting results.
+- The next prompt must require per-query candidate/unique URL metrics, source-host and image-host diversity, Newsis relevanceDiagnostics, explicit HTTPS YouTube URL recovery, thumbnail preservation, exact-head CI, Production data commit and Pages artifact.
