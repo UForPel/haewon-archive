@@ -2,7 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { isExplicitPublisherArticleUrl as isPublisherArticleUrl } from '../js/discovery-kind.mjs';
+import { isExplicitPublisherArticleUrl as isPublisherArticleUrl, cleanDiscoveryText } from '../js/discovery-kind.mjs';
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 export const SEARCH_PACKS = [
   ['오해원 NMIXX','해원 엔믹스','NMIXX Haewon news','Haewon NMIXX news','오해원 근황','Haewon latest news'],
@@ -333,10 +333,10 @@ export function parseNewsisRss(xml,now=new Date().toISOString()){
  const parsed=parseRss(xml,'newsis-entertainment',now);
  const direct=parsed.filter(item=>isNewsisHttpsArticleUrl(item.publisherArticleUrl||item.url));
  const relevancePattern=/(오해원|해원|haewon|nmixx|엔믹스)/i;
-  const titleMatches=direct.filter(item=>relevancePattern.test(String(item.title||''))).length;
-  const descriptionMatches=direct.filter(item=>relevancePattern.test(String(item.description||''))).length;
+  const titleMatches=direct.filter(item=>relevancePattern.test(cleanDiscoveryText(String(item.title||'')))).length;
+  const descriptionMatches=direct.filter(item=>relevancePattern.test(cleanDiscoveryText(String(item.description||'')))).length;
   const withImages=direct.map(item=>({item,thumbnailCandidates:(Array.isArray(item.thumbnailCandidates)?item.thumbnailCandidates:[]).filter(candidate=>isNewsisHttpsArticleUrl(candidate.url)).map(candidate=>({...candidate,source:'newsis-rss:'+String(candidate.source||'rss-image')}))}));
-  const items=withImages.filter(row=>relevancePattern.test(String(row.item.title||'')+' '+String(row.item.description||''))).map(({item,thumbnailCandidates})=>{
+  const items=withImages.filter(row=>relevancePattern.test(cleanDiscoveryText(String(row.item.title||'')+' '+String(row.item.description||'')))).map(({item,thumbnailCandidates})=>{
    const articleUrl=item.publisherArticleUrl||item.url,host=new URL(articleUrl).hostname.toLowerCase();
    return {...item,url:articleUrl,publisherArticleUrl:articleUrl,publisherHost:host,sourceUrl:'https://www.newsis.com/',sourceName:'뉴시스',discoveryUrl:articleUrl,candidateSource:'newsis-rss-explicit-https-link',candidateSources:[{source:'newsis-rss-explicit-https-link',feedUrl:NEWSIS_ENTERTAINMENT_RSS_URL,articleUrl,host}],discoverySource:'newsis-rss',query:'newsis-entertainment',thumbnailUrl:'',thumbnailSource:'',thumbnailCandidates};
   });
