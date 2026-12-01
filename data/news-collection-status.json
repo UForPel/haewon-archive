@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "collectedAt": "2026-12-01T06:56:26.206Z",
+  "collectedAt": "2026-12-01T07:32:50.155Z",
   "searchPack": 3,
   "googleNewsRssFreshnessFilter": "when:30d",
   "googleCandidates": 6,
@@ -49,8 +49,8 @@
         "datedCandidates": 6,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 574.9,
-        "p90PublicationLagHours": 622.9
+        "medianPublicationLagHours": 575.5,
+        "p90PublicationLagHours": 623.5
       },
       {
         "query": "NMIXX Haewon brand",
@@ -219,8 +219,8 @@
         "datedCandidates": 4,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 7037.1,
-        "p90PublicationLagHours": 18433.5
+        "medianPublicationLagHours": 7037.7,
+        "p90PublicationLagHours": 18434.1
       },
       {
         "query": "NMIXX Haewon brand",
@@ -243,12 +243,12 @@
         "titleKeywordMatchRate": 83,
         "explicitPublisherUrls": 11,
         "explicitPublisherUrlRate": 92,
-        "crossQueryDuplicateUrls": 0,
+        "crossQueryDuplicateUrls": 3,
         "datedCandidates": 12,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 11265.5,
-        "p90PublicationLagHours": 28891.1
+        "medianPublicationLagHours": 11266.2,
+        "p90PublicationLagHours": 28891.7
       },
       {
         "query": "Haewon campaign",
@@ -275,64 +275,64 @@
         "datedCandidates": 3,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 9881,
-        "p90PublicationLagHours": 16576.5
+        "medianPublicationLagHours": 9881.6,
+        "p90PublicationLagHours": 16577.1
       },
       {
         "query": "해원 브랜드 화보",
-        "candidates": 0,
+        "candidates": 1,
         "publicationFreshness": {
           "within7Days": 0,
           "within30Days": 0,
           "within90Days": 0,
-          "olderThan90Days": 0,
+          "olderThan90Days": 1,
           "unknown": 0,
           "future": 0,
-          "within7DaysRate": null,
-          "within30DaysRate": null
+          "within7DaysRate": 0,
+          "within30DaysRate": 0
         },
-        "uniqueCandidates": 0,
+        "uniqueCandidates": 1,
         "duplicateUrlOccurrences": 0,
         "duplicateTitleGroups": 0,
         "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 0,
-        "titleKeywordMatchRate": null,
-        "explicitPublisherUrls": 0,
-        "explicitPublisherUrlRate": null,
+        "titleKeywordMatches": 1,
+        "titleKeywordMatchRate": 100,
+        "explicitPublisherUrls": 1,
+        "explicitPublisherUrlRate": 100,
         "crossQueryDuplicateUrls": 0,
-        "datedCandidates": 0,
+        "datedCandidates": 1,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": null,
-        "p90PublicationLagHours": null
+        "medianPublicationLagHours": 10526.6,
+        "p90PublicationLagHours": 10526.6
       },
       {
         "query": "NMIXX Haewon endorsement",
-        "candidates": 0,
+        "candidates": 8,
         "publicationFreshness": {
           "within7Days": 0,
           "within30Days": 0,
-          "within90Days": 0,
-          "olderThan90Days": 0,
+          "within90Days": 3,
+          "olderThan90Days": 5,
           "unknown": 0,
           "future": 0,
-          "within7DaysRate": null,
-          "within30DaysRate": null
+          "within7DaysRate": 0,
+          "within30DaysRate": 0
         },
-        "uniqueCandidates": 0,
+        "uniqueCandidates": 8,
         "duplicateUrlOccurrences": 0,
         "duplicateTitleGroups": 0,
         "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 0,
-        "titleKeywordMatchRate": null,
-        "explicitPublisherUrls": 0,
-        "explicitPublisherUrlRate": null,
-        "crossQueryDuplicateUrls": 0,
-        "datedCandidates": 0,
+        "titleKeywordMatches": 6,
+        "titleKeywordMatchRate": 75,
+        "explicitPublisherUrls": 8,
+        "explicitPublisherUrlRate": 100,
+        "crossQueryDuplicateUrls": 3,
+        "datedCandidates": 8,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": null,
-        "p90PublicationLagHours": null
+        "medianPublicationLagHours": 4903.5,
+        "p90PublicationLagHours": 17689.7
       },
       {
         "query": "Haewon magazine pictorial",
@@ -420,8 +420,8 @@
       "datedCandidates": 10,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 601.5,
-      "p90PublicationLagHours": 14088.2
+      "medianPublicationLagHours": 602.1,
+      "p90PublicationLagHours": 14088.8
     },
     {
       "query": "NMIXX Haewon brand",
@@ -444,12 +444,12 @@
       "titleKeywordMatchRate": 83,
       "explicitPublisherUrls": 11,
       "explicitPublisherUrlRate": 92,
-      "crossQueryDuplicateUrls": 0,
+      "crossQueryDuplicateUrls": 3,
       "datedCandidates": 12,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 11265.5,
-      "p90PublicationLagHours": 28891.1
+      "medianPublicationLagHours": 11266.2,
+      "p90PublicationLagHours": 28891.7
     },
     {
       "query": "Haewon campaign",
@@ -476,64 +476,64 @@
       "datedCandidates": 3,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 9881,
-      "p90PublicationLagHours": 16576.5
+      "medianPublicationLagHours": 9881.6,
+      "p90PublicationLagHours": 16577.1
     },
     {
       "query": "해원 브랜드 화보",
-      "candidates": 0,
+      "candidates": 1,
       "publicationFreshness": {
         "within7Days": 0,
         "within30Days": 0,
         "within90Days": 0,
-        "olderThan90Days": 0,
+        "olderThan90Days": 1,
         "unknown": 0,
         "future": 0,
-        "within7DaysRate": null,
-        "within30DaysRate": null
+        "within7DaysRate": 0,
+        "within30DaysRate": 0
       },
-      "uniqueCandidates": 0,
+      "uniqueCandidates": 1,
       "duplicateUrlOccurrences": 0,
       "duplicateTitleGroups": 0,
       "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 0,
-      "titleKeywordMatchRate": null,
-      "explicitPublisherUrls": 0,
-      "explicitPublisherUrlRate": null,
+      "titleKeywordMatches": 1,
+      "titleKeywordMatchRate": 100,
+      "explicitPublisherUrls": 1,
+      "explicitPublisherUrlRate": 100,
       "crossQueryDuplicateUrls": 0,
-      "datedCandidates": 0,
+      "datedCandidates": 1,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": null,
-      "p90PublicationLagHours": null
+      "medianPublicationLagHours": 10526.6,
+      "p90PublicationLagHours": 10526.6
     },
     {
       "query": "NMIXX Haewon endorsement",
-      "candidates": 0,
+      "candidates": 8,
       "publicationFreshness": {
         "within7Days": 0,
         "within30Days": 0,
-        "within90Days": 0,
-        "olderThan90Days": 0,
+        "within90Days": 3,
+        "olderThan90Days": 5,
         "unknown": 0,
         "future": 0,
-        "within7DaysRate": null,
-        "within30DaysRate": null
+        "within7DaysRate": 0,
+        "within30DaysRate": 0
       },
-      "uniqueCandidates": 0,
+      "uniqueCandidates": 8,
       "duplicateUrlOccurrences": 0,
       "duplicateTitleGroups": 0,
       "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 0,
-      "titleKeywordMatchRate": null,
-      "explicitPublisherUrls": 0,
-      "explicitPublisherUrlRate": null,
-      "crossQueryDuplicateUrls": 0,
-      "datedCandidates": 0,
+      "titleKeywordMatches": 6,
+      "titleKeywordMatchRate": 75,
+      "explicitPublisherUrls": 8,
+      "explicitPublisherUrlRate": 100,
+      "crossQueryDuplicateUrls": 3,
+      "datedCandidates": 8,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": null,
-      "p90PublicationLagHours": null
+      "medianPublicationLagHours": 4903.5,
+      "p90PublicationLagHours": 17689.7
     },
     {
       "query": "Haewon magazine pictorial",
@@ -566,34 +566,13 @@
   ],
   "requestedQueries": 6,
   "successfulQueries": 6,
-  "bingSuccessfulQueries": 4,
-  "bingCandidates": 19,
-  "bingFailedQueries": [
-    {
-      "query": "해원 브랜드 화보",
-      "error": "Bing RSS 응답이 아닙니다",
-      "retryAttempted": false,
-      "status": 200,
-      "contentType": "text/html",
-      "responseFormat": "html",
-      "responseHost": "www.bing.com",
-      "redirected": true
-    },
-    {
-      "query": "NMIXX Haewon endorsement",
-      "error": "Bing RSS 응답이 아닙니다",
-      "retryAttempted": false,
-      "status": 200,
-      "contentType": "text/html",
-      "responseFormat": "html",
-      "responseHost": "www.bing.com",
-      "redirected": true
-    }
-  ],
+  "bingSuccessfulQueries": 6,
+  "bingCandidates": 28,
+  "bingFailedQueries": [],
   "failedQueries": [],
-  "fetched": 25,
-  "uniqueIncoming": 25,
-  "added": 6,
+  "fetched": 34,
+  "uniqueIncoming": 31,
+  "added": 2,
   "rssImageSignals": {
     "items": 6,
     "sourceUrlItems": 6,
@@ -609,9 +588,9 @@
     "itemsWithImageSignals": 0
   },
   "bingRssImageSignals": {
-    "items": 19,
+    "items": 28,
     "sourceUrlItems": 0,
-    "publisherArticleUrlItems": 18,
+    "publisherArticleUrlItems": 27,
     "mediaThumbnailTags": 0,
     "mediaContentTags": 0,
     "enclosureTags": 0,
@@ -636,64 +615,90 @@
     "results": []
   },
   "thumbnailEnrichment": {
-    "attempted": 3,
-    "found": 1,
-    "assigned": 1,
+    "attempted": 7,
+    "found": 0,
+    "assigned": 0,
     "duplicateRejected": 0,
     "wrapperOnly": 0,
-    "missing": 1,
-    "failed": 1,
+    "missing": 7,
+    "failed": 0,
     "results": [
       {
-        "id": "83e141749ed638d128c9",
-        "status": "assigned",
-        "candidate": {
-          "url": "https://wimg.heraldcorp.com/news/cms/2026/10/16/news-p.v1.20261016.5874fa5c261c4f16b7642b2006db7dac_P1.jpg",
-          "source": "og:image",
-          "priority": 1
-        },
-        "candidates": [
-          {
-            "url": "https://wimg.heraldcorp.com/news/cms/2026/10/16/news-p.v1.20261016.5874fa5c261c4f16b7642b2006db7dac_P1.jpg",
-            "source": "og:image",
-            "priority": 1
-          },
-          {
-            "url": "https://wimg.heraldcorp.com/news/cms/2026/10/16/news-p.v1.20261016.5874fa5c261c4f16b7642b2006db7dac_P1.jpg?type=w&w=640",
-            "source": "jsonld:image",
-            "priority": 5
-          }
-        ],
-        "assigned": true,
-        "publisherArticleUrl": "https://www.realfoods.co.kr/article/10905212",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.realfoods.co.kr/article/10905212",
-        "resolvedArticleHost": "www.realfoods.co.kr"
-      },
-      {
-        "id": "a365fe6028068a5b3c2f",
+        "id": "937b773eb419381da3d0",
         "status": "missing",
         "candidate": null,
         "candidates": [],
-        "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EA%B1%B4%EA%B0%95%EB%B6%80%ED%84%B0-%EC%B1%99%EA%B2%A8%EC%95%BC-%EC%98%A4%ED%95%B4%EC%9B%90-%EB%B6%80%EC%A9%8D-%EC%95%BC%EC%9C%88-%EA%B7%BC%ED%99%A9%EC%97%90-%ED%8C%AC%EB%93%A4-%EA%B1%B1%EC%A0%95-%EC%8F%9F%EC%95%84%EC%A1%8C%EB%8B%A4/ar-AA2gWZa6",
+        "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9D%BC%EB%B0%98/haewon-of-nmixx-from-skin-and-bones-to-eye-hollows-regarding-the-changed-appearance-take-care-of-your-health/ar-AA2fSXii",
         "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EA%B1%B4%EA%B0%95%EB%B6%80%ED%84%B0-%EC%B1%99%EA%B2%A8%EC%95%BC-%EC%98%A4%ED%95%B4%EC%9B%90-%EB%B6%80%EC%A9%8D-%EC%95%BC%EC%9C%88-%EA%B7%BC%ED%99%A9%EC%97%90-%ED%8C%AC%EB%93%A4-%EA%B1%B1%EC%A0%95-%EC%8F%9F%EC%95%84%EC%A1%8C%EB%8B%A4/ar-AA2gWZa6",
+        "resolvedArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9D%BC%EB%B0%98/haewon-of-nmixx-from-skin-and-bones-to-eye-hollows-regarding-the-changed-appearance-take-care-of-your-health/ar-AA2fSXii",
         "resolvedArticleHost": "www.msn.com"
       },
       {
-        "id": "5d259a8cb6440d59d5c1",
-        "status": "failed",
-        "publisherArticleUrl": "https://www.tempo.co/hiburan/mengenal-haewon-nmixx-yang-ungkap-perasaannya-tentang-musik-grupnya-di-bubble-165511",
+        "id": "0dce33409a82f8bfa806",
+        "status": "missing",
+        "candidate": null,
+        "candidates": [],
+        "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EB%BC%88%EB%A7%90%EB%9D%BC-%EC%9A%B0%EB%A0%A4-%EC%86%8D-%EC%99%B8%EB%AA%A8-%EA%B0%95%EB%B0%95-%EA%B3%A0%EB%B0%B1-%ED%9E%98%EB%93%A4%EB%8B%A4-n%EC%9D%B4%EC%8A%88/ar-AA2hKsne",
         "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.tempo.co/hiburan/mengenal-haewon-nmixx-yang-ungkap-perasaannya-tentang-musik-grupnya-di-bubble-165511",
-        "resolvedArticleHost": "www.tempo.co"
+        "resolvedArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EB%BC%88%EB%A7%90%EB%9D%BC-%EC%9A%B0%EB%A0%A4-%EC%86%8D-%EC%99%B8%EB%AA%A8-%EA%B0%95%EB%B0%95-%EA%B3%A0%EB%B0%B1-%ED%9E%98%EB%93%A4%EB%8B%A4-n%EC%9D%B4%EC%8A%88/ar-AA2hKsne",
+        "resolvedArticleHost": "www.msn.com"
+      },
+      {
+        "id": "f60f0f16157da91b9bf1",
+        "status": "missing",
+        "candidate": null,
+        "candidates": [],
+        "publisherArticleUrl": "https://www.tvdaily.co.kr/read.php3?aid=17949766171810215010",
+        "sourceUrl": "",
+        "resolvedArticleUrl": "https://www.tvdaily.co.kr/read.php3?aid=17949766171810215010",
+        "resolvedArticleHost": "www.tvdaily.co.kr"
+      },
+      {
+        "id": "d6c5f93f622776e07642",
+        "status": "missing",
+        "candidate": null,
+        "candidates": [],
+        "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%82%B4-%EB%B9%A0%EC%A7%84-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%96%BC%EA%B5%B4-%EB%82%98%EB%85%B8-%EB%8B%A8%EC%9C%84%EB%A1%9C-%EB%B4%90-%EC%97%AC%EB%9F%AC%EB%B6%84%EC%9D%80-%EA%B7%B8%EB%9F%AC%EC%A7%80-%EB%A7%88/ar-AA2hGa1I",
+        "sourceUrl": "",
+        "resolvedArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%82%B4-%EB%B9%A0%EC%A7%84-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%96%BC%EA%B5%B4-%EB%82%98%EB%85%B8-%EB%8B%A8%EC%9C%84%EB%A1%9C-%EB%B4%90-%EC%97%AC%EB%9F%AC%EB%B6%84%EC%9D%80-%EA%B7%B8%EB%9F%AC%EC%A7%80-%EB%A7%88/ar-AA2hGa1I",
+        "resolvedArticleHost": "www.msn.com"
+      },
+      {
+        "id": "95010dfd95888c029c5b",
+        "status": "missing",
+        "candidate": null,
+        "candidates": [],
+        "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EB%BC%88%EB%A7%90%EB%9D%BC-%EC%9A%B0%EB%A0%A4-%EC%86%8D-%EC%99%B8%EB%AA%A8-%EA%B0%95%EB%B0%95-%EA%B3%A0%EB%B0%B1-%EB%82%98%EB%85%B8-%EB%8B%A8%EC%9C%84-%EC%96%BC%EA%B5%B4-%ED%8F%89%EA%B0%80/ar-AA2hFg9V",
+        "sourceUrl": "",
+        "resolvedArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EB%BC%88%EB%A7%90%EB%9D%BC-%EC%9A%B0%EB%A0%A4-%EC%86%8D-%EC%99%B8%EB%AA%A8-%EA%B0%95%EB%B0%95-%EA%B3%A0%EB%B0%B1-%EB%82%98%EB%85%B8-%EB%8B%A8%EC%9C%84-%EC%96%BC%EA%B5%B4-%ED%8F%89%EA%B0%80/ar-AA2hFg9V",
+        "resolvedArticleHost": "www.msn.com"
+      },
+      {
+        "id": "1410c1c68a3a1cfaa0f2",
+        "status": "missing",
+        "candidate": null,
+        "candidates": [],
+        "publisherArticleUrl": "https://osen.co.kr/article/G1112907419",
+        "sourceUrl": "",
+        "resolvedArticleUrl": "https://osen.co.kr/article/G1112907419",
+        "resolvedArticleHost": "osen.co.kr"
+      },
+      {
+        "id": "e75ec45c6ffcf657d60d",
+        "status": "missing",
+        "candidate": null,
+        "candidates": [],
+        "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/music/%EC%97%94%EB%AF%B9%EC%8A%A4-%EC%8B%A0%EA%B3%A1-%EA%B8%B4-%EC%86%8C%EC%9B%90-birthday-wish-%EB%A9%9C%EB%A1%A0-%ED%86%B1-100-34%EC%9C%84-%EC%A7%84%EC%9E%85-%ED%86%B1-5-%EB%8B%AC%EC%84%B1/ar-AA2fDrrB",
+        "sourceUrl": "",
+        "resolvedArticleUrl": "https://www.msn.com/ko-kr/entertainment/music/%EC%97%94%EB%AF%B9%EC%8A%A4-%EC%8B%A0%EA%B3%A1-%EA%B8%B4-%EC%86%8C%EC%9B%90-birthday-wish-%EB%A9%9C%EB%A1%A0-%ED%86%B1-100-34%EC%9C%84-%EC%A7%84%EC%9E%85-%ED%86%B1-5-%EB%8B%AC%EC%84%B1/ar-AA2fDrrB",
+        "resolvedArticleHost": "www.msn.com"
       }
     ]
   },
   "deduplicationComparison": {
-    "before": 25,
-    "after": 25,
-    "collapsed": 0,
+    "before": 34,
+    "after": 31,
+    "collapsed": 3,
     "method": "normalized exact headline first; canonical URL fallback"
   },
   "totalCandidates": 1042

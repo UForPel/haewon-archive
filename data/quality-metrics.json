@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T06:56:31.727Z",
+  "generatedAt": "2026-12-01T07:32:54.934Z",
   "discoveryRelevance": {
     "totalCandidates": 1042,
     "articleCandidates": 852,
@@ -1289,23 +1289,23 @@
     "newsQueriesRequested": 6,
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
-    "bingNewsQueriesSuccessful": 4,
-    "bingNewsCandidates": 19,
+    "bingNewsQueriesSuccessful": 6,
+    "bingNewsCandidates": 28,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 20,
     "newsCandidatesTotal": 1042,
-    "newsUniqueFetched": 25,
-    "newsAddedLastRun": 6,
-    "duplicateBeforeMergeLastRun": 0,
+    "newsUniqueFetched": 31,
+    "newsAddedLastRun": 2,
+    "duplicateBeforeMergeLastRun": 3,
     "duplicateGroupsCurrent": 1042,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 25,
-      "after": 25,
-      "collapsed": 0,
+      "before": 34,
+      "after": 31,
+      "collapsed": 3,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 0,
@@ -1320,57 +1320,83 @@
       "failed": 0
     },
     "thumbnailEnrichment": {
-      "attempted": 3,
-      "found": 1,
-      "assigned": 1,
+      "attempted": 7,
+      "found": 0,
+      "assigned": 0,
       "duplicateRejected": 0,
       "wrapperOnly": 0,
-      "missing": 1,
-      "failed": 1,
+      "missing": 7,
+      "failed": 0,
       "results": [
         {
-          "id": "83e141749ed638d128c9",
-          "status": "assigned",
-          "candidate": {
-            "url": "https://wimg.heraldcorp.com/news/cms/2026/10/16/news-p.v1.20261016.5874fa5c261c4f16b7642b2006db7dac_P1.jpg",
-            "source": "og:image",
-            "priority": 1
-          },
-          "candidates": [
-            {
-              "url": "https://wimg.heraldcorp.com/news/cms/2026/10/16/news-p.v1.20261016.5874fa5c261c4f16b7642b2006db7dac_P1.jpg",
-              "source": "og:image",
-              "priority": 1
-            },
-            {
-              "url": "https://wimg.heraldcorp.com/news/cms/2026/10/16/news-p.v1.20261016.5874fa5c261c4f16b7642b2006db7dac_P1.jpg?type=w&w=640",
-              "source": "jsonld:image",
-              "priority": 5
-            }
-          ],
-          "assigned": true,
-          "publisherArticleUrl": "https://www.realfoods.co.kr/article/10905212",
-          "sourceUrl": "",
-          "resolvedArticleUrl": "https://www.realfoods.co.kr/article/10905212",
-          "resolvedArticleHost": "www.realfoods.co.kr"
-        },
-        {
-          "id": "a365fe6028068a5b3c2f",
+          "id": "937b773eb419381da3d0",
           "status": "missing",
           "candidate": null,
           "candidates": [],
-          "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EA%B1%B4%EA%B0%95%EB%B6%80%ED%84%B0-%EC%B1%99%EA%B2%A8%EC%95%BC-%EC%98%A4%ED%95%B4%EC%9B%90-%EB%B6%80%EC%A9%8D-%EC%95%BC%EC%9C%88-%EA%B7%BC%ED%99%A9%EC%97%90-%ED%8C%AC%EB%93%A4-%EA%B1%B1%EC%A0%95-%EC%8F%9F%EC%95%84%EC%A1%8C%EB%8B%A4/ar-AA2gWZa6",
+          "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9D%BC%EB%B0%98/haewon-of-nmixx-from-skin-and-bones-to-eye-hollows-regarding-the-changed-appearance-take-care-of-your-health/ar-AA2fSXii",
           "sourceUrl": "",
-          "resolvedArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EA%B1%B4%EA%B0%95%EB%B6%80%ED%84%B0-%EC%B1%99%EA%B2%A8%EC%95%BC-%EC%98%A4%ED%95%B4%EC%9B%90-%EB%B6%80%EC%A9%8D-%EC%95%BC%EC%9C%88-%EA%B7%BC%ED%99%A9%EC%97%90-%ED%8C%AC%EB%93%A4-%EA%B1%B1%EC%A0%95-%EC%8F%9F%EC%95%84%EC%A1%8C%EB%8B%A4/ar-AA2gWZa6",
+          "resolvedArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9D%BC%EB%B0%98/haewon-of-nmixx-from-skin-and-bones-to-eye-hollows-regarding-the-changed-appearance-take-care-of-your-health/ar-AA2fSXii",
           "resolvedArticleHost": "www.msn.com"
         },
         {
-          "id": "5d259a8cb6440d59d5c1",
-          "status": "failed",
-          "publisherArticleUrl": "https://www.tempo.co/hiburan/mengenal-haewon-nmixx-yang-ungkap-perasaannya-tentang-musik-grupnya-di-bubble-165511",
+          "id": "0dce33409a82f8bfa806",
+          "status": "missing",
+          "candidate": null,
+          "candidates": [],
+          "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EB%BC%88%EB%A7%90%EB%9D%BC-%EC%9A%B0%EB%A0%A4-%EC%86%8D-%EC%99%B8%EB%AA%A8-%EA%B0%95%EB%B0%95-%EA%B3%A0%EB%B0%B1-%ED%9E%98%EB%93%A4%EB%8B%A4-n%EC%9D%B4%EC%8A%88/ar-AA2hKsne",
           "sourceUrl": "",
-          "resolvedArticleUrl": "https://www.tempo.co/hiburan/mengenal-haewon-nmixx-yang-ungkap-perasaannya-tentang-musik-grupnya-di-bubble-165511",
-          "resolvedArticleHost": "www.tempo.co"
+          "resolvedArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EB%BC%88%EB%A7%90%EB%9D%BC-%EC%9A%B0%EB%A0%A4-%EC%86%8D-%EC%99%B8%EB%AA%A8-%EA%B0%95%EB%B0%95-%EA%B3%A0%EB%B0%B1-%ED%9E%98%EB%93%A4%EB%8B%A4-n%EC%9D%B4%EC%8A%88/ar-AA2hKsne",
+          "resolvedArticleHost": "www.msn.com"
+        },
+        {
+          "id": "f60f0f16157da91b9bf1",
+          "status": "missing",
+          "candidate": null,
+          "candidates": [],
+          "publisherArticleUrl": "https://www.tvdaily.co.kr/read.php3?aid=17949766171810215010",
+          "sourceUrl": "",
+          "resolvedArticleUrl": "https://www.tvdaily.co.kr/read.php3?aid=17949766171810215010",
+          "resolvedArticleHost": "www.tvdaily.co.kr"
+        },
+        {
+          "id": "d6c5f93f622776e07642",
+          "status": "missing",
+          "candidate": null,
+          "candidates": [],
+          "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%82%B4-%EB%B9%A0%EC%A7%84-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%96%BC%EA%B5%B4-%EB%82%98%EB%85%B8-%EB%8B%A8%EC%9C%84%EB%A1%9C-%EB%B4%90-%EC%97%AC%EB%9F%AC%EB%B6%84%EC%9D%80-%EA%B7%B8%EB%9F%AC%EC%A7%80-%EB%A7%88/ar-AA2hGa1I",
+          "sourceUrl": "",
+          "resolvedArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%82%B4-%EB%B9%A0%EC%A7%84-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%96%BC%EA%B5%B4-%EB%82%98%EB%85%B8-%EB%8B%A8%EC%9C%84%EB%A1%9C-%EB%B4%90-%EC%97%AC%EB%9F%AC%EB%B6%84%EC%9D%80-%EA%B7%B8%EB%9F%AC%EC%A7%80-%EB%A7%88/ar-AA2hGa1I",
+          "resolvedArticleHost": "www.msn.com"
+        },
+        {
+          "id": "95010dfd95888c029c5b",
+          "status": "missing",
+          "candidate": null,
+          "candidates": [],
+          "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EB%BC%88%EB%A7%90%EB%9D%BC-%EC%9A%B0%EB%A0%A4-%EC%86%8D-%EC%99%B8%EB%AA%A8-%EA%B0%95%EB%B0%95-%EA%B3%A0%EB%B0%B1-%EB%82%98%EB%85%B8-%EB%8B%A8%EC%9C%84-%EC%96%BC%EA%B5%B4-%ED%8F%89%EA%B0%80/ar-AA2hFg9V",
+          "sourceUrl": "",
+          "resolvedArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EB%BC%88%EB%A7%90%EB%9D%BC-%EC%9A%B0%EB%A0%A4-%EC%86%8D-%EC%99%B8%EB%AA%A8-%EA%B0%95%EB%B0%95-%EA%B3%A0%EB%B0%B1-%EB%82%98%EB%85%B8-%EB%8B%A8%EC%9C%84-%EC%96%BC%EA%B5%B4-%ED%8F%89%EA%B0%80/ar-AA2hFg9V",
+          "resolvedArticleHost": "www.msn.com"
+        },
+        {
+          "id": "1410c1c68a3a1cfaa0f2",
+          "status": "missing",
+          "candidate": null,
+          "candidates": [],
+          "publisherArticleUrl": "https://osen.co.kr/article/G1112907419",
+          "sourceUrl": "",
+          "resolvedArticleUrl": "https://osen.co.kr/article/G1112907419",
+          "resolvedArticleHost": "osen.co.kr"
+        },
+        {
+          "id": "e75ec45c6ffcf657d60d",
+          "status": "missing",
+          "candidate": null,
+          "candidates": [],
+          "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/music/%EC%97%94%EB%AF%B9%EC%8A%A4-%EC%8B%A0%EA%B3%A1-%EA%B8%B4-%EC%86%8C%EC%9B%90-birthday-wish-%EB%A9%9C%EB%A1%A0-%ED%86%B1-100-34%EC%9C%84-%EC%A7%84%EC%9E%85-%ED%86%B1-5-%EB%8B%AC%EC%84%B1/ar-AA2fDrrB",
+          "sourceUrl": "",
+          "resolvedArticleUrl": "https://www.msn.com/ko-kr/entertainment/music/%EC%97%94%EB%AF%B9%EC%8A%A4-%EC%8B%A0%EA%B3%A1-%EA%B8%B4-%EC%86%8C%EC%9B%90-birthday-wish-%EB%A9%9C%EB%A1%A0-%ED%86%B1-100-34%EC%9C%84-%EC%A7%84%EC%9E%85-%ED%86%B1-5-%EB%8B%AC%EC%84%B1/ar-AA2fDrrB",
+          "resolvedArticleHost": "www.msn.com"
         }
       ]
     }
@@ -2221,8 +2247,8 @@
     {
       "source": "Bing News RSS",
       "requested": 6,
-      "successful": 4,
-      "successRate": 67
+      "successful": 6,
+      "successRate": 100
     },
     {
       "source": "Newsis Entertainment RSS",
@@ -3586,12 +3612,12 @@
     "bothSources": 0,
     "articlesWithSharedUrl": 0,
     "metaFound": 98,
-    "metaAssigned": 1,
-    "assignmentRate": 100,
-    "latestRunAttempted": 3,
-    "latestRunFound": 1,
-    "latestRunAssigned": 1,
-    "latestRunAssignmentRate": 100,
+    "metaAssigned": 0,
+    "assignmentRate": null,
+    "latestRunAttempted": 7,
+    "latestRunFound": 0,
+    "latestRunAssigned": 0,
+    "latestRunAssignmentRate": null,
     "persistedMetaCandidateRecords": 98,
     "persistedThumbnailRecords": 98,
     "persistedThumbnailRecordsTotal": 373,
@@ -5996,8 +6022,8 @@
           }
         ],
         "sharedUrls": [],
-        "assigned": true,
-        "metaStatus": "assigned",
+        "assigned": false,
+        "metaStatus": "not-attempted",
         "persistedThumbnailUrl": "https://wimg.heraldcorp.com/news/cms/2026/10/16/news-p.v1.20261016.5874fa5c261c4f16b7642b2006db7dac_P1.jpg",
         "persistedThumbnailMatchesMetaCandidate": true
       },
@@ -6276,7 +6302,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-01T06:56:31.770Z",
+    "generatedAt": "2026-12-01T07:32:54.967Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -8313,8 +8339,8 @@
     "checked": 12,
     "total": 93,
     "counts": {
-      "http-responded": 10,
-      "blocked": 1,
+      "http-responded": 11,
+      "blocked": 0,
       "paywall": 0,
       "not-found": 0,
       "uncertain": 1
@@ -8339,8 +8365,8 @@
       {
         "articleId": "509f9dc90f187035f117",
         "url": "https://www.sportskeeda.com/us/k-pop/news-this-scary-fans-outraged-nmixx-s-haewon-allegedly-targeted-laser-pointer-birthday-live",
-        "status": 403,
-        "state": "blocked",
+        "status": 405,
+        "state": "uncertain",
         "finalHost": "www.sportskeeda.com",
         "method": "HEAD"
       },
@@ -8363,11 +8389,10 @@
       {
         "articleId": "01499265d4164c3f45b9",
         "url": "https://www.mk.co.kr/en/photos/11444439",
-        "status": null,
-        "state": "uncertain",
-        "finalHost": "",
-        "method": "HEAD",
-        "error": "TimeoutError"
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.mk.co.kr",
+        "method": "HEAD"
       },
       {
         "articleId": "2fdc3f06a7ca9945804e",
