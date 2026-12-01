@@ -548,3 +548,11 @@ Decision: retain existing search pack and retry policies; the new nested audit r
 - Video: 190 discovery candidates, 0 explicit HTTPS YouTube URLs recovered, 98 missing thumbnails, 91 repeated unverified; archived videos 20/20 have matching thumbnails. Overall publisher-host count 58 is not a photo-specific host-diversity measure.
 - At audit time 2026-12-02 08:25 KST, the requested 17:17 KST slot was still future. Record it as not yet observed, not failed and not successful. Verify later only with Actions `event=schedule`, run-log `trigger=github_schedule`, and `scheduleExpression=17 * * * *`.
 - Open PR #92/#93/#94 remain untouched. Direct browser visual QA and Android physical-device QA remain unverified.
+
+## 2026-12-02 — dedicated photo-pack schedule selection
+
+- Keep the six-query photo pack at `SEARCH_PACKS[3]`.
+- Run it only for the Production schedule event at KST hour 17 when the workflow's exact schedule expression is `17 * * * *`. This isolates the target 17:17 KST slot and avoids running the photo pack on every afternoon hourly schedule or on push events.
+- All other scheduled/push runs continue the date/slot-based rotation across the five non-photo editorial packs.
+- Do not count an external search-engine preview as a Production execution. Photo source-host diversity must be measured from the actual run's query results and photo/image provenance, not the overall article host count.
+- This change does not alter cron, source permissions, thumbnail assignment policy, or archive data.
