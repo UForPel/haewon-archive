@@ -13,11 +13,17 @@ export const SEARCH_PACKS = [
   ['NMIXX Haewon Japan news','오해원 해외 활동','Haewon international interview','엔믹스 해원 활동 소식','Haewon radio appearance','NMIXX Haewon television']
 ];
 export const SEARCHES = SEARCH_PACKS.flat();
-export function getDailySearches(day = new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Seoul'}), runSlot = Number(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul',hour:'2-digit',hourCycle:'h23'})) >= 12 ? 1 : 0) {
+export function getDailySearches(day = new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Seoul'}), runSlot = Number(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul',hour:'2-digit',hourCycle:'h23'})), eventName = process.env.GITHUB_EVENT_NAME || '', scheduleExpression = process.env.GITHUB_EVENT_SCHEDULE || '') {
   const dayNumber = Math.floor(Date.parse(day+'T00:00:00Z') / 86400000);
-  const slot = Number(runSlot) === 1 ? 1 : 0;
-  const index = ((dayNumber * 2 + slot) % SEARCH_PACKS.length + SEARCH_PACKS.length) % SEARCH_PACKS.length;
-  return SEARCH_PACKS[index];
+  const requestedSlot = Number(runSlot);
+  // Keep the existing two-slot test/API contract (0=morning, 1=evening),
+  // while allowing production to pass the actual KST hour.
+  const hour = requestedSlot === 0 ? 8 : requestedSlot === 1 ? 13 : requestedSlot;
+  if (eventName === 'schedule' && hour === 17 && scheduleExpression === '17 * * * *') return SEARCH_PACKS[3];
+  const slot = hour >= 12 ? 1 : 0;
+  const editorialPacks = SEARCH_PACKS.filter((_, index) => index !== 3);
+  const index = ((dayNumber * 2 + slot) % editorialPacks.length + editorialPacks.length) % editorialPacks.length;
+  return editorialPacks[index];
 }
 function decode(value=''){
  return value.replace(/<!\[CDATA\[(.*?)\]\]>/gs,'$1').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").trim();
