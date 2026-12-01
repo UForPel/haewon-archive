@@ -2748,3 +2748,26 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 - Video: 190 discovery candidates, 0 explicit HTTPS YouTube URLs recovered, 98 missing thumbnails, 91 repeated unverified; archived videos 20/20 have matching thumbnails. Overall publisher-host count 58 is not a photo-specific host-diversity measure.
 - At audit time 2026-12-02 08:25 KST, the requested 17:17 KST slot was still future. Record it as not yet observed, not failed and not successful. Verify later only with Actions `event=schedule`, run-log `trigger=github_schedule`, and `scheduleExpression=17 * * * *`.
 - Open PR #92/#93/#94 remain untouched. Direct browser visual QA and Android physical-device QA remain unverified.
+
+## 2026-12-02 — next 17:17 photo-pack execution gate
+
+### Baseline and audit
+- Re-read the seven operating documents and relevant search strategy from live main `80d6ce40e8f20e44f7c94102c6d6222fd295246e`.
+- Full Actions inventory: 912 runs over 10 pages (9×100 + 12), 912 unique IDs. Open PR #92/#93/#94 are all open; no changes made to them.
+- PR #143/#144 merged. Production #654 is run `46769597717`, event=`push`, persisted trigger=`github_push`, status success. Data commit `dea4addd48e0a3904c38080d48a04139f3cd996e`; final log commit `9cb4376150b291ae916cc21a39d0b4b557f075a6`; Pages artifact `15551637843`, SHA-256 `809fc77ab19ba90cda277c282cfb10d48d313a9f313a83c2f1ad53035791b892`.
+- #654 photo pack was not run (`searchPack=4`). Newsis: 100 direct HTTPS items, 0 relevant candidates, 0 title/description matches, 100 excluded, 130 raw image signals. Video audit: 190 candidates, 0 explicit HTTPS YouTube URLs.
+- Current local time at audit is before 17:17 KST on 2026-12-02; target scheduled run is future and therefore NOT OBSERVED, not failed.
+
+### Implementation on branch
+- Branch: `feat/dedicated-1717-photo-pack-20261202`.
+- `scripts/collect-news.mjs`: choose the six-query photo pack only for event=`schedule`, KST hour 17, exact schedule expression `17 * * * *`; keep existing editorial rotation for all other events/hours.
+- `tests/news-collector.test.mjs`: test exact schedule selection and negative cases for push/wrong cron.
+- `scripts/recursive-improvement.mjs`: version 1.3.0; report the actual selected pack index and pass optional run context through the pack selector.
+- `tests/recursive-improvement.test.mjs`: cover the 17:17 photo pack report.
+- Updated project operating docs and search strategy. PR/exact-head CI/merge/Production/Pages are pending at this log entry.
+
+### Safeguards and unresolved evidence
+- Existing 1,042 records' `thumbnailUrl` and `thumbnailMetaFetch` must remain unchanged; discovery blob SHA and 273-record legacy shared-image group must remain protected.
+- External web-search previews are not Production query metrics. Do not use their article-host counts as photo image-host diversity.
+- Still unverified: target 17:17 scheduled run, per-query Production yield, unique URL counts, photo source/image host diversity, reviewed relevance, and explicit YouTube URL recovery.
+- Next: open PR, verify CI at exact current HEAD, merge only after required checks, verify post-merge Production push separately, then recheck the actual 17:17 schedule and its persisted run log.
