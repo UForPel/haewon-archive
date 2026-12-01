@@ -108,3 +108,33 @@ test('recently checked article metadata is not fetched again before its retry wi
  let calls=0;const report=await enrichThumbnails([{id:'recent',publisherArticleUrl:'https://publisher.example/a',thumbnailUrl:'',thumbnailMetaFetch:{status:'missing',fetchedAt:'2026-11-23T12:00:00.000Z'}}],{now:'2026-11-24T12:00:00.000Z',fetchImpl:async()=>{calls++;throw new Error('must not retry yet');}});
  assert.equal(calls,0);assert.equal(report.attempted,0);assert.equal(report.items[0].thumbnailMetaFetch.status,'missing');
 });
+
+
+test('existing thumbnail URL and fetch metadata remain immutable during duplicate candidate merge',()=>{
+ const prior={id:'legacy-immutable',title:'Haewon legacy article title with enough characters to match exactly',url:'https://publisher.example/legacy',thumbnailUrl:'',thumbnailMetaFetch:{status:'failed',fetchedAt:'2026-11-20T00:00:00.000Z',errorCode:'not-found'}};
+ const incoming={...prior,thumbnailUrl:'https://images.example/new.jpg',thumbnailMetaFetch:{status:'assigned',fetchedAt:'2026-12-02T00:00:00.000Z'}};
+ const [merged]=mergeCandidates([prior],[incoming],{protectedIds:new Set(['legacy-immutable'])});
+ assert.equal(merged.thumbnailUrl,'');
+ assert.deepEqual(merged.thumbnailMetaFetch,prior.thumbnailMetaFetch);
+});
+
+test('protected existing records are excluded from both thumbnail fetch attempts',async()=>{
+ const {verifyPublisherRssThumbnails}=await import('../scripts/collect-news.mjs');
+ const protectedIds=new Set(['legacy-immutable']);let fetchCount=0;
+ const item={id:'legacy-immutable',title:'Haewon legacy article',url:'https://www.newsis.com/view/legacy',publisherArticleUrl:'https://www.newsis.com/view/legacy',thumbnailUrl:'',thumbnailCandidates:[{url:'https://www.newsis.com/image.jpg',source:'newsis-rss:description'}],discoverySource:'newsis-rss'};
+ const publisher=await verifyPublisherRssThumbnails([item],{protectedIds,fetchImpl:async()=>{fetchCount++;return new Response('',{status:200,headers:{'content-type':'image/jpeg'}});},now:'2026-12-02T00:00:00.000Z'});
+ const enriched=await enrichThumbnails(publisher.items,{protectedIds,fetchImpl:async()=>{fetchCount++;return new Response('<meta property="og:image" content="https://images.example/new.jpg">');},now:'2026-12-02T00:00:00.000Z'});
+ assert.equal(fetchCount,0);
+ assert.equal(publisher.attempted,0);
+ assert.equal(enriched.attempted,0);
+ assert.equal(enriched.items[0].thumbnailUrl,'');
+ assert.equal(enriched.items[0].thumbnailMetaFetch,undefined);
+});
+
+test('existing thumbnail preservation invariant verifies field-level equality and rejects changes',async()=>{
+ const {assertExistingThumbnailFieldsPreserved}=await import('../scripts/collect-news.mjs');
+ const prior=[{id:'a',thumbnailUrl:'',thumbnailMetaFetch:{status:'missing',fetchedAt:'2026-11-01T00:00:00.000Z'}},{id:'b',thumbnailUrl:'https://images.example/old.jpg',thumbnailMetaFetch:null}];
+ assert.deepEqual(assertExistingThumbnailFieldsPreserved(prior,structuredClone(prior)),{checkedRecords:2,changedRecords:0});
+ const mutated=structuredClone(prior);mutated[0].thumbnailMetaFetch.fetchedAt='2026-12-02T00:00:00.000Z';
+ assert.throws(()=>assertExistingThumbnailFieldsPreserved(prior,mutated),/preservation invariant failed/);
+});

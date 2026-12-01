@@ -228,8 +228,9 @@ export function shouldRetryThumbnailFetch(meta,now=Date.now()){
  }
  return true;
 }
-export async function enrichThumbnails(items,{fetchImpl=fetch,limit=12,timeoutMs=5000,concurrency=3,offset=0,now=new Date().toISOString()}={}){
- const missing=items.filter(item=>!item.thumbnailUrl&&isPublisherArticleUrl(item.publisherArticleUrl)&&shouldRetryThumbnailFetch(item.thumbnailMetaFetch,now));
+export async function enrichThumbnails(items,{fetchImpl=fetch,limit=12,timeoutMs=5000,concurrency=3,offset=0,now=new Date().toISOString(),protectedIds=[]}={}){
+ const protectedSet=protectedIds instanceof Set?protectedIds:new Set(protectedIds.map(String));
+ const missing=items.filter(item=>!protectedSet.has(String(item.id||''))&&!item.thumbnailUrl&&isPublisherArticleUrl(item.publisherArticleUrl)&&shouldRetryThumbnailFetch(item.thumbnailMetaFetch,now));
  const start=missing.length?Math.abs(Number(offset)||0)%missing.length:0;
  const targets=Array.from({length:Math.min(limit,missing.length)},(_,index)=>missing[(start+index)%missing.length]);
  const results=new Array(targets.length);let cursor=0;
@@ -279,7 +280,8 @@ export function canonicalCandidateTitle(value=''){
  return String(value||'').replace(/<[^>]*>/g,' ').replace(/&amp;/gi,'&').normalize('NFKC').toLocaleLowerCase().replace(/\b(?:youtube|youtu\.be)\b/g,'').replace(/[\p{P}\p{S}\s]+/gu,'').trim();
 }
 export function mergeImageCandidateLists(...lists){const seen=new Set(),out=[];for(const candidate of lists.flat()){if(!candidate?.url)continue;const key=String(candidate.url)+'|'+String(candidate.source||'');if(seen.has(key))continue;seen.add(key);out.push(candidate);}return out.slice(0,16);}
-export function mergeCandidates(existing,incoming){
+export function mergeCandidates(existing,incoming,{protectedIds=[]}={}){
+ const protectedSet=protectedIds instanceof Set?protectedIds:new Set(protectedIds.map(String));
  const map=new Map(),aliases=new Map();
  for(const item of [...existing,...incoming]){
   const titleKey=canonicalCandidateTitle(item?.title),urlKey=canonicalCandidateUrl(item?.url);
@@ -289,10 +291,19 @@ export function mergeCandidates(existing,incoming){
   if(!item?.url||!key)continue;
   const prior=map.get(key);
   if(!prior)map.set(key,{...item,publisherArticleUrl:isPublisherArticleUrl(item.publisherArticleUrl)?item.publisherArticleUrl:''});
-  else map.set(key,{...prior,thumbnailUrl:prior.thumbnailUrl||item.thumbnailUrl||'',publishedAt:prior.publishedAt||item.publishedAt||'',description:(prior.description||'').length>=(item.description||'').length?prior.description:item.description,sourceName:prior.sourceName||item.sourceName,sourceUrl:item.sourceUrl||prior.sourceUrl||'',publisherArticleUrl:isPublisherArticleUrl(item.publisherArticleUrl)?item.publisherArticleUrl:isPublisherArticleUrl(prior.publisherArticleUrl)?prior.publisherArticleUrl:'',thumbnailSource:prior.thumbnailSource||item.thumbnailSource||'',thumbnailCandidates:mergeImageCandidateLists(prior.thumbnailCandidates,item.thumbnailCandidates),thumbnailMetaCandidates:mergeImageCandidateLists(prior.thumbnailMetaCandidates,item.thumbnailMetaCandidates),thumbnailMetaFetch:item.thumbnailMetaFetch||prior.thumbnailMetaFetch||null,candidateSources:[...(prior.candidateSources||[]),...(item.candidateSources||[])].filter((row,index,array)=>array.findIndex(other=>other.source===row.source&&other.articleUrl===row.articleUrl)===index),publisherHost:prior.publisherHost||item.publisherHost||'',discoveryUrl:prior.discoveryUrl||item.discoveryUrl||'',candidateSource:prior.candidateSource||item.candidateSource||'',relevanceScore:Math.max(Number(prior.relevanceScore||0),Number(item.relevanceScore||0))});
+  else {const preservePrior=protectedSet.has(String(prior.id||''));map.set(key,{...prior,thumbnailUrl:preservePrior?prior.thumbnailUrl:prior.thumbnailUrl||item.thumbnailUrl||'',publishedAt:prior.publishedAt||item.publishedAt||'',description:(prior.description||'').length>=(item.description||'').length?prior.description:item.description,sourceName:prior.sourceName||item.sourceName,sourceUrl:item.sourceUrl||prior.sourceUrl||'',publisherArticleUrl:isPublisherArticleUrl(item.publisherArticleUrl)?item.publisherArticleUrl:isPublisherArticleUrl(prior.publisherArticleUrl)?prior.publisherArticleUrl:'',thumbnailSource:prior.thumbnailSource||item.thumbnailSource||'',thumbnailCandidates:mergeImageCandidateLists(prior.thumbnailCandidates,item.thumbnailCandidates),thumbnailMetaCandidates:mergeImageCandidateLists(prior.thumbnailMetaCandidates,item.thumbnailMetaCandidates),thumbnailMetaFetch:preservePrior?prior.thumbnailMetaFetch:prior.thumbnailMetaFetch??item.thumbnailMetaFetch??null,candidateSources:[...(prior.candidateSources||[]),...(item.candidateSources||[])].filter((row,index,array)=>array.findIndex(other=>other.source===row.source&&other.articleUrl===row.articleUrl)===index),publisherHost:prior.publisherHost||item.publisherHost||'',discoveryUrl:prior.discoveryUrl||item.discoveryUrl||'',candidateSource:prior.candidateSource||item.candidateSource||'',relevanceScore:Math.max(Number(prior.relevanceScore||0),Number(item.relevanceScore||0))});}
   aliases.set(urlAlias,key);if(titleAlias)aliases.set(titleAlias,key);
  }
  return [...map.values()].sort((a,b)=>(Number(b.relevanceScore||0)-Number(a.relevanceScore||0))||(b.publishedAt||b.discoveredAt||'').localeCompare(a.publishedAt||a.discoveredAt||''));
+}
+
+export function assertExistingThumbnailFieldsPreserved(existing=[],updated=[]){
+ const byId=new Map((Array.isArray(updated)?updated:[]).map(item=>[String(item?.id||''),item]));
+ const fieldSnapshot=item=>['thumbnailUrl','thumbnailMetaFetch'].map(key=>[Object.prototype.hasOwnProperty.call(item||{},key),item?.[key]]);
+ let changedRecords=0;
+ for(const prior of Array.isArray(existing)?existing:[]){const current=byId.get(String(prior?.id||''));if(!current||JSON.stringify(fieldSnapshot(prior))!==JSON.stringify(fieldSnapshot(current)))changedRecords++;}
+ if(changedRecords)throw new Error('Existing thumbnailUrl/thumbnailMetaFetch preservation invariant failed for '+changedRecords+' records');
+ return {checkedRecords:Array.isArray(existing)?existing.length:0,changedRecords:0};
 }
 export const GOOGLE_NEWS_RSS_FRESHNESS_FILTER='when:30d';
 export const NEWSIS_ENTERTAINMENT_RSS_URL='https://nwww.newsis.com/RSS/entertain.xml';
@@ -348,8 +359,10 @@ export function summarizeThumbnailEnrichment(report={}){return {attempted:Number
 
 export function summarizePublisherRssThumbnailEnrichment(report={}){return {attempted:Number(report.attempted||0),processed:Number(report.processed||0),found:Number(report.found||0),assigned:Number(report.assigned||0),duplicateRejected:Number(report.duplicateRejected||0),missing:Number(report.missing||0),failed:Number(report.failed||0)};}
 
-export async function verifyPublisherRssThumbnails(items,{fetchImpl=fetch,limit=8,timeoutMs=5000,concurrency=3,offset=0,now=new Date().toISOString()}={}){
+export async function verifyPublisherRssThumbnails(items,{fetchImpl=fetch,limit=8,timeoutMs=5000,concurrency=3,offset=0,now=new Date().toISOString(),protectedIds=[]}={}){
+ const protectedSet=protectedIds instanceof Set?protectedIds:new Set(protectedIds.map(String));
  const eligible=items.filter(item=>{
+  if(protectedSet.has(String(item.id||'')))return false;
   const fromNewsis=item.discoverySource==='newsis-rss'||(item.candidateSources||[]).some(row=>row.source==='newsis-rss-explicit-https-link');
   return fromNewsis&&!item.thumbnailUrl&&Array.isArray(item.thumbnailCandidates)&&item.thumbnailCandidates.some(row=>String(row.source||'').startsWith('newsis-rss:'))&&shouldRetryThumbnailFetch(item.thumbnailMetaFetch,now);
  });
@@ -564,11 +577,13 @@ async function main(){
   console.warn(JSON.stringify({status:'skipped',reason:'all-news-feeds-unavailable',queries,successfulQueries,failedQueries:failures,existingCandidatesPreserved:existing.length}));
   return;
  }
- const merged=mergeCandidates(existing,incoming);
+ const protectedIds=new Set(existing.map(item=>String(item?.id||'')));
+ const merged=mergeCandidates(existing,incoming,{protectedIds});
  const cycleOffset=Math.floor(Date.now()/21600000);
- const publisherRssThumbnailEnrichment=await verifyPublisherRssThumbnails(merged,{offset:cycleOffset,now});
- const thumbnailEnrichment=await enrichThumbnails(publisherRssThumbnailEnrichment.items,{offset:cycleOffset,now});
+ const publisherRssThumbnailEnrichment=await verifyPublisherRssThumbnails(merged,{offset:cycleOffset,now,protectedIds});
+ const thumbnailEnrichment=await enrichThumbnails(publisherRssThumbnailEnrichment.items,{offset:cycleOffset,now,protectedIds});
  const mergedWithThumbnails=thumbnailEnrichment.items;
+ const thumbnailPreservation=assertExistingThumbnailFieldsPreserved(existing,mergedWithThumbnails);
  const existingUrls=new Set(existing.map(item=>item?.url?.toLowerCase()).filter(Boolean));
  const uniqueIncoming=new Set(incoming.map(item=>item?.url?.toLowerCase()).filter(Boolean));
  const added=[...uniqueIncoming].filter(url=>!existingUrls.has(url)).length;
@@ -578,7 +593,7 @@ async function main(){
  const incomingMerged=mergeCandidates([],incoming);
  const deduplicationComparison={before:incoming.length,after:incomingMerged.length,collapsed:Math.max(0,incoming.length-incomingMerged.length),method:'normalized exact headline first; canonical URL fallback'};
  await writeFile(path,JSON.stringify(mergedWithThumbnails,null,2)+'\n');
- await writeFile(resolve(ROOT,'data/news-collection-status.json'),JSON.stringify({schemaVersion:'1.0.0',collectedAt:now,searchPack:SEARCH_PACKS.findIndex(pack=>JSON.stringify(pack)===JSON.stringify(queriesList)),googleNewsRssFreshnessFilter:GOOGLE_NEWS_RSS_FRESHNESS_FILTER,googleCandidates,publisherCandidates,publisherRss,sourceQueries:summarizeQueryPerformanceBySource(incoming,queriesList,now),queries:perQuery,requestedQueries:queries,successfulQueries,bingSuccessfulQueries,bingCandidates,bingFailedQueries:bingFailures.map(serializeFeedFailure),failedQueries:failures.map(serializeFeedFailure),fetched:incoming.length,uniqueIncoming:uniqueIncoming.size,added,rssImageSignals,bingRssImageSignals,rssImageCandidateArticles:incoming.filter(item=>(item.thumbnailCandidates||[]).length>0).length,rssImageCandidatesTotal:rssImageCandidateRows.length,rssImageCandidateSources,publisherRssThumbnailEnrichment:{attempted:publisherRssThumbnailEnrichment.attempted,processed:publisherRssThumbnailEnrichment.processed,found:publisherRssThumbnailEnrichment.found,assigned:publisherRssThumbnailEnrichment.assigned,duplicateRejected:publisherRssThumbnailEnrichment.duplicateRejected,missing:publisherRssThumbnailEnrichment.missing,failed:publisherRssThumbnailEnrichment.failed,results:publisherRssThumbnailEnrichment.results},thumbnailEnrichment:{attempted:thumbnailEnrichment.attempted,found:thumbnailEnrichment.found,assigned:thumbnailEnrichment.assigned,duplicateRejected:thumbnailEnrichment.duplicateRejected,wrapperOnly:thumbnailEnrichment.wrapperOnly,missing:thumbnailEnrichment.missing,failed:thumbnailEnrichment.failed,results:thumbnailEnrichment.results.map(({id,status,candidate,candidates,assigned,publisherArticleUrl,sourceUrl,resolvedArticleUrl,resolvedArticleHost})=>({id,status,candidate,candidates,assigned,publisherArticleUrl,sourceUrl,resolvedArticleUrl,resolvedArticleHost}))},deduplicationComparison,totalCandidates:merged.length},null,2)+'\n');
+ await writeFile(resolve(ROOT,'data/news-collection-status.json'),JSON.stringify({schemaVersion:'1.0.0',collectedAt:now,searchPack:SEARCH_PACKS.findIndex(pack=>JSON.stringify(pack)===JSON.stringify(queriesList)),googleNewsRssFreshnessFilter:GOOGLE_NEWS_RSS_FRESHNESS_FILTER,googleCandidates,publisherCandidates,publisherRss,sourceQueries:summarizeQueryPerformanceBySource(incoming,queriesList,now),queries:perQuery,requestedQueries:queries,successfulQueries,bingSuccessfulQueries,bingCandidates,bingFailedQueries:bingFailures.map(serializeFeedFailure),failedQueries:failures.map(serializeFeedFailure),fetched:incoming.length,uniqueIncoming:uniqueIncoming.size,added,rssImageSignals,bingRssImageSignals,rssImageCandidateArticles:incoming.filter(item=>(item.thumbnailCandidates||[]).length>0).length,rssImageCandidatesTotal:rssImageCandidateRows.length,rssImageCandidateSources,publisherRssThumbnailEnrichment:{attempted:publisherRssThumbnailEnrichment.attempted,processed:publisherRssThumbnailEnrichment.processed,found:publisherRssThumbnailEnrichment.found,assigned:publisherRssThumbnailEnrichment.assigned,duplicateRejected:publisherRssThumbnailEnrichment.duplicateRejected,missing:publisherRssThumbnailEnrichment.missing,failed:publisherRssThumbnailEnrichment.failed,results:publisherRssThumbnailEnrichment.results},thumbnailEnrichment:{attempted:thumbnailEnrichment.attempted,found:thumbnailEnrichment.found,assigned:thumbnailEnrichment.assigned,duplicateRejected:thumbnailEnrichment.duplicateRejected,wrapperOnly:thumbnailEnrichment.wrapperOnly,missing:thumbnailEnrichment.missing,failed:thumbnailEnrichment.failed,results:thumbnailEnrichment.results.map(({id,status,candidate,candidates,assigned,publisherArticleUrl,sourceUrl,resolvedArticleUrl,resolvedArticleHost})=>({id,status,candidate,candidates,assigned,publisherArticleUrl,sourceUrl,resolvedArticleUrl,resolvedArticleHost}))},deduplicationComparison,thumbnailPreservation:{...thumbnailPreservation,protectedExistingIds:protectedIds.size,fields:['thumbnailUrl','thumbnailMetaFetch']},totalCandidates:merged.length},null,2)+'\n');
  console.log(JSON.stringify({queries,successfulQueries,bingSuccessfulQueries,bingCandidates,publisherRss,publisherRssThumbnailEnrichment:summarizePublisherRssThumbnailEnrichment(publisherRssThumbnailEnrichment),bingFailures,failedQueries:failures,rssImageSignals,bingRssImageSignals,fetched:incoming.length,uniqueIncoming:uniqueIncoming.size,added,duplicates:incoming.length-uniqueIncoming.size,thumbnailEnrichment:summarizeThumbnailEnrichment(thumbnailEnrichment),total:merged.length}));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(e=>{console.error(e);process.exitCode=1});

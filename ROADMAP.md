@@ -1512,3 +1512,23 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 5. Re-evaluate video candidates using explicit HTTPS URL extraction. Promote only records with a real explicit video URL; report remaining unresolved counts separately. Do not decode wrappers or guess IDs.
 6. Compare pre/post discovery.json and thumbnail metadata; verify all existing thumbnailUrl and thumbnailMetaFetch values and the 273-record shared-image group remain unchanged.
 7. Update SESSION_LOG and BUTTONS_AND_ACTIONS with exact SHAs, CI, Production, data commit, artifact digest, and next-step prompt.
+
+
+## Next cycle — immutable thumbnail metadata and measured discovery
+
+1. Finish PR for immutable existing `thumbnailUrl` / `thumbnailMetaFetch`: exact-head CI must pass Unit tests and committed archive validation.
+2. Verify the runtime invariant compares every pre-run record by ID and fails closed before `data/discovery.json` is written. Confirm all 273 shared-image records remain unchanged.
+3. Verify the next 2026-12-02 17:17 KST scheduled run using all three independent signals: Actions `event=schedule`, run-log `trigger=github_schedule`, cron `17 * * * *`. It is future at the 08:23 KST audit and must not be marked missing or successful before the slot.
+4. Run the dedicated six-query photo pack; measure per-query candidates, unique candidate URLs, publisher/image hosts, and verified relevance. Keep Newsis RSS image signals separate from relevant photo candidates.
+5. Continue literal HTTPS YouTube URL extraction only from public metadata; do not decode wrapper URLs or infer IDs. Compare explicit recovered URLs against 190 unresolved video candidates.
+6. Update production data, artifact digest, and Pages deployment evidence; report all unverified outcomes separately.
+
+## 2026-12-02 — existing thumbnail metadata immutability
+
+- Live main at cycle start: `46750e8cf7390d59cc97d018fc87cdfd2024692c`. PR #92/#93/#94 were rechecked OPEN and left untouched. Full Actions inventory: 909 runs across 10 pages (9×100 + 9); no 2026-12-02 17:17 KST scheduled run can be claimed yet because audit time was 08:23:43 KST. The slot is future; verify later with event=`schedule`, run-log `trigger=github_schedule`, and `scheduleExpression=17 * * * *`.
+- PR #142 is merged at `a2d16ff71ea0f455f32f0c19dc8288c10bb03b99`; exact-head CI #46603576023 passed 291/291 Unit tests and Validate committed archive data. Production #653 / run `46765642204` is `event=push`, success, not a schedule sample. Data commit `068a626afa75797cfb41b356b5e926a4bcf584e6`; Pages artifact `15550901068`, 1,050,263 bytes, SHA-256 `7ed6b2a219b650506854ecc38d2d3cc96b49ec45a7e8acb87e7ce97cd04531b1`.
+- Production #653 was partial: Google 1 candidate with four HTTP 429 query failures, Bing 19, Newsis RSS 100 direct HTTPS articles / 0 relevant candidates. Newsis title matches 0, description matches 0, excluded unrelated 100; 100 RSS items carried 130 direct image signals, but these are not 130 relevant photo candidates. `searchPack=4`, not the dedicated photo pack. Photo-query yield and photo-specific source-host diversity remain unmeasured.
+- Video metrics remain 190 discovery video candidates, 0 explicit HTTPS YouTube URLs recovered, 98 missing thumbnails, 91 repeated unverified thumbnails; archived videos 20/20 retain matching YouTube thumbnails. Overall verified publisher-host diversity is 58; this is not a photo-only host metric.
+- Field-level diff for Production #653 showed four pre-existing `thumbnailMetaFetch.fetchedAt` refreshes and one previously empty `thumbnailUrl` assignment. Thus the previous claim that all existing thumbnail metadata was unchanged is false; record this as a preservation exception. The 273-record shared-image group remains the protected legacy group and must not be deleted or rewritten.
+- New fix branch `fix/preserve-existing-thumbnail-metadata-20261202`: make prior `thumbnailUrl` and `thumbnailMetaFetch` authoritative during duplicate merges; pass existing IDs as protected IDs to both publisher RSS and OpenGraph thumbnail enrichment; add a runtime field-level invariant before writing discovery data; expose preservation counts in `news-collection-status.json`; add regression tests. This protects all pre-existing discovery IDs, including the 273 shared-image records, while allowing enrichment of genuinely new records. Verify exact-head CI before any merge.
+- Not yet verified: PR/CI/merge/Production for this fix; next 17:17 KST schedule execution; new photo pack results; photo-specific host diversity; any explicit YouTube URL recovery; direct browser and Android visual QA.
