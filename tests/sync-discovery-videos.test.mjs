@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { youtubeId, discoveryVideos, resolveYoutubeCandidates } from '../scripts/sync-discovery-videos.mjs';
+import { extractExplicitYoutubeVideoUrls, filterUnresolvedVideoCandidates } from '../js/discovery-kind.mjs';
 
 test('extracts YouTube IDs only from explicit HTTPS YouTube watch, short, shorts and embed URLs',()=>{
  assert.equal(youtubeId('https://www.youtube.com/watch?v=abcdefghijk'),'abcdefghijk');
@@ -20,6 +21,16 @@ test('news discovered YouTube candidates become schema-shaped video records',()=
  assert.equal(video.thumbnailUrl,'https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg');
  assert.equal(video.publishedAt,'2026-11-20T12:00:00.000Z');
  assert.equal(video.relevance,true);
+});
+
+test('extracts literal HTTPS YouTube URLs embedded in public metadata without decoding wrappers',()=>{
+ const item={url:'https://news.google.com/rss/articles/opaque-token',description:'<a href="https://youtu.be/abcdefghijk">watch</a> and https://www.youtube.com/watch?v=lmnopqrstuv.'};
+ assert.deepEqual(extractExplicitYoutubeVideoUrls(item),['https://youtu.be/abcdefghijk','https://www.youtube.com/watch?v=lmnopqrstuv']);
+ assert.deepEqual(resolveYoutubeCandidates([item]).map(row=>row.url),['https://youtu.be/abcdefghijk']);
+ assert.equal(filterUnresolvedVideoCandidates([item]).length,0);
+ const wrapper={url:'https://news.google.com/rss/articles/opaque-token?url=https%3A%2F%2Fyoutu.be%2Fabcdefghijk',title:'Haewon fancam'};
+ assert.deepEqual(extractExplicitYoutubeVideoUrls(wrapper),[]);
+ assert.equal(filterUnresolvedVideoCandidates([wrapper]).length,1);
 });
 
 test('non-YouTube candidates are not copied to video archive',()=>{
