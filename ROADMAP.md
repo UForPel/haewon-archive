@@ -1553,3 +1553,14 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 - Video: 190 discovery candidates, 0 explicit HTTPS YouTube URLs recovered, 98 missing thumbnails, 91 repeated unverified; archived videos 20/20 have matching thumbnails. Overall publisher-host count 58 is not a photo-specific host-diversity measure.
 - At audit time 2026-12-02 08:25 KST, the requested 17:17 KST slot was still future. Record it as not yet observed, not failed and not successful. Verify later only with Actions `event=schedule`, run-log `trigger=github_schedule`, and `scheduleExpression=17 * * * *`.
 - Open PR #92/#93/#94 remain untouched. Direct browser visual QA and Android physical-device QA remain unverified.
+
+## 2026-12-02 — next photo-discovery measurement
+
+- [x] Add an exact 17:17 KST schedule-only selector for the six-query photo pack without changing the hourly cron or increasing query volume on every afternoon run.
+- [x] Add regression tests for schedule-only selection and actual improvement-cycle pack reporting.
+- [ ] Verify the PR's exact current HEAD CI (Unit tests and Validate committed archive data).
+- [ ] Merge only after exact-head checks pass; verify the resulting Production push, data commit, Pages artifact and deployment separately.
+- [ ] Observe the actual 2026-12-02 17:17 KST Production run with all three identifiers: Actions event=`schedule`, run-log trigger=`github_schedule`, scheduleExpression=`17 * * * *`.
+- [ ] Measure each of the six queries: candidate count, normalized unique URLs, article-source hosts, image-source hosts, and manually reviewable relevance evidence. Keep raw image signals separate from relevant photo candidates.
+- [ ] Re-measure Newsis relevanceDiagnostics and explicit HTTPS YouTube URL recovery across the 190 video candidates.
+- [ ] Preserve the 1,042-record thumbnail-field invariant and 273 shared-image group; no bulk replacement/deletion.
