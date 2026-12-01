@@ -1236,3 +1236,10 @@ Continue with a real user-visible feature or measured source/data improvement, n
 - Video: 190 discovery candidates, 0 explicit HTTPS YouTube URLs recovered, 98 missing thumbnails, 91 repeated unverified; archived videos 20/20 have matching thumbnails. Overall publisher-host count 58 is not a photo-specific host-diversity measure.
 - At audit time 2026-12-02 08:25 KST, the requested 17:17 KST slot was still future. Record it as not yet observed, not failed and not successful. Verify later only with Actions `event=schedule`, run-log `trigger=github_schedule`, and `scheduleExpression=17 * * * *`.
 - Open PR #92/#93/#94 remain untouched. Direct browser visual QA and Android physical-device QA remain unverified.
+
+## 2026-12-02 — dedicated photo-pack schedule verification
+
+- The six-query photo pack is a Production search pack, not a generic web-search sample. Count it as executed only from a real Production run whose Actions `event=schedule`, persisted run-log `trigger=github_schedule`, and `scheduleExpression=17 * * * *` all match.
+- The photo pack is selected only for the 17:17 KST hourly schedule. Push/manual/other schedule runs must not be reported as the photo-pack sample.
+- After the run, report per-query fetched candidates, normalized unique URLs, result/article source-host diversity, image-host diversity separately, and relevance evidence. Raw image signals and article-host counts are not relevant photo candidates or image-host diversity.
+- If the target slot has not happened or the run is absent, record NOT OBSERVED; do not infer a failure cause. Preserve the thumbnail immutability invariant and the 273 shared-image group.

@@ -4,12 +4,12 @@ import { fileURLToPath } from 'node:url';
 import { SEARCH_PACKS, getDailySearches } from './collect-news.mjs';
 
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-export const ALGORITHM_VERSION='1.2.0';
+export const ALGORITHM_VERSION='1.3.0';
 export function kstDay(date=new Date()){
  return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(date);
 }
-export function buildImprovementCycle({discovery=[],videos=[],newsStatus=null,reviews=[],day=kstDay()}={}){
- const active=getDailySearches(day);
+export function buildImprovementCycle({discovery=[],videos=[],newsStatus=null,reviews=[],day=kstDay(),runSlot,eventName,scheduleExpression}={}){
+ const active=getDailySearches(day,runSlot,eventName,scheduleExpression);
  const currentCounts=new Map((newsStatus?.queries||[]).map(row=>[row.query,Number(row.uniqueCandidates??row.candidates)||0]));
  const activeYield=active.map(query=>({query,candidates:currentCounts.get(query)||0}));
  const reviewed=reviews.filter(row=>row&&typeof row.query==='string'&&typeof row.relevant==='boolean');
@@ -24,13 +24,13 @@ export function buildImprovementCycle({discovery=[],videos=[],newsStatus=null,re
  }
  const perQueryReviews=[...reviewCounts.values()].map(row=>({...row,precision:row.relevant/row.reviewed}));
  const ranked=[...activeYield].sort((a,b)=>b.candidates-a.candidates||a.query.localeCompare(b.query));
- const packIndex=((Math.floor(Date.parse(day+'T00:00:00Z')/86400000)%SEARCH_PACKS.length)+SEARCH_PACKS.length)%SEARCH_PACKS.length;
+ const packIndex=SEARCH_PACKS.findIndex(pack=>pack.length===active.length&&pack.every((query,index)=>query===active[index]));
  return {
   schemaVersion:'1.0.0',algorithm:'bounded-recursive-imitation',algorithmVersion:ALGORITHM_VERSION,day,timeZone:'Asia/Seoul',
   cycle:{packIndex,packCount:SEARCH_PACKS.length,activeQueries:activeYield.map(x=>x.query),nextDayPackIndex:(packIndex+1)%SEARCH_PACKS.length},
   evidence:{cumulativeDiscoveryCandidates:discovery.length,currentRunCandidates:Number(newsStatus?.fetched)||0,uniqueVideoRecords:videos.length,queryYield:activeYield,highestYieldQueries:ranked.slice(0,3).map(x=>x.query)},
   evaluation:{status:reviewed.length>=20?'reviewed_sample':'exploratory',reviewedCount:reviewed.length,relevantCount,precision:reviewedPrecision,minimumSampleForPromotion:20,queryReviews:perQueryReviews,coverage:'partial_proxy',reason:reviewed.length>=20?'Precision is measured only on explicitly reviewed candidates; broader coverage remains unmeasured.':'Insufficient human-reviewed relevance labels for strategy promotion.'},
-  adaptation:{applied:'date-based query-pack rotation only',automaticPromotion:false,destructiveFiltering:false,protectedRules:['source permissions','privacy','attribution','deduplication','candidate retention'],nextImprovement:'Collect human-reviewed relevance labels and compare query packs over repeated samples.'}
+  adaptation:{applied:'date-based editorial rotation plus exact 17:17 KST scheduled photo pack',automaticPromotion:false,destructiveFiltering:false,protectedRules:['source permissions','privacy','attribution','deduplication','candidate retention'],nextImprovement:'Collect human-reviewed relevance labels and compare query packs over repeated samples.'}
  };
 }
 async function main(){

@@ -148,3 +148,11 @@ Google News RSS wrapper links whose titles indicate YouTube/fancam are condition
 - Do not broaden the archive by retaining unrelated entertainment feed items as Haewon candidates. Candidate relevance must be explicit in public item metadata; uncertain items require separate review rather than automatic promotion.
 - Video URL extraction may recognize literal HTTPS YouTube URLs embedded in public metadata text/HTML fields. It must not decode Google News wrapper tokens, follow redirects to infer IDs, or treat a bare `youtu.be` host hint as a video URL.
 - Continue to report video candidates separately from confirmed YouTube URLs. Repeated Google-hosted preview images are not video thumbnails. Keep source/query provenance visible when the original video URL is unavailable.
+
+## 2026-12-02 — exact 17:17 KST photo-pack schedule
+
+- The dedicated six-query photo pack is selected only when all runtime conditions hold: Actions event=`schedule`, KST hour is 17, and schedule expression is exactly `17 * * * *`.
+- This prevents push events or other hourly schedule slots from being counted as the photo-pack execution and avoids running the photo queries on every afternoon run.
+- Keep the five non-photo packs in the existing date/slot rotation.
+- Measure per-query candidates and normalized unique URLs. Track publisher/article host diversity separately from direct image host diversity. A feed item's raw image signal does not prove that the item is Haewon-relevant or that the image is suitable.
+- Use public metadata only; no image downloading/rehosting, access-control bypass, opaque wrapper decoding, or automatic candidate promotion.

@@ -1764,3 +1764,13 @@ Stage summary: PR #121 code merged and deployed by Production #643; run-log, sou
 - Video: 190 discovery candidates, 0 explicit HTTPS YouTube URLs recovered, 98 missing thumbnails, 91 repeated unverified; archived videos 20/20 have matching thumbnails. Overall publisher-host count 58 is not a photo-specific host-diversity measure.
 - At audit time 2026-12-02 08:25 KST, the requested 17:17 KST slot was still future. Record it as not yet observed, not failed and not successful. Verify later only with Actions `event=schedule`, run-log `trigger=github_schedule`, and `scheduleExpression=17 * * * *`.
 - Open PR #92/#93/#94 remain untouched. Direct browser visual QA and Android physical-device QA remain unverified.
+
+## 2026-12-02 — dedicated 17:17 photo pack (branch verification pending)
+
+- IMPLEMENTED ON BRANCH `feat/dedicated-1717-photo-pack-20261202`: exact schedule gate selects photo query pack `SEARCH_PACKS[3]` only for Actions event=`schedule`, KST hour 17 and exact cron `17 * * * *`. Other runs retain the five-pack editorial rotation.
+- TESTS ADDED: exact selection, push negative case, wrong-cron negative case, and improvement-cycle pack-index reporting. Exact-head CI has not yet run.
+- BASELINE: Production #654 was push-triggered; `searchPack=4`; photo pack not executed. Newsis 100 feed items / 0 relevant / 130 raw image signals. Video 190 candidates / 0 explicit HTTPS YouTube URLs.
+- PENDING: PR creation, exact-head CI, merge, Production push verification, 2026-12-02 17:17 schedule observation, per-query photo metrics, data commit and Pages artifact verification.
+- INVARIANTS: keep all 1,042 existing `thumbnailUrl`/`thumbnailMetaFetch` fields unchanged and preserve 273 shared-image records.
+
+- PR #145 first CI at HEAD `32bdc277f50eef66f3eb5bd48635054564a1646f`: 295/296 tests passed; one new Newsis-host regex assertion failed due over-escaping. The committed-data validation job was skipped. Test-only correction committed as `d92af7c7438ed93dc99d593619241d4dd75ee58a`; awaiting new exact-head CI.

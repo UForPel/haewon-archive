@@ -133,6 +133,17 @@ test('news search packs rotate between twice-daily runs and expand topic coverag
  assert.ok(SEARCHES.some(query=>/방송|broadcast|radio/i.test(query)));
 });
 
+test('only the exact 17:17 KST scheduled Production run selects the six-query photo pack',()=>{
+ const day='2026-12-02';
+ assert.deepEqual(getDailySearches(day,17,'schedule','17 * * * *'),SEARCH_PACKS[3]);
+ assert.equal(SEARCH_PACKS[3].length,6);
+ assert.ok(SEARCH_PACKS[3].some(query=>/사진|photos/i.test(query)));
+ assert.ok(SEARCH_PACKS[3].some(query=>/fansite|프리뷰/i.test(query)));
+ assert.ok(SEARCH_PACKS[3].some(query=>/site:newsis\.com/i.test(query)));
+ assert.notDeepEqual(getDailySearches(day,17,'push','17 * * * *'),SEARCH_PACKS[3]);
+ assert.notDeepEqual(getDailySearches(day,17,'schedule','0 * * * *'),SEARCH_PACKS[3]);
+});
+
 test('per-query quality metrics measure unique URLs, duplicate titles, relevance proxy and publication lag',()=>{
  const now='2026-11-25T00:00:00Z';
  const rows=[

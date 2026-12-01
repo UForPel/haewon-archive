@@ -13,6 +13,12 @@ test('daily query rotation is deterministic and bounded to editorial packs',()=>
  assert.equal(SEARCH_PACKS.length,6);
  assert.ok(SEARCH_PACKS.every(pack=>pack.length===6));
 });
+test('improvement cycle records the photo pack only for the exact scheduled 17:17 slot',()=>{
+ const report=buildImprovementCycle({day:'2026-12-02',runSlot:17,eventName:'schedule',scheduleExpression:'17 * * * *'});
+ assert.equal(report.cycle.packIndex,3);
+ assert.deepEqual(report.cycle.activeQueries,SEARCH_PACKS[3]);
+ assert.equal(report.algorithmVersion,'1.3.0');
+});
 test('improvement cycle reports evidence and refuses unmeasured precision claims',()=>{
  const report=buildImprovementCycle({day:'2026-11-21',discovery:[{query:getDailySearches('2026-11-21')[0]},{query:getDailySearches('2026-11-21')[0]}],videos:[{id:'x'}],newsStatus:{fetched:7,queries:[{query:getDailySearches('2026-11-21')[0],uniqueCandidates:7}]},reviews:[{query:'q',relevant:true},{query:'q',relevant:false}]});
  assert.equal(report.algorithmVersion,ALGORITHM_VERSION);
