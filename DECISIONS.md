@@ -503,3 +503,11 @@ Decision: retain existing search pack and retry policies; the new nested audit r
 - Across all 1,027 shared records, `thumbnailUrl` and `thumbnailMetaFetch` are byte-for-byte value-equivalent (0 changed records). This includes the 1,011 user-designated existing records.
 - The legacy shared-thumbnail group remains exactly 273 records with the same URL and the same 273 record IDs. The Production refresh did not alter that legacy group.
 - These are verified field-level comparisons, not assumptions based only on the collector's no-delete policy.
+
+## 2026-12-01 — Metadata-only video URL extraction and Newsis diagnostics
+
+- Decision: recognize literal HTTPS YouTube URLs embedded in public metadata text/HTML, in addition to complete URL-valued fields. This closes a metadata-parsing gap without following redirects or decoding opaque Google News wrappers.
+- Boundary: a Google News wrapper, URL-encoded destination, title suffix, or bare https://youtu.be source-domain hint is not a video URL. Only a complete valid YouTube URL with a valid video path/ID is accepted.
+- Decision: Newsis RSS relevance is based on visible text in title and description after removing HTML markup and URLs. Record title/description matches and image signals across direct publisher items; exclude unrelated articles from Haewon candidates.
+- Search decision: dedicate one existing six-query rotation pack to photo/fansite discovery and two Newsis-specific public search queries. Keep the total at 36 unique phrases and do not add direct crawling.
+- Preservation: do not edit discovery/video archive data or existing thumbnail assignments in this feature. Preserve the 273-record shared-image group.
