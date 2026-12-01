@@ -1576,3 +1576,28 @@ Haewon Archive 다음 개발 주기를 계속 진행해. 직전 확인된 main�
 
 32개 썸네일 후보는 2026-12-01T06:57:55.671Z UTC 이전 재시도 금지, OSEN은 2026-12-06T03:44:56.188Z UTC 이전 재시도 금지. 이후에도 actual shouldRetryThumbnailFetch, 개별 cooldown, 6시간 offset, max12를 적용해. 273개 레거시 공유 썸네일 및 1,011개 기존 레코드의 thumbnailUrl/thumbnailMetaFetch를 보존해. Gemini-free Production과 cron 17 * * * * 유지. Google News wrapper decoding, scraping, 추측 video ID, 접근제한 우회 금지. 실제 세션이 없으면 public Pages 시각 QA와 Android Chrome 실기기 QA는 미검증으로 기록해. 근거 있는 개선은 PR, exact-head CI, 병합, Production, Pages까지 확인하고 일곱 운영 문서와 다음 개발 버튼을 유지해.
 ```
+
+
+## Latest news collection status — PR #140 / Production #652
+
+- New read-only page region: **최근 자동 뉴스 수집**.
+- Shows the latest collection timestamp and search pack, Google News RSS candidate count, Bing News RSS candidate count and failed-query count, and Newsis raw feed item count separately from relevant candidate and image-candidate counts.
+- Data source: `data/news-collection-status.json`; rendering uses textContent and does not turn source metadata into HTML.
+- Regression coverage: `tests/news-collection-summary.test.mjs` covers aggregate/fallback/missing/invalid values. PR CI #216 passed.
+- Production #652 uploaded/deployed Pages artifact #15462828389; direct browser/mobile visual verification remains pending.
+- This region is informational, not an interactive button. Preserve the separate ChatGPT conversation follow-up button below.
+
+
+## Next development cycle prompt — 2026-12-01
+
+```text
+Haewon Archive 다음 개발 주기를 계속 진행해. 직전 확인 main은 e6d41264dd430ea628a1f451fbff2f3a334b5d3b이지만 현재값으로 가정하지 말고 시작 시 GitHub에서 최신 main을 다시 확인해. 열린 PR, 전체 Actions run inventory를 모든 페이지 끝까지 재조회하고 Production schedule/push를 구분해. 일곱 운영 문서를 먼저 읽고 PR #92/#93/#94는 자동 병합·리베이스·브랜치 갱신하지 마.
+
+PR #140은 visible latest news collection status UI로 병합되었고 PR CI #216 및 Production push #652가 성공했다. #652 artifact 15462828389, 1,034,912 bytes, SHA-256 38e9ac9f87a98eab0a0d4a307de95eb08829a805b67030eb144295018bd15e99. Current main at checkpoint e6d41264dd430ea628a1f451fbff2f3a334b5d3b.
+
+#652 run-log: push trigger, queueDelayMs 8000, durationMs 48006, Google 6, Bing 28/0 failed, Newsis 100 RSS feed items but 0 relevant candidates/0 image candidates, fetched 34, uniqueIncoming 31, added 2, dedup 34→31/collapsed 3, validation pass, Pages deployment success. Latest quality: 1,042 discovery records (852 articles/190 video candidates), 93 verified Haewon articles, 67 verified Haewon articles with provenance images, 98 video thumbnails missing, 91 repeated unverified, 20/20 archived videos match YouTube thumbnails; 273 legacy repeated URL group preserved.
+
+Full Actions inventory at last checkpoint: 900 runs, 9 pages ×100. Latest scheduled Production #651 was created 15:56:16 KST, partial collection (Google 6, Bing 19 with 2 HTML failures, Newsis 0; added 6); the 16:17 KST scheduled slot had no matching event=schedule run in the complete inventory. Do not infer cause; #652 is push, not schedule. Recheck the next actual hourly slot using event=schedule plus run-log trigger=github_schedule and scheduleExpression=17 * * * *.
+
+Continue with a real user-visible feature or measured source/data improvement, not a documentation-only cycle unless evidence requires it. Prioritize the zero-image Newsis result, image candidate suitability and video discovery provenance without bypassing access restrictions. Before thumbnail retry, require actual shouldRetryThumbnailFetch, per-record cooldown, six-hour offset rotation and max 12; OSEN remains blocked until 2026-12-06T03:44:56.188Z UTC. Preserve the 273-record legacy image group and existing thumbnailUrl/thumbnailMetaFetch fields. Gemini-free Production and cron 17 * * * * remain unchanged. Verify exact-head CI, merge only when gates pass, then verify Production, data commit, Pages artifact and deployment. Update only affected operating docs and preserve this clickable next-step button. Do not claim browser/Android visual QA without a real session.
+```

@@ -1494,3 +1494,11 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 - Across all 1,027 shared records, `thumbnailUrl` and `thumbnailMetaFetch` are byte-for-byte value-equivalent (0 changed records). This includes the 1,011 user-designated existing records.
 - The legacy shared-thumbnail group remains exactly 273 records with the same URL and the same 273 record IDs. The Production refresh did not alter that legacy group.
 - These are verified field-level comparisons, not assumptions based only on the collector's no-delete policy.
+
+
+## 2026-12-01 — visible collection results
+
+- [x] Show the latest Google/Bing/Newsis collection results directly on the discovery page, with RSS feed volume kept separate from Haewon-relevant and image candidates (PR #140; CI #216; Production #652 and Pages deploy succeeded).
+- [ ] Investigate the Newsis RSS 100-item / 0 relevant-candidate result and zero image candidates using permitted public metadata only.
+- [ ] Improve video discovery provenance and thumbnail coverage only from explicit public URLs; preserve all legacy assignments.
+- [ ] Verify the next hourly schedule event independently from push-triggered Production runs.
