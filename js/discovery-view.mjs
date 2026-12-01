@@ -1,4 +1,5 @@
 import { classifyDiscoveryItem, classifyDiscoveryCategories, groupDiscoveryDuplicates, assessDiscoveryQuality, filterArticleCandidates, filterDiscoveryRelevance, cleanDiscoveryText, filterUnresolvedVideoCandidates } from './discovery-kind.mjs';
+import { summarizeNewsCollectionStatus } from './news-collection-summary.mjs';
 import { createThumbnailReviewKey, summarizeThumbnailReviews, validateThumbnailReviewExport, mergeThumbnailReviewLabels, getThumbnailReviewCandidates, getThumbnailReviewCandidateDisposition, findNextUnreviewedThumbnail, groupRepeatedThumbnailAssignments, summarizeRepeatedThumbnailGroup, findNextUnreviewedInRepeatedGroup, persistThumbnailReviewLabels, revealThumbnailReviewRow } from './thumbnail-review.mjs';
 
 function getDiscoveryTimestamp(item) {
@@ -325,4 +326,41 @@ async function renderQualitySummary(){
  for(const source of metrics.sources||[]){const row=document.createElement('p');row.className='photo-meta';row.textContent=source.source+' · '+source.items+'건 · 발견 링크 '+source.urlCoverage+'% · 원문 기사 URL '+(source.publisherArticleUrlCoverage??0)+'% · 썸네일 '+source.thumbnailCoverage+'% · 날짜 '+source.dateCoverage+'%';panelBody.append(row);}
  }catch{host.textContent='자료 품질 통계를 아직 사용할 수 없습니다.';}
 }
+
+async function renderNewsCollectionStatus(){
+ if(typeof document==='undefined')return;
+ const host=document.querySelector('#news-collection-status');
+ if(!host)return;
+ try{
+  const response=await fetch('./data/news-collection-status.json');
+  if(!response.ok)throw new Error('news collection status unavailable');
+  const summary=summarizeNewsCollectionStatus(await response.json());
+  host.replaceChildren();
+  const heading=document.createElement('h3');
+  heading.textContent='최근 자동 뉴스 수집';
+  const updated=document.createElement('p');
+  updated.className='photo-meta';
+  updated.textContent='마지막 수집 '+(summary.collectedAt?new Date(summary.collectedAt).toLocaleString('ko-KR'):'시각 확인 불가')+' · 검색 묶음 '+summary.searchPack;
+  const sources=document.createElement('ul');
+  sources.className='news-collection-source-list';
+  const rows=[
+   ['Google News RSS','검색 후보 '+summary.google.candidates+'개 · 검색어 '+summary.google.queryCount+'개'],
+   ['Bing News RSS','검색 후보 '+summary.bing.candidates+'개 · 검색어 '+summary.bing.queryCount+'개 · 실패 '+summary.bing.failedQueries+'개'],
+   ['Newsis RSS','피드 항목 '+summary.newsis.feedItems+'개 · 관련 후보 '+summary.newsis.candidates+'개 · 이미지 후보 '+summary.newsis.imageCandidates+'개']
+  ];
+  for(const [name,detail] of rows){
+   const item=document.createElement('li');
+   item.textContent=name+' · '+detail;
+   sources.append(item);
+  }
+  const note=document.createElement('p');
+  note.className='photo-meta';
+  note.textContent='검색 후보는 검토 대상이며 확정 아카이브 항목 수와 다릅니다. Newsis 피드 항목 수와 해원 관련 후보 수도 별도로 표시합니다.';
+  host.append(heading,updated,sources,note);
+ }catch{
+  host.textContent='최근 자동 뉴스 수집 결과를 불러오지 못했습니다.';
+ }
+}
+
+renderNewsCollectionStatus();
 renderQualitySummary();
