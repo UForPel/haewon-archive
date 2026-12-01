@@ -2771,3 +2771,8 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 - External web-search previews are not Production query metrics. Do not use their article-host counts as photo image-host diversity.
 - Still unverified: target 17:17 scheduled run, per-query Production yield, unique URL counts, photo source/image host diversity, reviewed relevance, and explicit YouTube URL recovery.
 - Next: open PR, verify CI at exact current HEAD, merge only after required checks, verify post-merge Production push separately, then recheck the actual 17:17 schedule and its persisted run log.
+
+### PR #145 CI correction
+- First exact-head PR CI at `32bdc277f50eef66f3eb5bd48635054564a1646f` failed only one new assertion: the Newsis hostname regex was over-escaped in the test source. 295/296 tests passed; committed archive validation was skipped because Unit tests failed.
+- Corrected the test regex in `d92af7c7438ed93dc99d593619241d4dd75ee58a`. No production code or archive data changed for this correction.
+- New exact-head CI must be checked at the updated PR HEAD before any merge. The original failure remains documented; do not describe it as a successful run.
