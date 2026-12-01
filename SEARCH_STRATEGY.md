@@ -139,3 +139,12 @@ Google News RSS wrapper links whose titles indicate YouTube/fancam are condition
 - The cycle reports precision only from explicit review labels. It marks the sample exploratory until at least 20 reviewed records exist; this is a minimum reporting gate, not proof of statistical significance.
 - Automatic query promotion remains disabled. Query volume is not treated as relevance or precision.
 - The workflow resets to latest main and regenerates collected data before each push attempt rather than rebasing stale generated JSON snapshots.
+
+
+## Photo discovery and Newsis query coverage (2026-12-01)
+
+- A six-query editorial pack now samples Korean/English photo terms, fansite preview terminology and two explicit `site:newsis.com` queries. These remain ordinary Google/Bing public RSS search metadata; they do not authorize direct crawling, image downloading or additional publisher feeds.
+- Newsis entertainment RSS is parsed independently from search results. Preserve the distinction between raw feed items, direct HTTPS Newsis article URLs, title/description keyword matches, excluded unrelated items and image metadata signals. A zero relevant count is not a feed failure.
+- Do not broaden the archive by retaining unrelated entertainment feed items as Haewon candidates. Candidate relevance must be explicit in public item metadata; uncertain items require separate review rather than automatic promotion.
+- Video URL extraction may recognize literal HTTPS YouTube URLs embedded in public metadata text/HTML fields. It must not decode Google News wrapper tokens, follow redirects to infer IDs, or treat a bare `youtu.be` host hint as a video URL.
+- Continue to report video candidates separately from confirmed YouTube URLs. Repeated Google-hosted preview images are not video thumbnails. Keep source/query provenance visible when the original video URL is unavailable.
