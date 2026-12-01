@@ -129,7 +129,7 @@ test('news search packs rotate between twice-daily runs and expand topic coverag
  assert.ok(SEARCHES.some(query=>/interview/i.test(query)));
  assert.ok(SEARCHES.some(query=>/광고|brand|campaign/i.test(query)));
  assert.ok(SEARCHES.some(query=>/사진|photos|fansite|프리뷰/i.test(query)));
- assert.ok(SEARCHES.some(query=>/site:newsis\\.com/i.test(query)));
+ assert.ok(SEARCHES.some(query=>/site:newsis\.com/i.test(query)));
  assert.ok(SEARCHES.some(query=>/방송|broadcast|radio/i.test(query)));
 });
 
