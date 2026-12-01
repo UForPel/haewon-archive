@@ -1628,3 +1628,21 @@ Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main, 열린 PR,
 **Copyable next prompt**
 
 Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main과 열린 PR, Actions 전체 페이지, Production, 데이터 커밋, Pages를 다시 실시간 확인하고 운영 문서를 먼저 읽어. PR #92/#93/#94는 절대 건드리지 마. `fix/preserve-existing-thumbnail-metadata-20261202`의 현재 HEAD와 exact-head CI를 확인하고 Unit tests 및 Validate committed archive data가 모두 통과할 때만 병합해. 기존 모든 ID의 `thumbnailUrl`과 `thumbnailMetaFetch`를 보존하는 런타임 불변식과 273개 공유 이미지 그룹을 검증해. 2026-12-02 17:17 KST schedule은 Actions `event=schedule`, run-log `trigger=github_schedule`, cron `17 * * * *` 세 조건을 확인하고 push와 구분해. 사진 전용 검색어별 후보·고유 이미지 URL·출처 호스트 다양성과 Newsis relevanceDiagnostics, 190개 영상 후보의 명시적 HTTPS YouTube URL 회수량을 Production에서 실측해. 검증하지 않은 사항은 미확인으로 남기고 SESSION_LOG 및 일곱 운영 문서를 갱신해. 다음 개발 버튼을 유지해.
+
+
+## 2026-12-02 — completed preservation cycle and next action
+
+## 2026-12-02 — PR #143 merged and preservation verified
+
+- PR #143 (`fix: preserve existing thumbnail metadata across discovery refresh`) merged by squash as `98ac65399f6d8ffa82a6e05bce1af39357f8781b`. Exact-head CI #46769526283 passed 294/294 Unit tests and `Validate committed archive data` at HEAD `010052e93cd147b3b2ac56e42be34f50ca159943`.
+- Production #654 / run `46769597717` completed successfully. It was `event=push` with persisted run-log `trigger=github_push`; do not count it as a scheduled sample. Data commit `dea4addd48e0a3904c38080d48a04139f3cd996e`; run finalization commit `9cb4376150b291ae916cc21a39d0b4b557f075a6`.
+- Pages artifact `15551637843` (`github-pages`), 1,057,421 bytes, SHA-256 `809fc77ab19ba90cda277c282cfb10d48d313a9f313a83c2f1ad53035791b892`; upload, metadata wait, deploy and finalization steps all succeeded.
+- Runtime preservation invariant reports `checkedRecords=1042`, `changedRecords=0`, `protectedExistingIds=1042`, fields `thumbnailUrl` and `thumbnailMetaFetch`. The `data/discovery.json` blob is byte-identical before/after Production #654: `056784168006b2d1f1b5d54eecb1e607e1e38c06`. The 273-record legacy shared-image group remains `assignments=273`; automatic deletion/replacement remain false. This proves the historical #653 exception did not recur in #654; it does not retroactively erase the four metadata timestamp changes and one URL assignment in #653.
+- Production #654 collection status success: Google 2, Bing 19, Newsis 0; fetched 21, unique 19, added 3. Newsis feed 100 direct HTTPS items, 0 relevant candidates, title matches 0, description matches 0, 100 excluded unrelated items and 130 raw image signals. `searchPack=4`; photo pack was not run. Photo-specific query yield/host diversity remain unverified.
+- Video: 190 discovery candidates, 0 explicit HTTPS YouTube URLs recovered, 98 missing thumbnails, 91 repeated unverified; archived videos 20/20 have matching thumbnails. Overall publisher-host count 58 is not a photo-specific host-diversity measure.
+- At audit time 2026-12-02 08:25 KST, the requested 17:17 KST slot was still future. Record it as not yet observed, not failed and not successful. Verify later only with Actions `event=schedule`, run-log `trigger=github_schedule`, and `scheduleExpression=17 * * * *`.
+- Open PR #92/#93/#94 remain untouched. Direct browser visual QA and Android physical-device QA remain unverified.
+
+**Copyable next prompt**
+
+Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main, 열린 PR, Actions 전체 페이지, Production, 데이터 커밋, Pages 및 일곱 운영 문서를 다시 실시간 확인해. PR #92/#93/#94는 절대 건드리지 마. PR #143은 `98ac65399f6d8ffa82a6e05bce34f50ca159943`로 병합됐고 exact-head CI #46769526283은 294/294 및 archive validation 통과, Production #654도 성공했다. 현재 main을 다시 확인하고 2026-12-02 17:17 KST schedule을 Actions `event=schedule`, run-log `trigger=github_schedule`, cron `17 * * * *` 세 조건으로 검증해. Production #654에서 1,042개 기존 레코드의 `thumbnailUrl`/`thumbnailMetaFetch` 변경 0건, discovery blob SHA 동일, 273개 공유 이미지 그룹 보존을 확인했다. Newsis 100개 중 관련 후보 0, 원시 이미지 신호 130, 현재 photo pack 미실행, 영상 후보 190개 중 명시적 HTTPS YouTube URL 0건이다. 사진 검색어별 후보와 출처 호스트 다양성을 실제 Production 표본으로 측정하고, 개선은 코드·테스트·PR·정확한 HEAD CI·병합·Production·데이터 커밋·Pages까지 검증해. 미확인 사항은 성공으로 기록하지 말고 SESSION_LOG와 운영 문서를 갱신하고 다음 개발 버튼을 유지해.
