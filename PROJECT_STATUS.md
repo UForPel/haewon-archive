@@ -1772,3 +1772,5 @@ Stage summary: PR #121 code merged and deployed by Production #643; run-log, sou
 - BASELINE: Production #654 was push-triggered; `searchPack=4`; photo pack not executed. Newsis 100 feed items / 0 relevant / 130 raw image signals. Video 190 candidates / 0 explicit HTTPS YouTube URLs.
 - PENDING: PR creation, exact-head CI, merge, Production push verification, 2026-12-02 17:17 schedule observation, per-query photo metrics, data commit and Pages artifact verification.
 - INVARIANTS: keep all 1,042 existing `thumbnailUrl`/`thumbnailMetaFetch` fields unchanged and preserve 273 shared-image records.
+
+- PR #145 first CI at HEAD `32bdc277f50eef66f3eb5bd48635054564a1646f`: 295/296 tests passed; one new Newsis-host regex assertion failed due over-escaping. The committed-data validation job was skipped. Test-only correction committed as `d92af7c7438ed93dc99d593619241d4dd75ee58a`; awaiting new exact-head CI.
