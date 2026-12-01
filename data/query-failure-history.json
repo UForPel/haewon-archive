@@ -190,6 +190,32 @@
       "responseFormat": "html",
       "responseHost": "www.bing.com",
       "redirected": true
+    },
+    {
+      "runId": "46594327645",
+      "sourceId": "bing-news-rss",
+      "query": "해원 브랜드 화보",
+      "error": "Bing RSS 응답이 아닙니다",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-01T06:56:26.206Z",
+      "status": 200,
+      "contentType": "text/html",
+      "responseFormat": "html",
+      "responseHost": "www.bing.com",
+      "redirected": true
+    },
+    {
+      "runId": "46594327645",
+      "sourceId": "bing-news-rss",
+      "query": "NMIXX Haewon endorsement",
+      "error": "Bing RSS 응답이 아닙니다",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-01T06:56:26.206Z",
+      "status": 200,
+      "contentType": "text/html",
+      "responseFormat": "html",
+      "responseHost": "www.bing.com",
+      "redirected": true
     }
   ]
 }
