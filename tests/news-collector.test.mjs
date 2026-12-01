@@ -139,7 +139,7 @@ test('only the exact 17:17 KST scheduled Production run selects the six-query ph
  assert.equal(SEARCH_PACKS[3].length,6);
  assert.ok(SEARCH_PACKS[3].some(query=>/사진|photos/i.test(query)));
  assert.ok(SEARCH_PACKS[3].some(query=>/fansite|프리뷰/i.test(query)));
- assert.ok(SEARCH_PACKS[3].some(query=>/site:newsis\\.com/i.test(query)));
+ assert.ok(SEARCH_PACKS[3].some(query=>/site:newsis\.com/i.test(query)));
  assert.notDeepEqual(getDailySearches(day,17,'push','17 * * * *'),SEARCH_PACKS[3]);
  assert.notDeepEqual(getDailySearches(day,17,'schedule','0 * * * *'),SEARCH_PACKS[3]);
 });
