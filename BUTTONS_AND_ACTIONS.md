@@ -1609,3 +1609,5 @@ Continue Haewon Archive from the current live main, not a remembered SHA. Verify
 **Copyable next prompt:**
 
 Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main, 열린 PR, 전체 Actions 모든 페이지, Production, 데이터 커밋, Pages를 다시 실시간 확인하고 일곱 운영 문서를 먼저 읽어. PR #92/#93/#94는 건드리지 마. PR #142의 최신 exact HEAD CI를 확인하고, 통과하면 승인 범위 내 병합한 뒤 다음 17분 schedule 실행을 push와 구분해 검증해. Newsis relevanceDiagnostics, 사진 검색어별 후보·출처 호스트·고유 이미지, 영상 후보의 명시적 HTTPS YouTube URL 회수량을 측정해. 273개 공유 이미지와 기존 thumbnailUrl/thumbnailMetaFetch를 보존하고, 실제 개선이 입증되지 않으면 미확인으로 기록해. 운영 문서와 SESSION_LOG를 갱신하고 다음 개발 버튼을 유지해.
+
+- Exact-head gate: after any commit changes a PR branch, discard prior check-run success and verify the check run's head_sha exactly equals the current PR head before merging.
