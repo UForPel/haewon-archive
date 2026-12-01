@@ -1201,3 +1201,11 @@ Full Actions inventory at last checkpoint: 900 runs, 9 pages ×100. Latest sched
 
 Continue with a real user-visible feature or measured source/data improvement, not a documentation-only cycle unless evidence requires it. Prioritize the zero-image Newsis result, image candidate suitability and video discovery provenance without bypassing access restrictions. Before thumbnail retry, require actual shouldRetryThumbnailFetch, per-record cooldown, six-hour offset rotation and max 12; OSEN remains blocked until 2026-12-06T03:44:56.188Z UTC. Preserve the 273-record legacy image group and existing thumbnailUrl/thumbnailMetaFetch fields. Gemini-free Production and cron 17 * * * * remain unchanged. Verify exact-head CI, merge only when gates pass, then verify Production, data commit, Pages artifact and deployment. Update only affected operating docs and preserve this clickable next-step button. Do not claim browser/Android visual QA without a real session.
 ```
+
+## 2026-12-01 provenance and candidate-quality safeguards
+
+- For Newsis RSS, distinguish feed health, direct publisher URLs, visible title/description relevance, excluded unrelated articles, and image metadata signals. Strip markup and URLs before relevance matching. Do not retain unrelated RSS items merely to increase candidate counts.
+- When searching photo sources, use the bounded query rotation and public RSS metadata only. Query expansion does not authorize new crawling, downloading, or platform access workarounds.
+- For video IDs, accept only complete literal HTTPS YouTube URLs present in public metadata fields or visible metadata text/HTML. Never decode Google News wrappers, infer IDs from titles, or treat a bare YouTube host as a video URL.
+- Display discovery source, query, and domain hints distinctly from a verified original video URL. Keep candidate counts separate from confirmed video archive records.
+- No changes to the 273 legacy shared-thumbnail records or existing thumbnail metadata without explicit evidence and the established retry gate.
