@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T23:25:35.746Z",
+  "generatedAt": "2026-12-01T23:58:59.998Z",
   "discoveryRelevance": {
     "totalCandidates": 1042,
     "articleCandidates": 852,
@@ -1291,22 +1291,22 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 19,
+    "bingNewsCandidates": 20,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 20,
     "newsCandidatesTotal": 1042,
     "newsUniqueFetched": 19,
     "newsAddedLastRun": 3,
-    "duplicateBeforeMergeLastRun": 2,
+    "duplicateBeforeMergeLastRun": 3,
     "duplicateGroupsCurrent": 1042,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 21,
+      "before": 22,
       "after": 18,
-      "collapsed": 3,
+      "collapsed": 4,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 0,
@@ -6256,7 +6256,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-01T23:25:35.795Z",
+    "generatedAt": "2026-12-01T23:59:00.032Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -8293,8 +8293,8 @@
     "checked": 12,
     "total": 93,
     "counts": {
-      "http-responded": 8,
-      "blocked": 3,
+      "http-responded": 9,
+      "blocked": 2,
       "paywall": 0,
       "not-found": 0,
       "uncertain": 1
@@ -8303,11 +8303,10 @@
       {
         "articleId": "e74f0cd5f348cd454df9",
         "url": "https://www.mk.co.kr/en/musics/10921328",
-        "status": null,
-        "state": "uncertain",
-        "finalHost": "",
-        "method": "HEAD",
-        "error": "TimeoutError"
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.mk.co.kr",
+        "method": "HEAD"
       },
       {
         "articleId": "5d259a8cb6440d59d5c1",
@@ -8352,8 +8351,8 @@
       {
         "articleId": "baaea643c6e7d0c5b9b4",
         "url": "https://www.sportskeeda.com/pop-culture/nmixx-s-haewon-diagnosed-covid-19",
-        "status": 403,
-        "state": "blocked",
+        "status": 405,
+        "state": "uncertain",
         "finalHost": "www.sportskeeda.com",
         "method": "HEAD"
       },
