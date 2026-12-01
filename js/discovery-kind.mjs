@@ -12,10 +12,30 @@ export function isExplicitYoutubeVideoUrl(value='') {
       new RegExp('^/(?:shorts|embed)/' + id + '/?$').test(url.pathname);
   } catch { return false; }
 }
+// Extract only literal HTTPS YouTube URLs disclosed in public metadata text or fields.
+// Opaque Google News wrappers are never decoded or inspected for hidden destinations.
+export function extractExplicitYoutubeVideoUrls(value = {}) {
+  const urls = new Set();
+  const visit = (current, depth = 0) => {
+    if (depth > 12 || current == null) return;
+    if (typeof current === 'string') {
+      for (const match of current.matchAll(/https:\/\/[^\\s\"'<>]+/gi)) {
+        const candidate = match[0].replace(/&amp;/gi, '&').replace(/[),.;!?}\\]]+$/g, '');
+        if (isExplicitYoutubeVideoUrl(candidate)) urls.add(candidate);
+      }
+      return;
+    }
+    if (Array.isArray(current)) { for (const entry of current) visit(entry, depth + 1); return; }
+    if (typeof current === 'object') { for (const entry of Object.values(current)) visit(entry, depth + 1); }
+  };
+  visit(value);
+  return [...urls];
+}
+
 export function filterUnresolvedVideoCandidates(items=[]) {
   return items.filter(item =>
     (VIDEO_TITLE_HINTS.test(String(item.title || '')) || VIDEO_HOSTS.test(String(item.url || ''))) &&
-    !isExplicitYoutubeVideoUrl(item.url) && !isExplicitYoutubeVideoUrl(item.publisherArticleUrl)
+    extractExplicitYoutubeVideoUrls(item).length === 0
   );
 }
 export function classifyDiscoveryItem(item = {}) {
