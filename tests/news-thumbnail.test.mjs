@@ -113,7 +113,7 @@ test('recently checked article metadata is not fetched again before its retry wi
 test('existing thumbnail URL and fetch metadata remain immutable during duplicate candidate merge',()=>{
  const prior={id:'legacy-immutable',title:'Haewon legacy article title with enough characters to match exactly',url:'https://publisher.example/legacy',thumbnailUrl:'',thumbnailMetaFetch:{status:'failed',fetchedAt:'2026-11-20T00:00:00.000Z',errorCode:'not-found'}};
  const incoming={...prior,thumbnailUrl:'https://images.example/new.jpg',thumbnailMetaFetch:{status:'assigned',fetchedAt:'2026-12-02T00:00:00.000Z'}};
- const [merged]=mergeCandidates([prior],[incoming]);
+ const [merged]=mergeCandidates([prior],[incoming],{protectedIds:new Set(['legacy-immutable'])});
  assert.equal(merged.thumbnailUrl,'');
  assert.deepEqual(merged.thumbnailMetaFetch,prior.thumbnailMetaFetch);
 });
