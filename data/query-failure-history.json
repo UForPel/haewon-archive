@@ -216,6 +216,50 @@
       "responseFormat": "html",
       "responseHost": "www.bing.com",
       "redirected": true
+    },
+    {
+      "runId": "46765642204",
+      "sourceId": "google-news-rss",
+      "query": "NMIXX Haewon festival",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-01T23:01:13.762Z",
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "runId": "46765642204",
+      "sourceId": "google-news-rss",
+      "query": "Haewon stage appearance news",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-01T23:01:13.762Z",
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "runId": "46765642204",
+      "sourceId": "google-news-rss",
+      "query": "해원 공연 행사",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-01T23:01:13.762Z",
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "runId": "46765642204",
+      "sourceId": "google-news-rss",
+      "query": "NMIXX Haewon showcase",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-01T23:01:13.762Z",
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
     }
   ]
 }

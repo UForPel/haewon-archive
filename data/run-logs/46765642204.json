@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.1.0",
+  "runId": "46765642204",
+  "startedAt": "2026-12-01T23:01:05.000Z",
+  "finishedAt": "2026-12-01T23:01:33.188Z",
+  "trigger": "github_push",
+  "queuedAt": "2026-12-01T23:01:00.000Z",
+  "queueDelayMs": 5000,
+  "mode": "production",
+  "status": "partial",
+  "countsScope": "nmixx-youtube",
+  "news": {
+    "fetched": 20,
+    "uniqueIncoming": 17,
+    "added": 3,
+    "deduplicationComparison": {
+      "before": 20,
+      "after": 16,
+      "collapsed": 4,
+      "method": "normalized exact headline first; canonical URL fallback"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "nmixx-youtube",
+      "outcome": "skipped",
+      "itemsSeen": 0
+    },
+    {
+      "sourceId": "google-news-rss",
+      "outcome": "partial",
+      "itemsSeen": 1,
+      "errorCode": "RSS_QUERY_FAILURES"
+    },
+    {
+      "sourceId": "bing-news-rss",
+      "outcome": "success",
+      "itemsSeen": 19
+    },
+    {
+      "sourceId": "newsis-rss",
+      "outcome": "success",
+      "itemsSeen": 0
+    }
+  ],
+  "queryFailures": [
+    {
+      "sourceId": "google-news-rss",
+      "query": "NMIXX Haewon festival",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "sourceId": "google-news-rss",
+      "query": "Haewon stage appearance news",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "sourceId": "google-news-rss",
+      "query": "해원 공연 행사",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "sourceId": "google-news-rss",
+      "query": "NMIXX Haewon showcase",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    }
+  ],
+  "counts": {
+    "discovered": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "uncertain": 0
+  },
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "changedPaths": [
+    "data/collection-status.json",
+    "data/discovery.json",
+    "data/improvement-cycle.json",
+    "data/news-collection-status.json",
+    "data/quality-metrics.json",
+    "data/query-failure-history.json",
+    "data/run-logs"
+  ],
+  "durationMs": 28188,
+  "deployment": {
+    "outcome": "pending"
+  }
+}

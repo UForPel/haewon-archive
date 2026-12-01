@@ -52,7 +52,7 @@
       "sourceUrl": "",
       "resolvedArticleUrl": "https://www.famtimes.co.kr/news/articleView.html?idxno=703431",
       "resolvedArticleHost": "www.famtimes.co.kr",
-      "fetchedAt": "2026-11-24T12:49:37.682Z",
+      "fetchedAt": "2026-12-01T23:01:13.762Z",
       "statusCode": 403,
       "errorCode": "forbidden"
     }
@@ -4005,7 +4005,7 @@
       "sourceUrl": "",
       "resolvedArticleUrl": "https://www.bntnews.co.kr/article/view/bnt202408300086",
       "resolvedArticleHost": "www.bntnews.co.kr",
-      "fetchedAt": "2026-11-24T12:49:37.682Z",
+      "fetchedAt": "2026-12-01T23:01:13.762Z",
       "statusCode": 403,
       "errorCode": "forbidden"
     }
@@ -5157,8 +5157,8 @@
     ],
     "publishedAt": "2026-11-11T23:50:00.000Z",
     "description": "Add Yahoo as a preferred source to see more of our stories on Google. South Korean singers Lily, Haewon, Sullyoon, Bae, Jiwoo and Kyujin, of K-pop group \"NMIXX\", perform on stage during the 65th Vina ...",
-    "thumbnailUrl": "",
-    "thumbnailSource": "",
+    "thumbnailUrl": "https://s.yimg.com/lo/mysterio/api/0690681c7c5319e85aab70c64b6f6f901362a5f59e36f059570692c792167975/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fforbes_contributor_845%2F079a34e8c93241b621e4722f7f25a80d.jpg",
+    "thumbnailSource": "og:image",
     "thumbnailCandidates": [],
     "sourceName": "Forbes",
     "discoverySource": "bing-news-rss",
@@ -5166,16 +5166,33 @@
     "discoveredAt": "2026-11-24T21:27:33.421Z",
     "status": "candidate",
     "relevanceScore": 7,
-    "thumbnailMetaCandidates": [],
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://s.yimg.com/lo/mysterio/api/0690681c7c5319e85aab70c64b6f6f901362a5f59e36f059570692c792167975/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fforbes_contributor_845%2F079a34e8c93241b621e4722f7f25a80d.jpg",
+        "source": "og:image",
+        "priority": 1
+      },
+      {
+        "url": "https://s.yimg.com/lo/mysterio/api/6dcc5ee4e867d72f87eceba6e01fc626d56130513cf5d45b9609524bef198132/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fforbes_contributor_845%2F079a34e8c93241b621e4722f7f25a80d.jpg",
+        "source": "jsonld:image",
+        "priority": 5
+      }
+    ],
     "thumbnailMetaFetch": {
-      "status": "failed",
-      "publisherArticleUrl": "https://www.forbes.com/sites/jeffbenjamin/2026/11/12/nmixx-world-tour-finale-coming-to-screenx-cinemas-worldwide/",
+      "status": "assigned",
+      "publisherArticleUrl": "https://www.yahoo.com/entertainment/music/concerts/articles/nmixx-world-tour-finale-coming-075016665.html",
       "sourceUrl": "",
-      "resolvedArticleUrl": "https://www.forbes.com/sites/jeffbenjamin/2026/11/12/nmixx-world-tour-finale-coming-to-screenx-cinemas-worldwide/",
-      "resolvedArticleHost": "www.forbes.com",
-      "fetchedAt": "2026-11-24T21:27:34.611Z",
-      "statusCode": 403,
-      "errorCode": "forbidden"
+      "resolvedArticleUrl": "https://www.yahoo.com/entertainment/music/concerts/articles/nmixx-world-tour-finale-coming-075016665.html",
+      "resolvedArticleHost": "www.yahoo.com",
+      "fetchedAt": "2026-12-01T23:01:13.762Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "og:image",
+      "url": "https://s.yimg.com/lo/mysterio/api/0690681c7c5319e85aab70c64b6f6f901362a5f59e36f059570692c792167975/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fforbes_contributor_845%2F079a34e8c93241b621e4722f7f25a80d.jpg",
+      "articleUrl": "https://www.yahoo.com/entertainment/music/concerts/articles/nmixx-world-tour-finale-coming-075016665.html",
+      "observedAt": "2026-12-01T23:01:13.762Z"
     }
   },
   {
@@ -8535,7 +8552,7 @@
       "sourceUrl": "",
       "resolvedArticleUrl": "https://www.allkpop.com/article/2024/08/nmixxs-haewon-showcases-variety-show-skills-on-radio-star",
       "resolvedArticleHost": "www.allkpop.com",
-      "fetchedAt": "2026-11-24T21:24:22.469Z",
+      "fetchedAt": "2026-12-01T23:01:13.762Z",
       "statusCode": 403,
       "errorCode": "forbidden"
     }
