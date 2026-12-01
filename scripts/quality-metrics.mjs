@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { classifyDiscoveryCategories, classifyDiscoveryItem, groupDiscoveryDuplicates, filterArticleCandidates, filterDiscoveryRelevance, hasExplicitPublisherArticleUrl, isExplicitYoutubeVideoUrl } from '../js/discovery-kind.mjs';
+import { classifyDiscoveryCategories, classifyDiscoveryItem, groupDiscoveryDuplicates, filterArticleCandidates, filterDiscoveryRelevance, hasExplicitPublisherArticleUrl, extractExplicitYoutubeVideoUrls } from '../js/discovery-kind.mjs';
 import { compareThumbnailCandidates, buildThumbnailReview } from '../js/thumbnail-comparison.mjs';
 import { summarizeThumbnailReviews } from '../js/thumbnail-review.mjs';
 import { buildLegacyThumbnailAudit, getVerifiedHaewonArticles, auditVerifiedPublisherArticles } from '../js/article-review.mjs';
@@ -61,21 +61,6 @@ export function summarizeMissingThumbnailDiagnostics(items=[]) {
 }
 export function summarizeVideoThumbnailAudit(videos=[],discovery=[]){
  const videoCandidates=discovery.filter(item=>classifyDiscoveryItem(item)==='video');
- const collectExplicitYoutubeUrls=value=>{
-  const urls=new Set();
-  const visit=(current,depth=0)=>{
-   if(depth>12||current==null)return;
-   if(typeof current==='string'){
-    const candidate=current.trim();
-    if(isExplicitYoutubeVideoUrl(candidate))urls.add(candidate);
-    return;
-   }
-   if(Array.isArray(current)){for(const entry of current)visit(entry,depth+1);return;}
-   if(typeof current==='object'){for(const entry of Object.values(current))visit(entry,depth+1);}
-  };
-  visit(value);
-  return [...urls];
- };
  const getYoutubeId=value=>{
   try{
    const url=new URL(String(value||''));
@@ -92,7 +77,7 @@ export function summarizeVideoThumbnailAudit(videos=[],discovery=[]){
   const match=String(item.thumbnailUrl||'').match(/^https:\/\/i\d?\.ytimg\.com\/vi\/([A-Za-z0-9_-]{11})\/[^/?#]+\.(?:jpg|jpeg|webp)(?:\?.*)?$/i);
   return Boolean(match&&match[1]===id);
  };
- const urlsByCandidate=new Map(videoCandidates.map(item=>[item,collectExplicitYoutubeUrls(item)]));
+ const urlsByCandidate=new Map(videoCandidates.map(item=>[item,extractExplicitYoutubeVideoUrls(item)]));
  const directYoutubeUrlCandidates=videoCandidates.filter(item=>urlsByCandidate.get(item).length>0);
  const explicitYoutubeUrlCandidatesInAdditionalMetadata=videoCandidates.filter(item=>{
   const primary=new Set([String(item.url||'').trim(),String(item.publisherArticleUrl||'').trim()].filter(Boolean));
