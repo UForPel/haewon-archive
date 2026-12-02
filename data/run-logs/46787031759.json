@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "runId": "46787031759",
   "startedAt": "2026-12-02T01:25:11.000Z",
-  "finishedAt": "2026-12-02T01:25:32.343Z",
+  "finishedAt": "2026-12-02T01:25:52.340Z",
   "trigger": "github_push",
   "queuedAt": "2026-12-02T01:25:06.000Z",
   "queueDelayMs": 5000,
@@ -97,8 +97,8 @@
     "data/query-failure-history.json",
     "data/run-logs"
   ],
-  "durationMs": 21343,
+  "durationMs": 41340,
   "deployment": {
-    "outcome": "pending"
+    "outcome": "success"
   }
 }
