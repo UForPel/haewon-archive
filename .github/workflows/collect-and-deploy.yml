@@ -197,9 +197,9 @@ jobs:
           echo "::error::Could not persist the failure log after three push attempts."
           exit 1
       - name: Preserve failure run log artifact
-        if: always() && hashFiles('data/run-logs/*-failure.json') != ''
+        if: always() && hashFiles(format('data/run-logs/{0}-attempt-{1}-failure.json', github.run_id, github.run_attempt)) != ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: failure-run-log-${{ github.run_id }}-${{ github.run_attempt }}
-          path: data/run-logs/*-failure.json
+          path: data/run-logs/${{ github.run_id }}-attempt-${{ github.run_attempt }}-failure.json
           if-no-files-found: ignore
