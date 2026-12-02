@@ -84,6 +84,10 @@ export function isExplicitPublisherArticleUrl(value = '') {
     if (host === 'news.google.com' || host.endsWith('.news.google.com') ||
       host === 'google.com' || host.endsWith('.google.com') ||
       host.endsWith('.googleusercontent.com') || host.endsWith('.gstatic.com')) return false;
+    // Video-platform URLs are video candidates, never publisher article pages
+    // for thumbnail enrichment. Keep their direct URL in discovery metadata.
+    if (host === 'youtu.be' || host === 'youtube.com' || host.endsWith('.youtube.com') ||
+      host === 'youtube-nocookie.com' || host.endsWith('.youtube-nocookie.com')) return false;
     // Social-network profiles and posts are source content, not publisher articles.
     if (host === 'x.com' || host.endsWith('.x.com') || host === 'twitter.com' ||
       host.endsWith('.twitter.com')) return false;

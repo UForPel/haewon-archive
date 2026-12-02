@@ -1644,3 +1644,14 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 - [ ] Use new Bing HTML response fingerprints when a real HTTP 200 HTML failure occurs; Production #658 had no Bing failures, so diagnostics were not exercised.
 - [ ] Find a provider-documented JYP photo preview derivative and permission; no preview URL assigned.
 - [ ] Complete visual desktop/mobile QA; artifact source/local HTTP were checked but browser screenshot timed out and public Pages fetch failed.
+
+
+## 2026-12-02 — Compliant Haewon video discovery path (PR preparation)
+- Revalidated baseline: main parent used for this branch is `9a1f3897393d9f5a0c563719ef5bf4e973fd3620`; current archive baseline is 31 video records, 31/31 unique YouTube thumbnail URLs HTTP 200 `image/jpeg`, 2 official JYP photo source links, 1,042 discovery records and 273 protected shared-image records.
+- Root cause remains unchanged: YouTube Atom/API automated collection is disabled under the existing source policy. No YouTube page scraping, hidden endpoint, API, proxy, user-agent change or access-control workaround was introduced. Protected `SOURCE_POLICY.md`, `COLLECTION_RULES.md`, `SECURITY_POLICY.md` and Gemini rules were not modified.
+- Added an experimental six-query Haewon/NMIXX fancam search pack using only the already-configured Google News RSS and Bing News RSS discovery workflow. Exact direct HTTPS YouTube URLs are accepted only when explicitly disclosed in Bing RSS item metadata; Google News wrapper URLs are not decoded.
+- Direct YouTube and youtu.be URLs are now classified as video destinations, not publisher article pages. This prevents publisher-thumbnail enrichment from fetching YouTube watch pages. Candidate videos remain unverified until review.
+- The existing cron `17 * * * *` is unchanged. The exact 17:17 KST scheduled run remains the six-query photo pack; a separate 08:17 KST scheduled run selects the video pack. `workflow_dispatch` gains an optional `search_pack=video` choice for a bounded manual video-candidate run.
+- No new video/photo records have been written by this branch yet. The 31-video baseline, 273 shared-image group and all existing `thumbnailUrl`/`thumbnailMetaFetch` values remain untouched. Actual candidate yield, unique video IDs, relevance and thumbnail HTTP results await a Production run.
+- JYP photo posts remain link-only: no provider-documented preview derivative and reuse permission were established. The 17:17 KST photo sample has not yet occurred at this checkpoint; do not substitute a push run or earlier scheduled run.
+- Branch: `feat/bing-rss-haewon-video-discovery-20261202`. PR, exact-head CI, merge, Production, data commit, Pages artifact and live visual QA are pending.

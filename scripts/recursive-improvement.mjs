@@ -30,7 +30,7 @@ export function buildImprovementCycle({discovery=[],videos=[],newsStatus=null,re
   cycle:{packIndex,packCount:SEARCH_PACKS.length,activeQueries:activeYield.map(x=>x.query),nextDayPackIndex:(packIndex+1)%SEARCH_PACKS.length},
   evidence:{cumulativeDiscoveryCandidates:discovery.length,currentRunCandidates:Number(newsStatus?.fetched)||0,uniqueVideoRecords:videos.length,queryYield:activeYield,highestYieldQueries:ranked.slice(0,3).map(x=>x.query)},
   evaluation:{status:reviewed.length>=20?'reviewed_sample':'exploratory',reviewedCount:reviewed.length,relevantCount,precision:reviewedPrecision,minimumSampleForPromotion:20,queryReviews:perQueryReviews,coverage:'partial_proxy',reason:reviewed.length>=20?'Precision is measured only on explicitly reviewed candidates; broader coverage remains unmeasured.':'Insufficient human-reviewed relevance labels for strategy promotion.'},
-  adaptation:{applied:'date-based editorial rotation plus exact 17:17 KST scheduled photo pack',automaticPromotion:false,destructiveFiltering:false,protectedRules:['source permissions','privacy','attribution','deduplication','candidate retention'],nextImprovement:'Collect human-reviewed relevance labels and compare query packs over repeated samples.'}
+  adaptation:{applied:'date-based editorial rotation plus exact 08:17 KST video and 17:17 KST photo packs',automaticPromotion:false,destructiveFiltering:false,protectedRules:['source permissions','privacy','attribution','deduplication','candidate retention'],nextImprovement:'Collect human-reviewed relevance labels and compare query packs over repeated samples.'}
  };
 }
 async function main(){

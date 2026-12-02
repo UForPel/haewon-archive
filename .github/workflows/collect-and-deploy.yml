@@ -14,6 +14,15 @@ on:
     # One run per hour, offset from the top of the hour to reduce peak-minute contention.
     - cron: "17 * * * *"
   workflow_dispatch:
+    inputs:
+      search_pack:
+        description: 'Optional bounded search pack'
+        required: false
+        type: choice
+        options:
+          - rotating
+          - video
+        default: rotating
 
 permissions:
   actions: read
@@ -52,6 +61,7 @@ jobs:
           GITHUB_RUN_ID: ${{ github.run_id }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule || '' }}
+          GITHUB_EVENT_INPUTS_SEARCH_PACK: ${{ github.event.inputs.search_pack || '' }}
           RUN_STARTED_AT: ${{ env.RUN_STARTED_AT }}
           RUN_CREATED_AT: ${{ env.RUN_CREATED_AT }}
         run: |
