@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T06:20:47.526Z",
+  "generatedAt": "2026-12-02T06:26:24.538Z",
   "discoveryRelevance": {
     "totalCandidates": 1058,
     "articleCandidates": 865,
@@ -1351,22 +1351,22 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 39,
+    "bingNewsCandidates": 36,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 35,
     "newsCandidatesTotal": 1058,
-    "newsUniqueFetched": 42,
-    "newsAddedLastRun": 1,
+    "newsUniqueFetched": 41,
+    "newsAddedLastRun": 0,
     "duplicateBeforeMergeLastRun": 5,
     "duplicateGroupsCurrent": 1058,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 47,
+      "before": 46,
       "after": 40,
-      "collapsed": 7,
+      "collapsed": 6,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 0,
@@ -1381,25 +1381,14 @@
       "failed": 0
     },
     "thumbnailEnrichment": {
-      "attempted": 1,
+      "attempted": 0,
       "found": 0,
       "assigned": 0,
       "duplicateRejected": 0,
       "wrapperOnly": 0,
-      "missing": 1,
+      "missing": 0,
       "failed": 0,
-      "results": [
-        {
-          "id": "8717366e50a55b4dac8f",
-          "status": "missing",
-          "candidate": null,
-          "candidates": [],
-          "publisherArticleUrl": "https://www.osen.co.kr/article/G1112917612",
-          "sourceUrl": "",
-          "resolvedArticleUrl": "https://www.osen.co.kr/article/G1112917612",
-          "resolvedArticleHost": "www.osen.co.kr"
-        }
-      ]
+      "results": []
     }
   },
   "sources": [
@@ -3425,7 +3414,7 @@
     "sampledItems": 40,
     "checked": 41,
     "broken": [],
-    "rateLimited": 3,
+    "rateLimited": 2,
     "unreachable": 1,
     "thumbnailMissing": 673,
     "results": [
@@ -3510,8 +3499,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE95ZHNJWXdCeEVfdXp3NmktUnRydmg4N0ZkT0RqdGRyWFQwMmkxbVBTbnVqUmlVN2ROTUtvaGEwRF9XZDJSOWhpOEdzbkxxb1JWUG1RRzA4WlRtcjB5?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -3522,8 +3511,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBaeXhoMmlmeHFxNHJLc1VUb05ZWEljR2RXUVV3cC1hOFdfcWpiejFaTGdLaExZNF8tQ1lrYUplWHZHY2M4bkJQWi1OSnhmZG5ZYXAzVEpCaThySDNI?oc=5",
-        "status": 429,
-        "ok": false
+        "status": 200,
+        "ok": true
       },
       {
         "kind": "article",
@@ -3618,14 +3607,14 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBHYXN1NXY1Xy12TXJ3YlNVYVF2QzgzQ2toR2JoQ0hEbmU5SnVoOEIzZ2hxYzVSYWtsYmhQWlVfS0FnbzlyQXJ4MDIwbkZ0OE1VajVqMkZFTDBLamo1?oc=5",
-        "status": 429,
-        "ok": false
+        "status": 200,
+        "ok": true
       },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9NLUswaEdhRU1HYWNWUnpqbnpWdHhXTGtyTTdmWFhTckxNSG03el9UMzVIZEpLSk0xcTk5bkEwMzJ6MjEyLWdYSg?oc=5",
-        "status": 429,
-        "ok": false
+        "status": 200,
+        "ok": true
       },
       {
         "kind": "article",
@@ -3654,8 +3643,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9CS2l5dEZPUHRjSFRlUHFnMngxSXVTNEh0V0ZwYzB6U0tsa1pEZXRhQjV5X2ZiQmFkZDhKek5mVjVxZWFkdTdUWkw2OWFwSEdrN1Z1V1JB?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -3686,7 +3675,7 @@
     "metaFound": 107,
     "metaAssigned": 0,
     "assignmentRate": null,
-    "latestRunAttempted": 1,
+    "latestRunAttempted": 0,
     "latestRunFound": 0,
     "latestRunAssigned": 0,
     "latestRunAssignmentRate": null,
@@ -6343,7 +6332,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-02T06:20:47.558Z",
+    "generatedAt": "2026-12-02T06:26:24.586Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
