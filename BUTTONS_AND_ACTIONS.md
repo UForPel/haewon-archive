@@ -1711,3 +1711,10 @@ Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main, 열린 PR,
 - Today's target is still future at this checkpoint. Do not expose photo candidate or thumbnail success metrics until the qualifying run actually completes.
 - New Bing failure telemetry is diagnostic only and does not add retry or bypass behavior.
 - Live Pages visual/mobile QA remains pending because the independent verifier cannot load the Pages URL.
+
+
+## 2026-12-02 — Production #658 page artifact and controls
+- No application controls changed in PR #151; changes were collector diagnostics, logging schema, tests, and documentation.
+- Production #658 deployed artifact `15561430854` (1,102,661 bytes). The extracted artifact contains the current index.html, CSS, scripts and data. Local HTTP returned 200, but Chromium screenshot timed out and public Pages could not be opened by the independent verifier; do not claim visual/tap-target QA.
+- Photo UI still separates article image previews from official photo post links. The two official JYP photo records remain link-only because no approved preview derivative/permission was established.
+- Photo pack is still pending until the actual qualifying 17:17 KST schedule run; #658 is a push run and used pack index 4.

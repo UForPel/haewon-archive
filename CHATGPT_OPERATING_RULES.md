@@ -1304,3 +1304,13 @@ Continue with a real user-visible feature or measured source/data improvement, n
 - Distinguish the six-query photo pack from all other rotating packs. Report candidate count, unique normalized URLs, relevance, source diversity, and actual image HTTP status/content type as separate metrics.
 - Bing HTTP 200 HTML redirects to `www.bing.com` are failures, not empty successful RSS. Do not retry blindly, impersonate browsers, use proxy relays, or bypass robots/terms. New telemetry stores only final path, response byte count, SHA-256 fingerprint and coarse challenge markers; never store HTML body or query-bearing redirect URL.
 - A provider's official page showing an image is not, by itself, permission to hotlink or reuse it. Require a documented preview derivative and permission; otherwise keep official source links only.
+
+
+## 2026-12-02 — Production #658 and visual QA evidence boundary
+- PR #151 exact-head CI #236 passed 302/302 tests; merge SHA `c769c208b6b274fa74e5a43b1021e983d64fb795`.
+- Production #658 / `46789997278` is a push run, Actions success, run-log success, Pages deployment success. Artifact `15561430854` is 1,102,661 bytes. Data commit `359ba8dedbd823e06e42a5cd215262badb3a7c86`; finalized main `aa36b2b2aeda8eec73cc1ee42bccaf6e6d73b503`.
+- Production #658 used search pack index 4, not photo pack index 3. Report Google/Bing/Newsis metrics only as ordinary news collection; Newsis 124 raw image signals had zero relevant Haewon candidates. Do not call this a photo sample.
+- No Bing HTML failures occurred in #658, so new response fingerprints have not yet been observed in production.
+- Full Actions inventory now 926/926 unique runs. PR #92/#93/#94 remain open and untouched.
+- Artifact source was inspected; local HTTP returned 200 for the page, but Chromium screenshot timed out and independent public Pages open failed. Static-source inspection is not a visual browser test; desktop/mobile visual QA remains pending.
+- Current KST 10:51 is before 17:17; keep today's photo-run result pending.

@@ -1841,3 +1841,14 @@ Stage summary: PR #121 code merged and deployed by Production #643; run-log, sou
 - Current discovery: 1,042 records, 273 shared legacy image assignments. Two official JYP photo links; no permitted preview derivative established.
 - Bing failure history: 13 Bing HTML failures / 25 total query failures; recent runs #651 two and #657 three HTTP 200 text/html redirects to www.bing.com. New diagnostic-only code on branch captures body size/hash, safe path and coarse markers; no body storage or retries.
 - Code/tests/docs branch pending PR and exact-head CI. No policy, cron, source permission or protected data changed.
+
+
+## 2026-12-02 — PR #151 and Production #658
+- PR #151 merged; exact-head CI #236 passed 302/302 tests and archive validation.
+- Main after Production run-log finalization: `aa36b2b2aeda8eec73cc1ee42bccaf6e6d73b503`.
+- Production #658 / `46789997278`: push event, Actions success, run-log success, Pages deployment success. Artifact `15561430854` (1,102,661 bytes).
+- Current archive: 31 videos, 31/31 video thumbnail HTTP 200 image/jpeg; 2 official photo links. Discovery 1,042 records, unchanged SHA; 273 shared legacy image records preserved.
+- Production #658 used pack index 4, not photo pack index 3; Google 2 candidates, Bing 20, Newsis 100 raw feed entries/124 image signals but 0 relevant Haewon candidates. Photo metrics remain pending.
+- New Bing diagnostics not exercised because #658 had zero Bing failures.
+- 926 Actions runs; PR #92/#93/#94 untouched.
+- Live visual QA remains unverified: artifact source and local HTTP checked, Chromium screenshot timed out and public Pages URL unavailable to independent web open.

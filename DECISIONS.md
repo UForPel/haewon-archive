@@ -619,3 +619,12 @@ Decision: retain existing search pack and retry policies; the new nested audit r
 - Decision: add only diagnostic fields to future Bing HTML failure records: response path (without query), response body byte count, SHA-256 digest, and allowlisted coarse challenge markers. Do not store response bodies, retry, proxy, change user-agent, or bypass access controls.
 - Decision: retain JYP photo links as link-only. No provider-approved derivative/embedding permission was established from official Notice/Gallery pages.
 - Keep 273 legacy shared image assignments and all 1,042 existing `thumbnailUrl`/`thumbnailMetaFetch` values protected. No protected data or source-policy changes in this branch.
+
+
+## 2026-12-02 — Production #658 verification and pending photo run
+- PR #151 merged only after exact-head CI #236 passed 302/302 tests and archive validation. Production #658 and Pages deployment succeeded; sanitized run log is `success`.
+- Production #658 used the non-photo search pack. It cannot satisfy the photo-only measurement requirement even though its Newsis RSS contained 124 raw image signals; zero were relevant Haewon candidates.
+- No photo preview URL added. Official JYP Notice/Gallery pages do not provide a documented reuse permission or distinct approved preview derivative in the evidence reviewed.
+- Preserve `data/discovery.json` unchanged (1,042 records, SHA `056784168006b2d1f1b5d54eecb1e607e1e38c06`), including 273 shared legacy image records and all existing `thumbnailUrl`/`thumbnailMetaFetch` values. The file has 1,007 thumbnailUrl properties and 968 thumbnailMetaFetch properties; preserve both populated and absent states.
+- At 10:51 KST today's 17:17 KST schedule was still future. Do not change cron or policy to manufacture a sample.
+- Static artifact source is present and deployed, but visual screenshot failed; browser QA remains unverified.
