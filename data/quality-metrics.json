@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T07:38:32.239Z",
+  "generatedAt": "2026-12-02T07:44:05.644Z",
   "discoveryRelevance": {
     "totalCandidates": 1059,
     "articleCandidates": 866,
@@ -1351,22 +1351,22 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 43,
+    "bingNewsCandidates": 37,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 35,
     "newsCandidatesTotal": 1059,
-    "newsUniqueFetched": 47,
-    "newsAddedLastRun": 1,
-    "duplicateBeforeMergeLastRun": 6,
+    "newsUniqueFetched": 43,
+    "newsAddedLastRun": 0,
+    "duplicateBeforeMergeLastRun": 4,
     "duplicateGroupsCurrent": 1059,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 53,
-      "after": 45,
-      "collapsed": 8,
+      "before": 47,
+      "after": 42,
+      "collapsed": 5,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 0,
@@ -1381,36 +1381,14 @@
       "failed": 0
     },
     "thumbnailEnrichment": {
-      "attempted": 1,
-      "found": 1,
-      "assigned": 1,
+      "attempted": 0,
+      "found": 0,
+      "assigned": 0,
       "duplicateRejected": 0,
       "wrapperOnly": 0,
       "missing": 0,
       "failed": 0,
-      "results": [
-        {
-          "id": "18b48053f86dc25ff806",
-          "status": "assigned",
-          "candidate": {
-            "url": "https://image.xportsnews.com/contents/images/upload/article/2026/1202/1796163373986710.webp",
-            "source": "twitter:image",
-            "priority": 2
-          },
-          "candidates": [
-            {
-              "url": "https://image.xportsnews.com/contents/images/upload/article/2026/1202/1796163373986710.webp",
-              "source": "twitter:image",
-              "priority": 2
-            }
-          ],
-          "assigned": true,
-          "publisherArticleUrl": "https://www.xportsnews.com/article/2224932",
-          "sourceUrl": "",
-          "resolvedArticleUrl": "https://www.xportsnews.com/article/2224932",
-          "resolvedArticleHost": "www.xportsnews.com"
-        }
-      ]
+      "results": []
     }
   },
   "sources": [
@@ -3695,12 +3673,12 @@
     "bothSources": 0,
     "articlesWithSharedUrl": 0,
     "metaFound": 108,
-    "metaAssigned": 1,
-    "assignmentRate": 100,
-    "latestRunAttempted": 1,
-    "latestRunFound": 1,
-    "latestRunAssigned": 1,
-    "latestRunAssignmentRate": 100,
+    "metaAssigned": 0,
+    "assignmentRate": null,
+    "latestRunAttempted": 0,
+    "latestRunFound": 0,
+    "latestRunAssigned": 0,
+    "latestRunAssignmentRate": null,
     "persistedMetaCandidateRecords": 108,
     "persistedThumbnailRecords": 108,
     "persistedThumbnailRecordsTotal": 386,
@@ -5557,8 +5535,8 @@
           }
         ],
         "sharedUrls": [],
-        "assigned": true,
-        "metaStatus": "assigned",
+        "assigned": false,
+        "metaStatus": "not-attempted",
         "persistedThumbnailUrl": "https://image.xportsnews.com/contents/images/upload/article/2026/1202/1796163373986710.webp",
         "persistedThumbnailMatchesMetaCandidate": true
       },
@@ -6344,7 +6322,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-02T07:38:32.287Z",
+    "generatedAt": "2026-12-02T07:44:05.695Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
