@@ -12,6 +12,12 @@ test('production collection is not triggered by documentation-only pushes', asyn
   assert.ok(workflow.includes("'tests/**'"));
   assert.ok(workflow.includes("'cloudflare/**'"));
   assert.ok(workflow.includes("'.github/workflows/cloudflare-dispatch-dry-run.yml'"));
+  assert.ok(workflow.includes("'.github/workflows/photo-dispatch.yml'"));
+});
+
+test('production permits explicit workflow dispatch from the bot while blocking bot push loops', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/collect-and-deploy.yml', import.meta.url), 'utf8');
+  assert.match(workflow, /if: github\.actor != 'github-actions\\[bot\\]' \\|\\| github\.event_name == 'workflow_dispatch'/);
 });
 
 test('production performs one normal collection pass and retries only on a main push race', async () => {
@@ -41,6 +47,7 @@ test('production workflow supports an explicit bounded video-search dispatch wit
   const workflow = await readFile(new URL('../.github/workflows/collect-and-deploy.yml', import.meta.url), 'utf8');
   assert.ok(workflow.includes('cron: "17 * * * *"'));
   assert.match(workflow, /search_pack:/);
+  assert.match(workflow, /- photo/);
   assert.match(workflow, /- video/);
   assert.ok(workflow.includes("GITHUB_EVENT_INPUTS_SEARCH_PACK: ${{ github.event.inputs.search_pack || '' }}"));
 });
@@ -56,4 +63,16 @@ test('daily video schedule dispatches the existing production workflow with an e
   assert.match(production, /- video/);
   assert.ok(production.includes("GITHUB_EVENT_INPUTS_SEARCH_PACK: ${{ github.event.inputs.search_pack || '' }}"));
   assert.ok(production.includes("'.github/workflows/video-dispatch.yml'"));
+});
+
+
+test('daily photo schedule dispatches the production workflow with an explicit photo input', async () => {
+  const dispatcher = await readFile(new URL('../.github/workflows/photo-dispatch.yml', import.meta.url), 'utf8');
+  const production = await readFile(new URL('../.github/workflows/collect-and-deploy.yml', import.meta.url), 'utf8');
+  assert.match(dispatcher, /cron: [\"']17 8 \\* \\* \\*[\"']/);
+  assert.match(dispatcher, /actions: write/);
+  assert.match(dispatcher, /gh workflow run collect-and-deploy\\.yml --repo \"\\$GITHUB_REPOSITORY\" --ref main -f search_pack=photo/);
+  assert.match(dispatcher, /GH_TOKEN: \\$\\{\\{ github\\.token \\}\\}/);
+  assert.match(production, /- photo/);
+  assert.ok(production.includes(\"GITHUB_EVENT_INPUTS_SEARCH_PACK: ${{ github.event.inputs.search_pack || '' }}\"));
 });

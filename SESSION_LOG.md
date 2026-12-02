@@ -3214,3 +3214,9 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 - Root cause: the pack-selection contract was updated in `collect-news.mjs`, but the recursive-improvement fixture and its descriptive adaptation label were not updated in the same change.
 - Correction: update the improvement-cycle test to assert `workflow_dispatch` + `searchPackInput=photo` selects pack 3, and assert the hourly schedule does not select photo or video. Update the improvement-cycle report label to describe explicit dispatch.
 - Re-run the complete test suite on the new exact PR HEAD. Do not merge using the failed run.
+
+
+### Dispatch permission and push-loop guard correction — 2026-12-02
+- Further review found the Production job guard skipped every run whose actor was `github-actions[bot]`, including the downstream `workflow_dispatch` initiated by the dedicated dispatcher using `github.token`. That would block the new photo dispatch (and the existing video dispatch) from reaching the collector.
+- Fix: retain bot push-loop protection but allow `workflow_dispatch` events; add `.github/workflows/photo-dispatch.yml` to the Production workflow's `paths-ignore` so adding/updating the dispatcher does not launch an unintended push collection.
+- Extend workflow contract tests to cover the bot-dispatch exception, ignored dispatcher-only push, explicit photo input, and 17:17 KST cron. Re-run exact-head CI; do not merge until all tests and archive validation pass.
