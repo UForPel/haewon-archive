@@ -138,6 +138,13 @@ test('Bing RSS social destinations remain candidates but are not publisher artic
 });
 
 
+test('default query selection ignores inherited Actions dispatch inputs while explicit video dispatch remains opt-in',()=>{
+ const day='2026-11-25';
+ const defaultPack=getDailySearches(day,0);
+ assert.deepEqual(defaultPack,getDailySearches(day,0,'','',''));
+ assert.deepEqual(getDailySearches(day,0,'workflow_dispatch','','video'),SEARCH_PACKS[6]);
+});
+
 test('news search packs rotate between twice-daily runs and expand topic coverage',()=>{
  const morning=getDailySearches('2026-11-25',0),evening=getDailySearches('2026-11-25',1);
  assert.notDeepEqual(morning,evening);

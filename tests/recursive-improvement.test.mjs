@@ -20,6 +20,12 @@ test('improvement cycle records the photo pack only for the exact scheduled 17:1
  assert.equal(report.algorithmVersion,'1.3.0');
 });
 
+test('improvement cycle reports the explicitly dispatched video pack',()=>{
+ const report=buildImprovementCycle({day:'2026-12-02',eventName:'workflow_dispatch',searchPackInput:'video'});
+ assert.equal(report.cycle.packIndex,6);
+ assert.deepEqual(report.cycle.activeQueries,SEARCH_PACKS[6]);
+});
+
 test('video pack is excluded from editorial rotation and selected by the exact 08:17 KST schedule',()=>{
  const day='2026-12-02';
  assert.deepEqual(getDailySearches(day,8,'schedule','17 * * * *'),SEARCH_PACKS[6]);
