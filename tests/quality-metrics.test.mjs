@@ -1,6 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { summarizeCollection, summarizeVideoThumbnailAudit, auditLinks, summarizeThumbnailUrls, auditThumbnailResponses, summarizeThumbnailEnrichmentByHost, classifyMissingThumbnailReason, summarizeMissingThumbnailDiagnostics } from '../scripts/quality-metrics.mjs';
+test('YouTube thumbnail response audit requires successful image content type',async()=>{
+ const report=await auditThumbnailResponses([
+  {thumbnailUrl:'https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg'},
+  {thumbnailUrl:'https://i.ytimg.com/vi/lmnopqrstuv/hqdefault.jpg'},
+  {thumbnailUrl:'https://i.ytimg.com/vi/zzzzzzzzzzz/hqdefault.jpg'}
+ ],{limit:10,fetchImpl:async url=>String(url).includes('abcdefghijk')?new Response('',{status:200,headers:{'content-type':'image/jpeg'}}):String(url).includes('lmnopqrstuv')?new Response('',{status:200,headers:{'content-type':'text/html'}}):new Response('',{status:404,headers:{'content-type':'text/html'}})});
+ assert.equal(report.checked,3);
+ assert.equal(report.results.filter(row=>row.ok&&row.isImage).length,1);
+ assert.equal(report.nonImage.length,1);
+ assert.equal(report.broken.length,1);
+});
+
 test('video audit recognizes only explicit YouTube URLs embedded in public metadata',()=>{
  const report=summarizeVideoThumbnailAudit([], [{title:'Haewon fancam',url:'https://news.google.com/rss/articles/opaque',description:'<a href="https://youtu.be/abcdefghijk">original</a>',thumbnailUrl:'https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg'}]);
  assert.equal(report.discoveryVideoCandidates,1);
