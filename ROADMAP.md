@@ -1611,3 +1611,14 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 - [ ] Observe the 17:17 KST schedule run with event=schedule, trigger=github_schedule and scheduleExpression=17 * * * *; measure candidates, unique URLs, relevance, source diversity and actual thumbnail response success separately.
 - [ ] Find a provider-documented, permitted preview derivative for JYP/NMIXX official photo posts. Do not use the currently observed 13–15 MB CloudFront original images as thumbnails or infer permission from their public visibility.
 - [ ] Keep automated YouTube collection disabled until a compliant API data lifecycle or explicit written permission is in place.
+
+
+## 2026-12-02 — Production #657 follow-up
+- [x] Add four manually verified broadcaster fancams; total video records 31.
+- [x] Exact-head CI #234: 300/300 tests and archive validation passed.
+- [x] Production #657 committed data, generated artifact `15559901928`, and completed Pages deploy.
+- [x] Verify all 31 unique YouTube thumbnail URLs: 31/31 HTTP 200 image/jpeg.
+- [ ] Investigate Bing RSS HTTP 200 HTML redirects for three queries without bypassing restrictions; preserve exact error evidence and no blind retries.
+- [ ] Observe the 17:17 KST photo-only schedule with exact event/trigger/cron identity; report photo candidates, unique URLs, relevance, source diversity and image HTTP success independently.
+- [ ] Establish a provider-documented JYP photo preview derivative and permission; current official page image links are full-size originals and remain excluded from preview assignment.
+- [ ] Independently inspect the live Pages UI on browser/mobile; current web verifier could not open the Pages URL.
