@@ -28,8 +28,12 @@ export function youtubeId(value=''){
 export function resolveYoutubeCandidates(items=[]){
  const direct=[];
  for(const item of items){
-  const explicit=extractExplicitYoutubeVideoUrls(item).find(value=>youtubeId(value));
-  if(explicit)direct.push({...item,url:explicit});
+  const nested=Array.isArray(item.publicVideoCandidates)?item.publicVideoCandidates:[];
+  const sources=nested.length?nested:[item];
+  for(const candidate of sources){
+   const explicit=extractExplicitYoutubeVideoUrls(candidate).find(value=>youtubeId(value));
+   if(explicit)direct.push({...candidate,url:explicit});
+  }
  }
  return direct;
 }
