@@ -226,7 +226,7 @@ async function main(){
  const report=summarizeCollection({videos,discovery,newsStatus,videoStatus,reviews,thumbnailReviews:thumbnailReviewData.labels||{}});
  report.thumbnailCandidateComparison=compareThumbnailCandidates(discovery,newsStatus.thumbnailEnrichment?.results||[],newsStatus.thumbnailEnrichment||{});
  report.thumbnailReview=buildThumbnailReview(discovery,report.thumbnailAudit);
- report.linkAudit=await auditLinks(discovery);report.thumbnailResponseAudit=await auditThumbnailResponses(discovery);
+ report.linkAudit=await auditLinks(discovery);report.thumbnailResponseAudit=await auditThumbnailResponses(discovery);report.videoThumbnailResponseAudit=await auditThumbnailResponses(videos,{limit:videos.length,timeoutMs:5000,concurrency:4});report.videoThumbnailResponseAudit.imageSuccessCount=report.videoThumbnailResponseAudit.results.filter(row=>row.ok&&row.isImage).length;report.videoThumbnailResponseAudit.imageSuccessRate=report.videoThumbnailResponseAudit.checked?Math.round(report.videoThumbnailResponseAudit.imageSuccessCount/report.videoThumbnailResponseAudit.checked*100):null;
  report.articleAccessibilityAudit=await auditVerifiedPublisherArticles(getVerifiedHaewonArticles(discovery),{limit:12,offset:Math.floor(Date.now()/21600000)*12});
  await writeFile(resolve(ROOT,'data/quality-metrics.json'),JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({sourceCount:report.sources.length,items:report.collection.newsCandidatesTotal,linkAuditChecked:report.linkAudit.checked,brokenLinks:report.linkAudit.broken.length,classificationAccuracy:report.classification.accuracy,accuracySamples:report.classification.reviewedSamples}));
