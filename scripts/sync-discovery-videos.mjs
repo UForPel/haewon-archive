@@ -32,7 +32,7 @@ export function resolveYoutubeCandidates(items=[]){
   const sources=nested.length?nested:[item];
   for(const candidate of sources){
    const explicit=extractExplicitYoutubeVideoUrls(candidate).find(value=>youtubeId(value));
-   if(explicit)direct.push({...item,...candidate,url:explicit});
+   if(explicit)direct.push({...candidate,url:explicit});
   }
  }
  return direct;
