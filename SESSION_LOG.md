@@ -3250,3 +3250,38 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 
 ### Correction to earlier test failures
 - PR #170 intermediate exact-head CI failures were due to one stale recursive-improvement expectation and then malformed quote escaping in a new workflow-contract test. Both were corrected; final exact-head CI #284 passed. Preserve this failure history rather than rewriting it as if no failures occurred.
+
+
+## 2026-12-02 — Dispatcher preflight, Production #675 and artifact-scope repair
+
+### Live baseline
+- Main before this cycle: `b773483fcba85649e3fd612a94f927692aad447e`; final main after this cycle: `892dc1e490a127946e0ef7b63a545515cb129f62`.
+- Actions inventory after PR #172 and Production #675: 993 unique runs across 10 populated pages (677 push, 286 pull_request, 28 schedule, 2 workflow_dispatch).
+- Open PRs remain #92/#93/#94 at their original HEADs; none was modified.
+- PR #170 merged as `9c744e352868563526f0abf849dea228f7b05274`. Its exact-head CI #284 passed. Video and photo dispatchers are present on main.
+
+### Scheduled dispatcher evidence — future, not yet executed
+- Video dispatcher `.github/workflows/video-dispatch.yml`: cron `17 23 * * *` (08:17 KST), invokes `collect-and-deploy.yml` with `search_pack=video`.
+- Photo dispatcher `.github/workflows/photo-dispatch.yml`: cron `17 8 * * *` (17:17 KST), invokes the collector with `search_pack=photo`.
+- `collect-news.mjs` maps explicit `workflow_dispatch` input `video` to pack index 6 and `photo` to pack index 3. `recursive-improvement.mjs` persists the index; `run-log.mjs` persists validated `searchPackInput` for workflow_dispatch.
+- Current `data/news-collection-status.json` and `data/improvement-cycle.json` show editorial pack 5, with `nextDayPackIndex=6`. This is not a dispatcher execution.
+- At this checkpoint (2026-12-02 KST), both requested 2026-12-03 slots are future. No post-merge schedule dispatcher run, downstream workflow_dispatch input, or corresponding run-log was observed. Do not count push runs as schedule evidence.
+- Workflow dispatch history currently contains two runs, both actor `UForPel`: #46806238064 (failed 3/305 tests due to outdated query-pack expectations) and #44209032164 (success). Neither is a `github-actions[bot]` dispatch. The actual bot-dispatch path remains unverified.
+- Static workflow guard is `if: github.actor != 'github-actions[bot]' || github.event_name == 'workflow_dispatch'`; workflow-contract test confirms explicit bot dispatch is permitted while bot push loops are blocked. This is code/test evidence, not a real bot dispatch.
+
+### Production #674 / #675
+- Production #674 / run `46841564161` was `event=push`, run-log `trigger=github_push`, editorial pack 5; 48 fetched, 43 unique incoming, 3 new URL candidates, 0 added; Google 8, Bing 40, Newsis 0. Validation and Deploy to GitHub Pages succeeded. Artifact `15584913920` was 1,207,965 bytes. Not schedule evidence.
+- Found a real artifact bug in #674: a successful run uploaded a `failure-run-log` artifact containing historical failure records because the workflow condition and upload path used a wildcard across all failure logs.
+- PR #172 fixed the condition and upload path to the current `github.run_id` and `github.run_attempt`, with a regression test. Exact-head CI run `46849822791` passed 329/329 tests and committed archive validation. PR #172 merged as `f90f824be0f2b12650c5b8fe2db354a20018886f`.
+- Follow-up Production #675 / run `46849902466` completed successfully on the merge push. 329/329 tests passed; archive validation passed; run-log finalization passed; Pages artifact `15588428007` (1,210,882 bytes, SHA-256 `617aae0f6e0dc10a4844b011eb8e1f3bc8363cf4e1780dd7c27e7bc358ccc976`) uploaded; Deploy to GitHub Pages succeeded. The failure-log write and artifact steps were skipped, confirming the wildcard leak is fixed.
+- #675 run-log: `trigger=github_push`, no `searchPackInput`, editorial pack 5; 48 fetched, 44 unique incoming, 3 new URL candidates, 0 added; Google 10, Bing 38, Newsis 0; queryFailures empty; validation passed. Data commit `67037a63ce31e8230b211a351452b5ec7c6511c0`; final run-log commit `892dc1e490a127946e0ef7b63a545515cb129f62`.
+
+### Persisted data comparison and protections
+- Between baseline main `b773483` and final main `892dc1e`, these archive data files are byte-identical (same blob SHA): `data/discovery.json` `9d9178e3f87cc6bd55ef5a0e1bf39fc3459cc227`; `data/photo-candidates.json` `3e7d73458c30459035c52df12502dc6031859ea6`; `data/photos.json` `5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`; `data/videos.json` `058db69343c9b27b3875b7327a7557a015cd858d`.
+- Counts remain Discovery 1,059; videos 35 (20 artist-official, 11 broadcaster-official, 4 unverified); curated photos 8 (2 with previews); photo candidates 29 (28 pending-review, 1 published). Discovery's largest shared thumbnail URL group remains 273.
+- No pending photo candidate was promoted. The 273 legacy shared-image records were not deleted, merged, or rewritten.
+
+### Limitations and next verification
+- Direct Pages URL access through the web preview was unavailable; no browser/mobile visual QA is claimed. CI, artifact, and Deploy to GitHub Pages are confirmed separately.
+- Next required checks: 2026-12-03 08:17 KST video dispatcher and 17:17 KST photo dispatcher. For each, separately verify dispatcher `event=schedule`, downstream Production `event=workflow_dispatch`, explicit input, run-log `searchPackInput`, matching pack index, persisted data delta, validation, run-log, Pages artifact and Deploy step. Check actual bot actor on downstream run; keep push-loop guard.
+- Keep PR #92/#93/#94 untouched, candidates review-only, and the 273 legacy records protected.

@@ -812,3 +812,11 @@ Decision: retain existing search pack and retry policies; the new nested audit r
 - PR #170 merged as `9c744e352868563526f0abf849dea228f7b05274`; final exact-head CI #284 / run `46841505014` passed.
 - Production #674 / run `46841564161` completed successfully as a push-triggered editorial run (`searchPack=5`), with 48 fetched, 43 unique incoming, 3 new URL candidates, 0 added; Google 8, Bing 40, Newsis 0; Pages artifact `15584913920` deployed successfully.
 - This is not evidence that the photo dispatcher has executed. The next expected photo slot is 2026-12-03 17:17 KST; verify the dispatcher schedule event and downstream `workflow_dispatch` input/run-log `searchPackInput=photo` before claiming success.
+
+## 2026-12-02 — Explicit video/photo dispatcher and artifact evidence gates
+
+- Keep dedicated dispatchers separate from the hourly editorial schedule. Video is an explicit `workflow_dispatch` input `video` mapped to pack index 6; photo is input `photo` mapped to pack index 3.
+- A dispatcher is verified only with two independent records: its own `event=schedule` run at the requested slot, and downstream Production `event=workflow_dispatch` with the exact input plus matching run-log `searchPackInput`. A push-triggered Production is never a substitute.
+- Static tests and workflow guard permit an explicit workflow_dispatch from `github-actions[bot]` while blocking bot push loops; do not claim actual bot execution until a downstream run's actor is verified.
+- PR #172 fixes stale failure artifact leakage by restricting the uploaded path to the current run ID and attempt. Production #675 confirms the failure artifact steps were skipped on success.
+- No photo candidate is promoted without individual review. Preserve all 273 protected legacy shared-image records.

@@ -1828,3 +1828,12 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 3. Compare candidates, unique article URLs, source hosts, thumbnail previews, and newly curated photo records. Keep unreviewed candidates separate and preserve the 273 protected legacy shared-image records.
 4. Confirm Production validation, run-log finalization, Pages artifact and deployment for each downstream collection. Do not count a push run as schedule evidence; do not claim visual QA without browser verification.
 5. Continue improving the photo review queue and source-backed preview coverage after the two dispatches are measured.
+## 2026-12-02 — Next development priority: verify dedicated video/photo dispatch
+
+1. Re-fetch current main, open PRs, all Actions pages, Production, data commit, Pages artifact/deployment and all seven operating documents.
+2. After 2026-12-03 08:17 KST, find the dedicated video dispatcher run and independently verify its `event=schedule`, then its downstream Production `event=workflow_dispatch`, actor, input `search_pack=video`, run-log `searchPackInput=video`, and improvement-cycle pack index 6.
+3. Compare `data/videos.json` before/after: new unique video IDs/URLs, sourceId, origin classification (artist-official, broadcaster-official, unverified), duplicates, and thumbnail audit. Keep unverified records explicitly marked.
+4. After 2026-12-03 17:17 KST, independently verify photo dispatcher `event=schedule`, downstream Production `event=workflow_dispatch`, actor, input `search_pack=photo`, run-log `searchPackInput=photo`, news status searchPack 3 and improvement-cycle pack index 3.
+5. Compare discovery, photo-candidates and photos by exact URL and blob/count deltas: new candidates, duplicates, pending-review, published and newly curated photos. Do not auto-promote unreviewed candidates.
+6. Verify each downstream Production's tests, archive validation, run-log, data commit, Pages artifact and Deploy to GitHub Pages. Never substitute push for schedule evidence. Browser QA is separate and must remain unverified unless actually performed.
+7. Confirm whether the downstream actor is `github-actions[bot]`; retain the explicit-dispatch exception and bot push-loop protection. Keep PR #92/#93/#94 and the 273 protected legacy shared-image records untouched.
