@@ -3012,3 +3012,20 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 2. Verify exact-head CI (Unit tests and committed archive validation); repair any failures on the same branch and recheck the new exact head.
 3. Merge only after CI passes; verify main, workflow registration and the next 08:17 KST dispatch event/input.
 4. Compare the `data/discovery.json` and `data/videos.json` blobs before/after the dispatched Production run. Report candidate counts separately from persisted additions and inspect direct HTTPS YouTube provenance.
+
+
+## 2026-12-02 — PR #160 merge and Production #665 verification
+### Merge and CI
+- PR #160 merged: `b9829d5aa8af0182411a266eefd94dd477edae8d`.
+- Exact PR HEAD: `77f49ba841eebf4cc731b12e4793c82f9914d425`; CI #248 / run `46814599795` succeeded. Unit tests: 311/311 passed, 0 failed; committed archive validation passed (31 videos, 2 photos, 1,054 Discovery records, 235 run-log entries).
+- PR #92/#93/#94 remain open at original heads `77a22fd2be82665684be6d401e31c086b1d440e0`, `72330ce466e684e3135f3838bd7847c57c8645a8`, and `79e00d01f8325374b9ad23005279382dba2dc4eb`; untouched.
+### Production and Pages
+- Production #665 / run `46814664764` completed successfully. Test/collect/validate, Pages artifact upload and Deploy Pages succeeded; finalized run-log reports `deployment.outcome=success`.
+- Pages artifact `15573200800`, 1,132,125 bytes.
+- This was a push-triggered editorial search pack 5 run, not a video dispatch: 45 fetched, 41 unique incoming, 3 new URL candidates, 0 persisted additions. Current archive remains 31 videos, 2 official photo links, 1,054 Discovery records; explicit direct YouTube URL candidates persisted: 0.
+### Scheduled dispatcher state
+- PR #160's daily 08:17 KST dispatcher is merged and exists on main. It sends explicit `workflow_dispatch` input `search_pack=video` to the existing collector. Hourly cron `17 * * * *` remains unchanged.
+- The first actual dispatcher execution and downstream input have not yet been observed; next scheduled opportunity is 2026-12-03 08:17 KST. Do not claim video collection success before checking the dispatch run and committed data delta.
+### Inventory
+- Actions fully paged: 945 runs, 945 unique IDs across 10 pages; events: push 667, pull_request 248, schedule 28, workflow_dispatch 2.
+- Latest main after Production run-log finalization: `1ba21174203fe99aa07144660f77ba52140e140b` at time of this checkpoint.
