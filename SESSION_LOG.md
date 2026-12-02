@@ -3170,3 +3170,5 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 ### Next action
 - After 17:17 KST, verify the actual photo schedule by matching Actions event=schedule, run-log trigger=github_schedule, exact cron 17 * * * *, KST hour 17 and photo pack selection. Compare data/discovery.json, data/photos.json and photo-candidate changes against the pre-run baseline. If no matching run exists, record it as not observed without inferring a cause.
 - Copyable next prompt is recorded in BUTTONS_AND_ACTIONS.md under “다음 개발 버튼 — 17:17 KST 사진 스케줄 실측”.
+
+- The response-handoff improvement was opened as PR #169 at head `99a74fc4bd89245b9f5a6c382073a965d3bdedf0`, based on `fab341f3606cfa7f3d42b511eb64604cc4ea0b7b`. Exact-head PR CI run `46838157825` was in progress at the last check; merge is pending and must wait for success.
