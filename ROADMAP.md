@@ -1633,3 +1633,14 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 - [ ] Use new response fingerprints to determine whether Bing HTML redirects are consistent challenge/consent pages or another response class; do not bypass restrictions.
 - [ ] Obtain provider documentation/permission for a distinct JYP image preview derivative; until then keep official photo links only.
 - [ ] Independently inspect live Pages on desktop/mobile; previous Pages deploy/artifact alone does not prove visual QA.
+
+
+## 2026-12-02 — Production #658 follow-up
+- [x] Merge PR #151 after exact-head CI #236 passed 302/302 tests.
+- [x] Verify Production #658 Actions success, run-log success, data commit and Pages deploy.
+- [x] Confirm artifact `15561430854` (1,102,661 bytes).
+- [x] Verify 31/31 video thumbnail URLs HTTP 200 image/jpeg; discovery data 1,042 records and 273 shared legacy group unchanged.
+- [ ] Observe the actual 17:17 KST photo-only schedule (event=schedule, trigger=github_schedule, scheduleExpression=17 * * * *) and report candidate count, unique URLs, relevance, source diversity, and actual image HTTP success separately. At 10:51 KST the target was still future.
+- [ ] Use new Bing HTML response fingerprints when a real HTTP 200 HTML failure occurs; Production #658 had no Bing failures, so diagnostics were not exercised.
+- [ ] Find a provider-documented JYP photo preview derivative and permission; no preview URL assigned.
+- [ ] Complete visual desktop/mobile QA; artifact source/local HTTP were checked but browser screenshot timed out and public Pages fetch failed.
