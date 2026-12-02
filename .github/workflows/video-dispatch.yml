@@ -1,0 +1,30 @@
+name: Scheduled video discovery dispatch
+
+on:
+  # 23:17 UTC = 08:17 KST. This dedicated scheduler sends an explicit
+  # workflow_dispatch input so delayed hourly cron runs cannot select the
+  # wrong rotating search pack.
+  schedule:
+    - cron: "17 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: haewon-video-dispatch
+  cancel-in-progress: false
+
+jobs:
+  dispatch-video-collection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Dispatch bounded video search pack
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh workflow run collect-and-deploy.yml --repo "$GITHUB_REPOSITORY" --ref main -f search_pack=video
+          echo "Dispatched Collect and deploy archive with search_pack=video."

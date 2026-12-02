@@ -1755,3 +1755,10 @@ Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main, 열린 PR,
 - The assistant should use a connected workflow-dispatch write action if one is actually available and an immediate manual run is required. If no such action exists, report that limitation; do not pretend a dispatch occurred.
 - Do not ask the user to click GitHub Actions merely to keep routine automation running. Verify schedule event, run-log trigger, exact expression and persisted data instead.
 - Current evidence: manual #660 failed before collection; Production #663 succeeded on push with editorial search pack 5. No successful video-only run is verified yet.
+
+
+## 2026-12-02 — Routine video collection no longer requires user clicks
+- The assistant implemented a dedicated daily scheduler on branch `fix/reliable-video-schedule-dispatch-20261202`: 23:17 UTC / 08:17 KST dispatches the existing production workflow with `search_pack=video`.
+- Keep the existing hourly `17 * * * *` cron unchanged. The new scheduler uses the GitHub workflow token and scoped `actions: write`; it does not need a user-provided key or manual Run workflow click.
+- The dispatcher-only path is ignored by the main production push trigger to avoid duplicate collection on merge.
+- This is not active until PR CI passes and the branch is merged. After merge, the assistant must verify the actual workflow_dispatch run and persisted data; do not ask the user to start routine video collection.

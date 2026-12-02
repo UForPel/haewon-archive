@@ -666,3 +666,10 @@ Decision: retain existing search pack and retry policies; the new nested audit r
 - Decision: for protected records, preserve exact presence/value of `thumbnailUrl` and `thumbnailMetaFetch`. Optional-property absence is part of the legacy data contract.
 - PR #156, #157 and #158 were merged only after exact-head CI passed. PR #92/#93/#94 remain open and untouched.
 - Production #663 validated the revised behavior: 5 new URL candidates, 2 persisted additions, Discovery 1,053. The protected 1,042-record baseline and 273-record shared-thumbnail group remain intact.
+
+
+## 2026-12-02 — Dedicated video schedule dispatch
+- Decision: retain the hourly production cron `17 * * * *` without modification and add a separate daily scheduler at `17 23 * * *` UTC (08:17 KST). The scheduler sends an explicit `workflow_dispatch` input `search_pack=video` to the existing collector workflow.
+- Rationale: the collector previously selected scheduled packs from the KST hour at job execution. Delayed GitHub schedule starts can make execution hour differ from intended slot; an explicit dispatch input makes video-pack selection deterministic.
+- Scope: no changes to YouTube API/Atom gates, source policy, archive schema, existing video/photo/discovery records, or protected thumbnail fields. New dispatcher requires `actions: write` only to dispatch the existing workflow.
+- Implementation branch: `fix/reliable-video-schedule-dispatch-20261202`; exact-head CI and production verification pending. PR #92/#93/#94 untouched.

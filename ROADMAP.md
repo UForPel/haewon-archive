@@ -1684,3 +1684,11 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 3. Keep the YouTube Atom/API collection gate disabled. No direct YouTube URLs were found in Discovery at the #663 checkpoint; the archive remains at 31 videos.
 4. Continue monitoring Bing RSS response format and source health; do not bypass redirects, access controls, or anti-bot protections.
 5. Preserve all 1,042 original Discovery records and the 273 shared-thumbnail group; do not auto-delete or rewrite legacy records.
+
+
+## 2026-12-02 — Next video automation step
+1. Complete PR review and exact-head CI for `fix/reliable-video-schedule-dispatch-20261202`; require Unit tests and Validate committed archive data.
+2. After merge, verify the dedicated 08:17 KST scheduler creates a `workflow_dispatch` run for `Collect and deploy archive` with input `search_pack=video`.
+3. Compare pre/post `data/discovery.json` and `data/videos.json` counts and blob SHAs; separate raw candidates, explicit direct HTTPS YouTube URLs, unique IDs, relevant videos, and persisted archive additions.
+4. Verify candidate thumbnails by actual HTTP status and image content type. Keep unverified channels marked unverified.
+5. Preserve YouTube Atom/API disabled state, existing hourly cron, source restrictions and protected legacy thumbnail records. PR #92/#93/#94 remain untouched.

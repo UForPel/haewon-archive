@@ -44,3 +44,16 @@ test('production workflow supports an explicit bounded video-search dispatch wit
   assert.match(workflow, /- video/);
   assert.ok(workflow.includes("GITHUB_EVENT_INPUTS_SEARCH_PACK: ${{ github.event.inputs.search_pack || '' }}"));
 });
+
+
+test('daily video schedule dispatches the existing production workflow with an explicit video input', async () => {
+  const dispatcher = await readFile(new URL('../.github/workflows/video-dispatch.yml', import.meta.url), 'utf8');
+  const production = await readFile(new URL('../.github/workflows/collect-and-deploy.yml', import.meta.url), 'utf8');
+  assert.match(dispatcher, /cron: ["']17 23 \* \* \*["']/);
+  assert.match(dispatcher, /actions: write/);
+  assert.match(dispatcher, /gh workflow run collect-and-deploy\.yml --repo "\$GITHUB_REPOSITORY" --ref main -f search_pack=video/);
+  assert.match(dispatcher, /GH_TOKEN: \$\{\{ github\.token \}\}/);
+  assert.match(production, /- video/);
+  assert.ok(production.includes("GITHUB_EVENT_INPUTS_SEARCH_PACK: ${{ github.event.inputs.search_pack || '' }}"));
+  assert.ok(production.includes("'.github/workflows/video-dispatch.yml'"));
+});
