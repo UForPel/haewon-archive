@@ -9,6 +9,7 @@ on:
       - 'tests/**'
       - 'cloudflare/**'
       - '.github/workflows/cloudflare-dispatch-dry-run.yml'
+      - '.github/workflows/video-dispatch.yml'
       - '.github/workflows/pull-request-verification.yml'
   schedule:
     # One run per hour, offset from the top of the hour to reduce peak-minute contention.
