@@ -1951,3 +1951,23 @@ github-actions[bot]의 실제 workflow_dispatch 통과 여부와 bot push-loop �
 ```
 
 - Main baseline for this handoff: `892dc1e490a127946e0ef7b63a545515cb129f62`. No schedule success is claimed until the 2026-12-03 slots have actually run.
+
+## 2026-12-02 — Handoff: next scheduled dispatcher verification
+
+### 이번 주기 요약 (버튼 바로 위)
+- 최신 main `e73c1e4577764095996c514064372571cca7de28`, Actions 994건(10개 populated pages), 열린 PR #92/#93/#94를 확인했고 세 PR은 수정하지 않았다.
+- 12월 3일 video 08:17 / photo 17:17 KST 전용 dispatcher는 아직 미래 일정이다. 994개 Actions 기록에 전용 dispatcher 실행이 없으며, 기존 schedule 28건은 모두 시간당 Production이다.
+- Production #675는 push 실행으로 329/329 테스트, validation, run-log, Pages artifact 및 Deploy를 통과했다. dispatcher 성공 증거로 계산하지 않았다.
+- 데이터는 기존 기준선과 동일하다: 영상 35, Discovery 1,059, 후보 사진 29(28 pending), 정식 사진 8. 273개 보호 레거시 공유 이미지 기록은 유지했다.
+- github-actions[bot] 실제 dispatch와 브라우저 시각 검증은 미확인이다.
+
+### 다음 개발 버튼 — 2026-12-03 실제 dispatcher 실행 검증
+```text
+Haewon Archive 다음 개발 주기를 진행해. 최신 main SHA, 열린 PR, Actions 전체 페이지, Production, 데이터 커밋, Pages와 일곱 운영 문서를 다시 실시간 확인해. PR #92/#93/#94는 절대 수정하지 마.
+
+2026-12-03 08:17 KST video dispatcher와 17:17 KST photo dispatcher를 독립적으로 검증해. dispatcher 자체 event=schedule 및 cron을 확인하고, downstream Production event=workflow_dispatch, actor, search_pack 입력, run-log searchPackInput을 별도 증거로 대조해. Video pack index 6, photo pack index 3 및 news-collection-status.searchPack=3까지 확인해. push를 schedule 증거로 대체하지 마.
+
+Video의 data/videos.json 신규 고유 ID/URL, 중복, sourceId 및 artist-official/broadcaster-official/unverified 변화를 비교해. Photo의 data/discovery.json, data/photo-candidates.json, data/photos.json 신규 URL, 중복, 검토 대기 및 정식 등록 변화를 비교해. 미검수 후보를 자동 등록하지 말고 273개 보호 레거시 공유 이미지 기록을 삭제·병합하지 마.
+
+github-actions[bot] 실제 workflow_dispatch 통과와 bot push-loop 차단을 확인해. 각 Production의 테스트, validation, run-log, 데이터 커밋, Pages artifact, Deploy to GitHub Pages를 확인해. 브라우저 시각 검증은 실제 수행했을 때만 완료로 표시해. 실패·미확인·실제 데이터 변화를 SESSION_LOG와 관련 문서에 기록하고, 응답 마지막에는 작업 요약, 복사 버튼, 다음 개발 버튼, 아카이브 사이트 버튼을 순서대로 제공해.
+```

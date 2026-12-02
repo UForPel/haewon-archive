@@ -2045,3 +2045,12 @@ Stage summary: PR #121 code merged and deployed by Production #643; run-log, sou
 - Latest persisted dataset: 1,059 discovery records; 35 videos (20 artist-official, 11 broadcaster-official, 4 unverified); 8 curated photos (2 previews); 29 photo candidates (28 pending-review, 1 published). The 273 shared-thumbnail legacy group remains unchanged.
 - Actual `github-actions[bot]` workflow_dispatch has not yet been observed. Static guard and regression test allow explicit workflow_dispatch and block bot push loops.
 - Direct browser/mobile visual inspection of Pages remains unverified. PR #92/#93/#94 remain open and unchanged.
+
+## 2026-12-02 — Dedicated dispatcher preflight
+- Current main before documentation update: `e73c1e4577764095996c514064372571cca7de28`.
+- Actions: 994 unique runs; 28 schedule runs, all hourly Production workflow runs. No dedicated video/photo dispatcher schedule execution exists yet because both requested slots are 2026-12-03.
+- PR #92/#93/#94 remain open and unchanged.
+- Production #675 (run 46849902466) is push-triggered, not dispatcher evidence. It passed 329/329 tests, archive validation, run-log finalization, Pages artifact upload and Deploy to GitHub Pages.
+- Latest data unchanged from prior baseline: discovery 1,059; videos 35 (20 artist-official, 11 broadcaster-official, 4 unverified); photo candidates 29 (28 pending); curated photos 8. Protected 273 shared-thumbnail group remains intact.
+- Actual github-actions[bot] workflow_dispatch remains unverified; static guard permits explicit workflow_dispatch and blocks bot push loops.
+- Direct browser/mobile visual QA remains unverified.

@@ -820,3 +820,9 @@ Decision: retain existing search pack and retry policies; the new nested audit r
 - Static tests and workflow guard permit an explicit workflow_dispatch from `github-actions[bot]` while blocking bot push loops; do not claim actual bot execution until a downstream run's actor is verified.
 - PR #172 fixes stale failure artifact leakage by restricting the uploaded path to the current run ID and attempt. Production #675 confirms the failure artifact steps were skipped on success.
 - No photo candidate is promoted without individual review. Preserve all 273 protected legacy shared-image records.
+
+## 2026-12-02 — Dispatcher evidence rule reaffirmed
+- A dedicated dispatcher counts as verified only when its own run is observed with event=schedule and its cron context, AND a distinct downstream Production run is observed with event=workflow_dispatch, exact input, matching run-log searchPackInput and matching pack index.
+- A push-triggered run or the ordinary hourly Production schedule cannot substitute for either dedicated dispatcher.
+- Explicit workflow_dispatch is permitted for github-actions[bot] while bot push-loop is blocked; actual bot dispatch remains unverified until actor metadata is observed on a real downstream run.
+- Keep photo candidates review-only and preserve the 273 legacy shared-image records.

@@ -1837,3 +1837,10 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 5. Compare discovery, photo-candidates and photos by exact URL and blob/count deltas: new candidates, duplicates, pending-review, published and newly curated photos. Do not auto-promote unreviewed candidates.
 6. Verify each downstream Production's tests, archive validation, run-log, data commit, Pages artifact and Deploy to GitHub Pages. Never substitute push for schedule evidence. Browser QA is separate and must remain unverified unless actually performed.
 7. Confirm whether the downstream actor is `github-actions[bot]`; retain the explicit-dispatch exception and bot push-loop protection. Keep PR #92/#93/#94 and the 273 protected legacy shared-image records untouched.
+
+## Dispatcher execution verification (2026-12-02)
+- [ ] 2026-12-03 08:17 KST video dispatcher: prove schedule event, downstream explicit video input, run-log and pack index 6; measure actual new unique videos and source classifications.
+- [ ] 2026-12-03 17:17 KST photo dispatcher: prove schedule event, downstream explicit photo input, run-log, news searchPack 3 and improvement-cycle pack index 3; measure URL/candidate/published deltas.
+- [ ] Confirm actual github-actions[bot] downstream actor and retain bot push-loop guard.
+- [ ] Verify each Production test, validation, data commit, run-log, Pages artifact and Deploy step.
+- [ ] Perform browser/mobile visual QA separately; do not infer it from deployment success.
