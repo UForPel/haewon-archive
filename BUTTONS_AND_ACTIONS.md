@@ -1762,3 +1762,9 @@ Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main, 열린 PR,
 - Keep the existing hourly `17 * * * *` cron unchanged. The new scheduler uses the GitHub workflow token and scoped `actions: write`; it does not need a user-provided key or manual Run workflow click.
 - The dispatcher-only path is ignored by the main production push trigger to avoid duplicate collection on merge.
 - This is not active until PR CI passes and the branch is merged. After merge, the assistant must verify the actual workflow_dispatch run and persisted data; do not ask the user to start routine video collection.
+
+
+## 2026-12-02 — PR #160 completed; next action is automatic verification
+- PR #160 is merged at `b9829d5aa8af0182411a266eefd94dd477edae8d`; exact-head CI #248 passed 311/311 tests and archive validation. Production #665 completed with Pages deployment.
+- The 08:17 KST video dispatcher is on main; no user click is required. The next assistant cycle should inspect the 2026-12-03 08:17 KST dispatcher and downstream `search_pack=video` run, then verify persisted video growth.
+- Do not present the previous Production #665 push/editorial run as video collection. It added 0 Discovery records; video archive remains 31.
