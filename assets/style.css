@@ -349,3 +349,25 @@ footer{margin-top:24px;background:#fff}
  .video-title{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+
+/* Photo candidate review */
+.photo-candidate-review-toolbar{display:grid;gap:10px;margin:14px 0}
+.photo-candidate-review-toolbar .photo-meta{margin:0;font-weight:700}
+.photo-candidate-filters{display:flex;flex-wrap:wrap;gap:8px}
+.photo-candidate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.photo-candidate-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 3px 14px rgba(42,34,28,.035)}
+.photo-candidate-media{position:relative;display:grid;place-items:center;min-height:76px;background:#eee9e3;color:var(--muted);font-size:11px}
+.photo-candidate-media img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.photo-candidate-image-status{padding:9px 12px}
+.photo-candidate-image-status.is-loaded{color:#276749;background:#eef8f1}
+.photo-candidate-image-status.is-failed{color:#8b3b32;background:#fff1ee}
+.photo-candidate-body{padding:12px;display:grid;gap:7px}
+.photo-candidate-body h3{font-size:13px;line-height:1.55;margin:0}
+.photo-candidate-body .photo-meta{margin:0;font-size:11px}
+.photo-candidate-status{width:max-content;max-width:100%;padding:4px 8px;border-radius:999px;background:#f1eee9;color:#62584f;font-size:10px;font-weight:750}
+.photo-candidate-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.photo-candidate-actions a{font-size:11px;font-weight:750;color:var(--accent);text-decoration:none}
+.photo-candidate-actions button{min-height:36px;padding:7px 10px;font-size:11px}
+@media(max-width:760px){.photo-candidate-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo-candidate-body{padding:10px}.photo-candidate-body h3{font-size:12px}}
+@media(max-width:390px){.photo-candidate-grid{grid-template-columns:1fr}}
