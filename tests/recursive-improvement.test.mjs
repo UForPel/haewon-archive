@@ -26,12 +26,14 @@ test('improvement cycle reports the explicitly dispatched video pack',()=>{
  assert.deepEqual(report.cycle.activeQueries,SEARCH_PACKS[6]);
 });
 
-test('video pack is excluded from editorial rotation and selected by the exact 08:17 KST schedule',()=>{
+test('video pack is excluded from the hourly editorial schedule and selected only by explicit dispatch',()=>{
  const day='2026-12-02';
- assert.deepEqual(getDailySearches(day,8,'schedule','17 * * * *'),SEARCH_PACKS[6]);
+ assert.notDeepEqual(getDailySearches(day,8,'schedule','17 * * * *'),SEARCH_PACKS[6]);
  assert.ok([...getDailySearches(day,0),...getDailySearches(day,1)].every(q=>!/(fancam|직캠)/i.test(q)));
  const report=buildImprovementCycle({day,runSlot:8,eventName:'schedule',scheduleExpression:'17 * * * *'});
- assert.equal(report.cycle.packIndex,6);
+ assert.notEqual(report.cycle.packIndex,6);
+ const dispatched=buildImprovementCycle({day,eventName:'workflow_dispatch',searchPackInput:'video'});
+ assert.equal(dispatched.cycle.packIndex,6);
 });
 test('improvement cycle reports evidence and refuses unmeasured precision claims',()=>{
  const report=buildImprovementCycle({day:'2026-11-21',discovery:[{query:getDailySearches('2026-11-21')[0]},{query:getDailySearches('2026-11-21')[0]}],videos:[{id:'x'}],newsStatus:{fetched:7,queries:[{query:getDailySearches('2026-11-21')[0],uniqueCandidates:7}]},reviews:[{query:'q',relevant:true},{query:'q',relevant:false}]});
