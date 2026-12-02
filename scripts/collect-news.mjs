@@ -110,6 +110,23 @@ export function extractBingNewsArticleUrl(value=''){
 export function getFeedResponseHost(value=''){
  try{return new URL(String(value||'')).hostname.toLowerCase();}catch{return '';}
 }
+export function getFeedResponsePath(value=''){
+ try{return new URL(String(value||'')).pathname.slice(0,256);}catch{return '';}
+}
+export function summarizeHtmlResponse(body=''){
+ const text=String(body||''),lower=text.toLowerCase();
+ const markers=[
+  ['captcha',/\\bcaptcha\\b|recaptcha/i],
+  ['robot-check',/\\b(?:robot|automated request|are you a robot)\\b/i],
+  ['access-denied',/access denied|request blocked|forbidden/i],
+  ['unusual-traffic',/unusual traffic|automated queries/i],
+  ['consent',/cookie consent|consent required|privacy choices/i],
+  ['sign-in',/sign in|log in/i],
+  ['rate-limit',/too many requests|rate.?limit/i],
+  ['challenge',/security check|checking your browser|challenge-platform/i]
+ ];
+ return {responseBodyBytes:Buffer.byteLength(text,'utf8'),responseBodySha256:createHash('sha256').update(text).digest('hex'),responseSignals:markers.filter(([,pattern])=>pattern.test(lower)).map(([name])=>name)};
+}
 export function classifyNewsFeedResponse(body='',contentType=''){
  const text=String(body||'').trimStart(),type=String(contentType||'').toLowerCase();
  if(/<rss\b/i.test(text))return 'rss';
@@ -126,6 +143,10 @@ export function serializeFeedFailure(row={}){
  if(row.retryAfter)output.retryAfter=String(row.retryAfter);
  if(row.responseHost)output.responseHost=String(row.responseHost).toLowerCase();
  if(row.redirected===true)output.redirected=true;
+ if(row.responsePath)output.responsePath=String(row.responsePath).slice(0,256);
+ if(Number.isFinite(row.responseBodyBytes))output.responseBodyBytes=Math.max(0,Math.floor(row.responseBodyBytes));
+ if(/^[a-f0-9]{64}$/i.test(String(row.responseBodySha256||'')))output.responseBodySha256=String(row.responseBodySha256).toLowerCase();
+ if(Array.isArray(row.responseSignals))output.responseSignals=[...new Set(row.responseSignals.filter(value=>['captcha','robot-check','access-denied','unusual-traffic','consent','sign-in','rate-limit','challenge'].includes(value)))].slice(0,8);
  return output;
 }
 
@@ -145,6 +166,10 @@ export function mergeQueryFailureHistory(existing=[],{runId,occurredAt,googleFai
    if(row.retryAfter)entry.retryAfter=String(row.retryAfter);
    if(row.responseHost)entry.responseHost=String(row.responseHost).toLowerCase();
    if(row.redirected===true)entry.redirected=true;
+   if(row.responsePath)entry.responsePath=String(row.responsePath).slice(0,256);
+   if(Number.isFinite(row.responseBodyBytes))entry.responseBodyBytes=Math.max(0,Math.floor(row.responseBodyBytes));
+   if(/^[a-f0-9]{64}$/i.test(String(row.responseBodySha256||'')))entry.responseBodySha256=String(row.responseBodySha256).toLowerCase();
+   if(Array.isArray(row.responseSignals))entry.responseSignals=[...new Set(row.responseSignals.filter(value=>['captcha','robot-check','access-denied','unusual-traffic','consent','sign-in','rate-limit','challenge'].includes(value)))].slice(0,8);
    additions.push(entry);
   }
  }
@@ -522,9 +547,11 @@ export async function collectFeeds({queries=getDailySearches(),fetchImpl=fetch,n
    contentType=String(response.headers?.get?.('content-type')||'');
    retryAfter=String(response.headers?.get?.('retry-after')||'');
     responseHost=getFeedResponseHost(response.url);
+    responsePath=getFeedResponsePath(response.url);
     redirected=response.redirected===true;
    if(!response.ok)throw new Error('HTTP '+response.status);
-   const xml=await response.text();
+   responseBody=await response.text();
+   const xml=responseBody;
    responseFormat=classifyNewsFeedResponse(xml,contentType);
    const signals=summarizeRssImageSignals(xml);
    for(const [key,value] of Object.entries(signals))rssImageSignals[key]=(rssImageSignals[key]||0)+value;
@@ -533,7 +560,7 @@ export async function collectFeeds({queries=getDailySearches(),fetchImpl=fetch,n
  }
  let bingSuccessfulQueries=0;
  for(const query of queries){
-  let responseStatus=null,contentType='',responseFormat='',retryAfter='',responseHost='',redirected=false;
+  let responseStatus=null,contentType='',responseFormat='',retryAfter='',responseHost='',responsePath='',redirected=false,responseBody='';
   try{
    const response=await fetchImpl(bingNewsFeedUrl(query),{headers:{'user-agent':'HaewonArchiveBot/0.2 (public Bing News RSS)'},signal:AbortSignal.timeout(20000)});
    responseStatus=Number.isFinite(Number(response.status))?Number(response.status):null;
@@ -549,7 +576,7 @@ export async function collectFeeds({queries=getDailySearches(),fetchImpl=fetch,n
    const rows=parseBingNewsRss(xml,query,now);
    incoming.push(...rows);
    bingSuccessfulQueries++;
-  }catch(error){if(!responseFormat&&contentType)responseFormat=classifyNewsFeedResponse('',contentType);bingFailures.push({query,error:String(error?.message||error),status:responseStatus,contentType,responseFormat,retryAttempted:false,...(retryAfter?{retryAfter}:{}),...(responseHost?{responseHost}:{}),...(redirected?{redirected:true}:{})});}
+  }catch(error){if(!responseFormat&&contentType)responseFormat=classifyNewsFeedResponse('',contentType);const diagnostics=responseFormat==='html'?summarizeHtmlResponse(responseBody):{};bingFailures.push({query,error:String(error?.message||error),status:responseStatus,contentType,responseFormat,retryAttempted:false,...(retryAfter?{retryAfter}:{}),...(responseHost?{responseHost}:{}),...(responsePath?{responsePath}:{}),...(redirected?{redirected:true}:{}),...diagnostics});}
  }
  try{
   const response=await fetchImpl(NEWSIS_ENTERTAINMENT_RSS_URL,{headers:{'user-agent':'HaewonArchiveBot/0.2 (official publisher RSS)'},signal:AbortSignal.timeout(20000)});
