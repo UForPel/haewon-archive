@@ -59,6 +59,10 @@ export function buildRunLog({ runId, startedAt, finishedAt, queuedAt = '', trigg
     ...(row.responseFormat ? { responseFormat: String(row.responseFormat) } : {}),
     ...(row.retryAfter ? { retryAfter: String(row.retryAfter) } : {}),
     ...(row.responseHost ? { responseHost: String(row.responseHost).toLowerCase() } : {}),
+    ...(row.responsePath ? { responsePath: String(row.responsePath).slice(0, 256) } : {}),
+    ...(row.responseBodyBytes !== undefined && Number.isFinite(Number(row.responseBodyBytes)) ? { responseBodyBytes: Math.max(0, Math.floor(Number(row.responseBodyBytes))) } : {}),
+    ...(/^[a-f0-9]{64}$/i.test(String(row.responseBodySha256 || '')) ? { responseBodySha256: String(row.responseBodySha256).toLowerCase() } : {}),
+    ...(Array.isArray(row.responseSignals) ? { responseSignals: [...new Set(row.responseSignals.filter(value => ['captcha','robot-check','access-denied','unusual-traffic','consent','sign-in','rate-limit','challenge'].includes(value)))].slice(0, 8) } : {}),
     ...(row.redirected === true ? { redirected: true } : {})
   }));
   const deduplication = newsStatus.deduplicationComparison && typeof newsStatus.deduplicationComparison === 'object'
