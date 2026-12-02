@@ -2891,3 +2891,28 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 - Official YouTube Developer Policies (updated recently) prohibit direct/indirect scraping of YouTube Applications except public search engines following robots.txt or prior written permission. Keep current Atom and Data API gates unchanged. The archive is not a public search engine.
 - JYP corporate IP notice located is specifically for JYP's logo and does not establish rights for artist photos. Official visibility is not permission. Keep source links only.
 - Pages live URL could not be opened by independent browser verifier; visual QA remains unverified.
+
+
+## 2026-12-02 — PR #151 / Production #658 final verification
+
+### PR and exact-head CI
+- PR #151: https://github.com/UForPel/haewon-archive/pull/151 — merged.
+- Exact PR HEAD `d2de0ab4d2ea06cdfecb1f3ff057f0e1f999cf60`; CI #236 / run `46789945493`: 302 tests, 302 pass, 0 fail; archive validation passed (31 videos, 2 photos, 1,042 discovery records, 25 query failure history records).
+- Merge SHA: `c769c208b6b274fa74e5a43b1021e983d64fb795`.
+
+### Production #658
+- Run `46789997278`, event `push`, merge SHA `c769c208b6b274fa74e5a43b1021e983d64fb795`; Actions conclusion success and sanitized run-log status `success`.
+- All steps succeeded: tests/collect/validate/data commit, Pages configuration, artifact upload, deploy-pages, run-log finalization.
+- Production tests: 302/302 pass, 0 fail. Data validation: 31 videos, 2 photos, 1,042 discovery candidates, 229 run logs after finalization, 25 append-only query failures.
+- News pack index 4 (not photo pack): 6 queries; Google 2 candidates; Bing 20 candidates; Bing failures 0; fetched 22, unique incoming 19, added 3. Newsis RSS: 100 feed items, 100 direct HTTPS publisher article URLs, 124 raw image candidates, 0 relevant Haewon candidates. The raw image count is not relevant-photo count.
+- Production #658 did not exercise the new Bing HTML diagnostics because all Bing requests succeeded.
+- Data commit `359ba8dedbd823e06e42a5cd215262badb3a7c86`; finalized run-log commit/main `aa36b2b2aeda8eec73cc1ee42bccaf6e6d73b503`.
+- Pages artifact `15561430854`, 1,102,661 bytes; upload and deploy-pages succeeded.
+
+### Protected data and remaining work
+- Videos: 31 unique IDs; video thumbnail audit 31/31 HTTP 200 image/jpeg (100%).
+- Discovery: 1,042 records, unchanged SHA `056784168006b2d1f1b5d54eecb1e607e1e38c06`; 273 records use the legacy shared image URL. 1,007 records have a `thumbnailUrl` property; 968 have `thumbnailMetaFetch`; the entire file hash is unchanged.
+- Photos: 2 official JYP notice links; no approved preview URL.
+- At 2026-12-02 10:51 KST today's 17:17 KST target was future. Historical schedule #651 matches event/trigger/cron but ran 15:56 KST on Dec 1 and used the old brand/editorial pack. It is not the requested photo pack. Do not count #658 (push, pack index 4).
+- Full Actions inventory: 926 total, 926 unique run IDs across 10 nonempty pages (9×100 + 26). PR #92/#93/#94 remain open and untouched.
+- Artifact source extracted; static HTML/CSS/assets inspected and local HTTP served index.html with HTTP 200. Headless Chromium screenshot timed out; public Pages URL was inaccessible to web open. Visual desktop/mobile QA remains unverified.
