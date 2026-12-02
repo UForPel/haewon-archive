@@ -17,7 +17,7 @@ test('production collection is not triggered by documentation-only pushes', asyn
 test('production performs one normal collection pass and retries only on a main push race', async () => {
   const workflow = await readFile(new URL('../.github/workflows/collect-and-deploy.yml', import.meta.url), 'utf8');
   const lines = workflow.split(String.fromCharCode(10));
-  for (const command of ['npm test','npm run collect','npm run collect-youtube-search','npm run collect-news','npm run sync-discovery-videos','npm run improve','npm run quality','npm run log']) {
+  for (const command of ['npm test','npm run collect','npm run collect-youtube-search','npm run collect-news','npm run collect-photo-candidates','npm run sync-discovery-videos','npm run audit-video-thumbnails','npm run improve','npm run quality','npm run log']) {
     const count = lines.filter(line => line.trim() === command).length;
     assert.equal(count, 1, command + ' should appear once in the normal pass');
   }
