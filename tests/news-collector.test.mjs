@@ -144,7 +144,7 @@ test('news search packs rotate between twice-daily runs and expand topic coverag
  assert.equal(SEARCH_PACKS.length,7);
  assert.ok(SEARCH_PACKS.every(pack=>pack.length===6));
  assert.equal(SEARCHES.length,42);
- assert.equal(new Set(SEARCHES).size,36,'all editorial query phrases must be unique');
+ assert.equal(new Set(SEARCHES).size,42,'all search-pack query phrases must be unique');
  assert.ok(SEARCHES.some(query=>/interview/i.test(query)));
  assert.ok(SEARCHES.some(query=>/광고|brand|campaign/i.test(query)));
  assert.ok(SEARCHES.some(query=>/사진|photos|fansite|프리뷰/i.test(query)));
