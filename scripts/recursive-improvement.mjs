@@ -8,8 +8,8 @@ export const ALGORITHM_VERSION='1.3.0';
 export function kstDay(date=new Date()){
  return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(date);
 }
-export function buildImprovementCycle({discovery=[],videos=[],newsStatus=null,reviews=[],day=kstDay(),runSlot,eventName,scheduleExpression}={}){
- const active=getDailySearches(day,runSlot,eventName,scheduleExpression);
+export function buildImprovementCycle({discovery=[],videos=[],newsStatus=null,reviews=[],day=kstDay(),runSlot,eventName='',scheduleExpression='',searchPackInput=''}={}){
+ const active=getDailySearches(day,runSlot,eventName,scheduleExpression,searchPackInput);
  const currentCounts=new Map((newsStatus?.queries||[]).map(row=>[row.query,Number(row.uniqueCandidates??row.candidates)||0]));
  const activeYield=active.map(query=>({query,candidates:currentCounts.get(query)||0}));
  const reviewed=reviews.filter(row=>row&&typeof row.query==='string'&&typeof row.relevant==='boolean');
@@ -40,7 +40,7 @@ async function main(){
   readFile(resolve(ROOT,'data/news-collection-status.json'),'utf8').then(JSON.parse).catch(()=>null),
   readFile(resolve(ROOT,'data/relevance-reviews.json'),'utf8').then(JSON.parse).catch(()=>[])
  ]);
- const report=buildImprovementCycle({discovery,videos,newsStatus,reviews});
+ const report=buildImprovementCycle({discovery,videos,newsStatus,reviews,eventName:process.env.GITHUB_EVENT_NAME||'',scheduleExpression:process.env.GITHUB_EVENT_SCHEDULE||'',searchPackInput:process.env.GITHUB_EVENT_INPUTS_SEARCH_PACK||''});
  const path=resolve(ROOT,'data/improvement-cycle.json');
  await writeFile(path,JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({algorithm:report.algorithm,version:report.algorithmVersion,day:report.day,pack:report.cycle.packIndex,queries:report.cycle.activeQueries.length,currentRunCandidates:report.evidence.currentRunCandidates,reviewed:report.evaluation.reviewedCount}));
