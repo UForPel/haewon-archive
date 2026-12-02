@@ -1602,3 +1602,12 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 - Preservation: current `data/discovery.json` SHA remains `056784168006b2d1f1b5d54eecb1e607e1e38c06`, unchanged from the prior verified baseline; 1,042 discovery records remain. Quality metrics still report the 273-record legacy shared-image group, with automatic deletion/replacement false.
 - Full Actions inventory after Production #656: 920 runs across 10 pages (9×100 + 20), 920 unique IDs. Open PR #92/#93/#94 remain open and untouched.
 - Still unverified: direct visual browser/mobile QA; photo preview assets/embedding permission; automated YouTube search remains unavailable under current source policy; no automatic new video or photo ingestion occurred in Production #656.
+
+
+## 2026-12-02 — Video coverage and photo preview follow-up
+- [x] Manually verify and add four more broadcaster fancams from official KBS Kpop/M2 channels (branch pending CI/merge); total video records 31.
+- [x] Extend curated-content regression coverage to all 11 broadcaster-official records and channel distribution.
+- [ ] Verify HTTP 200/image content type for all 31 unique YouTube thumbnail URLs in exact-head CI/Production; previous main baseline is 27/27.
+- [ ] Observe the 17:17 KST schedule run with event=schedule, trigger=github_schedule and scheduleExpression=17 * * * *; measure candidates, unique URLs, relevance, source diversity and actual thumbnail response success separately.
+- [ ] Find a provider-documented, permitted preview derivative for JYP/NMIXX official photo posts. Do not use the currently observed 13–15 MB CloudFront original images as thumbnails or infer permission from their public visibility.
+- [ ] Keep automated YouTube collection disabled until a compliant API data lifecycle or explicit written permission is in place.
