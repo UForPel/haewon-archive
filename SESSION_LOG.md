@@ -2865,3 +2865,29 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 - Legacy repeated-image group remains 273 records; no deletion/replacement. `data/photos.json` remains two official JYP source links; no preview URL was added because provider permission/preview derivative remains unverified.
 - Production #657 was a push event at 10:25 KST and `searchPack=4`; it is not the requested 17:17 KST photo-only schedule sample. The future schedule must match `event=schedule`, `trigger=github_schedule`, and `scheduleExpression=17 * * * *` and then report candidates, unique URLs, relevance, source diversity, and actual thumbnail HTTP success separately.
 - PR #92/#93/#94 remain open and untouched.
+
+
+## 2026-12-02 — Schedule audit, Bing HTML diagnostics and photo rights checkpoint
+
+### Live repository baseline
+- Rechecked main `c0707a5e26a58e566b1d42bd6ef5e9c8dfe5ecd4` (matches requested SHA); PR #92/#93/#94 are open and untouched.
+- Full Actions inventory: 924 runs, 924 unique IDs, pages 1–9 = 100 each and page 10 = 24.
+- Current KST time obtained from live time source: 2026-12-02 10:42:29+09:00. Today's 17:17 KST is still future.
+- Latest scheduled run #651 / `46594327645`: event `schedule`, log trigger `github_schedule`, expression `17 * * * *`, started 2026-12-01T06:56:21Z (15:56:21 KST). It is before 17:17 KST and its run-time source pack was brand/editorial, not photo. Excluded from qualifying photo-run evidence.
+- Production #657 / `46787031759` is a push run, not a schedule. Its current pack is index 4, with Google 2 candidates, Bing 11, and 3 Bing HTML failures.
+
+### Photo pack and data preservation
+- Current code's photo pack is index 3: `오해원 사진`, `NMIXX Haewon photos`, `해원 팬사이트 프리뷰`, `Haewon fansite preview`, and two Newsis site queries. No qualifying post-17:17 schedule execution exists at this checkpoint; candidate, unique URL, relevance, source diversity, and image HTTP-success metrics are therefore pending, not zero.
+- Current `data/photos.json`: 2 official JYP Notice links (#570 and #554), no preview URLs.
+- Current `data/discovery.json`: 1,042 records, SHA `056784168006b2d1f1b5d54eecb1e607e1e38c06`. Current quality metrics: 1,042 records, 273 records in dominant shared legacy image group. No existing `thumbnailUrl`/`thumbnailMetaFetch` changed in this branch.
+- JYP Notice #570/#554 expose CloudFront images and official Gallery page is publicly accessible, but no provider statement authorizing image reuse/hotlink or distinct approved preview derivative was found. No image was assigned.
+
+### Bing failure analysis
+- Current failure history: 25 total records, 13 Bing RSS failures. Recent Production #651 has 2 and #657 has 3. All observed Bing failures are HTTP 200 `text/html`, final host `www.bing.com`, redirected=true, retryAttempted=false. The actual HTML bodies and paths were not retained, so a specific cause (CAPTCHA, consent, anti-bot, or other redirect page) cannot yet be proven.
+- New branch `feat/bing-html-response-diagnostics-20261202` adds response path without query, byte count, SHA-256 digest and allowlisted coarse HTML markers. It does not store bodies, retry, proxy, change headers/identity, or bypass restrictions. It extends failure history serialization, sanitized run-log schema and builder, and tests.
+- PR, exact-head CI, merge, next Production and new diagnostics are pending.
+
+### Policy boundary
+- Official YouTube Developer Policies (updated recently) prohibit direct/indirect scraping of YouTube Applications except public search engines following robots.txt or prior written permission. Keep current Atom and Data API gates unchanged. The archive is not a public search engine.
+- JYP corporate IP notice located is specifically for JYP's logo and does not establish rights for artist photos. Official visibility is not permission. Keep source links only.
+- Pages live URL could not be opened by independent browser verifier; visual QA remains unverified.
