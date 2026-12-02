@@ -256,6 +256,27 @@
           },
           "redirected": {
             "type": "boolean"
+          },
+          "responsePath": {
+            "type": "string",
+            "maxLength": 256,
+            "pattern": "^/"
+          },
+          "responseBodyBytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "responseBodySha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "responseSignals": {
+            "type": "array",
+            "maxItems": 8,
+            "uniqueItems": true,
+            "items": {
+              "enum": ["captcha","robot-check","access-denied","unusual-traffic","consent","sign-in","rate-limit","challenge"]
+            }
           }
         }
       }
