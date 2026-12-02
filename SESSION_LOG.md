@@ -3208,3 +3208,9 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 - Code and documentation changes are prepared on `feat/dedicated-photo-dispatch-20261202`; CI and merge must be checked against the final exact HEAD before any merge.
 - The actual 17:17 KST photo dispatch and downstream Production run remain unverified until the workflow exists on main and a scheduled event is observed.
 - No data files were changed in this cycle; no photo-count increase is claimed.
+
+### PR #170 CI correction — 2026-12-02
+- First exact-head CI run `46840919555` on HEAD `6ce86ac412b5c3a2d34fd284b2054286fb767afe` failed 1 of 326 tests. The failing assertion was the pre-existing `recursive-improvement` test that still expected the photo pack to be selected by hourly `event=schedule` rather than explicit `workflow_dispatch`.
+- Root cause: the pack-selection contract was updated in `collect-news.mjs`, but the recursive-improvement fixture and its descriptive adaptation label were not updated in the same change.
+- Correction: update the improvement-cycle test to assert `workflow_dispatch` + `searchPackInput=photo` selects pack 3, and assert the hourly schedule does not select photo or video. Update the improvement-cycle report label to describe explicit dispatch.
+- Re-run the complete test suite on the new exact PR HEAD. Do not merge using the failed run.
