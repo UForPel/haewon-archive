@@ -17,7 +17,7 @@ test('production collection is not triggered by documentation-only pushes', asyn
 
 test('production permits explicit workflow dispatch from the bot while blocking bot push loops', async () => {
   const workflow = await readFile(new URL('../.github/workflows/collect-and-deploy.yml', import.meta.url), 'utf8');
-  assert.match(workflow, /if: github\.actor != 'github-actions\\[bot\\]' \\|\\| github\.event_name == 'workflow_dispatch'/);
+  assert.ok(workflow.includes("if: github.actor != 'github-actions[bot]' || github.event_name == 'workflow_dispatch'"));
 });
 
 test('production performs one normal collection pass and retries only on a main push race', async () => {
@@ -69,10 +69,10 @@ test('daily video schedule dispatches the existing production workflow with an e
 test('daily photo schedule dispatches the production workflow with an explicit photo input', async () => {
   const dispatcher = await readFile(new URL('../.github/workflows/photo-dispatch.yml', import.meta.url), 'utf8');
   const production = await readFile(new URL('../.github/workflows/collect-and-deploy.yml', import.meta.url), 'utf8');
-  assert.match(dispatcher, /cron: [\"']17 8 \\* \\* \\*[\"']/);
+  assert.ok(dispatcher.includes('cron: "17 8 * * *"'));
   assert.match(dispatcher, /actions: write/);
-  assert.match(dispatcher, /gh workflow run collect-and-deploy\\.yml --repo \"\\$GITHUB_REPOSITORY\" --ref main -f search_pack=photo/);
-  assert.match(dispatcher, /GH_TOKEN: \\$\\{\\{ github\\.token \\}\\}/);
+  assert.ok(dispatcher.includes('gh workflow run collect-and-deploy.yml --repo "$GITHUB_REPOSITORY" --ref main -f search_pack=photo'));
+  assert.ok(dispatcher.includes('GH_TOKEN: ${{ github.token }}'));
   assert.match(production, /- photo/);
   assert.ok(production.includes(\"GITHUB_EVENT_INPUTS_SEARCH_PACK: ${{ github.event.inputs.search_pack || '' }}\"));
 });
