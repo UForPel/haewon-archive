@@ -14,9 +14,9 @@ if (host) {
   const note = document.createElement('p'); note.className = 'photo-policy';
   note.textContent = '후보의 출처 원문과 미리보기 응답을 확인하는 화면입니다. 검토 표시는 현재 브라우저에만 저장되며 photos.json을 자동 변경하지 않습니다. 이미 정식 사진 목록에 들어간 URL은 중복 승격하지 않습니다.';
   const labels = { pending: '검토 대기', reviewed: '브라우저 검토 완료', published: '정식 등록됨' };
-  const filterLabels = { pending: '미검토', reviewed: '검토 완료', published: '정식 등록', all: '전체 후보' };
+  const filterLabels = { pending: '미검토', reviewed: '검토 완료', published: '정식 등록', recent: '최근 30일', 'with-preview': '미리보기 있음', all: '전체 후보' };
   const buttons = {};
-  for (const key of ['pending', 'reviewed', 'published', 'all']) {
+  for (const key of ['pending', 'recent', 'with-preview', 'reviewed', 'published', 'all']) {
     const button = document.createElement('button'); button.type = 'button'; button.className = 'filter'; button.textContent = filterLabels[key]; button.setAttribute('aria-pressed', String(key === filter));
     button.addEventListener('click', () => { filter = key; render(); }); buttons[key] = button; filters.append(button);
   }
@@ -37,7 +37,7 @@ if (host) {
       button.textContent = filterLabels[key] + ' (' + counts[key] + ')';
     }
     list.replaceChildren();
-    const visible = filterPhotoCandidates(candidates, photos, reviews, filter);
+    const visible = filterPhotoCandidates(candidates, photos, reviews, filter).sort((a, b) => (b.publishedAt || b.discoveredAt || '').localeCompare(a.publishedAt || a.discoveredAt || ''));
     if (!visible.length) {
       const empty = document.createElement('p'); empty.className = 'empty'; empty.textContent = '이 조건에 해당하는 사진 후보가 없습니다.'; list.append(empty); return;
     }
