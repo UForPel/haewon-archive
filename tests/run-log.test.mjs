@@ -54,6 +54,11 @@ test('manual, GitHub push and external scheduler triggers are preserved', () => 
 });
 
 
+test('run log distinguishes new URL candidates from records actually persisted',()=>{
+ const log=buildRunLog({...base,newsStatus:{fetched:47,uniqueIncoming:42,newUrlCandidates:12,added:9}});
+ assert.deepEqual(log.news,{fetched:47,uniqueIncoming:42,newUrlCandidates:12,added:9});
+});
+
 test('run log records Google News and Bing RSS outcomes separately from YouTube',()=>{
  const log=buildRunLog({...base,newsStatus:{
   requestedQueries:4,successfulQueries:3,fetched:71,
