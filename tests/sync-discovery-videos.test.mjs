@@ -55,3 +55,10 @@ test('candidate resolver contains no HTTP fetch or redirect-following behavior',
  const source=await (await import('node:fs/promises')).readFile(new URL('../scripts/sync-discovery-videos.mjs',import.meta.url),'utf8');
  assert.doesNotMatch(source,/fetchImpl|redirect:\\s*['"]follow['"]/);
 });
+
+
+test('discovery video sync preserves an explicitly supplied candidate channel label without promoting trust',()=>{
+ const [video]=discoveryVideos([{title:'Haewon fancam',url:'https://www.youtube.com/watch?v=abcdefghijk',channelName:'MBCkpop watermark (uploader unverified)',sourceName:'Public index',discoveredAt:'2026-12-01T00:00:00Z'}],'2026-12-02T00:00:00Z');
+ assert.equal(video.channelName,'MBCkpop watermark (uploader unverified)');
+ assert.equal(video.origin,'unverified');
+});

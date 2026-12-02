@@ -1768,3 +1768,13 @@ Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main, 열린 PR,
 - PR #160 is merged at `b9829d5aa8af0182411a266eefd94dd477edae8d`; exact-head CI #248 passed 311/311 tests and archive validation. Production #665 completed with Pages deployment.
 - The 08:17 KST video dispatcher is on main; no user click is required. The next assistant cycle should inspect the 2026-12-03 08:17 KST dispatcher and downstream `search_pack=video` run, then verify persisted video growth.
 - Do not present the previous Production #665 push/editorial run as video collection. It added 0 Discovery records; video archive remains 31.
+
+
+## 2026-12-02 — Video/photo ingestion and thumbnail health improvement (PR pending)
+- Live main at cycle start: `bd99b300de109e2e579b1e02ec38b2fe09b29c70`. Open PR #92/#93/#94 unchanged. Actions fully paged: 945 unique runs over 10 pages (667 push, 248 pull_request, 28 schedule, 2 workflow_dispatch); latest Production #665 was push-triggered, not the new dedicated video dispatch. The new 08:17 KST dispatcher merged at 14:06 KST on Dec 2, so first scheduled execution is Dec 3 08:17 KST. The Dec 2 17:17 KST photo slot is still pending at the time of this cycle.
+- Added `scripts/collect-photo-candidates.mjs` and `data/photo-candidates.json`: only Haewon-relevant items with photo signals and explicit HTTPS publisher article URLs are captured, marked `pending-review`; Google News opaque wrappers are excluded and curated `photos.json` is never auto-mutated by this script.
+- Added `scripts/audit-video-thumbnails.mjs` and `data/video-thumbnail-health.json`: checks HTTPS ytimg host, HTTP status, final HTTPS URL and image content type; bounded concurrency 4; caches results for 7 days; records per-video status without failing collection on an individual thumbnail issue.
+- Added four public-index video candidates `6-PP7-SWpE8`, `UzG-_hkOMio`, `APeuy3anC0E`, `AjnhBQezdRY` to videos and discovery. Their previews visibly show MBCkpop/M2/GOOD K watermarks, but uploader channel IDs remain unverified; all four remain `origin=unverified`. Existing IDs are deduplicated.
+- Added one current SBS Star photo-article link dated 2026-12-02 to curated `photos.json`; preserved the two existing JYP photo links.
+- Branch `feat/video-photo-candidate-ingestion-20261202` adds scripts to package and Production workflow, preserves candidate channel labels during Discovery-to-video sync, and adds tests. Branch totals: 35 videos, 1,058 Discovery records, 3 curated photo links. Thumbnail HTTP statuses, exact-head CI, merge, Production and Pages verification are pending.
+- YouTube Data API and Atom remain disabled. PR #92/#93/#94 untouched.
