@@ -736,3 +736,13 @@ Do not enable a five-minute production loop until the external scheduler and sec
 - Preservation: current `data/discovery.json` SHA remains `056784168006b2d1f1b5d54eecb1e607e1e38c06`, unchanged from the prior verified baseline; 1,042 discovery records remain. Quality metrics still report the 273-record legacy shared-image group, with automatic deletion/replacement false.
 - Full Actions inventory after Production #656: 920 runs across 10 pages (9×100 + 20), 920 unique IDs. Open PR #92/#93/#94 remain open and untouched.
 - Still unverified: direct visual browser/mobile QA; photo preview assets/embedding permission; automated YouTube search remains unavailable under current source policy; no automatic new video or photo ingestion occurred in Production #656.
+
+
+## 2026-12-02 — Verified broadcaster fancams and photo preview boundary
+- Base main: `84dce509fdd0fa90ad9a23549f7d527122316721`; Production #656 succeeded (run `46779780019`), data commit `9ab32965678e5002f73838604295595773860d10`, run-log finalization commit `fe03c606a2d3ce173007325e7188a859fbdddbae`, Pages deployment step succeeded.
+- Added four individually verified public broadcaster fancam links on branch `feat/verified-haewon-fancams-20261202`: KBS Kpop `tQMmV0IWUI4`; M2 `eCBEeZ0RrVA`, `dl3vi3V4abE`, `IcfIkhbbtjg`. Total archive videos becomes 31 (20 artist-official + 11 broadcaster-official); this is manual curation, not automated YouTube search.
+- Current-main baseline thumbnail audit was 27/27 unique YouTube thumbnail URLs HTTP 200 `image/jpeg` (100%). The four additions still require exact-HEAD CI/Production audit; do not project the old rate onto them.
+- YouTube Atom remains disabled because `/feeds/videos.xml` is disallowed by YouTube robots.txt for general agents. YouTube Data API search remains disabled pending a reviewed 30-day refresh/deletion lifecycle. No policy or workflow permissions changed.
+- Official JYP Notice #570 exposes two CloudFront image links in the page, but the observed files are large original images (~13–15 MB) and no separately documented preview derivative or permission to embed was established. Keep photos link-only; do not assign those originals as thumbnails or scrape hidden endpoints.
+- The 17:17 KST photo query pack is future/unverified at this checkpoint. A valid sample must simultaneously show Actions `event=schedule`, run log `trigger=github_schedule`, and `scheduleExpression=17 * * * *`; then report candidates, unique URLs, relevance, source diversity, and image HTTP success separately.
+- Preserve the 273-record legacy shared-image cluster and all 1,042 discovery records' `thumbnailUrl`/`thumbnailMetaFetch`; this change touches only `data/videos.json` and its curated-content test.

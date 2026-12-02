@@ -2814,3 +2814,31 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 - Preservation: current `data/discovery.json` SHA remains `056784168006b2d1f1b5d54eecb1e607e1e38c06`, unchanged from the prior verified baseline; 1,042 discovery records remain. Quality metrics still report the 273-record legacy shared-image group, with automatic deletion/replacement false.
 - Full Actions inventory after Production #656: 920 runs across 10 pages (9×100 + 20), 920 unique IDs. Open PR #92/#93/#94 remain open and untouched.
 - Still unverified: direct visual browser/mobile QA; photo preview assets/embedding permission; automated YouTube search remains unavailable under current source policy; no automatic new video or photo ingestion occurred in Production #656.
+
+
+## 2026-12-02 — Next cycle: four additional verified fancams; schedule and preview checks pending
+
+### Live baseline
+- Re-read the seven operating documents from main `84dce509fdd0fa90ad9a23549f7d527122316721`.
+- Open PRs are #92, #93, #94 only; all three remain open and untouched.
+- Actions inventory contains 921 runs across 10 pages (9 pages × 100, final page 21); Production #656 is run `46779780019`, event `push`, successful. All 12 job steps through run-log finalization and Pages deploy succeeded.
+- Production #656 log: 44.169 s duration, queue delay 9 s, video source skipped, Google RSS 2 items, Bing RSS 20 items, Newsis 100 direct HTTPS RSS entries, zero relevant Newsis candidates, 125 Newsis image signals, no query failures, validation passed, Pages deployment success.
+- Baseline `data/videos.json`: 27 records (20 artist-official, 7 broadcaster-official). Baseline unique YouTube thumbnail HTTP audit: 27/27 HTTP 200 image/jpeg (100%).
+- Baseline discovery data: 1,042 records; 273 legacy records share one image URL. Do not alter those records or their `thumbnailUrl`/`thumbnailMetaFetch` values.
+
+### Research and source decision
+- Rechecked YouTube Terms and live robots.txt. `/feeds/videos.xml` and `/results` are disallowed for general agents; developer policy prohibits direct/indirect scraping except public search engines following robots.txt or prior written permission. This archive is not a public search engine.
+- YouTube Data API search code is deliberately disabled by `YOUTUBE_API_LIFECYCLE_ENABLED = false` because the 30-day refresh/deletion lifecycle is not complete. Root cause is a deliberate compliance gate, not an Actions runtime failure.
+- Manually verified four new individual video pages from verified broadcaster channels: KBS Kpop `tQMmV0IWUI4` (2026-05-16); M2 `eCBEeZ0RrVA` (2026-10-22), `dl3vi3V4abE` (2025-10-16), `IcfIkhbbtjg` (2025-10-16). Source URLs are the official YouTube watch pages; preview URLs use the standard YouTube thumbnail host and are pending exact-HEAD CI/Production audit.
+- JYP Notice #570 publicly renders two CloudFront images. The observed original image files are about 13–15 MB; no documented smaller preview derivative or explicit embed permission was found. Keep original-source links only; do not use the full-size files as preview thumbnails, scrape hidden APIs, or modify source policy.
+
+### Implemented on branch `feat/verified-haewon-fancams-20261202`
+- Added four unique records to `data/videos.json`; total 31, with 20 artist-official and 11 broadcaster-official records.
+- Updated `tests/curated-content.test.mjs` to protect all 11 curated videos and assert channel distribution (KBS Kpop 6, M2 5).
+- No production source permission, protected policy, cron, workflow, secrets, or existing discovery/image data changed.
+
+### Verification and pending
+- PR, exact-head CI, merge, post-merge Production, data commit, Pages artifact and live browser QA are pending.
+- The 17:17 KST photo-only query has not run yet at this checkpoint. Require `event=schedule`, run-log `trigger=github_schedule`, and `scheduleExpression=17 * * * *` together. Measure candidate count, normalized unique URLs, relevance, source diversity and actual thumbnail HTTP status/content type separately.
+- Errors/omissions: web verifier could not fetch `i.ytimg.com` thumbnail files directly; do not claim the four new thumbnail URLs are HTTP-successful until repository audit runs. JYP robots.txt endpoint could not be independently fetched; no automated permission inference.
+- Next action: open PR, verify exact HEAD CI and inspect the new four-video thumbnail audit; after merge, inspect the next scheduled 17:17 KST photo-pack run.

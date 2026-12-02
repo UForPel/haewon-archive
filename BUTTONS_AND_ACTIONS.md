@@ -1690,3 +1690,10 @@ Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main, 열린 PR,
 - Preservation: current `data/discovery.json` SHA remains `056784168006b2d1f1b5d54eecb1e607e1e38c06`, unchanged from the prior verified baseline; 1,042 discovery records remain. Quality metrics still report the 273-record legacy shared-image group, with automatic deletion/replacement false.
 - Full Actions inventory after Production #656: 920 runs across 10 pages (9×100 + 20), 920 unique IDs. Open PR #92/#93/#94 remain open and untouched.
 - Still unverified: direct visual browser/mobile QA; photo preview assets/embedding permission; automated YouTube search remains unavailable under current source policy; no automatic new video or photo ingestion occurred in Production #656.
+
+
+## 2026-12-02 — Content-only coverage update
+- No deployed-site controls were added or changed in this cycle. Existing video cards continue to link to the official YouTube watch pages and display the YouTube-provided thumbnail URL.
+- Four more manually verified broadcaster fancams were added to the data set; no new button or control is implied by this data-only change.
+- The photo preview goal remains incomplete: official JYP photo source links are present, but no provider-approved preview derivative has been established. Do not add a nonfunctional preview button or display an unapproved original-image URL.
+- Live mobile/browser inspection remains separate from CI and is still pending.

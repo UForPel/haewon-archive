@@ -1812,3 +1812,12 @@ Stage summary: PR #121 code merged and deployed by Production #643; run-log, sou
 - Preservation: current `data/discovery.json` SHA remains `056784168006b2d1f1b5d54eecb1e607e1e38c06`, unchanged from the prior verified baseline; 1,042 discovery records remain. Quality metrics still report the 273-record legacy shared-image group, with automatic deletion/replacement false.
 - Full Actions inventory after Production #656: 920 runs across 10 pages (9×100 + 20), 920 unique IDs. Open PR #92/#93/#94 remain open and untouched.
 - Still unverified: direct visual browser/mobile QA; photo preview assets/embedding permission; automated YouTube search remains unavailable under current source policy; no automatic new video or photo ingestion occurred in Production #656.
+
+
+## 2026-12-02 — Verified video coverage expansion (branch pending)
+- Implemented on `feat/verified-haewon-fancams-20261202`: four manually verified KBS Kpop/M2 fancams added; archive count 31 (20 artist-official, 11 broadcaster-official).
+- Added regression assertions for all 11 manually curated broadcaster videos and their channel distribution.
+- Previous main baseline: 27/27 unique YouTube thumbnail URLs returned HTTP 200 image/jpeg. New four URLs are not yet included in that verified metric; exact-head CI/Production audit required.
+- Automated YouTube Atom and Data API search remain disabled for documented policy/lifecycle reasons. No source-policy or workflow change was made.
+- Official photo posts remain two link-only records. Full-size CloudFront images were observed in JYP Notice #570 but no approved preview derivative/embedding permission established.
+- Pending: PR and exact-head CI; merge and Production; verify post-merge video thumbnail audit; verify 17:17 KST photo-pack schedule tuple; independent browser/mobile visual QA.

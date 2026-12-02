@@ -594,3 +594,11 @@ Decision: retain existing search pack and retry policies; the new nested audit r
 - Preservation: current `data/discovery.json` SHA remains `056784168006b2d1f1b5d54eecb1e607e1e38c06`, unchanged from the prior verified baseline; 1,042 discovery records remain. Quality metrics still report the 273-record legacy shared-image group, with automatic deletion/replacement false.
 - Full Actions inventory after Production #656: 920 runs across 10 pages (9×100 + 20), 920 unique IDs. Open PR #92/#93/#94 remain open and untouched.
 - Still unverified: direct visual browser/mobile QA; photo preview assets/embedding permission; automated YouTube search remains unavailable under current source policy; no automatic new video or photo ingestion occurred in Production #656.
+
+
+## 2026-12-02 — Keep automated YouTube collection disabled; expand manual verified links
+- Decision: retain the existing source policy. Do not re-enable NMIXX/broadcaster Atom feeds or YouTube page scraping; the public robots rules and Terms do not establish permission for this archive's automated collector.
+- Decision: keep YouTube Data API search disabled until a compliant 30-day data refresh/deletion lifecycle is implemented and reviewed.
+- Approved within existing manual-link policy: add four individually verified broadcaster fancam records from verified KBS Kpop and M2 channels. Archive count increases from 27 to 31; artist-official remains 20 and broadcaster-official becomes 11.
+- No photo preview URL was added. JYP Notice #570 exposes CloudFront original-image links, but their observed size and the absence of a documented preview derivative/embedding permission are insufficient to treat them as preview assets.
+- No change to protected source/security policy, workflow schedule, permissions, secrets, or automated source allowlist.

@@ -14,10 +14,14 @@ const curatedVideoIds = [
   'UC8IW1jlQRM',
   'FdKq8mgRwLM',
   'ZG8jzVnZHxc',
-  'jH5GA6eH0Ok'
+  'jH5GA6eH0Ok',
+  'tQMmV0IWUI4',
+  'eCBEeZ0RrVA',
+  'dl3vi3V4abE',
+  'IcfIkhbbtjg'
 ];
 
-test('seven manually verified broadcaster fancams are present with source-provided YouTube preview URL pattern', () => {
+test('eleven manually verified broadcaster fancams are present with source-provided YouTube preview URL pattern', () => {
   for (const id of curatedVideoIds) {
     const item = videos.find(video => video.id === id);
     assert.ok(item, 'missing curated video ' + id);
@@ -29,6 +33,10 @@ test('seven manually verified broadcaster fancams are present with source-provid
     assert.match(item.title, /해원|HAEWON/i);
   }
   assert.equal(new Set(videos.map(video => video.id)).size, videos.length);
+  const curated = videos.filter(video => curatedVideoIds.includes(video.id));
+  assert.equal(curated.length, 11);
+  assert.equal(curated.filter(video => video.channelName === 'KBS Kpop').length, 6);
+  assert.equal(curated.filter(video => video.channelName === 'M2').length, 5);
 });
 
 test('official JYP Haewon photo posts are linked without copying image files', () => {
