@@ -1703,3 +1703,11 @@ Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main, 열린 PR,
 - No app controls changed in PR #149. Video cards use existing YouTube links and provider thumbnail paths.
 - Pages artifact upload and deploy succeeded, but the independent Pages URL fetch failed; do not mark live browser/mobile appearance, focus, or tap-target QA complete.
 - Photo post links remain link-only; no new photo-preview action/control was added because a provider-approved preview derivative has not been established.
+
+
+## 2026-12-02 — Scheduled photo pack and preview status
+- No UI controls changed in this cycle. Photo data remains two official source links with no preview image assigned.
+- The historical scheduled run #651 is not the requested photo pack: although event/trigger/cron matched, it occurred at 15:56 KST on Dec 1 and used the previous brand/editorial query pack.
+- Today's target is still future at this checkpoint. Do not expose photo candidate or thumbnail success metrics until the qualifying run actually completes.
+- New Bing failure telemetry is diagnostic only and does not add retry or bypass behavior.
+- Live Pages visual/mobile QA remains pending because the independent verifier cannot load the Pages URL.

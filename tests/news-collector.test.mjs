@@ -188,10 +188,19 @@ test('per-query publication freshness separates recent, stale, unknown and futur
  assert.equal(report.futureDated,1);
 });
 
-import { classifyNewsFeedResponse, getFeedResponseHost } from '../scripts/collect-news.mjs';
-test('feed response host diagnostics retain only a normalized hostname',()=>{
+import { classifyNewsFeedResponse, getFeedResponseHost, getFeedResponsePath, summarizeHtmlResponse } from '../scripts/collect-news.mjs';
+test('feed response host and path diagnostics omit query strings and credentials',()=>{
  assert.equal(getFeedResponseHost('https://WWW.Bing.com/challenge?token=secret'),'www.bing.com');
  assert.equal(getFeedResponseHost('not a url'),'');
+ assert.equal(getFeedResponsePath('https://www.bing.com/challenge?token=secret'),'/challenge');
+ assert.equal(getFeedResponsePath('not a url'),'');
+});
+test('HTML response fingerprint stores only body size, digest and coarse challenge markers',()=>{
+ const diagnostic=summarizeHtmlResponse('<!doctype html><html><title>Access denied</title><body>unusual traffic</body></html>');
+ assert.equal(diagnostic.responseBodyBytes,Buffer.byteLength('<!doctype html><html><title>Access denied</title><body>unusual traffic</body></html>'));
+ assert.match(diagnostic.responseBodySha256,/^[a-f0-9]{64}$/);
+ assert.deepEqual(diagnostic.responseSignals,['access-denied','unusual-traffic']);
+ assert.equal(JSON.stringify(diagnostic).includes('Access denied'),false);
 });
 test('Bing feed response diagnostics distinguish RSS, Atom, HTML and empty bodies without storing response content',()=>{
  assert.equal(classifyNewsFeedResponse('<rss><channel/></rss>','application/rss+xml'),'rss');
@@ -200,21 +209,23 @@ test('Bing feed response diagnostics distinguish RSS, Atom, HTML and empty bodie
  assert.equal(classifyNewsFeedResponse('',''),'empty');
  assert.equal(classifyNewsFeedResponse('unexpected payload','application/octet-stream'),'unknown');
 });
-test('Bing non-RSS responses retain status and content type diagnostics without retaining body text',async()=>{
+test('Bing non-RSS responses retain safe HTML fingerprints without storing response text or query strings',async()=>{
+ const body='<!doctype html><html><title>Access denied</title><body>unusual traffic</body></html>';
  const result=await collectFeeds({queries:['diagnostic query'],fetchImpl:async url=>{
-  if(String(url).includes('bing.com'))return {ok:true,status:200,url:'https://WWW.Bing.com/challenge?token=secret',redirected:true,headers:new Headers({'content-type':'text/html; charset=utf-8'}),text:async()=> '<!doctype html><html><title>temporary response</title></html>'};
+  if(String(url).includes('bing.com'))return {ok:true,status:200,url:'https://WWW.Bing.com/challenge?token=secret',redirected:true,headers:new Headers({'content-type':'text/html; charset=utf-8'}),text:async()=>body};
   return new Response(fixture,{status:200,headers:{'content-type':'application/rss+xml'}});
  }});
  assert.equal(result.bingFailures.length,1);
- assert.deepEqual(result.bingFailures[0],{query:'diagnostic query',error:'Bing RSS 응답이 아닙니다',status:200,contentType:'text/html; charset=utf-8',responseFormat:'html',retryAttempted:false,responseHost:'www.bing.com',redirected:true});
- assert.equal(JSON.stringify(result.bingFailures).includes('temporary response'),false);
+ assert.deepEqual(result.bingFailures[0],{query:'diagnostic query',error:'Bing RSS 응답이 아닙니다',status:200,contentType:'text/html; charset=utf-8',responseFormat:'html',retryAttempted:false,responseHost:'www.bing.com',responsePath:'/challenge',redirected:true,...summarizeHtmlResponse(body)});
+ assert.equal(JSON.stringify(result.bingFailures).includes('Access denied'),false);
  assert.equal(JSON.stringify(result.bingFailures).includes('token=secret'),false);
 });
 
 import { serializeFeedFailure } from '../scripts/collect-news.mjs';
-test('feed failure serializer keeps only safe status metadata and excludes response bodies',()=>{
- const row=serializeFeedFailure({query:'q',error:'HTTP 429',status:429,contentType:'text/html; charset=utf-8',responseFormat:'html',responseHost:'response.example',redirected:true,body:'private response body'});
- assert.deepEqual(row,{query:'q',error:'HTTP 429',retryAttempted:false,status:429,contentType:'text/html; charset=utf-8',responseFormat:'html',responseHost:'response.example',redirected:true});
+test('feed failure serializer preserves safe HTML fingerprints and excludes response bodies',()=>{
+ const diagnostic=summarizeHtmlResponse('<html>access denied</html>');
+ const row=serializeFeedFailure({query:'q',error:'HTTP 429',status:429,contentType:'text/html; charset=utf-8',responseFormat:'html',responseHost:'response.example',responsePath:'/challenge',redirected:true,...diagnostic,body:'private response body'});
+ assert.deepEqual(row,{query:'q',error:'HTTP 429',retryAttempted:false,status:429,contentType:'text/html; charset=utf-8',responseFormat:'html',responseHost:'response.example',responsePath:'/challenge',redirected:true,...diagnostic});
  assert.equal(JSON.stringify(row).includes('private response body'),false);
 });
 test('Google and Bing partial failures preserve HTTP status and response format in collector output',async()=>{
@@ -223,10 +234,16 @@ test('Google and Bing partial failures preserve HTTP status and response format 
   return new Response('rate limited',{status:429,headers:{'content-type':'text/html; charset=utf-8'}});
  }});
  assert.deepEqual(result.failures[0],{query:'diagnostic query',error:'HTTP 429',status:429,contentType:'text/html; charset=utf-8',responseFormat:'html',retryAttempted:false});
- assert.deepEqual(result.bingFailures[0],{query:'diagnostic query',error:'Bing RSS 응답이 아닙니다',status:200,contentType:'text/html; charset=utf-8',responseFormat:'html',retryAttempted:false});
+ assert.deepEqual(result.bingFailures[0],{query:'diagnostic query',error:'Bing RSS 응답이 아닙니다',status:200,contentType:'text/html; charset=utf-8',responseFormat:'html',retryAttempted:false,...summarizeHtmlResponse('<!doctype html><html><title>temporary response</title></html>')});
 });
 
 
+test('append-only failure history stores safe HTML response fingerprints without body content',()=>{
+ const body='<html>Access denied unusual traffic</html>',diagnostic=summarizeHtmlResponse(body);
+ const rows=mergeQueryFailureHistory([],{runId:'r-html',occurredAt:'2026-12-02T01:00:00.000Z',bingFailures:[{query:'photo query',error:'Bing RSS 응답이 아닙니다',status:200,contentType:'text/html',responseFormat:'html',responseHost:'www.bing.com',responsePath:'/challenge',retryAttempted:false,...diagnostic}]});
+ assert.deepEqual(rows[0],{runId:'r-html',sourceId:'bing-news-rss',query:'photo query',error:'Bing RSS 응답이 아닙니다',retryAttempted:false,occurredAt:'2026-12-02T01:00:00.000Z',status:200,contentType:'text/html',responseFormat:'html',responseHost:'www.bing.com',responsePath:'/challenge',...diagnostic});
+ assert.equal(JSON.stringify(rows).includes('Access denied'),false);
+});
 test('serialized failure history is valid JSON with a real trailing newline',()=>{
  const serialized=serializeQueryFailureHistory([{runId:'r1',sourceId:'google-news-rss',query:'q',error:'HTTP 429',retryAttempted:false,occurredAt:'2026-11-27T00:00:00.000Z'}]);
  assert.equal(serialized.endsWith('\\n'),false,'the file must not end with the two literal characters backslash+n');
