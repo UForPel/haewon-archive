@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "runId": "46823434229",
   "startedAt": "2026-12-02T06:17:08.000Z",
-  "finishedAt": "2026-12-02T06:17:27.607Z",
+  "finishedAt": "2026-12-02T06:17:47.475Z",
   "trigger": "github_push",
   "queuedAt": "2026-12-02T06:17:02.000Z",
   "queueDelayMs": 6000,
@@ -114,8 +114,8 @@
     "data/videos.json",
     "data/run-logs"
   ],
-  "durationMs": 19607,
+  "durationMs": 39475,
   "deployment": {
-    "outcome": "pending"
+    "outcome": "success"
   }
 }
