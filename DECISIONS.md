@@ -611,3 +611,11 @@ Decision: retain existing search pack and retry policies; the new nested audit r
 - Discovery data remains 1,042 records with the 273-record shared legacy thumbnail group unchanged. No existing `thumbnailUrl` or `thumbnailMetaFetch` records were intentionally modified.
 - No YouTube automated-access permission or JYP photo preview permission was added. Keep both source boundaries unchanged.
 - 17:17 KST photo-only schedule observation remains outstanding; do not substitute Production #657 push run.
+
+
+## 2026-12-02 — Do not misclassify earlier schedule run; add diagnostic-only Bing telemetry
+- Run #651 is a genuine scheduled Production run with all three metadata identifiers (`event=schedule`, `trigger=github_schedule`, `scheduleExpression=17 * * * *`), but it started at 15:56 KST on 2026-12-01 and used the previous brand/editorial pack. It does not satisfy the requested post-17:17 KST photo-pack sample.
+- At 10:42 KST on 2026-12-02, today's 17:17 KST run is still in the future. No schedule, cron, or collection policy change is approved or made.
+- Decision: add only diagnostic fields to future Bing HTML failure records: response path (without query), response body byte count, SHA-256 digest, and allowlisted coarse challenge markers. Do not store response bodies, retry, proxy, change user-agent, or bypass access controls.
+- Decision: retain JYP photo links as link-only. No provider-approved derivative/embedding permission was established from official Notice/Gallery pages.
+- Keep 273 legacy shared image assignments and all 1,042 existing `thumbnailUrl`/`thumbnailMetaFetch` values protected. No protected data or source-policy changes in this branch.
