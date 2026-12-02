@@ -3150,3 +3150,23 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 - No post-merge dedicated video dispatcher run observed; next due 2026-12-03 08:17 KST. Verify the dispatcher and downstream `workflow_dispatch` input `search_pack=video`.
 - PR #92/#93/#94 remain open and untouched at original HEADs `77a22fd2be82665684be6d401e31c086b1d440e0`, `72330ce466e684e3135f3838bd7847c57c8645a8`, `79e00d01f8325374b9ad23005279382dba2dc4eb`.
 - Main after Production #673 run-log finalization: `ddbbb276007e56917969f0203878910d6367a36f`.
+
+## 2026-12-02 — User-facing handoff summary requirement and fresh audit
+
+### User feedback and correction
+- User asked whether the requested concise explanation of work immediately above the next-development button had been written into GitHub, and asked to verify, improve and continue.
+- Audit result: CHATGPT_OPERATING_RULES.md already required a real clickable continuation button and a copyable fallback; BUTTONS_AND_ACTIONS.md preserved long continuation prompts. However, there was no explicit, enforceable requirement to put a concise summary of the just-completed work immediately above that button. This was a documentation/response-format omission.
+- Added a response handoff rule: 2–4 short Korean bullets immediately before the button, covering work performed, concrete verified results, and the most important pending/unverified item. Explicitly state when no code change occurred; never label future schedules as completed.
+- Added a dated summary and the next scheduled-photo verification prompt to BUTTONS_AND_ACTIONS.md. The next prompt is also preserved here so the next session can continue without reconstructing context.
+
+### Fresh repository and production checkpoint
+- Rechecked latest main: fab341f3606cfa7f3d42b511eb64604cc4ea0b7b. Open PRs: #92/#93/#94 only; their original HEADs remain 77a22fd2be82665684be6d401e31c086b1d440e0, 72330ce466e684e3135f3838bd7847c57c8645a8, and 79e00d01f8325374b9ad23005279382dba2dc4eb. No changes made to those PRs.
+- Fully paged Actions: 978 unique runs across 10 pages (675 push, 273 pull_request, 28 schedule, 2 workflow_dispatch).
+- Latest Production #673 / run 46837403523 succeeded with validation and Pages deployment. Run-log data/run-logs/46837403523.json: trigger=github_push, queue delay 6,000 ms, duration 51,719 ms, 46 fetched, 41 unique incoming, 3 new URL candidates, 0 added; Google 8, Bing 38, Newsis 0; no query failures. Artifact 15581394379, 1,194,181 bytes.
+- Current archive snapshot: 1,059 Discovery records, 35 videos (20 artist-official, 11 broadcaster-official, 4 unverified), 8 curated photo links including 2 HTTPS publisher-hosted previews. Latest video thumbnail audit in the prior verified Production record: 35/35 HTTP 200 image/jpeg; 273 protected shared-image records remain unchanged.
+- The 17:17 KST photo schedule had not yet occurred at the audit checkpoint. Latest observed schedule was the earlier 13:33 KST run and is not evidence of the photo pack. Dedicated video dispatcher remains due 2026-12-03 08:17 KST; downstream workflow_dispatch search_pack=video still requires live verification.
+- Public Pages artifact/deploy step succeeded, but direct public-page visual rendering remains unverified. No browser visual QA claim is made.
+
+### Next action
+- After 17:17 KST, verify the actual photo schedule by matching Actions event=schedule, run-log trigger=github_schedule, exact cron 17 * * * *, KST hour 17 and photo pack selection. Compare data/discovery.json, data/photos.json and photo-candidate changes against the pre-run baseline. If no matching run exists, record it as not observed without inferring a cause.
+- Copyable next prompt is recorded in BUTTONS_AND_ACTIONS.md under “다음 개발 버튼 — 17:17 KST 사진 스케줄 실측”.
