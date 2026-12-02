@@ -16,17 +16,19 @@ async function fetchJson(fetchImpl, path, required) {
 }
 
 export async function loadArchiveData({ fetchImpl = fetch, dataBase = './data/' } = {}) {
-  const [videos, collectionStatus, photos, sources] = await Promise.all([
+  const [videos, collectionStatus, photos, sources, qualityMetrics] = await Promise.all([
     fetchJson(fetchImpl, dataBase + 'videos.json', true),
     fetchJson(fetchImpl, dataBase + 'collection-status.json', false),
     fetchJson(fetchImpl, dataBase + 'photos.json', false),
-    fetchJson(fetchImpl, dataBase + 'sources.json', false)
+    fetchJson(fetchImpl, dataBase + 'sources.json', false),
+    fetchJson(fetchImpl, dataBase + 'quality-metrics.json', false)
   ]);
   if (!Array.isArray(videos)) throw new Error('영상 데이터 형식이 올바르지 않습니다.');
   return {
     videos,
     collectionStatus: collectionStatus && typeof collectionStatus === 'object' && !Array.isArray(collectionStatus) ? collectionStatus : null,
     photos: Array.isArray(photos) ? photos : [],
-    sources: Array.isArray(sources) ? sources : []
+    sources: Array.isArray(sources) ? sources : [],
+    qualityMetrics: qualityMetrics && typeof qualityMetrics === 'object' && !Array.isArray(qualityMetrics) ? qualityMetrics : null
   };
 }
