@@ -3150,3 +3150,40 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 - No post-merge dedicated video dispatcher run observed; next due 2026-12-03 08:17 KST. Verify the dispatcher and downstream `workflow_dispatch` input `search_pack=video`.
 - PR #92/#93/#94 remain open and untouched at original HEADs `77a22fd2be82665684be6d401e31c086b1d440e0`, `72330ce466e684e3135f3838bd7847c57c8645a8`, `79e00d01f8325374b9ad23005279382dba2dc4eb`.
 - Main after Production #673 run-log finalization: `ddbbb276007e56917969f0203878910d6367a36f`.
+
+## 2026-12-02 — User-facing handoff summary requirement and fresh audit
+
+### User feedback and correction
+- User asked whether the requested concise explanation of work immediately above the next-development button had been written into GitHub, and asked to verify, improve and continue.
+- Audit result: CHATGPT_OPERATING_RULES.md already required a real clickable continuation button and a copyable fallback; BUTTONS_AND_ACTIONS.md preserved long continuation prompts. However, there was no explicit, enforceable requirement to put a concise summary of the just-completed work immediately above that button. This was a documentation/response-format omission.
+- Added a response handoff rule: 2–4 short Korean bullets immediately before the button, covering work performed, concrete verified results, and the most important pending/unverified item. Explicitly state when no code change occurred; never label future schedules as completed.
+- Added a dated summary and the next scheduled-photo verification prompt to BUTTONS_AND_ACTIONS.md. The next prompt is also preserved here so the next session can continue without reconstructing context.
+
+### Fresh repository and production checkpoint
+- Rechecked latest main: fab341f3606cfa7f3d42b511eb64604cc4ea0b7b. Open PRs: #92/#93/#94 only; their original HEADs remain 77a22fd2be82665684be6d401e31c086b1d440e0, 72330ce466e684e3135f3838bd7847c57c8645a8, and 79e00d01f8325374b9ad23005279382dba2dc4eb. No changes made to those PRs.
+- Fully paged Actions: 978 unique runs across 10 pages (675 push, 273 pull_request, 28 schedule, 2 workflow_dispatch).
+- Latest Production #673 / run 46837403523 succeeded with validation and Pages deployment. Run-log data/run-logs/46837403523.json: trigger=github_push, queue delay 6,000 ms, duration 51,719 ms, 46 fetched, 41 unique incoming, 3 new URL candidates, 0 added; Google 8, Bing 38, Newsis 0; no query failures. Artifact 15581394379, 1,194,181 bytes.
+- Current archive snapshot: 1,059 Discovery records, 35 videos (20 artist-official, 11 broadcaster-official, 4 unverified), 8 curated photo links including 2 HTTPS publisher-hosted previews. Latest video thumbnail audit in the prior verified Production record: 35/35 HTTP 200 image/jpeg; 273 protected shared-image records remain unchanged.
+- The 17:17 KST photo schedule had not yet occurred at the audit checkpoint. Latest observed schedule was the earlier 13:33 KST run and is not evidence of the photo pack. Dedicated video dispatcher remains due 2026-12-03 08:17 KST; downstream workflow_dispatch search_pack=video still requires live verification.
+- Public Pages artifact/deploy step succeeded, but direct public-page visual rendering remains unverified. No browser visual QA claim is made.
+
+### Next action
+- After 17:17 KST, verify the actual photo schedule by matching Actions event=schedule, run-log trigger=github_schedule, exact cron 17 * * * *, KST hour 17 and photo pack selection. Compare data/discovery.json, data/photos.json and photo-candidate changes against the pre-run baseline. If no matching run exists, record it as not observed without inferring a cause.
+- Copyable next prompt is recorded in BUTTONS_AND_ACTIONS.md under “다음 개발 버튼 — 17:17 KST 사진 스케줄 실측”.
+
+- The response-handoff improvement was opened as PR #169 at head `99a74fc4bd89245b9f5a6c382073a965d3bdedf0`, based on `fab341f3606cfa7f3d42b511eb64604cc4ea0b7b`. Exact-head PR CI run `46838157825` was in progress at the last check; merge is pending and must wait for success.
+
+## 2026-12-02 — Reliability correction: mandatory evidence gates
+
+- User explicitly warned that repeated mistakes are unacceptable and requested a structural correction rather than another apology.
+- Root cause identified: documentation required a continuation button and is now being improved to require a short summary, but did not enforce a complete evidence gate across live repository state, exact-head CI, merges, deployment claims and consistency between GitHub records and the user-facing response.
+- Added non-negotiable pre-work, pre-write/merge, pre-response and stop-condition gates to CHATGPT_OPERATING_RULES.md on the existing PR #169 branch. The gates require live source evidence, exact-head CI, sequential verified writes, authorization-aware merges, a claim ledger, status separation and response/log consistency.
+- Live recheck: main remains `fab341f3606cfa7f3d42b511eb64604cc4ea0b7b`; PR #169 current HEAD before this amendment was `70eb4400019cc4105d45db985892e1afcb1daf02`; exact-head CI run #275 (`46838234385`) succeeded on that SHA. The amendment creates a new HEAD and therefore invalidates #275 as merge evidence; a fresh exact-head CI is required.
+- Latest Actions API total is 980 runs. Latest #275 succeeded; Production #673 remains the latest confirmed Production run from the previous verified log. The 17:17 KST photo schedule has not yet been checked in this response.
+- Open PRs are #169, #94, #93, #92. Protected PRs #92/#93/#94 were not modified. No merge, Production claim, or schedule-success claim is made.
+- Important correction: prior response said PR #169 CI was still pending, but the live recheck now shows #275 completed successfully for the then-current HEAD. The next branch update deliberately triggers a new exact-head CI, which must be checked again.
+
+### Required next cycle
+- Re-fetch current PR #169 head and wait for its new exact-head CI to pass before considering merge; re-fetch base/head and mergeability immediately before any merge.
+- After 17:17 KST, verify the photo schedule with Actions `event=schedule`, run log `trigger=github_schedule`, cron `17 * * * *`, KST hour 17 and photo pack selection. Compare persisted data/candidate deltas; never substitute a push run.
+- Record every verified and unverified result in the same cycle and keep the 2–4 bullet summary immediately above the next action button.

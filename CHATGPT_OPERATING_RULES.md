@@ -1486,3 +1486,35 @@ Continue with a real user-visible feature or measured source/data improvement, n
 - No post-merge dedicated video dispatcher run observed; next due 2026-12-03 08:17 KST. Verify the dispatcher and downstream `workflow_dispatch` input `search_pack=video`.
 - PR #92/#93/#94 remain open and untouched at original HEADs `77a22fd2be82665684be6d401e31c086b1d440e0`, `72330ce466e684e3135f3838bd7847c57c8645a8`, `79e00d01f8325374b9ad23005279382dba2dc4eb`.
 - Main after Production #673 run-log finalization: `ddbbb276007e56917969f0203878910d6367a36f`.
+
+## Response handoff: concise work summary immediately before the next button
+- At the end of every substantial Haewon Archive response, write a short, plain Korean work summary immediately before the clickable next-development button.
+- The summary must state only this cycle's actual work: (1) what was inspected/changed, (2) concrete verified result such as PR/CI/Production/data delta, and (3) the most important unfinished item or verification.
+- Keep it to 2–4 bullets or at most 3 short sentences. Do not make the user infer what changed from a long prompt or a list of run IDs.
+- Then render the clickable continuation button. Keep the full detailed continuation prompt in BUTTONS_AND_ACTIONS.md as the durable source; a compact user-facing summary is not a replacement for the prompt.
+- If no code change was made, say so plainly. Separate verified, pending and unverified outcomes. Never describe a future schedule as completed.
+
+## Non-negotiable execution and response gates (2026-12-02)
+
+These gates take precedence over speed, conversational smoothness, and an apparently complete answer.
+
+### Before work
+- Re-fetch live `main`, all open PRs, all Actions pages (follow pagination to the end), latest Production/run log, data commit, Pages artifact/deployment, and all seven operating documents. A prior-turn SHA or summary is only a lead, never current evidence.
+- Record a compact baseline with exact SHA, PR numbers/HEADs, run IDs/events/conclusions, and data counts before changing anything. Preserve explicitly protected PRs, branches, records, and user approval boundaries.
+- If any required source cannot be read, mark that item unavailable and stop dependent claims/actions. Do not silently substitute stale notes or guessed values.
+
+### Before every write or merge
+- Re-read the exact target file/PR head and inspect the diff. Use one sequential write per file; verify the returned commit SHA and resulting branch HEAD.
+- Never infer that a queued/running CI passed. A green result is valid only when its `head_sha` exactly equals the current PR HEAD. If the branch advances, the previous green run is stale and the new HEAD needs its own green run.
+- Merge only after exact-head CI success, current PR/base/head re-fetch, conflict/mergeability check, and explicit user authorization for that work scope. After merge, verify the merge SHA and new `main`.
+
+### Before reporting or showing a next button
+- Use a claim ledger: each statement about implementation, counts, Actions, Production, data, deployment, or Pages must map to a live source/result from this cycle. If not, omit it or label it `미확인`.
+- Distinguish `완료`, `실패`, `진행 중`, `대기`, and `미확인`. A push-triggered Production is never evidence of a scheduled run. A successful Pages artifact/deploy step is not proof of visual browser QA.
+- Reconcile all numbers and SHAs across the response, SESSION_LOG, BUTTONS_AND_ACTIONS, and PR description. Do not copy stale totals or a previous checkpoint forward as current.
+- Immediately above the clickable next-development button, provide 2–4 concise Korean bullets: what was actually done, what exact evidence passed, and what remains. If no implementation change occurred, say so explicitly.
+- The next button must submit a concrete, current, actionable prompt. It must not say or imply that a pending CI, schedule, merge, Production, or visual check has already succeeded.
+- If a tool call fails, report the failure and its scope. Never fill gaps with fabricated results. Do not claim that seven documents, all Actions pages, Production, or Pages were checked unless each was actually checked.
+
+### Stop condition
+- When evidence is insufficient, stop the affected operation, preserve the last known good state, record the blocker and exact next verification step, and tell the user plainly. A truthful incomplete result is preferable to an invented completed result.
