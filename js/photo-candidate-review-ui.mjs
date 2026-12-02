@@ -1,4 +1,4 @@
-import { filterPhotoCandidates, normalizePhotoCandidateReviews, summarizePhotoCandidates } from './photo-candidate-review.mjs';
+import { filterPhotoCandidates, getPhotoCandidateStatus, normalizePhotoCandidateReviews, summarizePhotoCandidates } from './photo-candidate-review.mjs';
 
 const host = document.querySelector('#photo-candidate-review');
 if (host) {
@@ -55,7 +55,7 @@ if (host) {
       const body = document.createElement('div'); body.className = 'photo-candidate-body';
       const title = document.createElement('h3'); title.textContent = candidate.title || '제목 미상 후보';
       const meta = document.createElement('p'); meta.className = 'photo-meta'; meta.textContent = [candidate.sourceName || '출처 미상', candidate.publishedAt ? String(candidate.publishedAt).slice(0, 10) : '게시일 미상', candidate.candidateSource || '수집 출처 미상'].join(' · ');
-      const status = document.createElement('span'); status.className = 'photo-candidate-status'; status.textContent = labels[filterPhotoCandidates([candidate], photos, reviews, 'all').length ? (photos.some(item => String(item.url || '').toLowerCase() === String(candidate.url || '').toLowerCase()) ? 'published' : (reviews[candidate.id] === 'reviewed' ? 'reviewed' : 'pending')) : 'pending'];
+      const status = document.createElement('span'); status.className = 'photo-candidate-status'; status.textContent = labels[getPhotoCandidateStatus(candidate, photos, reviews)];
       const actions = document.createElement('div'); actions.className = 'photo-candidate-actions';
       const open = document.createElement('a'); open.href = candidate.url; open.target = '_blank'; open.rel = 'noopener noreferrer'; open.textContent = '출처 원문 열기 ↗'; actions.append(open);
       if (status.textContent !== labels.published) {
