@@ -384,6 +384,57 @@
       "responseBodyBytes": 361,
       "responseBodySha256": "67168c0a5fb64075b2f1922cd5adc20e6ea4f6c83c404707be1807f453f651ec",
       "responseSignals": []
+    },
+    {
+      "runId": "46823434229",
+      "sourceId": "bing-news-rss",
+      "query": "오해원 해외 활동",
+      "error": "Bing RSS 응답이 아닙니다",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-02T06:17:12.075Z",
+      "status": 200,
+      "contentType": "text/html",
+      "responseFormat": "html",
+      "responseHost": "www.bing.com",
+      "redirected": true,
+      "responsePath": "/news/search",
+      "responseBodyBytes": 361,
+      "responseBodySha256": "67168c0a5fb64075b2f1922cd5adc20e6ea4f6c83c404707be1807f453f651ec",
+      "responseSignals": []
+    },
+    {
+      "runId": "46823434229",
+      "sourceId": "bing-news-rss",
+      "query": "Haewon international interview",
+      "error": "Bing RSS 응답이 아닙니다",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-02T06:17:12.075Z",
+      "status": 200,
+      "contentType": "text/html",
+      "responseFormat": "html",
+      "responseHost": "www.bing.com",
+      "redirected": true,
+      "responsePath": "/news/search",
+      "responseBodyBytes": 361,
+      "responseBodySha256": "67168c0a5fb64075b2f1922cd5adc20e6ea4f6c83c404707be1807f453f651ec",
+      "responseSignals": []
+    },
+    {
+      "runId": "46823434229",
+      "sourceId": "bing-news-rss",
+      "query": "엔믹스 해원 활동 소식",
+      "error": "Bing RSS 응답이 아닙니다",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-02T06:17:12.075Z",
+      "status": 200,
+      "contentType": "text/html",
+      "responseFormat": "html",
+      "responseHost": "www.bing.com",
+      "redirected": true,
+      "responsePath": "/news/search",
+      "responseBodyBytes": 361,
+      "responseBodySha256": "67168c0a5fb64075b2f1922cd5adc20e6ea4f6c83c404707be1807f453f651ec",
+      "responseSignals": []
     }
   ]
 }
