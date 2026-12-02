@@ -977,3 +977,42 @@ Do not enable a five-minute production loop until the external scheduler and sec
 - Current data: discovery 1,059; videos 35 (20 artist-official, 11 broadcaster-official, 4 unverified); photos 8 (2 previews); photo candidates 29 (28 pending-review, 1 published). Four data files (discovery, photo-candidates, photos, videos) are blob-identical to the pre-PR #172 baseline. The 273 shared-image legacy group remains unchanged.
 - Workflow dispatch history contains only two user-actor runs; no `github-actions[bot]` downstream dispatch has been observed. Static guard/test is present; actual bot path remains unverified.
 - Pages deployment step succeeded but direct browser preview was inaccessible; live visual/mobile QA remains unverified.
+
+## 2026-12-02 — Dedicated dispatcher preflight; 2026-12-03 execution pending
+
+### Current live baseline
+- Current main at preflight: `e73c1e4577764095996c514064372571cca7de28`.
+- Actions inventory: 994 unique runs across 10 populated pages (page 11 empty): 677 push, 287 pull_request, 28 schedule, 2 workflow_dispatch.
+- Open PRs: #92, #93, #94. Their observed HEADs remain #92 `77a22fd2be82665684be6d401e31c086b1d440e0`, #93 `72330ce466e684e3135f3838bd7847c57c8645a8`, #94 `79e00d01f8325374b9ad23005279382dba2dc4eb`. No changes were made to them.
+- Re-read all seven operating documents: PROJECT_MEMORY.md, CHATGPT_OPERATING_RULES.md, DECISIONS.md, SESSION_LOG.md, PROJECT_STATUS.md, ROADMAP.md, BUTTONS_AND_ACTIONS.md.
+
+### Dispatcher schedule evidence
+- `.github/workflows/video-dispatch.yml` is configured for `17 23 * * *` UTC = 08:17 KST, and dispatches `collect-and-deploy.yml` with `search_pack=video`.
+- `.github/workflows/photo-dispatch.yml` is configured for `17 8 * * *` UTC = 17:17 KST, and dispatches `collect-and-deploy.yml` with `search_pack=photo`.
+- Both dispatcher workflows grant `actions: write`, use `GH_TOKEN: ${{ github.token }}`, and call `gh workflow run ... -f search_pack=...`.
+- `scripts/collect-news.mjs` maps explicit workflow_dispatch `video` to pack index 6 and `photo` to pack index 3. `scripts/recursive-improvement.mjs` persists packIndex. `scripts/run-log.mjs` persists `searchPackInput` only for accepted workflow_dispatch inputs.
+- The current date is 2026-12-02; both requested 2026-12-03 KST schedule slots are future. Across all 994 Actions runs, no run from either dedicated dispatcher workflow exists. All 28 existing schedule runs are the hourly `collect-and-deploy.yml` workflow; the latest is #46810659596, event=schedule, 2026-12-02T04:33:02Z. It is NOT evidence for either dedicated dispatcher.
+- The only two workflow_dispatch Production runs in the complete listing are #46806238064 and #44209032164, both actor `UForPel`; neither is a downstream dispatch by `github-actions[bot]`. No real bot-initiated explicit dispatch has yet been verified.
+
+### Bot-loop guard and pack mapping
+- Collector workflow condition remains `github.actor != 'github-actions[bot]' || github.event_name == 'workflow_dispatch'`: bot push loops are blocked while explicit workflow_dispatch is allowed. This is static workflow evidence only; bot dispatch execution is not yet observed.
+- The video/photo dispatchers call explicit `gh workflow run`; actual successful authentication and downstream event still require a real run.
+- Do not treat a push-triggered Production as schedule or workflow_dispatch evidence.
+
+### Latest Production and data commit
+- Latest Production is #675 / run `46849902466`, event=push, actor=UForPel, HEAD `f90f824be0f2b12650c5b8fe2db354a20018886f`, conclusion success. It is not a dispatcher run.
+- Unit tests: 329/329 pass, 0 fail. Committed archive validation passed. Run-log `data/run-logs/46849902466.json` blob `5cb51ccbd22519e78a1e99dfd2a1f4acf085b5f1` records `trigger=github_push`, status success, validation passed, deployment success, and no query failures.
+- Data commit: `67037a63ce31e8230b211a351452b5ec7c6511c0`; operational run-log finalization commit: `892dc1e490a127946e0ef7b63a545515cb129f62`.
+- Pages artifact `15588428007` (`github-pages`, 1,210,882 bytes, SHA-256 `617aae0f6e0dc10a4844b011eb8e1f3bc8363cf4e1780dd7c27e7bc358ccc976`) exists. Job step Deploy to GitHub Pages succeeded. No direct browser/mobile visual check was performed; visual verification remains unverified.
+- Latest news status is editorial pack 5: 48 fetched, 44 unique incoming, 3 new URL candidates, 0 added; Google 10, Bing 38, Newsis 0. This is not video/photo pack execution.
+
+### Actual persisted archive comparison
+- Compared current main against preflight baseline `892dc1e490a127946e0ef7b63a545515cb129f62`: blob SHAs are identical for `data/discovery.json` (`9d9178e3f87cc6bd55ef5a0e1bf39fc3459cc227`), `data/photo-candidates.json` (`3e7d73458c30459035c52df12502dc6031859ea6`), `data/photos.json` (`5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`), `data/videos.json` (`058db69343c9b27b3875b7327a7557a015cd858d`), `data/news-collection-status.json` (`dfa6460ba26b942fa3d92d02b9ff34c81d8f4218`), and `data/improvement-cycle.json` (`7cc993e9104c55881e6f3822cb12dbafea41365c`).
+- Current records: discovery 1,059 unique URLs; photo candidates 29 unique URLs (28 pending-review, 1 published); curated photos 8 unique URLs; videos 35 unique IDs and URLs (20 artist-official, 11 broadcaster-official, 4 unverified). No data delta from the previous documented baseline.
+- Largest shared discovery thumbnail group remains 273. No candidate promotion, deletion, or merge of the protected 273 legacy shared-image records occurred.
+
+### Next verification gates — 2026-12-03
+1. Video at 08:17 KST: verify dispatcher workflow run itself has event=schedule and exact cron, then independently verify downstream Production event=workflow_dispatch, actor, `search_pack=video`, run-log `searchPackInput=video`, and `data/improvement-cycle.json` pack index 6. Compare video IDs, URLs, sourceId, origin classification and duplicates before/after.
+2. Photo at 17:17 KST: independently verify dispatcher event=schedule and exact cron, then downstream Production event=workflow_dispatch, actor, `search_pack=photo`, run-log `searchPackInput=photo`, `data/news-collection-status.json.searchPack=3`, and improvement-cycle pack index 3. Compare discovery, candidate and curated-photo URLs, duplicates, pending review and published registration.
+3. For each downstream Production separately verify tests, committed-data validation, run-log, data commit, Pages artifact and Deploy to GitHub Pages. Confirm actor `github-actions[bot]` from the downstream run metadata; retain bot push-loop guard.
+4. Keep all unreviewed photo candidates pending. Never delete or merge the 273 protected legacy shared-image records. Do not claim browser visual QA unless actually performed.

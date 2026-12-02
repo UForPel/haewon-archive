@@ -1525,3 +1525,10 @@ These gates take precedence over speed, conversational smoothness, and an appare
 - Provide a separate 복사 button that copies the complete next-cycle prompt, and a separate 다음 개발 button that submits that same prompt into the conversation. Do not merge these controls or substitute plain text for the copy button.
 - Always provide an 아카이브 사이트 button as the final control in the response, linking to the canonical Pages URL in README.md: https://uforpel.github.io/haewon-archive/.
 - The site button must remain last even when GitHub/CI links are also present. Do not claim the prompt was copied unless the host action confirms it.
+
+## Dispatcher verification discipline (2026-12-02)
+- When dedicated scheduled dispatcher slots are in the future, record them as pending; do not simulate schedule success by manually dispatching the collector.
+- Enumerate all Actions pages and distinguish workflow names, event types, actors, dispatcher run, downstream Production run and push runs.
+- Require independent dispatcher event=schedule and downstream Production event=workflow_dispatch evidence, exact search_pack input, run-log searchPackInput and expected pack index.
+- Treat Pages deployment-step success and public browser visual QA as separate claims.
+- At handoff, put a concise work summary immediately before the copy/next-step/site controls.
