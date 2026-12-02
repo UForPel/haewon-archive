@@ -3172,3 +3172,18 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 - Copyable next prompt is recorded in BUTTONS_AND_ACTIONS.md under “다음 개발 버튼 — 17:17 KST 사진 스케줄 실측”.
 
 - The response-handoff improvement was opened as PR #169 at head `99a74fc4bd89245b9f5a6c382073a965d3bdedf0`, based on `fab341f3606cfa7f3d42b511eb64604cc4ea0b7b`. Exact-head PR CI run `46838157825` was in progress at the last check; merge is pending and must wait for success.
+
+## 2026-12-02 — Reliability correction: mandatory evidence gates
+
+- User explicitly warned that repeated mistakes are unacceptable and requested a structural correction rather than another apology.
+- Root cause identified: documentation required a continuation button and is now being improved to require a short summary, but did not enforce a complete evidence gate across live repository state, exact-head CI, merges, deployment claims and consistency between GitHub records and the user-facing response.
+- Added non-negotiable pre-work, pre-write/merge, pre-response and stop-condition gates to CHATGPT_OPERATING_RULES.md on the existing PR #169 branch. The gates require live source evidence, exact-head CI, sequential verified writes, authorization-aware merges, a claim ledger, status separation and response/log consistency.
+- Live recheck: main remains `fab341f3606cfa7f3d42b511eb64604cc4ea0b7b`; PR #169 current HEAD before this amendment was `70eb4400019cc4105d45db985892e1afcb1daf02`; exact-head CI run #275 (`46838234385`) succeeded on that SHA. The amendment creates a new HEAD and therefore invalidates #275 as merge evidence; a fresh exact-head CI is required.
+- Latest Actions API total is 980 runs. Latest #275 succeeded; Production #673 remains the latest confirmed Production run from the previous verified log. The 17:17 KST photo schedule has not yet been checked in this response.
+- Open PRs are #169, #94, #93, #92. Protected PRs #92/#93/#94 were not modified. No merge, Production claim, or schedule-success claim is made.
+- Important correction: prior response said PR #169 CI was still pending, but the live recheck now shows #275 completed successfully for the then-current HEAD. The next branch update deliberately triggers a new exact-head CI, which must be checked again.
+
+### Required next cycle
+- Re-fetch current PR #169 head and wait for its new exact-head CI to pass before considering merge; re-fetch base/head and mergeability immediately before any merge.
+- After 17:17 KST, verify the photo schedule with Actions `event=schedule`, run log `trigger=github_schedule`, cron `17 * * * *`, KST hour 17 and photo pack selection. Compare persisted data/candidate deltas; never substitute a push run.
+- Record every verified and unverified result in the same cycle and keep the 2–4 bullet summary immediately above the next action button.
