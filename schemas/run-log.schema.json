@@ -307,6 +307,10 @@
           "type": "integer",
           "minimum": 0
         },
+        "newUrlCandidates": {
+          "type": "integer",
+          "minimum": 0
+        },
         "added": {
           "type": "integer",
           "minimum": 0
