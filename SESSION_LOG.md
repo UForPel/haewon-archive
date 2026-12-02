@@ -3225,3 +3225,8 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 ### Workflow-contract test syntax correction — 2026-12-02
 - Exact-head CI run `46841246076` failed during test-module parsing because the newly added photo-dispatch assertion contained escaped quote characters outside a valid JavaScript string. This was a test-source syntax error, not a workflow or collector failure.
 - Corrected the assertion to use the same valid string-literal form as the existing video-dispatch contract test. The current branch head will receive a fresh exact-head CI run; do not use earlier green checks for merge.
+
+
+### Follow-up correction to photo workflow test — 2026-12-02
+- Exact-head CI run `46841333832` again failed at module parsing because the prior edit left escaped quote characters in the added photo assertion. The assertion is simplified to check the presence of `GITHUB_EVENT_INPUTS_SEARCH_PACK:` without duplicating the already-tested exact expression from the video contract.
+- A new exact-head CI is required; earlier successful CI on intermediate HEADs is not valid for merge.
