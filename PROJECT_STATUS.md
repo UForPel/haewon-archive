@@ -1886,4 +1886,13 @@ Stage summary: PR #121 code merged and deployed by Production #643; run-log, sou
 - #659 reported `news.added=2` with no discovery count/SHA change. Persistence semantics unresolved; treat as metric-only until reconciled.
 - Bing #659: 5/6 queries returned identical 361-byte HTML response (HTTP 200, `www.bing.com/news/search`, SHA-256 `67168c0a5fb64075b2f1922cd5adc20e6ea4f6c83c404707be1807f453f651ec`). Exact cause unknown; no bypass/retry.
 - Video-only `workflow_dispatch` remains unexecuted because the connected GitHub integration has no dispatch action. Today's 17:17 KST photo-only run remains future at checkpoint; qualification predicates are event/schedule + trigger/github_schedule + exact expression.
-
+## 2026-12-02 — Current operational status after PR #156–#158
+- Main: `12669e588afe146d44b88ccf5d8cf2337bc72bec`.
+- PR #156, #157, #158 merged after exact-head CI success. Protected PR #92/#93/#94 remain open and untouched.
+- Production #663 / `46807099219`: success; unit tests, collection, archive validation and Pages deployment all passed.
+- Current persisted data: 31 videos, 1,053 Discovery records, 2 official photo links.
+- Protected 1,042-record Discovery baseline fully retained; 273 shared-thumbnail records are byte-for-byte unchanged. Two old records have updated `publisherArticleUrl` only.
+- #663 news metrics: fetched 46, uniqueIncoming 42, newUrlCandidates 5, persisted `added=2`; Discovery grew from 1,051 to 1,053 (+2).
+- Video-only run #660 failed before collection (302/305 tests passed) due Actions event-input leakage. PR #156 fixed this. No successful video-only production run yet; #661 and #663 were push/editorial pack 5 runs. Direct YouTube URLs in Discovery: 0; video archive remains 31.
+- PR #158 fixed a separate protected legacy thumbnail-property-presence regression exposed by failed Production #662.
+- Today's 17:17 KST photo schedule remains unverified/pending at this checkpoint. Require all three predicates: Actions event `schedule`, run-log trigger `github_schedule`, exact `scheduleExpression=17 * * * *`.
