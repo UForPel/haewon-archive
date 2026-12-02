@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.1.0",
+  "runId": "46806940448",
+  "startedAt": "2026-12-02T04:02:24.000Z",
+  "finishedAt": "2026-12-02T04:02:30.983Z",
+  "trigger": "github_push",
+  "queuedAt": "2026-12-02T04:02:18.000Z",
+  "queueDelayMs": 6000,
+  "mode": "production",
+  "status": "failed",
+  "sources": [
+    {
+      "sourceId": "github-actions-workflow",
+      "outcome": "failed",
+      "itemsSeen": 0,
+      "errorCode": "WORKFLOW_STEP_FAILED"
+    }
+  ],
+  "counts": {
+    "discovered": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "uncertain": 0
+  },
+  "validation": {
+    "passed": false,
+    "errors": [
+      "WORKFLOW_STEP_FAILED"
+    ]
+  },
+  "changedPaths": [
+    "data/run-logs"
+  ],
+  "durationMs": 6983,
+  "errorCode": "WORKFLOW_STEP_FAILED",
+  "deployment": {
+    "outcome": "not-reached"
+  }
+}
