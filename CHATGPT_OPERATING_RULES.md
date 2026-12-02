@@ -1281,3 +1281,11 @@ Continue with a real user-visible feature or measured source/data improvement, n
 - Preservation: current `data/discovery.json` SHA remains `056784168006b2d1f1b5d54eecb1e607e1e38c06`, unchanged from the prior verified baseline; 1,042 discovery records remain. Quality metrics still report the 273-record legacy shared-image group, with automatic deletion/replacement false.
 - Full Actions inventory after Production #656: 920 runs across 10 pages (9×100 + 20), 920 unique IDs. Open PR #92/#93/#94 remain open and untouched.
 - Still unverified: direct visual browser/mobile QA; photo preview assets/embedding permission; automated YouTube search remains unavailable under current source policy; no automatic new video or photo ingestion occurred in Production #656.
+
+
+## 2026-12-02 — Video discovery and photo-preview evidence boundary
+- A verified broadcaster channel identity is evidence of publisher origin, not permission for automated collection. Manual, individually verified video links remain distinct from automated YouTube discovery.
+- Do not treat YouTube robots.txt's public-search-engine exception as permission for this archive to impersonate a search engine. No YouTube web-result scraping, Atom polling, or hidden endpoint access.
+- Do not enable YouTube Data API search until its 30-day refresh/deletion lifecycle and all relevant developer-policy requirements are implemented and reviewed.
+- For photo previews, require an explicitly provider-served preview/thumbnail path and a defensible permission basis. A full-size image URL exposed inside an official page is not automatically a permitted preview derivative.
+- At this checkpoint the requested 17:17 KST schedule is still pending; verify the exact event, trigger label, and cron expression together before recording a successful photo-only sample.
