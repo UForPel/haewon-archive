@@ -21,7 +21,7 @@ test('local review labels are restricted to known candidate IDs and supported st
 });
 
 test('candidate summary separates pending, reviewed and published counts', () => {
-  assert.deepEqual(summarizePhotoCandidates(candidates, photos, { b: 'reviewed' }), { all: 3, pending: 1, reviewed: 1, published: 1 });
+  assert.deepEqual(summarizePhotoCandidates(candidates, photos, { b: 'reviewed' }), { all: 3, pending: 1, reviewed: 1, published: 1, recent: 0, 'with-preview': 0 });
 });
 
 
