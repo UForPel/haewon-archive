@@ -94,9 +94,9 @@ test('run log is partial when one collector fails but another source succeeds',(
 
 
 test('run log keeps query-level failure details and explicit retry metadata',()=>{
- const log=buildRunLog({...base,newsStatus:{requestedQueries:6,successfulQueries:5,fetched:219,failedQueries:[{query:'오해원 근황',error:'HTTP 429',status:429,contentType:'text/html; charset=UTF-8',responseFormat:'html',responseHost:'www.bing.com',redirected:true,retryAttempted:false}],bingSuccessfulQueries:6,bingFailedQueries:[],bingCandidates:52}});
+ const log=buildRunLog({...base,newsStatus:{requestedQueries:6,successfulQueries:5,fetched:219,failedQueries:[{query:'오해원 근황',error:'HTTP 429',status:429,contentType:'text/html; charset=UTF-8',responseFormat:'html',responseHost:'www.bing.com',responsePath:'/challenge',responseBodyBytes:17,responseBodySha256:'a'.repeat(64),responseSignals:['access-denied'],redirected:true,retryAttempted:false}],bingSuccessfulQueries:6,bingFailedQueries:[],bingCandidates:52}});
  assert.equal(log.status,'partial');
- assert.deepEqual(log.queryFailures,[{sourceId:'google-news-rss',query:'오해원 근황',error:'HTTP 429',retryAttempted:false,status:429,contentType:'text/html; charset=UTF-8',responseFormat:'html',responseHost:'www.bing.com',redirected:true}]);
+ assert.deepEqual(log.queryFailures,[{sourceId:'google-news-rss',query:'오해원 근황',error:'HTTP 429',retryAttempted:false,status:429,contentType:'text/html; charset=UTF-8',responseFormat:'html',responseHost:'www.bing.com',responsePath:'/challenge',responseBodyBytes:17,responseBodySha256:'a'.repeat(64),responseSignals:['access-denied'],redirected:true}]);
 });
 
 
