@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 const root = new URL('../', import.meta.url);
 const videos = JSON.parse(await readFile(new URL('data/videos.json', root), 'utf8'));
 const photos = JSON.parse(await readFile(new URL('data/photos.json', root), 'utf8'));
+const photoCandidates = JSON.parse(await readFile(new URL('data/photo-candidates.json', root), 'utf8'));
 const sources = JSON.parse(await readFile(new URL('data/sources.json', root), 'utf8'));
 
 const curatedVideoIds = [
@@ -50,6 +51,15 @@ test('verified Haewon photo articles are linked without copying image files', ()
   assert.ok(photos.some(photo => photo.sourceName === '조선비즈' && photo.url.includes('MFRTCYJUGQYDGNBRMRRTKZJUGM')));
   for (const photo of photos) assert.match(photo.notes, /원문|복제하지 않고/);
 });
+test('verified Newsen candidate uses publisher timestamp instead of stale RSS date', () => {
+  const candidate = photoCandidates.find(item => item.url === 'https://www.newsen.com/news_view.php?uid=202612020719453510');
+  assert.ok(candidate);
+  assert.equal(candidate.publishedAt, '2026-12-01T22:19:51.000Z');
+  assert.equal(candidate.rssPublishedAt, '2026-12-01T09:18:00.000Z');
+  assert.equal(candidate.dateVerifiedAt, '2026-12-02T07:19:51+09:00');
+  assert.equal(candidate.status, 'published');
+});
+
 test('manually curated YouTube source is registered as manual-link-only, not automated collection', () => {
   const source = sources.find(item => item.id === 'manual-youtube-curation');
   assert.ok(source);
