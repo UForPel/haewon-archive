@@ -36,3 +36,11 @@ test('production workflow passes GitHub schedule expression to the run logger', 
   const workflow = await readFile(new URL('../.github/workflows/collect-and-deploy.yml', import.meta.url), 'utf8');
   assert.ok(workflow.includes("GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule || '' }}"));
 });
+
+test('production workflow supports an explicit bounded video-search dispatch without changing the hourly schedule', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/collect-and-deploy.yml', import.meta.url), 'utf8');
+  assert.ok(workflow.includes('cron: "17 * * * *"'));
+  assert.match(workflow, /search_pack:/);
+  assert.match(workflow, /- video/);
+  assert.ok(workflow.includes("GITHUB_EVENT_INPUTS_SEARCH_PACK: ${{ github.event.inputs.search_pack || '' }}"));
+});
