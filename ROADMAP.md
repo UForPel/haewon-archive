@@ -1700,3 +1700,13 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 3. Inspect the run's `news-collection-status.json` searchPack, Google/Bing successes, explicit direct HTTPS YouTube URLs and unique video IDs.
 4. Compare committed `data/discovery.json` and `data/videos.json` counts and SHAs; report raw candidates separately from persisted records.
 5. Preserve YouTube Atom/API disabled state, the hourly cron, source restrictions, 273 legacy shared-image records and PR #92/#93/#94.
+
+
+## 2026-12-02 — Video/photo ingestion and thumbnail health improvement (PR pending)
+- Live main at cycle start: `bd99b300de109e2e579b1e02ec38b2fe09b29c70`. Open PR #92/#93/#94 unchanged. Actions fully paged: 945 unique runs over 10 pages (667 push, 248 pull_request, 28 schedule, 2 workflow_dispatch); latest Production #665 was push-triggered, not the new dedicated video dispatch. The new 08:17 KST dispatcher merged at 14:06 KST on Dec 2, so first scheduled execution is Dec 3 08:17 KST. The Dec 2 17:17 KST photo slot is still pending at the time of this cycle.
+- Added `scripts/collect-photo-candidates.mjs` and `data/photo-candidates.json`: only Haewon-relevant items with photo signals and explicit HTTPS publisher article URLs are captured, marked `pending-review`; Google News opaque wrappers are excluded and curated `photos.json` is never auto-mutated by this script.
+- Added `scripts/audit-video-thumbnails.mjs` and `data/video-thumbnail-health.json`: checks HTTPS ytimg host, HTTP status, final HTTPS URL and image content type; bounded concurrency 4; caches results for 7 days; records per-video status without failing collection on an individual thumbnail issue.
+- Added four public-index video candidates `6-PP7-SWpE8`, `UzG-_hkOMio`, `APeuy3anC0E`, `AjnhBQezdRY` to videos and discovery. Their previews visibly show MBCkpop/M2/GOOD K watermarks, but uploader channel IDs remain unverified; all four remain `origin=unverified`. Existing IDs are deduplicated.
+- Added one current SBS Star photo-article link dated 2026-12-02 to curated `photos.json`; preserved the two existing JYP photo links.
+- Branch `feat/video-photo-candidate-ingestion-20261202` adds scripts to package and Production workflow, preserves candidate channel labels during Discovery-to-video sync, and adds tests. Branch totals: 35 videos, 1,058 Discovery records, 3 curated photo links. Thumbnail HTTP statuses, exact-head CI, merge, Production and Pages verification are pending.
+- YouTube Data API and Atom remain disabled. PR #92/#93/#94 untouched.
