@@ -1,7 +1,7 @@
 import test from 'node:test';
 import { isExplicitPublisherArticleUrl, extractExplicitYoutubeVideoUrls } from '../js/discovery-kind.mjs';
 import assert from 'node:assert/strict';
-import {parseRss,parseBingNewsRss,mergeCandidates,newsFeedUrl,bingNewsFeedUrl,relevanceScore,collectFeeds,shouldRetryThumbnailFetch,enrichThumbnails,getDailySearches,SEARCH_PACKS,SEARCHES,summarizeQueryPerformance,summarizeQueryPerformanceBySource,serializeQueryFailureHistory,mergeQueryFailureHistory,summarizeCandidateAdditions} from '../scripts/collect-news.mjs';
+import {parseRss,parseBingNewsRss,mergeCandidates,newsFeedUrl,bingNewsFeedUrl,relevanceScore,collectFeeds,shouldRetryThumbnailFetch,enrichThumbnails,getDailySearches,SEARCH_PACKS,SEARCHES,summarizeQueryPerformance,summarizeQueryPerformanceBySource,serializeQueryFailureHistory,mergeQueryFailureHistory,summarizeCandidateAdditions,assertExistingThumbnailFieldsPreserved} from '../scripts/collect-news.mjs';
 const fixture='<rss><channel><item><title>오해원 인터뷰</title><link>https://news.example/a</link><pubDate>Thu, 20 Nov 2026 02:00:00 GMT</pubDate><description>Haewon interview</description><source>News</source><media:thumbnail url="https://img.example/thumb.jpg" /></item></channel></rss>';
 test('RSS에서 제목, 링크, 날짜, 검색 출처 메타데이터를 추출한다',()=>{const [item]=parseRss(fixture,'오해원', '2026-11-20T00:00:00Z');assert.equal(item.title,'오해원 인터뷰');assert.equal(item.url,'https://news.example/a');assert.equal(item.sourceName,'News');assert.equal(item.status,'candidate');assert.equal(item.thumbnailUrl,'https://img.example/thumb.jpg');});
 test('new URL candidates are separated from records actually persisted after title deduplication',()=>{
@@ -13,6 +13,17 @@ test('new URL candidates are separated from records actually persisted after tit
  ];
  const merged=mergeCandidates(existing,incoming,{protectedIds:new Set(['existing'])});
  assert.deepEqual(summarizeCandidateAdditions(existing,incoming,merged),{newUrlCandidates:2,added:1});
+});
+
+test('protected existing records preserve thumbnail field presence and values exactly',()=>{
+ const title='A sufficiently long legacy headline for protected thumbnail metadata';
+ const existing=[{id:'legacy-record',title,url:'https://news.example/legacy'}];
+ const incoming=[{id:'new-candidate',title,url:'https://news.example/new',thumbnailUrl:'https://images.example/new.jpg',thumbnailMetaFetch:{status:'found'}}];
+ const merged=mergeCandidates(existing,incoming,{protectedIds:new Set(['legacy-record'])});
+ assert.equal(merged.length,1);
+ assert.equal(Object.hasOwn(merged[0],'thumbnailUrl'),false);
+ assert.equal(Object.hasOwn(merged[0],'thumbnailMetaFetch'),false);
+ assert.doesNotThrow(()=>assertExistingThumbnailFieldsPreserved(existing,merged));
 });
 
 test('중복 URL 후보는 하나로 합친다',()=>{const a=parseRss(fixture,'오해원')[0];assert.equal(mergeCandidates([a],[a]).length,1);});
