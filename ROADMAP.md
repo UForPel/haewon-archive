@@ -1622,3 +1622,14 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 - [ ] Observe the 17:17 KST photo-only schedule with exact event/trigger/cron identity; report photo candidates, unique URLs, relevance, source diversity and image HTTP success independently.
 - [ ] Establish a provider-documented JYP photo preview derivative and permission; current official page image links are full-size originals and remain excluded from preview assignment.
 - [ ] Independently inspect the live Pages UI on browser/mobile; current web verifier could not open the Pages URL.
+
+
+## 2026-12-02 — Next schedule and Bing diagnostics
+- [x] Revalidate 924 Actions runs and confirm PR #92/#93/#94 untouched.
+- [x] Exclude historical #651 from photo-run evidence: it was at 15:56 KST and used the earlier brand pack despite matching schedule metadata.
+- [x] Confirm 1,042 discovery records and protect 273 shared legacy image assignments.
+- [x] Add safe Bing HTML response fingerprint diagnostics on branch (no raw body, retry, proxy or identity change); add schema and regression tests.
+- [ ] Observe today's 17:17 KST scheduled photo pack with event=schedule, trigger=github_schedule and scheduleExpression=17 * * * *; report candidates, normalized unique URLs, relevance, source diversity and image HTTP status/content type independently.
+- [ ] Use new response fingerprints to determine whether Bing HTML redirects are consistent challenge/consent pages or another response class; do not bypass restrictions.
+- [ ] Obtain provider documentation/permission for a distinct JYP image preview derivative; until then keep official photo links only.
+- [ ] Independently inspect live Pages on desktop/mobile; previous Pages deploy/artifact alone does not prove visual QA.
