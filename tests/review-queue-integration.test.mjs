@@ -37,7 +37,9 @@ test('discovery render reads the search field locally instead of an out-of-scope
 
 test('news-to-video sync accepts explicit YouTube metadata only and never follows Google News wrappers',async()=>{
  const source=await readFile(new URL('scripts/sync-discovery-videos.mjs',root),'utf8');
- assert.match(source,/const nested=Array\.isArray\(item\.publicVideoCandidates\)\?item\.publicVideoCandidates:\[\]/);\n assert.match(source,/extractExplicitYoutubeVideoUrls\(candidate\)\.find\(value=>youtubeId\(value\)\)/);\n assert.match(source,/const sources=nested\.length\?nested:\[item\]/);
+ assert.match(source,/const nested=Array\.isArray\(item\.publicVideoCandidates\)\?item\.publicVideoCandidates:\[\]/);
+ assert.match(source,/extractExplicitYoutubeVideoUrls\(candidate\)\.find\(value=>youtubeId\(value\)\)/);
+ assert.match(source,/const sources=nested\.length\?nested:\[item\]/);
  assert.doesNotMatch(source,/redirect:\s*['"]follow['"]/);
  assert.doesNotMatch(source,/fetchImpl/);
 });
