@@ -1486,3 +1486,10 @@ Continue with a real user-visible feature or measured source/data improvement, n
 - No post-merge dedicated video dispatcher run observed; next due 2026-12-03 08:17 KST. Verify the dispatcher and downstream `workflow_dispatch` input `search_pack=video`.
 - PR #92/#93/#94 remain open and untouched at original HEADs `77a22fd2be82665684be6d401e31c086b1d440e0`, `72330ce466e684e3135f3838bd7847c57c8645a8`, `79e00d01f8325374b9ad23005279382dba2dc4eb`.
 - Main after Production #673 run-log finalization: `ddbbb276007e56917969f0203878910d6367a36f`.
+
+## Response handoff: concise work summary immediately before the next button
+- At the end of every substantial Haewon Archive response, write a short, plain Korean work summary immediately before the clickable next-development button.
+- The summary must state only this cycle's actual work: (1) what was inspected/changed, (2) concrete verified result such as PR/CI/Production/data delta, and (3) the most important unfinished item or verification.
+- Keep it to 2–4 bullets or at most 3 short sentences. Do not make the user infer what changed from a long prompt or a list of run IDs.
+- Then render the clickable continuation button. Keep the full detailed continuation prompt in BUTTONS_AND_ACTIONS.md as the durable source; a compact user-facing summary is not a replacement for the prompt.
+- If no code change was made, say so plainly. Separate verified, pending and unverified outcomes. Never describe a future schedule as completed.
