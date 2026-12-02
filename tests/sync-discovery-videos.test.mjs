@@ -62,3 +62,13 @@ test('discovery video sync preserves an explicitly supplied candidate channel la
  assert.equal(video.channelName,'MBCkpop watermark (uploader unverified)');
  assert.equal(video.origin,'unverified');
 });
+
+
+test('resolves explicit video URLs nested on an existing discovery record without duplicating its title',()=>{
+ const wrapper={id:'legacy',title:'Haewon fancam news wrapper',url:'https://news.google.com/rss/articles/opaque-token',thumbnailUrl:'https://images.example/legacy.jpg',publicVideoCandidates:[{id:'candidate',title:'Haewon broadcast fancam',url:'https://www.youtube.com/watch?v=abcdefghijk',channelName:'MBCkpop watermark (uploader unverified)',sourceName:'Public index'}]};
+ const [candidate]=resolveYoutubeCandidates([wrapper]);
+ assert.equal(candidate.id,'candidate');
+ assert.equal(candidate.url,'https://www.youtube.com/watch?v=abcdefghijk');
+ assert.equal(candidate.channelName,'MBCkpop watermark (uploader unverified)');
+ assert.equal(candidate.thumbnailUrl,undefined);
+});
