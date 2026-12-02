@@ -31,5 +31,13 @@
     "url": "https://www.youtube.com/",
     "policy": "candidate-links",
     "enabled": true
+  },
+  {
+    "id": "manual-youtube-curation",
+    "name": "공식 방송사 YouTube 직캠 링크",
+    "kind": "manual-link",
+    "url": "https://www.youtube.com/",
+    "policy": "manual-link-only",
+    "enabled": true
   }
 ]
