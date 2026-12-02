@@ -255,16 +255,16 @@ async function start() {
     const data = await loadArchiveData();
     videos = data.videos;
     count.textContent = videos.length.toLocaleString('ko-KR');
-    const videoThumbnailAudit = data.qualityMetrics?.videoThumbnailResponseAudit;
-    if (videoThumbnailAudit && Number.isFinite(videoThumbnailAudit.imageSuccessCount)) {
-      const coverageNote = document.querySelector('#video-coverage-note');
-      if (coverageNote) coverageNote.textContent += ' · 실제 썸네일 응답 확인 ' + videoThumbnailAudit.imageSuccessCount + '/' + videoThumbnailAudit.checked + '개 (' + (videoThumbnailAudit.imageSuccessRate ?? 0) + '%)';
-    }
     if (data.collectionStatus) {
       const status = data.collectionStatus;
       updated.textContent = status.lastSuccessAt ? '마지막 수집 ' + new Date(status.lastSuccessAt).toLocaleString('ko-KR') : '첫 수집 대기 중';
       const coverage = document.querySelector('#video-coverage-note');
       if (coverage) coverage.textContent = status.status === 'disabled' ? '아카이브 보관 ' + videos.length + '개 · 자동 YouTube 피드 수집은 중지 상태입니다. 아티스트 공식 영상과 방송사 직캠 링크를 출처별로 구분하며, 검수되지 않은 채널은 별도 표시합니다.' : '아카이브 보관 ' + videos.length + '개 · 마지막 피드 확인 ' + Number(status.itemsFetched || 0) + '개 · 이번 신규 ' + Number(status.itemsAdded || 0) + '개. 채널 전체 업로드 목록은 아닙니다.';
+    }
+    const videoThumbnailAudit = data.qualityMetrics?.videoThumbnailResponseAudit;
+    if (videoThumbnailAudit && Number.isFinite(videoThumbnailAudit.imageSuccessCount)) {
+      const coverageNote = document.querySelector('#video-coverage-note');
+      if (coverageNote) coverageNote.textContent += ' · 실제 썸네일 응답 확인 ' + videoThumbnailAudit.imageSuccessCount + '/' + videoThumbnailAudit.checked + '개 (' + (videoThumbnailAudit.imageSuccessRate ?? 0) + '%)';
     }
     publishedPhotos = validatePhotoEntries(data.photos);
     sources = data.sources;
