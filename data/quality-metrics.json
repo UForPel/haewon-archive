@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T00:33:03.217Z",
+  "generatedAt": "2026-12-02T01:25:20.557Z",
   "discoveryRelevance": {
     "totalCandidates": 1042,
     "articleCandidates": 852,
@@ -24,9 +24,9 @@
     "unresolvedRepeatedUnverifiedThumbnail": 91,
     "unresolvedWithProvenanceImage": 1,
     "unresolvedOtherUnverifiedThumbnail": 0,
-    "archivedVideos": 27,
-    "archivedVideosWithThumbnail": 27,
-    "archivedVideosWithMatchingYoutubeThumbnail": 27,
+    "archivedVideos": 31,
+    "archivedVideosWithThumbnail": 31,
+    "archivedVideosWithMatchingYoutubeThumbnail": 31,
     "archivedVideosMissingThumbnail": 0,
     "interpretation": "Only explicit HTTPS YouTube video URLs found as complete URL values in public discovery metadata can identify a video for thumbnail matching. Repeated unverified wrapper images are counted but never treated as video thumbnails; opaque news-wrapper URLs are not decoded."
   },
@@ -1290,23 +1290,23 @@
     "newsQueriesRequested": 6,
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
-    "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 20,
+    "bingNewsQueriesSuccessful": 3,
+    "bingNewsCandidates": 11,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
-    "videosTotal": 27,
+    "videosTotal": 31,
     "newsCandidatesTotal": 1042,
-    "newsUniqueFetched": 20,
-    "newsAddedLastRun": 3,
-    "duplicateBeforeMergeLastRun": 2,
+    "newsUniqueFetched": 13,
+    "newsAddedLastRun": 2,
+    "duplicateBeforeMergeLastRun": 0,
     "duplicateGroupsCurrent": 1042,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 22,
-      "after": 19,
-      "collapsed": 3,
+      "before": 13,
+      "after": 12,
+      "collapsed": 1,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 0,
@@ -2177,8 +2177,8 @@
     {
       "source": "Bing News RSS",
       "requested": 6,
-      "successful": 6,
-      "successRate": 100
+      "successful": 3,
+      "successRate": 50
     },
     {
       "source": "Newsis Entertainment RSS",
@@ -3284,7 +3284,7 @@
     "sampledItems": 40,
     "checked": 41,
     "broken": [],
-    "rateLimited": 5,
+    "rateLimited": 2,
     "unreachable": 1,
     "thumbnailMissing": 668,
     "results": [
@@ -3321,8 +3321,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE15RHFobzdEazU1bUpUbXRFUjFDU3VZNk9NVFhKNXl4QjlDNzlrRkFscDJZYXNfTDJLYXJPcVlLQ0pXVmRBSm1qTlZxYjRmTzlESFNNYWIxdVYxQ0JmVk8wZUVTZE1INW5yVC1mT2xuU3dDdw?oc=5",
-        "status": 429,
-        "ok": false
+        "status": 200,
+        "ok": true
       },
       {
         "kind": "article",
@@ -3333,8 +3333,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9QV2NTb0dWN2NqNmtzQV9ZNFJkaV80QkVmZW91R1djcjNheGxwZUtPUWx4ZTcxTjRoZ2FMMUJnVkRhQmR2cWpaQW9KZDY1ZHJ5ZlRGYVhTeUNudDNV?oc=5",
-        "status": 429,
-        "ok": false
+        "status": 200,
+        "ok": true
       },
       {
         "kind": "article",
@@ -3435,8 +3435,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1yNzViMXkwVmhWR3RENklGM2I1X29rWThUWldfa081VUpnZi1ZaFowdTR4NXY4S2pXSkotb21CdHZCTVJ2dEtKYkpJLVhWTnJjR2RMQUxRRGwzV1pi?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -3483,14 +3483,14 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9NLUswaEdhRU1HYWNWUnpqbnpWdHhXTGtyTTdmWFhTckxNSG03el9UMzVIZEpLSk0xcTk5bkEwMzJ6MjEyLWdYSg?oc=5",
-        "status": 429,
-        "ok": false
+        "status": 200,
+        "ok": true
       },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9zLU5ySlNONmFwNm5idWRQVmlYTndWMWltRm5rRUxXeUZaU2dpVzMwazdJTG1FU1RJLVBGYk9KT1BRakpVOXNlZ2FORnBxdDlybWQ3WTBma2hkckJY?oc=5",
-        "status": 429,
-        "ok": false
+        "status": 200,
+        "ok": true
       },
       {
         "kind": "article",
@@ -6256,7 +6256,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-02T00:33:03.254Z",
+    "generatedAt": "2026-12-02T01:25:20.592Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -8194,7 +8194,16 @@
         "isImage": false
       }
     ],
-    "unreachable": [],
+    "unreachable": [
+      {
+        "url": "https://img.mydaily.co.kr/photos/2026/10/22/2026102217300091251_x.png",
+        "status": null,
+        "contentType": "",
+        "ok": false,
+        "isImage": false,
+        "error": "The operation was aborted due to timeout"
+      }
+    ],
     "rateLimited": [],
     "results": [
       {
@@ -8234,10 +8243,11 @@
       },
       {
         "url": "https://img.mydaily.co.kr/photos/2026/10/22/2026102217300091251_x.png",
-        "status": 200,
-        "contentType": "image/png",
-        "ok": true,
-        "isImage": true
+        "status": null,
+        "contentType": "",
+        "ok": false,
+        "isImage": false,
+        "error": "The operation was aborted due to timeout"
       },
       {
         "url": "https://file.sportsseoul.com/news/cms/2026/10/22/news-p.v1.20261022.03dbd0cc4b894e54a8068bc0cb0a7a95_T1.jpg",
@@ -8284,8 +8294,8 @@
     ]
   },
   "videoThumbnailResponseAudit": {
-    "sampledUniqueUrls": 27,
-    "checked": 27,
+    "sampledUniqueUrls": 31,
+    "checked": 31,
     "nonImage": [],
     "broken": [],
     "unreachable": [],
@@ -8432,6 +8442,20 @@
         "isImage": true
       },
       {
+        "url": "https://i.ytimg.com/vi/eCBEeZ0RrVA/hqdefault.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "ok": true,
+        "isImage": true
+      },
+      {
+        "url": "https://i.ytimg.com/vi/tQMmV0IWUI4/hqdefault.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "ok": true,
+        "isImage": true
+      },
+      {
         "url": "https://i.ytimg.com/vi/efBne_-tlfo/hqdefault.jpg",
         "status": 200,
         "contentType": "image/jpeg",
@@ -8460,6 +8484,20 @@
         "isImage": true
       },
       {
+        "url": "https://i.ytimg.com/vi/dl3vi3V4abE/hqdefault.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "ok": true,
+        "isImage": true
+      },
+      {
+        "url": "https://i.ytimg.com/vi/IcfIkhbbtjg/hqdefault.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "ok": true,
+        "isImage": true
+      },
+      {
         "url": "https://i.ytimg.com/vi/FdKq8mgRwLM/hqdefault.jpg",
         "status": 200,
         "contentType": "image/jpeg",
@@ -8481,7 +8519,7 @@
         "isImage": true
       }
     ],
-    "imageSuccessCount": 27,
+    "imageSuccessCount": 31,
     "imageSuccessRate": 100
   },
   "articleAccessibilityAudit": {

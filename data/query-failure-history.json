@@ -260,6 +260,45 @@
       "status": 429,
       "contentType": "text/html; charset=UTF-8",
       "responseFormat": "html"
+    },
+    {
+      "runId": "46787031759",
+      "sourceId": "bing-news-rss",
+      "query": "NMIXX Haewon festival",
+      "error": "Bing RSS 응답이 아닙니다",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-02T01:25:15.926Z",
+      "status": 200,
+      "contentType": "text/html",
+      "responseFormat": "html",
+      "responseHost": "www.bing.com",
+      "redirected": true
+    },
+    {
+      "runId": "46787031759",
+      "sourceId": "bing-news-rss",
+      "query": "해원 공연 행사",
+      "error": "Bing RSS 응답이 아닙니다",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-02T01:25:15.926Z",
+      "status": 200,
+      "contentType": "text/html",
+      "responseFormat": "html",
+      "responseHost": "www.bing.com",
+      "redirected": true
+    },
+    {
+      "runId": "46787031759",
+      "sourceId": "bing-news-rss",
+      "query": "Haewon public schedule",
+      "error": "Bing RSS 응답이 아닙니다",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-02T01:25:15.926Z",
+      "status": 200,
+      "contentType": "text/html",
+      "responseFormat": "html",
+      "responseHost": "www.bing.com",
+      "redirected": true
     }
   ]
 }

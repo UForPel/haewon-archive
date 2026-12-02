@@ -19,8 +19,8 @@
   },
   "evidence": {
     "cumulativeDiscoveryCandidates": 1042,
-    "currentRunCandidates": 22,
-    "uniqueVideoRecords": 27,
+    "currentRunCandidates": 13,
+    "uniqueVideoRecords": 31,
     "queryYield": [
       {
         "query": "오해원 팬미팅 기사",
@@ -28,7 +28,7 @@
       },
       {
         "query": "NMIXX Haewon festival",
-        "candidates": 8
+        "candidates": 0
       },
       {
         "query": "Haewon stage appearance news",
@@ -36,7 +36,7 @@
       },
       {
         "query": "해원 공연 행사",
-        "candidates": 2
+        "candidates": 1
       },
       {
         "query": "NMIXX Haewon showcase",
@@ -49,8 +49,8 @@
     ],
     "highestYieldQueries": [
       "NMIXX Haewon showcase",
-      "NMIXX Haewon festival",
-      "해원 공연 행사"
+      "Haewon stage appearance news",
+      "오해원 팬미팅 기사"
     ]
   },
   "evaluation": {
