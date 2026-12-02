@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T04:33:18.406Z",
+  "generatedAt": "2026-12-02T05:06:51.056Z",
   "discoveryRelevance": {
     "totalCandidates": 1054,
     "articleCandidates": 864,
@@ -1315,22 +1315,22 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 40,
+    "bingNewsCandidates": 37,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 31,
     "newsCandidatesTotal": 1054,
-    "newsUniqueFetched": 45,
-    "newsAddedLastRun": 1,
-    "duplicateBeforeMergeLastRun": 5,
+    "newsUniqueFetched": 41,
+    "newsAddedLastRun": 0,
+    "duplicateBeforeMergeLastRun": 4,
     "duplicateGroupsCurrent": 1054,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 50,
-      "after": 44,
-      "collapsed": 6,
+      "before": 45,
+      "after": 40,
+      "collapsed": 5,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 0,
@@ -1345,36 +1345,14 @@
       "failed": 0
     },
     "thumbnailEnrichment": {
-      "attempted": 1,
-      "found": 1,
-      "assigned": 1,
+      "attempted": 0,
+      "found": 0,
+      "assigned": 0,
       "duplicateRejected": 0,
       "wrapperOnly": 0,
       "missing": 0,
       "failed": 0,
-      "results": [
-        {
-          "id": "0bf4a2b2266b35a24c3e",
-          "status": "assigned",
-          "candidate": {
-            "url": "https://image.xportsnews.com/contents/images/upload/article/2026/1202/1796165053571632.webp",
-            "source": "twitter:image",
-            "priority": 2
-          },
-          "candidates": [
-            {
-              "url": "https://image.xportsnews.com/contents/images/upload/article/2026/1202/1796165053571632.webp",
-              "source": "twitter:image",
-              "priority": 2
-            }
-          ],
-          "assigned": true,
-          "publisherArticleUrl": "https://www.xportsnews.com/article/2224951",
-          "sourceUrl": "",
-          "resolvedArticleUrl": "https://www.xportsnews.com/article/2224951",
-          "resolvedArticleHost": "www.xportsnews.com"
-        }
-      ]
+      "results": []
     }
   },
   "sources": [
@@ -3388,7 +3366,7 @@
     "sampledItems": 40,
     "checked": 41,
     "broken": [],
-    "rateLimited": 0,
+    "rateLimited": 1,
     "unreachable": 1,
     "thumbnailMissing": 672,
     "results": [
@@ -3575,8 +3553,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE04Zjd6NHc2VlNGVDdhc3VTMkVtSnJubEVucFNiYzZnMWZKQ3pBTHZHZjBzazBra1V2RmZhTWFXalZYX2RCc3ZyWDBWUDhxLVhEMmtFNzVKUEVKRmZC?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -3647,12 +3625,12 @@
     "bothSources": 0,
     "articlesWithSharedUrl": 0,
     "metaFound": 107,
-    "metaAssigned": 1,
-    "assignmentRate": 100,
-    "latestRunAttempted": 1,
-    "latestRunFound": 1,
-    "latestRunAssigned": 1,
-    "latestRunAssignmentRate": 100,
+    "metaAssigned": 0,
+    "assignmentRate": null,
+    "latestRunAttempted": 0,
+    "latestRunFound": 0,
+    "latestRunAssigned": 0,
+    "latestRunAssignmentRate": null,
     "persistedMetaCandidateRecords": 107,
     "persistedThumbnailRecords": 107,
     "persistedThumbnailRecordsTotal": 382,
@@ -5601,8 +5579,8 @@
           }
         ],
         "sharedUrls": [],
-        "assigned": true,
-        "metaStatus": "assigned",
+        "assigned": false,
+        "metaStatus": "not-attempted",
         "persistedThumbnailUrl": "https://image.xportsnews.com/contents/images/upload/article/2026/1202/1796165053571632.webp",
         "persistedThumbnailMatchesMetaCandidate": true
       },
@@ -6306,7 +6284,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-02T04:33:18.442Z",
+    "generatedAt": "2026-12-02T05:06:51.096Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -8572,11 +8550,11 @@
     "checked": 12,
     "total": 103,
     "counts": {
-      "http-responded": 9,
+      "http-responded": 8,
       "blocked": 3,
       "paywall": 0,
       "not-found": 0,
-      "uncertain": 0
+      "uncertain": 1
     },
     "results": [
       {
@@ -8654,10 +8632,11 @@
       {
         "articleId": "0435eb600a40bcc67383",
         "url": "https://www.seoul.co.kr/news/entertainment/starinterN/2025/03/20/20250320500125",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.twig24.com",
-        "method": "HEAD"
+        "status": null,
+        "state": "uncertain",
+        "finalHost": "",
+        "method": "HEAD",
+        "error": "TimeoutError"
       },
       {
         "articleId": "d3cf5f84705cc6c0971b",
