@@ -71,6 +71,7 @@ export function buildRunLog({ runId, startedAt, finishedAt, queuedAt = '', trigg
   const newsMetrics = {
     fetched: Math.max(0, Number(newsStatus.fetched) || 0),
     uniqueIncoming: Math.max(0, Number(newsStatus.uniqueIncoming) || 0),
+    ...(Number.isFinite(Number(newsStatus.newUrlCandidates)) ? { newUrlCandidates: Math.max(0, Number(newsStatus.newUrlCandidates) || 0) } : {}),
     added: Math.max(0, Number(newsStatus.added) || 0),
     ...(deduplication && ['before', 'after', 'collapsed'].every(key => Number.isFinite(Number(deduplication[key])))
       ? { deduplicationComparison: {
