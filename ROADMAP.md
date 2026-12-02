@@ -1692,3 +1692,11 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 3. Compare pre/post `data/discovery.json` and `data/videos.json` counts and blob SHAs; separate raw candidates, explicit direct HTTPS YouTube URLs, unique IDs, relevant videos, and persisted archive additions.
 4. Verify candidate thumbnails by actual HTTP status and image content type. Keep unverified channels marked unverified.
 5. Preserve YouTube Atom/API disabled state, existing hourly cron, source restrictions and protected legacy thumbnail records. PR #92/#93/#94 remain untouched.
+
+
+## 2026-12-02 — Next verification after PR #160
+1. At the next 08:17 KST slot, verify the new dispatcher workflow runs and completes successfully.
+2. Verify it created a downstream `workflow_dispatch` run of `Collect and deploy archive` with exact input `search_pack=video`.
+3. Inspect the run's `news-collection-status.json` searchPack, Google/Bing successes, explicit direct HTTPS YouTube URLs and unique video IDs.
+4. Compare committed `data/discovery.json` and `data/videos.json` counts and SHAs; report raw candidates separately from persisted records.
+5. Preserve YouTube Atom/API disabled state, the hourly cron, source restrictions, 273 legacy shared-image records and PR #92/#93/#94.
