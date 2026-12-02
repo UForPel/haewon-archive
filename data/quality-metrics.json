@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T01:25:20.557Z",
+  "generatedAt": "2026-12-02T01:47:39.055Z",
   "discoveryRelevance": {
     "totalCandidates": 1042,
     "articleCandidates": 852,
@@ -1290,23 +1290,23 @@
     "newsQueriesRequested": 6,
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
-    "bingNewsQueriesSuccessful": 3,
-    "bingNewsCandidates": 11,
+    "bingNewsQueriesSuccessful": 6,
+    "bingNewsCandidates": 20,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 31,
     "newsCandidatesTotal": 1042,
-    "newsUniqueFetched": 13,
-    "newsAddedLastRun": 2,
-    "duplicateBeforeMergeLastRun": 0,
+    "newsUniqueFetched": 19,
+    "newsAddedLastRun": 3,
+    "duplicateBeforeMergeLastRun": 3,
     "duplicateGroupsCurrent": 1042,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 13,
-      "after": 12,
-      "collapsed": 1,
+      "before": 22,
+      "after": 18,
+      "collapsed": 4,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 0,
@@ -2177,8 +2177,8 @@
     {
       "source": "Bing News RSS",
       "requested": 6,
-      "successful": 3,
-      "successRate": 50
+      "successful": 6,
+      "successRate": 100
     },
     {
       "source": "Newsis Entertainment RSS",
@@ -3284,7 +3284,7 @@
     "sampledItems": 40,
     "checked": 41,
     "broken": [],
-    "rateLimited": 2,
+    "rateLimited": 0,
     "unreachable": 1,
     "thumbnailMissing": 668,
     "results": [
@@ -3357,8 +3357,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBGMnBSRktlRlFpVnJmWmRNOXZ6dXBuQnFaQ19yS1dOZXd2dWNSTWgxbk5KNUt2U3JsUHRBX1lPdVBZSV9uTW0xaHNub04tWnNKVVRGRWxtNUowWDNx?oc=5",
-        "status": 429,
-        "ok": false
+        "status": 200,
+        "ok": true
       },
       {
         "kind": "article",
@@ -3435,8 +3435,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1yNzViMXkwVmhWR3RENklGM2I1X29rWThUWldfa081VUpnZi1ZaFowdTR4NXY4S2pXSkotb21CdHZCTVJ2dEtKYkpJLVhWTnJjR2RMQUxRRGwzV1pi?oc=5",
-        "status": 429,
-        "ok": false
+        "status": 200,
+        "ok": true
       },
       {
         "kind": "article",
@@ -6256,7 +6256,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-02T01:25:20.592Z",
+    "generatedAt": "2026-12-02T01:47:39.104Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -8194,16 +8194,7 @@
         "isImage": false
       }
     ],
-    "unreachable": [
-      {
-        "url": "https://img.mydaily.co.kr/photos/2026/10/22/2026102217300091251_x.png",
-        "status": null,
-        "contentType": "",
-        "ok": false,
-        "isImage": false,
-        "error": "The operation was aborted due to timeout"
-      }
-    ],
+    "unreachable": [],
     "rateLimited": [],
     "results": [
       {
@@ -8243,11 +8234,10 @@
       },
       {
         "url": "https://img.mydaily.co.kr/photos/2026/10/22/2026102217300091251_x.png",
-        "status": null,
-        "contentType": "",
-        "ok": false,
-        "isImage": false,
-        "error": "The operation was aborted due to timeout"
+        "status": 200,
+        "contentType": "image/png",
+        "ok": true,
+        "isImage": true
       },
       {
         "url": "https://file.sportsseoul.com/news/cms/2026/10/22/news-p.v1.20261022.03dbd0cc4b894e54a8068bc0cb0a7a95_T1.jpg",
