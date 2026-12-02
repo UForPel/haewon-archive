@@ -746,3 +746,14 @@ Do not enable a five-minute production loop until the external scheduler and sec
 - Official JYP Notice #570 exposes two CloudFront image links in the page, but the observed files are large original images (~13–15 MB) and no separately documented preview derivative or permission to embed was established. Keep photos link-only; do not assign those originals as thumbnails or scrape hidden endpoints.
 - The 17:17 KST photo query pack is future/unverified at this checkpoint. A valid sample must simultaneously show Actions `event=schedule`, run log `trigger=github_schedule`, and `scheduleExpression=17 * * * *`; then report candidates, unique URLs, relevance, source diversity, and image HTTP success separately.
 - Preserve the 273-record legacy shared-image cluster and all 1,042 discovery records' `thumbnailUrl`/`thumbnailMetaFetch`; this change touches only `data/videos.json` and its curated-content test.
+
+
+## 2026-12-02 — Production #657 post-merge verification
+- PR #149 merged as `eb20d39838cd63702c39193315af4e5f633ffc78`; exact-head PR CI #234 on `86026afe817a65009d65961b9a00d2583f63183f` passed 300/300 tests and archive validation.
+- Production #657 run `46787031759` completed with Actions conclusion success; its sanitized run log status is `partial` because three Bing RSS queries returned HTTP 200 `text/html` from redirected `www.bing.com`, not RSS. No blind retries or bypasses.
+- Production test count 300/300; `data/videos.json` validates 31 entries (20 artist-official, 11 broadcaster-official). Four new broadcaster fancams were added under manual-link-only policy.
+- Exact YouTube thumbnail response audit: 31 unique URLs checked, 31 HTTP 200 `image/jpeg`, 100%; 0 broken, non-image, unreachable or rate-limited.
+- Data commit: `f1676dd9099179329975c34608bbf325e25de7ed`; finalized run-log commit/main: `9cb540602d5f7e8a5fa2f23a56a3d21fb999da77`. Pages artifact `15559901928`, 1,095,097 bytes; upload and deploy steps succeeded.
+- Preservation: `data/discovery.json` remains 1,042 records, SHA `056784168006b2d1f1b5d54eecb1e607e1e38c06`; dominant legacy shared image remains 273 records; `thumbnailUrl`/`thumbnailMetaFetch` were not modified by this cycle. `data/photos.json` remains 2 official source links.
+- Production #657 was a push event at 10:25 KST, not the 17:17 KST photo-only scheduled event. Photo pack result remains pending. Require event=schedule, trigger=github_schedule, scheduleExpression=17 * * * * before counting the sample.
+- Live Pages URL could not be opened by the independent web verifier; artifact and deploy step are verified, browser-visible layout remains unverified.
