@@ -817,4 +817,13 @@ Do not enable a five-minute production loop until the external scheduler and sec
 - Bing failures in #659: 5/6 queries returned HTTP 200 `text/html`, redirected to `www.bing.com/news/search`, each 361 bytes with identical SHA-256 `67168c0a5fb64075b2f1922cd5adc20e6ea4f6c83c404707be1807f453f651ec`; markers empty. Cause remains unclassified; no retry or bypass.
 - Today's 17:17 KST photo run is future at the 11:49 KST checkpoint. Require `event=schedule`, `trigger=github_schedule`, `scheduleExpression=17 * * * *` together.
 - Protected discovery baseline: 1,042 records and 273-record shared-image group unchanged.
-
+## 2026-12-02 — Dispatch failure repair and Production verification
+- Main checkpoint after the cycle: `12669e588afe146d44b88ccf5d8cf2337bc72bec`.
+- PR #156 merged as `9516c4bd2da845271c9dfa7ca64470ef9bd48acc`: event-specific workflow inputs are now passed explicitly by the production collector; pure/default search selection no longer inherits Actions environment variables. This fixed run #660's 3 test failures caused by the workflow_dispatch video input leaking into unit tests.
+- PR #157 merged as `77e7f9681fa32109f47d4afdc993c199c1929930`: `news.added` now means persisted new Discovery records; `news.newUrlCandidates` separately counts new unique incoming URLs.
+- PR #158 merged as `be89812e9a8ddbb90bf0bb9df57db472bdf7d149`: protected thumbnail property presence and values are preserved exactly, including legacy records where optional thumbnail fields are absent.
+- Production #663 (`46807099219`) completed successfully on push; tests, collection, data validation and GitHub Pages deployment passed. Final run log reports 46 fetched, 42 unique incoming, 5 new URL candidates, 2 persisted additions; Discovery is 1,053 records.
+- Current data: 31 videos, 1,053 Discovery records, 2 photo links. All 1,042 records from the protected baseline remain present; the 273-record shared-thumbnail group is unchanged byte-for-byte. Two existing `publisherArticleUrl` fields were enriched; no existing records were removed.
+- The video-only manual run #660 (`workflow_dispatch`) failed before collection because 3/305 tests failed from environment leakage. No successful video-only production collection has yet been verified; the archive still has 31 videos and no direct YouTube watch/youtu.be URLs in Discovery.
+- The latest schedule event observed is #651 on 2026-12-01T06:56:16Z, `trigger=github_schedule`, `scheduleExpression=17 * * * *`, status partial. No qualifying 2026-12-02 17:17 KST photo run has yet been observed at this checkpoint.
+- Routine collection must not require the user to click GitHub. Use the configured schedule for normal video/photo slots. If an immediate manual dispatch is explicitly needed and the connected GitHub action set lacks a dispatch write operation, report the limitation honestly; do not imply a run was launched.

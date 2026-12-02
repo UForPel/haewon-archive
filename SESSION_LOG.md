@@ -2966,4 +2966,27 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 2. Inspect exact run input, direct HTTPS YouTube URLs, unique video IDs, channel/source evidence, Haewon relevance and thumbnail HTTP status/content type.
 3. Trace `news.added` producer/consumer and assert persisted delta against `data/discovery.json` before reporting accepted records.
 4. After 17:17 KST, verify all three schedule predicates and measure photo-only candidates without changing protected images.
-
+## 2026-12-02 — Continuation: dispatch repair, metrics correction, and production verification
+### Live baseline and protected scope
+- Rechecked repository main, open PRs, Actions and operating documents. Main after all changes/finalization: `12669e588afe146d44b88ccf5d8cf2337bc72bec`.
+- PR #92/#93/#94 remained open at their original head SHAs and were not modified.
+- Actions inventory was paged through all 10 pages: 941 runs, 941 unique run IDs, no active runs at the final check. Event totals: push 666, pull_request 246, workflow_dispatch 2, schedule 27.
+- Protected Discovery baseline at `a8be3319070de2f1cd3199a03dca82fa631a45cb`: 1,042 records. Current Discovery: 1,053. No baseline records missing; two existing records changed only in `publisherArticleUrl`. The 273-record shared-thumbnail group is unchanged byte-for-byte.
+### Workflow dispatch and test failure
+- Run #660 / `46806238064`: `workflow_dispatch`, actor `UForPel`, failed before collection. Test output: 302/305 passed; three failures were editorial search-rotation assertions. The step-wide `GITHUB_EVENT_NAME=workflow_dispatch` and video input leaked into tests calling `getDailySearches()` without explicit context.
+- PR #156 merged as `9516c4bd2da845271c9dfa7ca64470ef9bd48acc`; exact-head PR CI #244 / `46806522381` passed. Defaults are now deterministic; production passes event context explicitly, and improvement-cycle reporting receives the same video input.
+### Production #661 and metric discrepancy
+- Production #661 / `46806567454` ran on push after #156; tests, collection, validation and Pages deployment succeeded. Search pack 5 (editorial), not video. It fetched 47 candidates / 42 unique incoming; old `news.added=12`, while Discovery grew from 1,042 to 1,051 (+9).
+- Investigation confirmed the old `added` calculation counted new URLs before normalized-title merge, not records persisted. All 1,042 old IDs remained; two `publisherArticleUrl` fields were enriched; the 273 shared-image group remained unchanged.
+- PR #157 merged as `77e7f9681fa32109f47d4afdc993c199c1929930`; exact-head CI #46806885189 passed. `news.added` now counts persisted additions and `news.newUrlCandidates` reports distinct new URLs separately.
+### Protected thumbnail field-shape regression
+- Production #662 / `46806940448` failed at `assertExistingThumbnailFieldsPreserved` for one record. The merge code created optional thumbnail properties with `undefined` even when absent on the protected legacy record.
+- PR #158 merged as `be89812e9a8ddbb90bf0bb9df57db472bdf7d149`; exact-head CI #46807055592 passed. Protected merge now preserves property presence and values exactly; regression test added.
+### Production #663 final result
+- Production #663 / `46807099219` completed successfully: test/collect/validate step success, Pages artifact uploaded and deploy step success; final run-log `deployment.outcome=success`.
+- Run log: fetched 46, uniqueIncoming 42, newUrlCandidates 5, added 2; Discovery 1,053. Current videos 31; photos 2. No direct YouTube watch/youtu.be URLs in Discovery.
+- Pages artifact ID `15568148984`, name `github-pages`, size 1,126,170 bytes.
+### Remaining / unverified
+- No successful video-only collection has yet been verified. Run #660 failed before collector execution; #661 and #663 were push-triggered editorial pack 5 runs.
+- Latest schedule run observed was #651 / `46594327645` at 2026-12-01T06:56:16Z; trigger `github_schedule`, exact expression `17 * * * *`, status partial (Bing HTML failures). No 2026-12-02 17:17 KST photo schedule run had occurred by this checkpoint.
+- Do not ask the user to click for routine schedule slots. Recheck after 17:17 KST for event=schedule, run-log trigger=github_schedule, exact expression=17 * * * *. Next scheduled 08:17 KST slot should select the video pack if GitHub emits the schedule event; confirm actual run and persisted results rather than assuming it ran.

@@ -660,4 +660,9 @@ Decision: retain existing search pack and retry policies; the new nested audit r
 - No source-policy or YouTube collection-gate change. Keep YouTube Atom disabled; the bounded video pack must rely only on permitted RSS metadata and explicit direct HTTPS YouTube URLs.
 - Record `news.added` separately from persisted discovery growth. For Production #659, `news.added=2` did not correspond to a changed discovery file: 1,042 records and SHA `056784168006b2d1f1b5d54eecb1e607e1e38c06` remained unchanged. Root cause unresolved; do not reinterpret the two as saved records.
 - No verified video-only dispatch or qualifying 17:17 photo schedule has been observed in this checkpoint.
-
+## 2026-12-02 — Search context, persisted-addition metrics and protected legacy fields
+- Decision: `getDailySearches()` defaults are environment-independent. Production entrypoints pass `GITHUB_EVENT_NAME`, `GITHUB_EVENT_SCHEDULE`, and `GITHUB_EVENT_INPUTS_SEARCH_PACK` explicitly. This prevents manual video dispatch inputs leaking into tests.
+- Decision: `news.added` is the number of newly persisted Discovery records after merge/deduplication. `news.newUrlCandidates` records distinct incoming URLs not previously present. Do not equate the two.
+- Decision: for protected records, preserve exact presence/value of `thumbnailUrl` and `thumbnailMetaFetch`. Optional-property absence is part of the legacy data contract.
+- PR #156, #157 and #158 were merged only after exact-head CI passed. PR #92/#93/#94 remain open and untouched.
+- Production #663 validated the revised behavior: 5 new URL candidates, 2 persisted additions, Discovery 1,053. The protected 1,042-record baseline and 273-record shared-thumbnail group remain intact.

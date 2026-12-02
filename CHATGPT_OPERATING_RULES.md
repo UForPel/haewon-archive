@@ -1346,4 +1346,10 @@ Continue with a real user-visible feature or measured source/data improvement, n
 - When the GitHub integration lacks a workflow-dispatch write action, do not imply a manual workflow run was triggered. Record the limitation, provide the exact Actions workflow page for user-triggered dispatch, and verify the resulting run by event/input and its persisted data.
 - A run-log `news.added` value is an ingestion metric, not proof that records were committed. Compare the exact `data/discovery.json` blob SHA and record count before/after; explain any mismatch before reporting growth.
 - A scheduled slot is valid only when the Actions event, normalized run-log trigger, and exact cron expression all match. Do not treat a push/manual run as schedule evidence.
-
+## 2026-12-02 — Operational corrections from workflow_dispatch and Production runs
+- Keep `getDailySearches()` deterministic by default. Pass GitHub event name, schedule expression and dispatch input explicitly from the production entrypoint; never let the Actions job environment silently change unit-test defaults.
+- In discovery metrics, distinguish incoming unique URLs from records actually persisted. `news.added` is persisted record additions; `news.newUrlCandidates` is the new-URL candidate count. Compare both with the committed Discovery delta.
+- Protected-record invariants include property presence, not just values. Do not create `thumbnailUrl: undefined` or `thumbnailMetaFetch: undefined` on a protected legacy record that did not previously have those properties.
+- Do not ask the user to launch routine scheduled collection in GitHub. The configured 08:17 KST slot is the video pack and 17:17 KST slot is the photo pack, selected by the existing hourly cron. Verify the actual Actions event, run-log trigger, exact expression and persisted delta before reporting a scheduled run.
+- If a manual dispatch is explicitly required, use a connected workflow-dispatch write action when available. If unavailable, say so; do not pretend to run it or push an artificial commit to simulate a dispatch.
+- Latest verified production: #663 / run `46807099219`, success including Pages; exact main after finalization `12669e588afe146d44b88ccf5d8cf2337bc72bec`.

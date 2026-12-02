@@ -1678,4 +1678,9 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 3. Preserve Bing HTML diagnostics and compare future response path/bytes/hash/signals. Do not store raw bodies or attempt access-control workarounds.
 4. After 2026-12-02 17:17 KST, inspect the exact scheduled photo run using all three predicates and report relevant candidates separately from raw image signals.
 5. Keep 1,042 discovery records and the 273 shared-image legacy group intact unless a separately reviewed, approved migration is proposed.
-
+## 2026-12-02 — Next execution priorities
+1. After 17:17 KST, verify the photo run only if Actions event=`schedule`, run-log trigger=`github_schedule`, and `scheduleExpression=17 * * * *` all match. Measure photo candidates, unique URLs, source, relevance, thumbnail status and persisted delta.
+2. Verify the next 08:17 KST scheduled video-pack run by checking the same schedule predicates and the committed `news-collection-status.json` pack index. Confirm direct HTTPS YouTube URLs, distinct video IDs, source/channel evidence, Haewon relevance and thumbnail HTTP/content type. Do not count the manual #660 failure as a video sample.
+3. Keep the YouTube Atom/API collection gate disabled. No direct YouTube URLs were found in Discovery at the #663 checkpoint; the archive remains at 31 videos.
+4. Continue monitoring Bing RSS response format and source health; do not bypass redirects, access controls, or anti-bot protections.
+5. Preserve all 1,042 original Discovery records and the 273 shared-thumbnail group; do not auto-delete or rewrite legacy records.

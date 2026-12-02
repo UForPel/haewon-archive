@@ -1750,4 +1750,8 @@ Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main, 열린 PR,
 - **Manual video-only collection launch (user action required):** [Open Collect and deploy archive workflow](https://github.com/UForPel/haewon-archive/actions/workflows/collect-and-deploy.yml). Choose **Run workflow**, set `search_pack=video`, and launch. The connected GitHub integration in this session did not expose a workflow-dispatch write action, so ChatGPT did not trigger it.
 - After launch, verify the run has `event=workflow_dispatch` and input `search_pack=video`; then inspect persisted discovery/video deltas and thumbnail HTTP results. Do not infer success from run completion alone.
 - Photo schedule checkpoint: on 2026-12-02 after 17:17 KST, require `event=schedule`, `trigger=github_schedule`, and `scheduleExpression=17 * * * *` before counting it as the photo-only sample.
-
+## 2026-12-02 — Do not require manual GitHub clicks for routine collection
+- Routine video/photo collection should use the existing scheduled workflow slots: 08:17 KST selects the video pack; 17:17 KST selects the photo pack under the hourly `17 * * * *` cron.
+- The assistant should use a connected workflow-dispatch write action if one is actually available and an immediate manual run is required. If no such action exists, report that limitation; do not pretend a dispatch occurred.
+- Do not ask the user to click GitHub Actions merely to keep routine automation running. Verify schedule event, run-log trigger, exact expression and persisted data instead.
+- Current evidence: manual #660 failed before collection; Production #663 succeeded on push with editorial search pack 5. No successful video-only run is verified yet.
