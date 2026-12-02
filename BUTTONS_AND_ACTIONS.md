@@ -1908,3 +1908,13 @@ Haewon Archive 다음 작업을 계속해. 최신 main과 열린 PR, Actions 전
 - The next response must not merely apologize or repeat a generic continuation prompt. It must report the exact current state of PR #169 and its new exact-head CI, then verify the 17:17 KST photo schedule after its scheduled time.
 - Use the hard gates in CHATGPT_OPERATING_RULES.md: live baseline, all-page Actions inventory, exact-head CI, sequential verified writes, authorization-aware merge, claim ledger, status separation, and reconciliation of the response with SESSION_LOG.
 - The concise 2–4 bullet work summary belongs immediately above the clickable next action. State verified outcomes and pending/unverified items separately.
+
+## 2026-12-02 — Separate copy, continuation, and archive-site controls
+
+Every Haewon Archive response handoff must show:
+1. A concise 2–4 bullet summary of actual work immediately above the controls.
+2. A separate 복사 action for the complete next-cycle prompt.
+3. A separate 다음 개발 action that submits that same prompt to the conversation.
+4. An 아카이브 사이트 action as the final control, linking to https://uforpel.github.io/haewon-archive/.
+
+Never combine the copy and continuation actions. The archive-site action is always last.

@@ -111,6 +111,14 @@ test('scheduled run logs preserve the exact GitHub cron expression',()=>{
  assert.equal(log.scheduleExpression,'17 11 * * *');
 });
 
+test('workflow_dispatch run logs preserve the explicitly selected search pack',()=>{
+ const log=buildRunLog({...base,trigger:'workflow_dispatch',searchPackInput:'photo'});
+ assert.equal(log.trigger,'workflow_dispatch');
+ assert.equal(log.searchPackInput,'photo');
+ const invalid=buildRunLog({...base,trigger:'workflow_dispatch',searchPackInput:'untrusted'});
+ assert.equal(Object.hasOwn(invalid,'searchPackInput'),false);
+});
+
 test('schedule expression is omitted for non-scheduled runs',()=>{
  const log=buildRunLog({...base,trigger:'push',scheduleExpression:'17 11 * * *'});
  assert.equal(log.trigger,'github_push');

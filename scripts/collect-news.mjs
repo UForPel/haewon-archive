@@ -13,6 +13,7 @@ export const SEARCH_PACKS = [
   ['NMIXX Haewon Japan news','오해원 해외 활동','Haewon international interview','엔믹스 해원 활동 소식','Haewon radio appearance','NMIXX Haewon television'],
   ['site:youtube.com/watch NMIXX HAEWON fancam','site:youtube.com/watch 엔믹스 해원 직캠','site:youtube.com/watch 오해원 직캠','NMIXX HAEWON concert fancam','엔믹스 해원 콘서트 직캠','Haewon NMIXX focus cam fancam']
 ];
+export const PHOTO_SEARCH_PACK_INDEX = 3;
 export const VIDEO_SEARCH_PACK_INDEX = 6;
 export const SEARCHES = SEARCH_PACKS.flat();
 export function getDailySearches(day = new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Seoul'}), runSlot = Number(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul',hour:'2-digit',hourCycle:'h23'})), eventName = '', scheduleExpression = '', searchPackInput = '') {
@@ -21,10 +22,9 @@ export function getDailySearches(day = new Date().toLocaleDateString('en-CA',{ti
   // Keep the existing two-slot test/API contract (0=morning, 1=evening),
   // while allowing production to pass the actual KST hour.
   const hour = requestedSlot === 0 ? 8 : requestedSlot === 1 ? 13 : requestedSlot;
-  // The hourly 08:17 KST run remains on the rotating editorial pack. The
-  // dedicated dispatcher alone selects the video pack via workflow_dispatch.
-  // The 17:17 KST hourly schedule remains photo-only.
-  if (eventName === 'schedule' && hour === 17 && scheduleExpression === '17 * * * *') return SEARCH_PACKS[3];
+  // Dedicated dispatchers select photo and video packs explicitly. Hourly
+  // schedule runs always remain on the rotating editorial packs.
+  if (eventName === 'workflow_dispatch' && searchPackInput === 'photo') return SEARCH_PACKS[PHOTO_SEARCH_PACK_INDEX];
   if (eventName === 'workflow_dispatch' && searchPackInput === 'video') return SEARCH_PACKS[VIDEO_SEARCH_PACK_INDEX];
   const slot = hour >= 12 ? 1 : 0;
   const editorialPacks = SEARCH_PACKS.filter((_, index) => index !== 3 && index !== VIDEO_SEARCH_PACK_INDEX);

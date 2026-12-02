@@ -1,0 +1,29 @@
+name: Scheduled photo discovery dispatch
+
+on:
+  # 08:17 UTC = 17:17 KST. Dispatch the photo pack explicitly so hourly
+  # schedule delays cannot silently select a rotating editorial pack.
+  schedule:
+    - cron: "17 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: haewon-photo-dispatch
+  cancel-in-progress: false
+
+jobs:
+  dispatch-photo-collection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Dispatch bounded photo search pack
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh workflow run collect-and-deploy.yml --repo "$GITHUB_REPOSITORY" --ref main -f search_pack=photo
+          echo "Dispatched Collect and deploy archive with search_pack=photo."

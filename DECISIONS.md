@@ -801,3 +801,9 @@ Decision: retain existing search pack and retry policies; the new nested audit r
 - No post-merge dedicated video dispatcher run observed; next due 2026-12-03 08:17 KST. Verify the dispatcher and downstream `workflow_dispatch` input `search_pack=video`.
 - PR #92/#93/#94 remain open and untouched at original HEADs `77a22fd2be82665684be6d401e31c086b1d440e0`, `72330ce466e684e3135f3838bd7847c57c8645a8`, `79e00d01f8325374b9ad23005279382dba2dc4eb`.
 - Main after Production #673 run-log finalization: `ddbbb276007e56917969f0203878910d6367a36f`.
+
+## 2026-12-02 — Dedicated photo search-pack dispatch
+- Decision: separate the 17:17 KST photo pack from the hourly editorial rotation, using a dedicated scheduled dispatcher that passes `search_pack=photo` to the Production collector.
+- Rationale: GitHub's hourly schedule may be delayed; selecting the pack from the current KST hour can make the intended photo slot ambiguous. An explicit workflow-dispatch input plus a persisted run-log field makes the pack verifiable.
+- The hourly collector continues its editorial rotation; the photo pack is selected only by `workflow_dispatch` with the validated input `photo`. Video remains separately dispatched with `video`.
+- This does not claim GitHub schedule punctuality or new photo acquisition. Verify actual Actions event, dispatch input, run-log field, data deltas, and Pages deployment after the workflow is merged.

@@ -3187,3 +3187,24 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 - Re-fetch current PR #169 head and wait for its new exact-head CI to pass before considering merge; re-fetch base/head and mergeability immediately before any merge.
 - After 17:17 KST, verify the photo schedule with Actions `event=schedule`, run log `trigger=github_schedule`, cron `17 * * * *`, KST hour 17 and photo pack selection. Compare persisted data/candidate deltas; never substitute a push run.
 - Record every verified and unverified result in the same cycle and keep the 2–4 bullet summary immediately above the next action button.
+
+## 2026-12-02 — Dedicated photo-pack dispatch and response controls
+
+### Baseline verified in this cycle
+- Live main at start: db1c242f669c081556cd18453bc39d1ecc2dee20; all seven operating documents were fetched from that exact main.
+- Open PRs: #92/#93/#94 only; their HEADs remain `79e00d01f8325374b9ad23005279382dba2dc4eb`, `72330ce466e684e3135f3838bd7847c57c8645a8`, and `77a22fd2be82665684be6d401e31c086b1d440e0`; none was modified.
+- Actions inventory: 983 runs across 10 pages (9×100 + 83). Latest schedule run #664 / `46810659596` started 13:33:09 KST, trigger `github_schedule`, expression `17 * * * *`, and completed successfully. No 17:17 KST schedule run was present by 17:19:34 KST.
+- Latest Production #673 / `46837403523` was `event=push`, not schedule. Its run log records 46 fetched news rows, 41 unique incoming, 3 new URL candidates, 0 added; it is not evidence of the photo pack.
+- Existing curated photos: 8. Current discovery and photo-candidate data remain the last persisted snapshot; no new photo data is claimed from the unobserved 17:17 slot.
+
+### Improvement implemented in PR branch
+- Add a dedicated photo dispatcher at 08:17 UTC (17:17 KST), mirroring the separate video dispatcher. It dispatches the collector with explicit `search_pack=photo`.
+- Hourly `17 * * * *` runs remain on editorial rotation; only `workflow_dispatch` with `search_pack=photo` selects photo queries. This prevents an hourly run from being misclassified as the dedicated photo pack.
+- Persist the validated `searchPackInput` in run logs, enabling future evidence checks to confirm both the workflow dispatch input and the selected pack.
+- Add unit tests for explicit photo/video pack selection and run-log input validation.
+- Update the response contract: separate copy button, next-development button, and archive-site button last.
+
+### Verification and remaining work
+- Code and documentation changes are prepared on `feat/dedicated-photo-dispatch-20261202`; CI and merge must be checked against the final exact HEAD before any merge.
+- The actual 17:17 KST photo dispatch and downstream Production run remain unverified until the workflow exists on main and a scheduled event is observed.
+- No data files were changed in this cycle; no photo-count increase is claimed.

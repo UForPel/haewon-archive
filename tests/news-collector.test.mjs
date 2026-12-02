@@ -181,15 +181,16 @@ test('news search packs rotate between twice-daily runs and expand topic coverag
  assert.ok(SEARCHES.some(query=>/방송|broadcast|radio/i.test(query)));
 });
 
-test('17:17 photo schedule and explicit video dispatch stay separate without a duplicate hourly video pass',()=>{
+test('dedicated photo and video dispatches are explicit while hourly schedules remain editorial',()=>{
  const day='2026-12-02';
- assert.deepEqual(getDailySearches(day,17,'schedule','17 * * * *'),SEARCH_PACKS[3]);
- assert.notDeepEqual(getDailySearches(day,8,'schedule','17 * * * *'),SEARCH_PACKS[6]);
- assert.notDeepEqual(getDailySearches(day,8,'schedule','17 * * * *'),SEARCH_PACKS[3]);
- assert.deepEqual(getDailySearches(day,11,'workflow_dispatch','','video'),SEARCH_PACKS[6]);
+ assert.deepEqual(getDailySearches(day,17,'workflow_dispatch','','photo'),SEARCH_PACKS[3]);
+ assert.deepEqual(getDailySearches(day,8,'workflow_dispatch','','video'),SEARCH_PACKS[6]);
+ const scheduled=getDailySearches(day,17,'schedule','17 * * * *');
+ assert.ok(SEARCH_PACKS.filter((_,index)=>index!==3&&index!==6).some(pack=>JSON.stringify(pack)===JSON.stringify(scheduled)));
+ assert.notDeepEqual(scheduled,SEARCH_PACKS[3]);
+ assert.notDeepEqual(scheduled,SEARCH_PACKS[6]);
  assert.notDeepEqual(getDailySearches(day,17,'push','17 * * * *'),SEARCH_PACKS[3]);
- assert.notDeepEqual(getDailySearches(day,17,'schedule','0 * * * *'),SEARCH_PACKS[3]);
- assert.notDeepEqual(getDailySearches(day,8,'push','17 * * * *'),SEARCH_PACKS[6]);
+ assert.notDeepEqual(getDailySearches(day,17,'push','17 * * * *'),SEARCH_PACKS[6]);
  assert.equal(SEARCH_PACKS[3].length,6);
  assert.equal(SEARCH_PACKS[6].length,6);
 });
