@@ -2990,3 +2990,25 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 - No successful video-only collection has yet been verified. Run #660 failed before collector execution; #661 and #663 were push-triggered editorial pack 5 runs.
 - Latest schedule run observed was #651 / `46594327645` at 2026-12-01T06:56:16Z; trigger `github_schedule`, exact expression `17 * * * *`, status partial (Bing HTML failures). No 2026-12-02 17:17 KST photo schedule run had occurred by this checkpoint.
 - Do not ask the user to click for routine schedule slots. Recheck after 17:17 KST for event=schedule, run-log trigger=github_schedule, exact expression=17 * * * *. Next scheduled 08:17 KST slot should select the video pack if GitHub emits the schedule event; confirm actual run and persisted results rather than assuming it ran.
+
+
+## 2026-12-02 — Reliable scheduled video dispatch implementation
+### Baseline
+- Live main: `594d93f504b5163206747c4d614eb1b7401bc81b`.
+- Open PRs: #92/#93/#94 only; all three remain untouched.
+- Production #664 / `46810659596`: event `schedule`, trigger `github_schedule`, exact expression `17 * * * *`; conclusion success and Pages deploy success. Search pack 5 (editorial), 50 fetched, 45 unique incoming, 4 new URL candidates, 1 persisted Discovery addition. Discovery 1,054; videos 31; photos 2.
+### Finding and implementation
+- Video pack selection in `scripts/collect-news.mjs` depended on the actual KST hour when the scheduled job began. A delayed scheduled start can therefore miss the intended 08:17 KST video slot.
+- Created branch `fix/reliable-video-schedule-dispatch-20261202` from the live main SHA.
+- Added `.github/workflows/video-dispatch.yml`: daily 23:17 UTC (08:17 KST) schedule invokes the existing production workflow with explicit `search_pack=video` using the workflow token and `actions: write` permission.
+- Updated `.github/workflows/collect-and-deploy.yml` to ignore dispatcher-only pushes, preventing an extra push-triggered production pass on merge; hourly `17 * * * *` schedule is unchanged.
+- Added a workflow contract test covering cron, permission, token, dispatch command, explicit input propagation and path ignore.
+### Verification state
+- GitHub branch commits: workflow path-ignore `82e918d257dc384a92085ea25ed4f95d4d93ce35`; dispatcher workflow `31a3b6c09ab4cdfcaa635c3c97116e47f443a628`; contract test `4c37e1843c4d7dd08590c35e920b1578ca01a565`.
+- PR, exact-head CI, merge, scheduler execution, resulting video candidate yield, data commit and Pages deployment are not yet verified. Do not describe this as deployed.
+- Existing archive data and protected thumbnail fields were not changed. PR #92/#93/#94 were not modified.
+### Next
+1. Finish updating all seven operating documents and open the PR.
+2. Verify exact-head CI (Unit tests and committed archive validation); repair any failures on the same branch and recheck the new exact head.
+3. Merge only after CI passes; verify main, workflow registration and the next 08:17 KST dispatch event/input.
+4. Compare the `data/discovery.json` and `data/videos.json` blobs before/after the dispatched Production run. Report candidate counts separately from persisted additions and inspect direct HTTPS YouTube provenance.
