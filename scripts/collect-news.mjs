@@ -116,8 +116,8 @@ export function getFeedResponsePath(value=''){
 export function summarizeHtmlResponse(body=''){
  const text=String(body||''),lower=text.toLowerCase();
  const markers=[
-  ['captcha',/\\bcaptcha\\b|recaptcha/i],
-  ['robot-check',/\\b(?:robot|automated request|are you a robot)\\b/i],
+  ['captcha',/\bcaptcha\b|recaptcha/i],
+  ['robot-check',/\b(?:robot|automated request|are you a robot)\b/i],
   ['access-denied',/access denied|request blocked|forbidden/i],
   ['unusual-traffic',/unusual traffic|automated queries/i],
   ['consent',/cookie consent|consent required|privacy choices/i],
