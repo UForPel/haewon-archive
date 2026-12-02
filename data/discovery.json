@@ -5856,7 +5856,7 @@
     "id": "937b773eb419381da3d0",
     "title": "Haewon of NMIXX, from ‘skin-and-bones’ to eye hollows… Regarding the changed appearance, “Take care of your health”",
     "url": "https://sports.khan.co.kr/en/article/202610231530007",
-    "publisherArticleUrl": "https://sports.khan.co.kr/en/article/202610231530007",
+    "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9D%BC%EB%B0%98/haewon-of-nmixx-from-skin-and-bones-to-eye-hollows-regarding-the-changed-appearance-take-care-of-your-health/ar-AA2fSXii",
     "sourceUrl": "",
     "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0521ab154742799db1c22930968c71&url=https%3a%2f%2fsports.khan.co.kr%2fen%2farticle%2f202610231530007&c=1238094118948107116&mkt=ko-kr",
     "publisherHost": "sports.khan.co.kr",
@@ -10769,6 +10769,59 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "18b48053f86dc25ff806",
+    "title": "엔믹스 해원 '초미니로 뽐낸 각선미'[엑's HD포토]",
+    "url": "https://www.xportsnews.com/article/2224932",
+    "publisherArticleUrl": "https://www.xportsnews.com/article/2224932",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0fcaf562b24268a884fab3cf05a52c&url=https%3a%2f%2fwww.xportsnews.com%2farticle%2f2224932&c=11821050839736578710&mkt=ko-kr",
+    "publisherHost": "www.xportsnews.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%EC%97%94%EB%AF%B9%EC%8A%A4%20%ED%95%B4%EC%9B%90%20%ED%99%9C%EB%8F%99%20%EC%86%8C%EC%8B%9D&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0fcaf562b24268a884fab3cf05a52c&url=https%3a%2f%2fwww.xportsnews.com%2farticle%2f2224932&c=11821050839736578710&mkt=ko-kr",
+        "articleUrl": "https://www.xportsnews.com/article/2224932",
+        "host": "www.xportsnews.com"
+      }
+    ],
+    "publishedAt": "2026-12-01T23:17:00.000Z",
+    "description": "(엑스포츠뉴스 김포공항, 고아라 기자) 그룹 엔믹스(NMIXX)가 2일 오전 해외 일정 참석차 김포국제공항을 통해 일본으로 출국했다. 엔믹스 해원이 출국장으로 향하고 있다.",
+    "thumbnailUrl": "https://image.xportsnews.com/contents/images/upload/article/2026/1202/1796163373986710.webp",
+    "thumbnailSource": "twitter:image",
+    "thumbnailCandidates": [],
+    "sourceName": "엑스포츠뉴스",
+    "discoverySource": "bing-news-rss",
+    "query": "엔믹스 해원 활동 소식",
+    "discoveredAt": "2026-12-02T07:38:27.494Z",
+    "status": "candidate",
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://image.xportsnews.com/contents/images/upload/article/2026/1202/1796163373986710.webp",
+        "source": "twitter:image",
+        "priority": 2
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://www.xportsnews.com/article/2224932",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.xportsnews.com/article/2224932",
+      "resolvedArticleHost": "www.xportsnews.com",
+      "fetchedAt": "2026-12-02T07:38:27.494Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "twitter:image",
+      "url": "https://image.xportsnews.com/contents/images/upload/article/2026/1202/1796163373986710.webp",
+      "articleUrl": "https://www.xportsnews.com/article/2224932",
+      "observedAt": "2026-12-02T07:38:27.494Z"
+    }
   },
   {
     "id": "e0999d9026f5db431008",
