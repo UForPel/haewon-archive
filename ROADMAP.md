@@ -1821,3 +1821,10 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 - No post-merge dedicated video dispatcher run observed; next due 2026-12-03 08:17 KST. Verify the dispatcher and downstream `workflow_dispatch` input `search_pack=video`.
 - PR #92/#93/#94 remain open and untouched at original HEADs `77a22fd2be82665684be6d401e31c086b1d440e0`, `72330ce466e684e3135f3838bd7847c57c8645a8`, `79e00d01f8325374b9ad23005279382dba2dc4eb`.
 - Main after Production #673 run-log finalization: `ddbbb276007e56917969f0203878910d6367a36f`.
+
+## 2026-12-02 — Next verification after dedicated photo dispatch
+1. Verify the existing video dispatcher at 2026-12-03 08:17 KST: dispatcher `event=schedule`, downstream collector `event=workflow_dispatch`, input and run-log `searchPackInput=video`, improvement-cycle pack index 6, and actual video data delta.
+2. Verify the new photo dispatcher at 2026-12-03 17:17 KST: dispatcher `event=schedule`, downstream collector `event=workflow_dispatch`, input and run-log `searchPackInput=photo`, improvement-cycle pack index 3, `news-collection-status.searchPack=3`, and actual discovery/photo-candidate/curated-photo deltas.
+3. Compare candidates, unique article URLs, source hosts, thumbnail previews, and newly curated photo records. Keep unreviewed candidates separate and preserve the 273 protected legacy shared-image records.
+4. Confirm Production validation, run-log finalization, Pages artifact and deployment for each downstream collection. Do not count a push run as schedule evidence; do not claim visual QA without browser verification.
+5. Continue improving the photo review queue and source-backed preview coverage after the two dispatches are measured.
