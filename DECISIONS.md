@@ -807,3 +807,8 @@ Decision: retain existing search pack and retry policies; the new nested audit r
 - Rationale: GitHub's hourly schedule may be delayed; selecting the pack from the current KST hour can make the intended photo slot ambiguous. An explicit workflow-dispatch input plus a persisted run-log field makes the pack verifiable.
 - The hourly collector continues its editorial rotation; the photo pack is selected only by `workflow_dispatch` with the validated input `photo`. Video remains separately dispatched with `video`.
 - This does not claim GitHub schedule punctuality or new photo acquisition. Verify actual Actions event, dispatch input, run-log field, data deltas, and Pages deployment after the workflow is merged.
+
+## 2026-12-02 — Photo dispatcher merged and first Production after merge
+- PR #170 merged as `9c744e352868563526f0abf849dea228f7b05274`; final exact-head CI #284 / run `46841505014` passed.
+- Production #674 / run `46841564161` completed successfully as a push-triggered editorial run (`searchPack=5`), with 48 fetched, 43 unique incoming, 3 new URL candidates, 0 added; Google 8, Bing 40, Newsis 0; Pages artifact `15584913920` deployed successfully.
+- This is not evidence that the photo dispatcher has executed. The next expected photo slot is 2026-12-03 17:17 KST; verify the dispatcher schedule event and downstream `workflow_dispatch` input/run-log `searchPackInput=photo` before claiming success.

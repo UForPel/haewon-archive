@@ -3230,3 +3230,23 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 ### Follow-up correction to photo workflow test — 2026-12-02
 - Exact-head CI run `46841333832` again failed at module parsing because the prior edit left escaped quote characters in the added photo assertion. The assertion is simplified to check the presence of `GITHUB_EVENT_INPUTS_SEARCH_PACK:` without duplicating the already-tested exact expression from the video contract.
 - A new exact-head CI is required; earlier successful CI on intermediate HEADs is not valid for merge.
+
+## 2026-12-02 — PR #170 merged and Production #674 verified
+
+### Final verified outcome
+- PR #170 was merged by squash. Merge commit: `9c744e352868563526f0abf849dea228f7b05274`. Latest main after Production run-log finalization: `834a1ce425cde71f37a289e35cd8f60b6ec206c4`.
+- Final exact-head PR CI #284 / run `46841505014` passed on `70294ea12884e5fcfc00d2a8c661cac944451806`: Unit tests and Validate committed archive data both succeeded. Earlier failed intermediate runs #279/#281/#282 were corrected; do not report them as the final result.
+- Production #674 / run `46841564161` completed successfully on the merge commit. Event was `push`, not schedule. Run log `data/run-logs/46841564161.json` finalized successfully with `trigger=github_push`, queue delay 7,000ms, duration 48,516ms, `deployment.outcome=success`.
+- Production #674 used editorial `searchPack=5`: 48 fetched, 43 unique incoming, 3 new URL candidates, 0 added; Google 8, Bing 40, Newsis 0; no query failures; validation passed.
+- Pages artifact `15584913920` (`github-pages`) was uploaded (1,207,965 bytes) and the `Deploy to GitHub Pages` step completed successfully. Direct visual browser QA remains unverified because the page preview endpoint was inaccessible.
+- Current archive counts: 35 videos (20 artist-official, 11 broadcaster-official, 4 unverified); 8 curated photo links; 29 photo candidates, 28 pending review. Production #674 did not increase the photo count.
+- Actions inventory after the cycle: 990 unique runs across 10 pages (676 push, 284 pull_request, 28 schedule, 2 workflow_dispatch). Open PRs remain #92/#93/#94 at their protected original HEADs; none was modified.
+
+### Photo dispatcher state
+- PR #170 added `.github/workflows/photo-dispatch.yml` at `17 8 * * *` UTC (17:17 KST), dispatching the Production collector with `search_pack=photo`.
+- Hourly `17 * * * *` schedule now remains on editorial rotation. Photo/video packs are selected only by explicit workflow-dispatch inputs; run logs preserve the validated `searchPackInput`.
+- The Production job guard now blocks bot push loops but permits explicit `workflow_dispatch` events, allowing the existing video dispatcher and new photo dispatcher to reach the collector.
+- The new photo schedule was added after the 2026-12-02 17:17 KST slot. Its first scheduled execution is expected at 2026-12-03 17:17 KST; no photo-dispatch success is claimed yet. The video dispatcher’s next slot is 2026-12-03 08:17 KST.
+
+### Correction to earlier test failures
+- PR #170 intermediate exact-head CI failures were due to one stale recursive-improvement expectation and then malformed quote escaping in a new workflow-contract test. Both were corrected; final exact-head CI #284 passed. Preserve this failure history rather than rewriting it as if no failures occurred.

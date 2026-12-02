@@ -2029,3 +2029,10 @@ Stage summary: PR #121 code merged and deployed by Production #643; run-log, sou
 - No post-merge dedicated video dispatcher run observed; next due 2026-12-03 08:17 KST. Verify the dispatcher and downstream `workflow_dispatch` input `search_pack=video`.
 - PR #92/#93/#94 remain open and untouched at original HEADs `77a22fd2be82665684be6d401e31c086b1d440e0`, `72330ce466e684e3135f3838bd7847c57c8645a8`, `79e00d01f8325374b9ad23005279382dba2dc4eb`.
 - Main after Production #673 run-log finalization: `ddbbb276007e56917969f0203878910d6367a36f`.
+
+## 2026-12-02 — Dedicated photo dispatcher merged
+- PR #170 merged as `9c744e352868563526f0abf849dea228f7b05274`; current main after run-log finalization: `834a1ce425cde71f37a289e35cd8f60b6ec206c4`.
+- Final exact-head CI #284 (`46841505014`) passed. Production #674 (`46841564161`) succeeded after merge; event `push`, run-log `trigger=github_push`, search pack 5 editorial. Validation and Pages deploy succeeded.
+- Pages artifact `15584913920` (`github-pages`) uploaded at 1,207,965 bytes. Browser visual QA was not verified.
+- Data snapshot: videos 35; curated photos 8; photo candidates 29 (28 pending review). Production #674 did not add new archive records.
+- Photo dispatcher scheduled at 17:17 KST via `.github/workflows/photo-dispatch.yml`, with explicit `search_pack=photo`; next expected run 2026-12-03. Video dispatcher next expected 08:17 KST 2026-12-03. Both downstream run-log inputs and data deltas remain pending verification.

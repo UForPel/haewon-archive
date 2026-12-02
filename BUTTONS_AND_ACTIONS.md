@@ -1918,3 +1918,17 @@ Every Haewon Archive response handoff must show:
 4. An 아카이브 사이트 action as the final control, linking to https://uforpel.github.io/haewon-archive/.
 
 Never combine the copy and continuation actions. The archive-site action is always last.
+
+## 2026-12-02 — Next development prompt: verify video and photo dispatches
+
+Haewon Archive 다음 개발 주기를 진행해. 최신 main SHA, 열린 PR, Actions 전체 페이지, Production, 데이터 커밋, Pages와 일곱 운영 문서를 다시 실시간 확인해. PR #92/#93/#94는 절대 수정하지 마. PR #170에서 병합한 전용 video/photo dispatcher를 실제 실행으로 검증해.
+
+- 2026-12-03 08:17 KST video dispatcher: dispatcher `event=schedule`, downstream Production `event=workflow_dispatch`, `search_pack=video`, run-log `searchPackInput=video`, `data/news-collection-status.json` 및 `data/improvement-cycle.json` pack index 6을 모두 확인해. `data/videos.json`의 신규 고유 영상과 출처 분류 변화를 비교해.
+- 2026-12-03 17:17 KST photo dispatcher: dispatcher `event=schedule`, downstream Production `event=workflow_dispatch`, `search_pack=photo`, run-log `searchPackInput=photo`, `data/news-collection-status.json` 및 `data/improvement-cycle.json` pack index 3을 모두 확인해. `data/discovery.json`, `data/photo-candidates.json`, `data/photos.json`의 실제 신규 URL·중복·검토 대기·정식 등록 차이를 비교해.
+- 두 dispatcher의 실행 시각과 downstream 입력을 별도 증거로 취급해. push 이벤트를 schedule 증거로 대체하지 마. `github-actions[bot]`이 명시적 workflow_dispatch에서 collector를 통과하는지도 확인하고, bot push-loop 보호가 유지되는지 확인해.
+- Production 테스트·validation, run-log, Pages artifact 및 Deploy to GitHub Pages를 확인해. 브라우저 시각 검증은 실제로 수행한 경우에만 완료로 표시해.
+- 미검수 사진 후보는 자동 정식 등록하지 말고, 기존 273개 보호 레거시 공유 이미지 기록을 삭제·병합하지 마. 결과·실패·미확인 사항을 SESSION_LOG와 관련 문서에 기록해.
+
+### 응답 컨트롤
+- 2~4개 짧은 한국어 작업 요약 바로 아래에 전체 프롬프트 복사 버튼과 동일 프롬프트 제출 버튼을 별도로 제공한다.
+- 아카이브 사이트 버튼은 항상 마지막에 배치한다: https://uforpel.github.io/haewon-archive/.

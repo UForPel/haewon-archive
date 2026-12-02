@@ -960,3 +960,11 @@ Do not enable a five-minute production loop until the external scheduler and sec
 - No post-merge dedicated video dispatcher run observed; next due 2026-12-03 08:17 KST. Verify the dispatcher and downstream `workflow_dispatch` input `search_pack=video`.
 - PR #92/#93/#94 remain open and untouched at original HEADs `77a22fd2be82665684be6d401e31c086b1d440e0`, `72330ce466e684e3135f3838bd7847c57c8645a8`, `79e00d01f8325374b9ad23005279382dba2dc4eb`.
 - Main after Production #673 run-log finalization: `ddbbb276007e56917969f0203878910d6367a36f`.
+
+## 2026-12-02 — Latest operational handoff
+- PR #170 merged as `9c744e352868563526f0abf849dea228f7b05274`; latest main after Production run-log finalization is `834a1ce425cde71f37a289e35cd8f60b6ec206c4`.
+- Dedicated photo dispatcher `.github/workflows/photo-dispatch.yml` runs at 17:17 KST and sends `search_pack=photo`. Hourly schedule runs remain editorial. Run logs now retain validated `searchPackInput`; Production allows explicit workflow_dispatch from `github-actions[bot]` while blocking bot push loops.
+- Final exact-head PR CI #284 / `46841505014` passed. Production #674 / `46841564161` completed successfully from the merge push and deployed Pages artifact `15584913920` (1,207,965 bytes). This was a push/editorial pack run, not photo schedule evidence.
+- Current data: 35 videos; 8 curated photos; 29 photo candidates (28 pending review). Production #674: 48 fetched, 43 unique incoming, 3 new URL candidates, 0 added; Google 8, Bing 40, Newsis 0; no query failures.
+- Actions inventory: 990 runs across 10 pages (676 push, 284 pull_request, 28 schedule, 2 workflow_dispatch). PR #92/#93/#94 remain protected and unchanged.
+- Next: verify video dispatch at 2026-12-03 08:17 KST (`search_pack=video`, run-log `searchPackInput=video`, pack index 6) and photo dispatch at 2026-12-03 17:17 KST (`search_pack=photo`, run-log `searchPackInput=photo`, pack index 3). Compare persisted video/photo/discovery deltas and Pages deployment. Visual browser QA remains unverified.
