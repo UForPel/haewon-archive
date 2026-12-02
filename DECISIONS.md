@@ -654,3 +654,10 @@ Decision: retain existing search pack and retry policies; the new nested audit r
 - Actions inventory: 932/932 unique runs across 10 pages. PR #92/#93/#94 remain open with original head SHAs `77a22fd2be82665684be6d401e31c086b1d440e0`, `72330ce466e684e3135f3838bd7847c57c8645a8`, and `79e00d01f8325374b9ad23005279382dba2dc4eb`; none was modified.
 - Static `index.html` and `js/app.js` were inspected. The public Pages URL `https://uforpel.github.io/haewon-archive/` remained inaccessible to the independent web verifier, so live desktop/mobile visual QA is still unverified despite successful artifact deployment.
 - Seven operating documents and SESSION_LOG now record this evidence. Protected source/collection/security/Gemini policies and existing archive data were not changed by PR #153.
+
+
+## 2026-12-02 — Video dispatch and persistence checkpoint
+- No source-policy or YouTube collection-gate change. Keep YouTube Atom disabled; the bounded video pack must rely only on permitted RSS metadata and explicit direct HTTPS YouTube URLs.
+- Record `news.added` separately from persisted discovery growth. For Production #659, `news.added=2` did not correspond to a changed discovery file: 1,042 records and SHA `056784168006b2d1f1b5d54eecb1e607e1e38c06` remained unchanged. Root cause unresolved; do not reinterpret the two as saved records.
+- No verified video-only dispatch or qualifying 17:17 photo schedule has been observed in this checkpoint.
+
