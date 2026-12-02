@@ -1896,3 +1896,10 @@ Stage summary: PR #121 code merged and deployed by Production #643; run-log, sou
 - Video-only run #660 failed before collection (302/305 tests passed) due Actions event-input leakage. PR #156 fixed this. No successful video-only production run yet; #661 and #663 were push/editorial pack 5 runs. Direct YouTube URLs in Discovery: 0; video archive remains 31.
 - PR #158 fixed a separate protected legacy thumbnail-property-presence regression exposed by failed Production #662.
 - Today's 17:17 KST photo schedule remains unverified/pending at this checkpoint. Require all three predicates: Actions event `schedule`, run-log trigger `github_schedule`, exact `scheduleExpression=17 * * * *`.
+
+
+## 2026-12-02 — Scheduled video dispatch reliability (branch implementation)
+- Baseline main: `594d93f504b5163206747c4d614eb1b7401bc81b`. Production #664 succeeded including Pages deployment; search pack 5, 50 fetched, 45 unique incoming, 4 new URL candidates, 1 persisted Discovery addition.
+- Current archive: 31 videos, 2 official photo links, 1,054 Discovery records. No video growth verified in this cycle.
+- Branch `fix/reliable-video-schedule-dispatch-20261202` adds a daily 08:17 KST scheduler that explicitly dispatches the existing production workflow with `search_pack=video`. Existing hourly cron remains unchanged.
+- Workflow contract test added. Status: IMPLEMENTED ON BRANCH; TESTED/CI, MERGED, DEPLOYED and VIDEO-YIELD are pending.
