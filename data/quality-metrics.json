@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T07:44:05.644Z",
+  "generatedAt": "2026-12-02T07:54:05.172Z",
   "discoveryRelevance": {
     "totalCandidates": 1059,
     "articleCandidates": 866,
@@ -1356,17 +1356,17 @@
     "youtubeStatus": "disabled",
     "videosTotal": 35,
     "newsCandidatesTotal": 1059,
-    "newsUniqueFetched": 43,
+    "newsUniqueFetched": 42,
     "newsAddedLastRun": 0,
-    "duplicateBeforeMergeLastRun": 4,
+    "duplicateBeforeMergeLastRun": 5,
     "duplicateGroupsCurrent": 1059,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
       "before": 47,
-      "after": 42,
-      "collapsed": 5,
+      "after": 41,
+      "collapsed": 6,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 0,
@@ -3414,7 +3414,7 @@
     "sampledItems": 40,
     "checked": 41,
     "broken": [],
-    "rateLimited": 0,
+    "rateLimited": 4,
     "unreachable": 1,
     "thumbnailMissing": 673,
     "results": [
@@ -3493,8 +3493,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBUWHV3TFl4Q1paWTF4YnpPMlNnLTFobTJOTFhCTjNyRUFnWk5mNk93N1pEUTFCUlI2WncxY0pTVGFtQzFQNVJHSWFZOUdISEEyOEVOTWRnREQzN21D?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -3571,8 +3571,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1sTVNKcnAyc0hQdVBCcGxsTkg1ZVZtbUdFc3QzRV9RS1RmVlVxWC1ncXhfUmpNaWMtcFlSNmI1Q0FxZ1Z1NXZNMHdHSEg2bU9oclNrUXJDcnFBQjNf?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -3595,8 +3595,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBkQlMzX2loLTJLQldySXdGZVc3bGNLUFB1SklXLXRrM3Y0Qk5ZUjZ2NEkwYUo2ajRRR0R4MUY3akQySC0yS3BCLVBhZ2ZGNDZ0OThZMkpzd0Vzd0I1?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -3637,8 +3637,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9MMVlCQ2JKOGxjSnpKbnBLOTkxQk1SMU00c21JS2FUakdjX1lLRXBydUdoTjBwaDM5MmRuUncxR0EtWTI1TEQwQmhjYl9PdjctcFEwd19zbXBJV1I0?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -6322,7 +6322,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-02T07:44:05.695Z",
+    "generatedAt": "2026-12-02T07:54:05.204Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -8617,17 +8617,17 @@
     "total": 105,
     "counts": {
       "http-responded": 8,
-      "blocked": 1,
+      "blocked": 0,
       "paywall": 0,
       "not-found": 3,
-      "uncertain": 0
+      "uncertain": 1
     },
     "results": [
       {
         "articleId": "baaea643c6e7d0c5b9b4",
         "url": "https://www.sportskeeda.com/pop-culture/nmixx-s-haewon-diagnosed-covid-19",
-        "status": 403,
-        "state": "blocked",
+        "status": 405,
+        "state": "uncertain",
         "finalHost": "www.sportskeeda.com",
         "method": "HEAD"
       },

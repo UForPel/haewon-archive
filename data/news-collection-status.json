@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "collectedAt": "2026-12-02T07:44:02.118Z",
+  "collectedAt": "2026-12-02T07:54:01.867Z",
   "searchPack": 5,
   "googleNewsRssFreshnessFilter": "when:30d",
   "googleCandidates": 10,
@@ -85,8 +85,8 @@
         "datedCandidates": 3,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 599.7,
-        "p90PublicationLagHours": 599.7
+        "medianPublicationLagHours": 599.9,
+        "p90PublicationLagHours": 599.9
       },
       {
         "query": "Haewon international interview",
@@ -141,8 +141,8 @@
         "datedCandidates": 7,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 551.7,
-        "p90PublicationLagHours": 681.3
+        "medianPublicationLagHours": 551.9,
+        "p90PublicationLagHours": 681.5
       },
       {
         "query": "Haewon radio appearance",
@@ -227,8 +227,8 @@
         "datedCandidates": 8,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 1356.6,
-        "p90PublicationLagHours": 19374.8
+        "medianPublicationLagHours": 1356.8,
+        "p90PublicationLagHours": 19375
       },
       {
         "query": "오해원 해외 활동",
@@ -255,8 +255,8 @@
         "datedCandidates": 5,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 6710.9,
-        "p90PublicationLagHours": 9723.5
+        "medianPublicationLagHours": 6711,
+        "p90PublicationLagHours": 9723.6
       },
       {
         "query": "Haewon international interview",
@@ -283,8 +283,8 @@
         "datedCandidates": 1,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 15501.3,
-        "p90PublicationLagHours": 15501.3
+        "medianPublicationLagHours": 15501.5,
+        "p90PublicationLagHours": 15501.5
       },
       {
         "query": "엔믹스 해원 활동 소식",
@@ -311,64 +311,64 @@
         "datedCandidates": 12,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 21.5,
-        "p90PublicationLagHours": 9709
+        "medianPublicationLagHours": 21.7,
+        "p90PublicationLagHours": 9709.1
       },
       {
         "query": "Haewon radio appearance",
-        "candidates": 1,
+        "candidates": 2,
         "publicationFreshness": {
           "within7Days": 0,
           "within30Days": 0,
-          "within90Days": 1,
+          "within90Days": 2,
           "olderThan90Days": 0,
           "unknown": 0,
           "future": 0,
           "within7DaysRate": 0,
           "within30DaysRate": 0
         },
-        "uniqueCandidates": 1,
+        "uniqueCandidates": 2,
         "duplicateUrlOccurrences": 0,
         "duplicateTitleGroups": 0,
         "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 1,
+        "titleKeywordMatches": 2,
         "titleKeywordMatchRate": 100,
-        "explicitPublisherUrls": 1,
+        "explicitPublisherUrls": 2,
         "explicitPublisherUrlRate": 100,
-        "crossQueryDuplicateUrls": 0,
-        "datedCandidates": 1,
+        "crossQueryDuplicateUrls": 1,
+        "datedCandidates": 2,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 959.2,
-        "p90PublicationLagHours": 959.2
+        "medianPublicationLagHours": 1356.2,
+        "p90PublicationLagHours": 1673.6
       },
       {
         "query": "NMIXX Haewon television",
-        "candidates": 10,
+        "candidates": 9,
         "publicationFreshness": {
           "within7Days": 0,
           "within30Days": 0,
           "within90Days": 2,
-          "olderThan90Days": 8,
+          "olderThan90Days": 7,
           "unknown": 0,
           "future": 0,
           "within7DaysRate": 0,
           "within30DaysRate": 0
         },
-        "uniqueCandidates": 10,
+        "uniqueCandidates": 9,
         "duplicateUrlOccurrences": 0,
         "duplicateTitleGroups": 0,
         "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 9,
-        "titleKeywordMatchRate": 90,
-        "explicitPublisherUrls": 10,
+        "titleKeywordMatches": 8,
+        "titleKeywordMatchRate": 89,
+        "explicitPublisherUrls": 9,
         "explicitPublisherUrlRate": 100,
         "crossQueryDuplicateUrls": 2,
-        "datedCandidates": 10,
+        "datedCandidates": 9,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 16022.9,
-        "p90PublicationLagHours": 22409
+        "medianPublicationLagHours": 14926.7,
+        "p90PublicationLagHours": 23526.9
       }
     ],
     "newsisRss": [
@@ -428,8 +428,8 @@
       "datedCandidates": 8,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 1356.6,
-      "p90PublicationLagHours": 19374.8
+      "medianPublicationLagHours": 1356.8,
+      "p90PublicationLagHours": 19375
     },
     {
       "query": "오해원 해외 활동",
@@ -456,8 +456,8 @@
       "datedCandidates": 8,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 967.9,
-      "p90PublicationLagHours": 9723.4
+      "medianPublicationLagHours": 968.1,
+      "p90PublicationLagHours": 9723.5
     },
     {
       "query": "Haewon international interview",
@@ -484,8 +484,8 @@
       "datedCandidates": 1,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 15501.3,
-      "p90PublicationLagHours": 15501.3
+      "medianPublicationLagHours": 15501.5,
+      "p90PublicationLagHours": 15501.5
     },
     {
       "query": "엔믹스 해원 활동 소식",
@@ -512,64 +512,64 @@
       "datedCandidates": 19,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 551.7,
-      "p90PublicationLagHours": 9609.1
+      "medianPublicationLagHours": 551.9,
+      "p90PublicationLagHours": 9609.2
     },
     {
       "query": "Haewon radio appearance",
-      "candidates": 1,
+      "candidates": 2,
       "publicationFreshness": {
         "within7Days": 0,
         "within30Days": 0,
-        "within90Days": 1,
+        "within90Days": 2,
         "olderThan90Days": 0,
         "unknown": 0,
         "future": 0,
         "within7DaysRate": 0,
         "within30DaysRate": 0
       },
-      "uniqueCandidates": 1,
+      "uniqueCandidates": 2,
       "duplicateUrlOccurrences": 0,
       "duplicateTitleGroups": 0,
       "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 1,
+      "titleKeywordMatches": 2,
       "titleKeywordMatchRate": 100,
-      "explicitPublisherUrls": 1,
+      "explicitPublisherUrls": 2,
       "explicitPublisherUrlRate": 100,
-      "crossQueryDuplicateUrls": 0,
-      "datedCandidates": 1,
+      "crossQueryDuplicateUrls": 1,
+      "datedCandidates": 2,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 959.2,
-      "p90PublicationLagHours": 959.2
+      "medianPublicationLagHours": 1356.2,
+      "p90PublicationLagHours": 1673.6
     },
     {
       "query": "NMIXX Haewon television",
-      "candidates": 10,
+      "candidates": 9,
       "publicationFreshness": {
         "within7Days": 0,
         "within30Days": 0,
         "within90Days": 2,
-        "olderThan90Days": 8,
+        "olderThan90Days": 7,
         "unknown": 0,
         "future": 0,
         "within7DaysRate": 0,
         "within30DaysRate": 0
       },
-      "uniqueCandidates": 10,
+      "uniqueCandidates": 9,
       "duplicateUrlOccurrences": 0,
       "duplicateTitleGroups": 0,
       "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 9,
-      "titleKeywordMatchRate": 90,
-      "explicitPublisherUrls": 10,
+      "titleKeywordMatches": 8,
+      "titleKeywordMatchRate": 89,
+      "explicitPublisherUrls": 9,
       "explicitPublisherUrlRate": 100,
       "crossQueryDuplicateUrls": 2,
-      "datedCandidates": 10,
+      "datedCandidates": 9,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 16022.9,
-      "p90PublicationLagHours": 22409
+      "medianPublicationLagHours": 14926.7,
+      "p90PublicationLagHours": 23526.9
     }
   ],
   "requestedQueries": 6,
@@ -579,7 +579,7 @@
   "bingFailedQueries": [],
   "failedQueries": [],
   "fetched": 47,
-  "uniqueIncoming": 43,
+  "uniqueIncoming": 42,
   "newUrlCandidates": 3,
   "added": 0,
   "rssImageSignals": {
@@ -635,8 +635,8 @@
   },
   "deduplicationComparison": {
     "before": 47,
-    "after": 42,
-    "collapsed": 5,
+    "after": 41,
+    "collapsed": 6,
     "method": "normalized exact headline first; canonical URL fallback"
   },
   "thumbnailPreservation": {
