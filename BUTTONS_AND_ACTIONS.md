@@ -1893,7 +1893,7 @@ Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main, 열린 PR,
 ## 2026-12-02 — Response handoff improvement and next scheduled-photo verification
 
 ### 이번 주기 요약 (버튼 바로 위에 표시)
-- 최신 main과 열린 PR, Actions 전체 978건(10페이지), 일곱 운영 문서를 다시 확인했다. 최신 확인 main: fab341f3606cfa7f3d42b511eb64604cc4ea0b7b; 열린 PR은 #92/#93/#94이며 세 PR은 변경하지 않았다.
+- 최신 main과 열린 PR, Actions 전체 978건(10페이지), 일곱 운영 문서를 다시 확인했다. 최신 확인 main: fab341f3606cfa7f3d42b511eb64604cc4ea0b7b; 이 개선 PR을 만들기 전 열린 PR은 #92/#93/#94였고 세 PR은 변경하지 않았다. 이번 문서 개선은 PR #169로 분리했다.
 - PR #167/#168의 사진 후보 검토 필터와 출판사 미리보기 기능이 병합됐고, exact-head CI #268/#273은 각각 323/323·325/325 통과. Production #672/#673과 Pages 배포도 성공했으며 curated 사진은 6→8개, 미리보기 2개다.
 - 17:17 KST 사진 전용 schedule은 이 확인 시점에 아직 실행 전이다. 다음 작업은 해당 슬롯을 실제 event=schedule·trigger=github_schedule·scheduleExpression=17 * * * * 및 사진 pack 선택으로 검증하고, 후보·사진 데이터의 전후 차이를 확인하는 것이다.
 
@@ -1901,3 +1901,5 @@ Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main, 열린 PR,
 ```text
 Haewon Archive 다음 작업을 계속해. 최신 main과 열린 PR, Actions 전체 페이지, Production, 데이터 커밋, Pages 및 일곱 운영 문서를 다시 확인해. PR #92/#93/#94는 절대 수정하지 마. 2026-12-02 17:17 KST 실행을 Actions event=schedule, run-log trigger=github_schedule, scheduleExpression=17 * * * *와 KST 17시 및 photo pack 선택까지 모두 대조해. push 실행을 schedule 증거로 사용하지 마. 실행이 확인되면 이전 Production #673과 data/discovery.json, data/photos.json, photo-candidates의 실제 전후 차이, 신규 URL·중복·출처 호스트·미리보기 수를 비교해. 실행이 없으면 미실행/미관측으로 기록하고 원인을 추측하지 마. 사진 후보는 개별 원문과 이미지 응답을 확인한 것만 정식 등록하고, 검수되지 않은 후보와 기존 273개 보호 레거시 이미지 기록은 보존해. 결과와 미완료 항목을 SESSION_LOG 및 관련 운영 문서에 기록하고, 응답에서는 이번 작업을 2~4개 짧은 bullet로 다음 개발 버튼 바로 위에 먼저 요약해.
 ```
+
+- This documentation improvement is tracked in PR #169; exact-head CI run `46838157825` was still in progress at the last check. Do not merge until it completes successfully and the current head SHA is reconfirmed.
