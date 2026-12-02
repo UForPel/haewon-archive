@@ -1697,3 +1697,9 @@ Haewon Archive 다음 개발 주기를 계속 진행해. 최신 main, 열린 PR,
 - Four more manually verified broadcaster fancams were added to the data set; no new button or control is implied by this data-only change.
 - The photo preview goal remains incomplete: official JYP photo source links are present, but no provider-approved preview derivative has been established. Do not add a nonfunctional preview button or display an unapproved original-image URL.
 - Live mobile/browser inspection remains separate from CI and is still pending.
+
+
+## 2026-12-02 — Production #657 UI verification status
+- No app controls changed in PR #149. Video cards use existing YouTube links and provider thumbnail paths.
+- Pages artifact upload and deploy succeeded, but the independent Pages URL fetch failed; do not mark live browser/mobile appearance, focus, or tap-target QA complete.
+- Photo post links remain link-only; no new photo-preview action/control was added because a provider-approved preview derivative has not been established.
