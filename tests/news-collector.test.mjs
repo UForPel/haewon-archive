@@ -238,6 +238,12 @@ test('Google and Bing partial failures preserve HTTP status and response format 
 });
 
 
+test('append-only failure history stores safe HTML response fingerprints without body content',()=>{
+ const body='<html>Access denied unusual traffic</html>',diagnostic=summarizeHtmlResponse(body);
+ const rows=mergeQueryFailureHistory([],{runId:'r-html',occurredAt:'2026-12-02T01:00:00.000Z',bingFailures:[{query:'photo query',error:'Bing RSS 응답이 아닙니다',status:200,contentType:'text/html',responseFormat:'html',responseHost:'www.bing.com',responsePath:'/challenge',retryAttempted:false,...diagnostic}]});
+ assert.deepEqual(rows[0],{runId:'r-html',sourceId:'bing-news-rss',query:'photo query',error:'Bing RSS 응답이 아닙니다',retryAttempted:false,occurredAt:'2026-12-02T01:00:00.000Z',status:200,contentType:'text/html',responseFormat:'html',responseHost:'www.bing.com',responsePath:'/challenge',...diagnostic});
+ assert.equal(JSON.stringify(rows).includes('Access denied'),false);
+});
 test('serialized failure history is valid JSON with a real trailing newline',()=>{
  const serialized=serializeQueryFailureHistory([{runId:'r1',sourceId:'google-news-rss',query:'q',error:'HTTP 429',retryAttempted:false,occurredAt:'2026-11-27T00:00:00.000Z'}]);
  assert.equal(serialized.endsWith('\\n'),false,'the file must not end with the two literal characters backslash+n');
