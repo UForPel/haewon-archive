@@ -74,5 +74,5 @@ test('daily photo schedule dispatches the production workflow with an explicit p
   assert.ok(dispatcher.includes('gh workflow run collect-and-deploy.yml --repo "$GITHUB_REPOSITORY" --ref main -f search_pack=photo'));
   assert.ok(dispatcher.includes('GH_TOKEN: ${{ github.token }}'));
   assert.match(production, /- photo/);
-  assert.ok(production.includes(\"GITHUB_EVENT_INPUTS_SEARCH_PACK: ${{ github.event.inputs.search_pack || '' }}\"));
+  assert.ok(production.includes("GITHUB_EVENT_INPUTS_SEARCH_PACK: ${{ github.event.inputs.search_pack || '' }}"));
 });
