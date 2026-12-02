@@ -371,3 +371,7 @@ footer{margin-top:24px;background:#fff}
 .photo-candidate-actions button{min-height:36px;padding:7px 10px;font-size:11px}
 @media(max-width:760px){.photo-candidate-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo-candidate-body{padding:10px}.photo-candidate-body h3{font-size:12px}}
 @media(max-width:390px){.photo-candidate-grid{grid-template-columns:1fr}}
+
+/* Source-linked photo previews in the curated photo list */
+.photo-card-image{display:block;width:112px;flex:0 0 112px;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:#eee9e3}
+@media(max-width:640px){.photo-card-image{width:88px;flex-basis:88px}}
