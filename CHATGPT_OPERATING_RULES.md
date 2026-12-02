@@ -1340,3 +1340,10 @@ Continue with a real user-visible feature or measured source/data improvement, n
 - Actions inventory: 932/932 unique runs across 10 pages. PR #92/#93/#94 remain open with original head SHAs `77a22fd2be82665684be6d401e31c086b1d440e0`, `72330ce466e684e3135f3838bd7847c57c8645a8`, and `79e00d01f8325374b9ad23005279382dba2dc4eb`; none was modified.
 - Static `index.html` and `js/app.js` were inspected. The public Pages URL `https://uforpel.github.io/haewon-archive/` remained inaccessible to the independent web verifier, so live desktop/mobile visual QA is still unverified despite successful artifact deployment.
 - Seven operating documents and SESSION_LOG now record this evidence. Protected source/collection/security/Gemini policies and existing archive data were not changed by PR #153.
+
+
+## 2026-12-02 — Video dispatch and persistence checkpoint
+- When the GitHub integration lacks a workflow-dispatch write action, do not imply a manual workflow run was triggered. Record the limitation, provide the exact Actions workflow page for user-triggered dispatch, and verify the resulting run by event/input and its persisted data.
+- A run-log `news.added` value is an ingestion metric, not proof that records were committed. Compare the exact `data/discovery.json` blob SHA and record count before/after; explain any mismatch before reporting growth.
+- A scheduled slot is valid only when the Actions event, normalized run-log trigger, and exact cron expression all match. Do not treat a push/manual run as schedule evidence.
+

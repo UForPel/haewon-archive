@@ -2942,3 +2942,28 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 - Actions inventory: 932/932 unique runs across 10 pages. PR #92/#93/#94 remain open with original head SHAs `77a22fd2be82665684be6d401e31c086b1d440e0`, `72330ce466e684e3135f3838bd7847c57c8645a8`, and `79e00d01f8325374b9ad23005279382dba2dc4eb`; none was modified.
 - Static `index.html` and `js/app.js` were inspected. The public Pages URL `https://uforpel.github.io/haewon-archive/` remained inaccessible to the independent web verifier, so live desktop/mobile visual QA is still unverified despite successful artifact deployment.
 - Seven operating documents and SESSION_LOG now record this evidence. Protected source/collection/security/Gemini policies and existing archive data were not changed by PR #153.
+
+
+## 2026-12-02 — Video dispatch and persistence checkpoint
+### Live state and evidence
+- Confirmed `main` is exactly `f108b5b683f2d338829fed748e06b28176d32a06` (commit endpoint and `/commits/main`). Seven operating documents were read from that SHA.
+- PR #92/#93/#94 individually rechecked as `open`; no write operation was made against them.
+- Latest Actions page reports 933 total runs. Latest run is PR verification #242 (`46793140304`); latest Production is #659 (`46792784620`), event `push`, conclusion `success`, run-log status `partial`.
+- `data/videos.json`: 31 records; `data/discovery.json`: 1,042 records, blob SHA `056784168006b2d1f1b5d54eecb1e607e1e38c06`. The 273 legacy shared-image group remains protected.
+- Production #659 used `searchPack=4`, not video. `news-collection-status.json` reports Google candidates 2, Newsis relevant candidates 0; Bing had 5 failed queries. Run log reports fetched 12, uniqueIncoming 12, `news.added=2`, while discovery SHA/count did not change. This is a confirmed metric/persistence discrepancy, but its code-level root cause is unresolved.
+- Discovery records contain no explicit direct YouTube watch/youtu.be URL at this SHA. Thus there are no new video IDs to assess and no per-candidate thumbnail HTTP results from a video-pack run.
+- Bing #659 failures: 5/6 HTTP 200 `text/html`, redirected to `www.bing.com/news/search`, 361 bytes, identical SHA-256 `67168c0a5fb64075b2f1922cd5adc20e6ea4f6c83c404707be1807f453f651ec`, no allowlisted response markers. Do not infer CAPTCHA/consent/anti-bot from this alone. No retry/proxy/header change/bypass.
+- GitHub connector exposes repository read and file-write operations but no workflow_dispatch operation. Therefore the requested `search_pack=video` run was not triggered. Do not claim it ran. Manual launch page: https://github.com/UForPel/haewon-archive/actions/workflows/collect-and-deploy.yml
+- At the observed 11:49 KST checkpoint, today's 17:17 KST run was still future. Qualify only with event `schedule`, run-log trigger `github_schedule`, and expression `17 * * * *`; inspect resulting photo candidates, unique URLs, relevance, source diversity and thumbnail HTTP/content type.
+
+### Errors / omissions / risks
+- Earlier Production #659 `news.added=2` can be misread as two persisted discovery records. Correction: report it as an incoming metric only until discovery file diff proves persistence.
+- Workflow dispatch capability was not available in the connected GitHub action set. The limitation is explicit; no substitute push or fake run was created.
+- Actions run total is 933; this checkpoint did not exhaustively inspect every historical Actions page. Latest run and relevant Production were inspected.
+
+### Next actions
+1. User launches `Collect and deploy archive` with `workflow_dispatch` input `search_pack=video` from the linked workflow page.
+2. Inspect exact run input, direct HTTPS YouTube URLs, unique video IDs, channel/source evidence, Haewon relevance and thumbnail HTTP status/content type.
+3. Trace `news.added` producer/consumer and assert persisted delta against `data/discovery.json` before reporting accepted records.
+4. After 17:17 KST, verify all three schedule predicates and measure photo-only candidates without changing protected images.
+

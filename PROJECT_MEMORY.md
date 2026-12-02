@@ -807,3 +807,14 @@ Do not enable a five-minute production loop until the external scheduler and sec
 - Actions inventory: 932/932 unique runs across 10 pages. PR #92/#93/#94 remain open with original head SHAs `77a22fd2be82665684be6d401e31c086b1d440e0`, `72330ce466e684e3135f3838bd7847c57c8645a8`, and `79e00d01f8325374b9ad23005279382dba2dc4eb`; none was modified.
 - Static `index.html` and `js/app.js` were inspected. The public Pages URL `https://uforpel.github.io/haewon-archive/` remained inaccessible to the independent web verifier, so live desktop/mobile visual QA is still unverified despite successful artifact deployment.
 - Seven operating documents and SESSION_LOG now record this evidence. Protected source/collection/security/Gemini policies and existing archive data were not changed by PR #153.
+
+
+## 2026-12-02 — Video dispatch and persistence checkpoint
+- Live `main` confirmed at `f108b5b683f2d338829fed748e06b28176d32a06`; PR #92/#93/#94 remain open and untouched.
+- The latest Production run visible at this checkpoint is #659 (`46792784620`), event `push`, search pack 4—not `workflow_dispatch` video. It fetched 12 incoming news candidates, 12 unique, reported `news.added=2`, while committed `data/discovery.json` remained 1,042 records at blob SHA `056784168006b2d1f1b5d54eecb1e607e1e38c06`. Treat the two metrics as unverified persistence, not saved records.
+- `data/videos.json` has 31 records. No direct YouTube URL is present in the current 1,042 discovery records. Video-only pack yield is unmeasured because the connected GitHub action set exposes read operations but no `workflow_dispatch` trigger operation; no dispatch was claimed.
+- `data/collection-status.json` still marks YouTube Atom disabled under the source-policy gate. Do not re-enable or bypass it.
+- Bing failures in #659: 5/6 queries returned HTTP 200 `text/html`, redirected to `www.bing.com/news/search`, each 361 bytes with identical SHA-256 `67168c0a5fb64075b2f1922cd5adc20e6ea4f6c83c404707be1807f453f651ec`; markers empty. Cause remains unclassified; no retry or bypass.
+- Today's 17:17 KST photo run is future at the 11:49 KST checkpoint. Require `event=schedule`, `trigger=github_schedule`, `scheduleExpression=17 * * * *` together.
+- Protected discovery baseline: 1,042 records and 273-record shared-image group unchanged.
+
