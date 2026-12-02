@@ -5127,7 +5127,7 @@
     "id": "e3a83d764eaef54855a6",
     "title": "NMIXX World Tour Finale Coming To SCREENX Cinemas Worldwide",
     "url": "https://www.forbes.com/sites/jeffbenjamin/2026/11/12/nmixx-world-tour-finale-coming-to-screenx-cinemas-worldwide/",
-    "publisherArticleUrl": "https://www.yahoo.com/entertainment/music/concerts/articles/nmixx-world-tour-finale-coming-075016665.html",
+    "publisherArticleUrl": "https://ca.news.yahoo.com/nmixx-world-tour-finale-coming-075016665.html",
     "sourceUrl": "",
     "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b06014669ba4614b63becb58f4c8e1e&url=https%3a%2f%2fwww.forbes.com%2fsites%2fjeffbenjamin%2f2026%2f11%2f12%2fnmixx-world-tour-finale-coming-to-screenx-cinemas-worldwide%2f&c=13789977525221205774&mkt=ko-kr",
     "publisherHost": "www.forbes.com",
@@ -5840,7 +5840,7 @@
     "id": "937b773eb419381da3d0",
     "title": "Haewon of NMIXX, from ‘skin-and-bones’ to eye hollows… Regarding the changed appearance, “Take care of your health”",
     "url": "https://sports.khan.co.kr/en/article/202610231530007",
-    "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9D%BC%EB%B0%98/haewon-of-nmixx-from-skin-and-bones-to-eye-hollows-regarding-the-changed-appearance-take-care-of-your-health/ar-AA2fSXii",
+    "publisherArticleUrl": "https://sports.khan.co.kr/en/article/202610231530007",
     "sourceUrl": "",
     "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0521ab154742799db1c22930968c71&url=https%3a%2f%2fsports.khan.co.kr%2fen%2farticle%2f202610231530007&c=1238094118948107116&mkt=ko-kr",
     "publisherHost": "sports.khan.co.kr",
@@ -10699,6 +10699,373 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "e0999d9026f5db431008",
+    "title": "다이어트로 슬림해진 엔믹스 해원",
+    "url": "https://www.osen.co.kr/article/G1112917609",
+    "publisherArticleUrl": "https://www.osen.co.kr/article/G1112917609",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0f97a2916842ca9f3d0682d27a15da&url=https%3a%2f%2fwww.osen.co.kr%2farticle%2fG1112917609&c=3992846528984192445&mkt=ko-kr",
+    "publisherHost": "www.osen.co.kr",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%EC%97%94%EB%AF%B9%EC%8A%A4%20%ED%95%B4%EC%9B%90%20%ED%99%9C%EB%8F%99%20%EC%86%8C%EC%8B%9D&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0f97a2916842ca9f3d0682d27a15da&url=https%3a%2f%2fwww.osen.co.kr%2farticle%2fG1112917609&c=3992846528984192445&mkt=ko-kr",
+        "articleUrl": "https://www.osen.co.kr/article/G1112917609",
+        "host": "www.osen.co.kr"
+      }
+    ],
+    "publishedAt": "2026-12-01T16:00:00.000Z",
+    "description": "그룹 엔믹스(NMIXX, 릴리&#183;해원&#183;설윤&#183;배이&#183;지우&#183;규진)가 2일 김포국제공항을 통해 해외 일정 참석 차 일본으로 출국했다. 엔믹스는 오는 9일 일본 데뷔 베스트 앨범 ‘엔이퀄믹스’를 발매하고 현지 정식 데뷔를 치른다.",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "OSEN",
+    "discoverySource": "bing-news-rss",
+    "query": "엔믹스 해원 활동 소식",
+    "discoveredAt": "2026-12-02T03:59:28.498Z",
+    "status": "candidate",
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "thumbnailMetaFetch": {
+      "status": "missing",
+      "publisherArticleUrl": "https://www.osen.co.kr/article/G1112917609",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.osen.co.kr/article/G1112917609",
+      "resolvedArticleHost": "www.osen.co.kr",
+      "fetchedAt": "2026-12-02T03:59:28.498Z",
+      "statusCode": 200,
+      "errorCode": ""
+    }
+  },
+  {
+    "id": "65d93e887848305d94c3",
+    "title": "엔믹스 해원, 물오른 미모",
+    "url": "https://www.osen.co.kr/article/G1112917580",
+    "publisherArticleUrl": "https://www.osen.co.kr/article/G1112917580",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0f97a2916842ca9f3d0682d27a15da&url=https%3a%2f%2fwww.osen.co.kr%2farticle%2fG1112917580&c=7098615497964933820&mkt=ko-kr",
+    "publisherHost": "www.osen.co.kr",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%EC%97%94%EB%AF%B9%EC%8A%A4%20%ED%95%B4%EC%9B%90%20%ED%99%9C%EB%8F%99%20%EC%86%8C%EC%8B%9D&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0f97a2916842ca9f3d0682d27a15da&url=https%3a%2f%2fwww.osen.co.kr%2farticle%2fG1112917580&c=7098615497964933820&mkt=ko-kr",
+        "articleUrl": "https://www.osen.co.kr/article/G1112917580",
+        "host": "www.osen.co.kr"
+      }
+    ],
+    "publishedAt": "2026-12-01T16:00:00.000Z",
+    "description": "그룹 엔믹스(NMIXX, 릴리&#183;해원&#183;설윤&#183;배이&#183;지우&#183;규진)가 2일 김포국제공항을 통해 해외 일정 참석 차 일본으로 출국했다. 엔믹스는 오는 9일 일본 데뷔 베스트 앨범 ‘엔이퀄믹스’를 발매하고 현지 정식 데뷔를 치른다.",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "OSEN",
+    "discoverySource": "bing-news-rss",
+    "query": "엔믹스 해원 활동 소식",
+    "discoveredAt": "2026-12-02T03:59:28.498Z",
+    "status": "candidate",
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "thumbnailMetaFetch": {
+      "status": "missing",
+      "publisherArticleUrl": "https://www.osen.co.kr/article/G1112917580",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.osen.co.kr/article/G1112917580",
+      "resolvedArticleHost": "www.osen.co.kr",
+      "fetchedAt": "2026-12-02T03:59:28.498Z",
+      "statusCode": 200,
+      "errorCode": ""
+    }
+  },
+  {
+    "id": "131cbc00ea2945846c0a",
+    "title": "[E포토] 엔믹스 해원, '외모 체크, 볼콕 체크'",
+    "url": "https://ent.sbs.co.kr/news/article.do?article_id=E10010325408",
+    "publisherArticleUrl": "https://ent.sbs.co.kr/news/article.do?article_id=E10010325408",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0f97a2916842ca9f3d0682d27a15da&url=https%3a%2f%2fent.sbs.co.kr%2fnews%2farticle.do%3farticle_id%3dE10010325408&c=15506754682391856532&mkt=ko-kr",
+    "publisherHost": "ent.sbs.co.kr",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%EC%97%94%EB%AF%B9%EC%8A%A4%20%ED%95%B4%EC%9B%90%20%ED%99%9C%EB%8F%99%20%EC%86%8C%EC%8B%9D&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0f97a2916842ca9f3d0682d27a15da&url=https%3a%2f%2fent.sbs.co.kr%2fnews%2farticle.do%3farticle_id%3dE10010325408&c=15506754682391856532&mkt=ko-kr",
+        "articleUrl": "https://ent.sbs.co.kr/news/article.do?article_id=E10010325408",
+        "host": "ent.sbs.co.kr"
+      }
+    ],
+    "publishedAt": "2026-12-01T11:38:00.000Z",
+    "description": "[SBS연예뉴스 | 백승철 기자] 그룹 엔믹스(NMIXX)의 해원이 일본 일정 참석차 2일 오전 김포국제공항을 통해 출국하고 있다.",
+    "thumbnailUrl": "https://img.sbs.co.kr/newsnet/etv/upload/2026/12/02/30001103066_16v9.jpg",
+    "thumbnailSource": "twitter:image",
+    "thumbnailCandidates": [],
+    "sourceName": "SBS연예뉴스",
+    "discoverySource": "bing-news-rss",
+    "query": "엔믹스 해원 활동 소식",
+    "discoveredAt": "2026-12-02T03:59:28.498Z",
+    "status": "candidate",
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://img.sbs.co.kr/newsnet/etv/upload/2026/12/02/30001103066_16v9.jpg",
+        "source": "twitter:image",
+        "priority": 2
+      },
+      {
+        "url": "https://img.sbs.co.kr/newsnet/etv/upload/2026/12/02/30001103066_1280.jpg",
+        "source": "itemprop:image",
+        "priority": 4
+      },
+      {
+        "url": "https://img.sbs.co.kr/newsnet/etv/upload/2026/12/02/30001103066_700.jpg",
+        "source": "itemprop:image",
+        "priority": 4
+      },
+      {
+        "url": "https://img.sbs.co.kr/newsnet/etv/upload/2026/12/02/30001103066_1v1.jpg",
+        "source": "jsonld:image",
+        "priority": 5
+      },
+      {
+        "url": "https://static.sbsdlab.co.kr/image/people_default_pc.png",
+        "source": "jsonld:image",
+        "priority": 5
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://ent.sbs.co.kr/news/article.do?article_id=E10010325408",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://ent.sbs.co.kr/news/article.do?article_id=E10010325408",
+      "resolvedArticleHost": "ent.sbs.co.kr",
+      "fetchedAt": "2026-12-02T03:59:28.498Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "twitter:image",
+      "url": "https://img.sbs.co.kr/newsnet/etv/upload/2026/12/02/30001103066_16v9.jpg",
+      "articleUrl": "https://ent.sbs.co.kr/news/article.do?article_id=E10010325408",
+      "observedAt": "2026-12-02T03:59:28.498Z"
+    }
+  },
+  {
+    "id": "936cfe415366395fe1fb",
+    "title": "[사진]엔믹스 지우-해원-배이, 일본으로 떠나요",
+    "url": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/02/MQYTINZRGI2GMMJZMVTDANBTGY/",
+    "publisherArticleUrl": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/02/MQYTINZRGI2GMMJZMVTDANBTGY/",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0f97a2916842ca9f3d0682d27a15da&url=https%3a%2f%2fbiz.chosun.com%2fentertainment%2fentertainment_photo%2f2026%2f12%2f02%2fMQYTINZRGI2GMMJZMVTDANBTGY%2f&c=1227721360748021755&mkt=ko-kr",
+    "publisherHost": "biz.chosun.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%EC%97%94%EB%AF%B9%EC%8A%A4%20%ED%95%B4%EC%9B%90%20%ED%99%9C%EB%8F%99%20%EC%86%8C%EC%8B%9D&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0f97a2916842ca9f3d0682d27a15da&url=https%3a%2f%2fbiz.chosun.com%2fentertainment%2fentertainment_photo%2f2026%2f12%2f02%2fMQYTINZRGI2GMMJZMVTDANBTGY%2f&c=1227721360748021755&mkt=ko-kr",
+        "articleUrl": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/02/MQYTINZRGI2GMMJZMVTDANBTGY/",
+        "host": "biz.chosun.com"
+      }
+    ],
+    "publishedAt": "2026-12-01T10:17:00.000Z",
+    "description": "그룹 엔믹스(NMIXX, 릴리&#183;해원&#183;설윤&#183;배이&#183;지우&#183;규진)가 2일 김포국제공항을 통해 해외 일정 참석 차 일본으로 출국했다. 엔믹스는 오는 9일 일본 데뷔 베스트 앨범 '엔이퀄믹스'를 발매하고 현지 정식 데뷔를 치른다.",
+    "thumbnailUrl": "https://biz.chosun.com/resizer/v2/GI3TIYJZMRQWMMJSMYZWKOJSHE.jpg?auth=8f29598faba5afc040461e8daebe24db7e6cc3dde880d5f8e2525dadf1c55e79&width=572&height=300&smart=true",
+    "thumbnailSource": "og:image",
+    "thumbnailCandidates": [],
+    "sourceName": "조선비즈",
+    "discoverySource": "bing-news-rss",
+    "query": "엔믹스 해원 활동 소식",
+    "discoveredAt": "2026-12-02T03:59:28.498Z",
+    "status": "candidate",
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://biz.chosun.com/resizer/v2/GI3TIYJZMRQWMMJSMYZWKOJSHE.jpg?auth=8f29598faba5afc040461e8daebe24db7e6cc3dde880d5f8e2525dadf1c55e79&width=572&height=300&smart=true",
+        "source": "og:image",
+        "priority": 1
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/02/MQYTINZRGI2GMMJZMVTDANBTGY/",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/02/MQYTINZRGI2GMMJZMVTDANBTGY/",
+      "resolvedArticleHost": "biz.chosun.com",
+      "fetchedAt": "2026-12-02T03:59:28.498Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "og:image",
+      "url": "https://biz.chosun.com/resizer/v2/GI3TIYJZMRQWMMJSMYZWKOJSHE.jpg?auth=8f29598faba5afc040461e8daebe24db7e6cc3dde880d5f8e2525dadf1c55e79&width=572&height=300&smart=true",
+      "articleUrl": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/02/MQYTINZRGI2GMMJZMVTDANBTGY/",
+      "observedAt": "2026-12-02T03:59:28.498Z"
+    }
+  },
+  {
+    "id": "48a6bc1273aac61ca777",
+    "title": "[사진]엔믹스 해원, 물오른 미모",
+    "url": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/02/HFSTCOLGGIYTGODCHEZTSYJZMQ/",
+    "publisherArticleUrl": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/02/HFSTCOLGGIYTGODCHEZTSYJZMQ/",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0f97a2916842ca9f3d0682d27a15da&url=https%3a%2f%2fbiz.chosun.com%2fentertainment%2fentertainment_photo%2f2026%2f12%2f02%2fHFSTCOLGGIYTGODCHEZTSYJZMQ%2f&c=6897668804791102578&mkt=ko-kr",
+    "publisherHost": "biz.chosun.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%EC%97%94%EB%AF%B9%EC%8A%A4%20%ED%95%B4%EC%9B%90%20%ED%99%9C%EB%8F%99%20%EC%86%8C%EC%8B%9D&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0f97a2916842ca9f3d0682d27a15da&url=https%3a%2f%2fbiz.chosun.com%2fentertainment%2fentertainment_photo%2f2026%2f12%2f02%2fHFSTCOLGGIYTGODCHEZTSYJZMQ%2f&c=6897668804791102578&mkt=ko-kr",
+        "articleUrl": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/02/HFSTCOLGGIYTGODCHEZTSYJZMQ/",
+        "host": "biz.chosun.com"
+      }
+    ],
+    "publishedAt": "2026-12-01T10:07:00.000Z",
+    "description": "그룹 엔믹스 (NMIXX, 릴리&#183;해원&#183;설윤&#183;배이&#183;지우&#183;규진)가 2일 김포국제공항을 통해 해외 일정 참석 차 일본으로 출국했다. 엔믹스는 오는 9일 일본 데뷔 베스트 앨범 '엔이퀄믹스'를 발매하고 현지 정식 데뷔를 치른다.",
+    "thumbnailUrl": "https://biz.chosun.com/resizer/v2/GM2TIOJZMQYTCYJTGAYWEZTFMU.jpg?auth=02f750641ab369e6df889746e870395ee420c4cf515a39db0a56e912dae1ef41&width=572&height=300&smart=true",
+    "thumbnailSource": "og:image",
+    "thumbnailCandidates": [],
+    "sourceName": "조선비즈",
+    "discoverySource": "bing-news-rss",
+    "query": "엔믹스 해원 활동 소식",
+    "discoveredAt": "2026-12-02T03:59:28.498Z",
+    "status": "candidate",
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://biz.chosun.com/resizer/v2/GM2TIOJZMQYTCYJTGAYWEZTFMU.jpg?auth=02f750641ab369e6df889746e870395ee420c4cf515a39db0a56e912dae1ef41&width=572&height=300&smart=true",
+        "source": "og:image",
+        "priority": 1
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/02/HFSTCOLGGIYTGODCHEZTSYJZMQ/",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/02/HFSTCOLGGIYTGODCHEZTSYJZMQ/",
+      "resolvedArticleHost": "biz.chosun.com",
+      "fetchedAt": "2026-12-02T03:59:28.498Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "og:image",
+      "url": "https://biz.chosun.com/resizer/v2/GM2TIOJZMQYTCYJTGAYWEZTFMU.jpg?auth=02f750641ab369e6df889746e870395ee420c4cf515a39db0a56e912dae1ef41&width=572&height=300&smart=true",
+      "articleUrl": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/02/HFSTCOLGGIYTGODCHEZTSYJZMQ/",
+      "observedAt": "2026-12-02T03:59:28.498Z"
+    }
+  },
+  {
+    "id": "7398d3dd1f25abc9009e",
+    "title": "엔믹스 해원 '예쁨 쓸어넘기기'[엑's HD포토]",
+    "url": "https://www.xportsnews.com/article/2224949",
+    "publisherArticleUrl": "https://www.xportsnews.com/article/2224949",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0f97a2916842ca9f3d0682d27a15da&url=https%3a%2f%2fwww.xportsnews.com%2farticle%2f2224949&c=15253931993449634032&mkt=ko-kr",
+    "publisherHost": "www.xportsnews.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%EC%97%94%EB%AF%B9%EC%8A%A4%20%ED%95%B4%EC%9B%90%20%ED%99%9C%EB%8F%99%20%EC%86%8C%EC%8B%9D&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0f97a2916842ca9f3d0682d27a15da&url=https%3a%2f%2fwww.xportsnews.com%2farticle%2f2224949&c=15253931993449634032&mkt=ko-kr",
+        "articleUrl": "https://www.xportsnews.com/article/2224949",
+        "host": "www.xportsnews.com"
+      }
+    ],
+    "publishedAt": "2026-12-01T09:40:00.000Z",
+    "description": "(엑스포츠뉴스 김포공항, 고아라 기자) 그룹 엔믹스(NMIXX)가 2일 오전 해외 일정 참석차 김포국제공항을 통해 일본으로 출국했다. 엔믹스 해원이 출국장으로 향하고 있다.",
+    "thumbnailUrl": "https://image.xportsnews.com/contents/images/upload/article/2026/1202/1796164909703551.webp",
+    "thumbnailSource": "twitter:image",
+    "thumbnailCandidates": [],
+    "sourceName": "엑스포츠뉴스",
+    "discoverySource": "bing-news-rss",
+    "query": "엔믹스 해원 활동 소식",
+    "discoveredAt": "2026-12-02T03:59:28.498Z",
+    "status": "candidate",
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://image.xportsnews.com/contents/images/upload/article/2026/1202/1796164909703551.webp",
+        "source": "twitter:image",
+        "priority": 2
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://www.xportsnews.com/article/2224949",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.xportsnews.com/article/2224949",
+      "resolvedArticleHost": "www.xportsnews.com",
+      "fetchedAt": "2026-12-02T03:59:28.498Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "twitter:image",
+      "url": "https://image.xportsnews.com/contents/images/upload/article/2026/1202/1796164909703551.webp",
+      "articleUrl": "https://www.xportsnews.com/article/2224949",
+      "observedAt": "2026-12-02T03:59:28.498Z"
+    }
+  },
+  {
+    "id": "493a55c21d2bb1c06f9c",
+    "title": "엔믹스 해원 '눈부신 미소'[엑's HD포토]",
+    "url": "https://www.xportsnews.com/article/2224936",
+    "publisherArticleUrl": "https://www.xportsnews.com/article/2224936",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0f97a2916842ca9f3d0682d27a15da&url=https%3a%2f%2fwww.xportsnews.com%2farticle%2f2224936&c=4217603108029859174&mkt=ko-kr",
+    "publisherHost": "www.xportsnews.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%EC%97%94%EB%AF%B9%EC%8A%A4%20%ED%95%B4%EC%9B%90%20%ED%99%9C%EB%8F%99%20%EC%86%8C%EC%8B%9D&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0f97a2916842ca9f3d0682d27a15da&url=https%3a%2f%2fwww.xportsnews.com%2farticle%2f2224936&c=4217603108029859174&mkt=ko-kr",
+        "articleUrl": "https://www.xportsnews.com/article/2224936",
+        "host": "www.xportsnews.com"
+      }
+    ],
+    "publishedAt": "2026-12-01T09:23:00.000Z",
+    "description": "(엑스포츠뉴스 김포공항, 고아라 기자) 그룹 엔믹스(NMIXX)가 2일 오전 해외 일정 참석차 김포국제공항을 통해 일본으로 출국했다. 엔믹스 해원이 출국장으로 향하고 있다.",
+    "thumbnailUrl": "https://image.xportsnews.com/contents/images/upload/article/2026/1202/1796163812469162.webp",
+    "thumbnailSource": "twitter:image",
+    "thumbnailCandidates": [],
+    "sourceName": "엑스포츠뉴스",
+    "discoverySource": "bing-news-rss",
+    "query": "엔믹스 해원 활동 소식",
+    "discoveredAt": "2026-12-02T03:59:28.498Z",
+    "status": "candidate",
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://image.xportsnews.com/contents/images/upload/article/2026/1202/1796163812469162.webp",
+        "source": "twitter:image",
+        "priority": 2
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://www.xportsnews.com/article/2224936",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.xportsnews.com/article/2224936",
+      "resolvedArticleHost": "www.xportsnews.com",
+      "fetchedAt": "2026-12-02T03:59:28.498Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "twitter:image",
+      "url": "https://image.xportsnews.com/contents/images/upload/article/2026/1202/1796163812469162.webp",
+      "articleUrl": "https://www.xportsnews.com/article/2224936",
+      "observedAt": "2026-12-02T03:59:28.498Z"
+    }
   },
   {
     "id": "a30dcace3e5e043e88f9",
@@ -21191,6 +21558,24 @@
     "candidateSource": ""
   },
   {
+    "id": "a93f25faf4395111be2b",
+    "title": "NMIXX, '긴 소원' 안무 연습 중 발가락 양말과 무선 선풍기 등장 - 팸타임스 FAM Times",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1aR3F5NDAyMmk4NG0xYmZ1YUJ4VU5KeTVkT2N1WFdxUUF6Y0d1b3U2VjFtYjExMFZyVGxjMlJacjk1Y3FyVmhyX1hsVFdZX0JEdTQ0N2F0bzhZWDRWNGVwcGtLbHFQWDdneWg4TUdR?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.famtimes.co.kr",
+    "publishedAt": "2026-11-03T08:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTE1aR3F5NDAyMmk4NG0xYmZ1YUJ4VU5KeTVkT2N1WFdxUUF6Y0d1b3U2VjFtYjExMFZyVGxjMlJacjk1Y3FyVmhyX1hsVFdZX0JEdTQ0N2F0bzhZWDRWNGVwcGtLbHFQWDdneWg4TUdR?oc=5\" target=\"_blank\">NMIXX, '긴 소원' 안무 연습 중 발가락 양말과 무선 선풍기 등장</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">팸타임스 FAM Times</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "엔믹스 해원 활동 소식",
+    "discoveredAt": "2026-12-02T03:59:28.498Z",
+    "status": "candidate",
+    "relevanceScore": 2
+  },
+  {
     "id": "0b4ce2239c767284b044",
     "title": "[ⓓ리뷰] \"마침내, 믹스토피아에 당도했다\"…엔믹스, 벅참의 피날레 - 디스패치",
     "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFBIcVRwU2hYcGFSaVdqVFhpcjI4bm16dTYzRUwyTlpaZFZJcURLNTR3X3JBbUJmYnd5RS1vVnk2dk5SU1FvbU5peFBn?oc=5",
@@ -21261,6 +21646,47 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "ff91c4f1a68c69b1693b",
+    "title": "NMIXX, 대한민국 대중문화예술상 문체부 장관 표창 수상",
+    "url": "https://www.msn.com/ko-kr/news/other/nmixx-%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD-%EB%8C%80%EC%A4%91%EB%AC%B8%ED%99%94%EC%98%88%EC%88%A0%EC%83%81-%EB%AC%B8%EC%B2%B4%EB%B6%80-%EC%9E%A5%EA%B4%80-%ED%91%9C%EC%B0%BD-%EC%88%98%EC%83%81/ar-AA2gnG8h",
+    "publisherArticleUrl": "https://www.msn.com/ko-kr/news/other/nmixx-%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD-%EB%8C%80%EC%A4%91%EB%AC%B8%ED%99%94%EC%98%88%EC%88%A0%EC%83%81-%EB%AC%B8%EC%B2%B4%EB%B6%80-%EC%9E%A5%EA%B4%80-%ED%91%9C%EC%B0%BD-%EC%88%98%EC%83%81/ar-AA2gnG8h",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0f97a1e8164e64a81fcfdd6f2373a0&url=https%3a%2f%2fwww.msn.com%2fko-kr%2fnews%2fother%2fnmixx-%25EB%258C%2580%25ED%2595%259C%25EB%25AF%25BC%25EA%25B5%25AD-%25EB%258C%2580%25EC%25A4%2591%25EB%25AC%25B8%25ED%2599%2594%25EC%2598%2588%25EC%2588%25A0%25EC%2583%2581-%25EB%25AC%25B8%25EC%25B2%25B4%25EB%25B6%2580-%25EC%259E%25A5%25EA%25B4%2580-%25ED%2591%259C%25EC%25B0%25BD-%25EC%2588%2598%25EC%2583%2581%2far-AA2gnG8h&c=5151448569767298427&mkt=ko-kr",
+    "publisherHost": "www.msn.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=NMIXX%20Haewon%20Japan%20news&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0f97a1e8164e64a81fcfdd6f2373a0&url=https%3a%2f%2fwww.msn.com%2fko-kr%2fnews%2fother%2fnmixx-%25EB%258C%2580%25ED%2595%259C%25EB%25AF%25BC%25EA%25B5%25AD-%25EB%258C%2580%25EC%25A4%2591%25EB%25AC%25B8%25ED%2599%2594%25EC%2598%2588%25EC%2588%25A0%25EC%2583%2581-%25EB%25AC%25B8%25EC%25B2%25B4%25EB%25B6%2580-%25EC%259E%25A5%25EA%25B4%2580-%25ED%2591%259C%25EC%25B0%25BD-%25EC%2588%2598%25EC%2583%2581%2far-AA2gnG8h&c=5151448569767298427&mkt=ko-kr",
+        "articleUrl": "https://www.msn.com/ko-kr/news/other/nmixx-%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD-%EB%8C%80%EC%A4%91%EB%AC%B8%ED%99%94%EC%98%88%EC%88%A0%EC%83%81-%EB%AC%B8%EC%B2%B4%EB%B6%80-%EC%9E%A5%EA%B4%80-%ED%91%9C%EC%B0%BD-%EC%88%98%EC%83%81/ar-AA2gnG8h",
+        "host": "www.msn.com"
+      }
+    ],
+    "publishedAt": "2026-10-29T17:26:00.000Z",
+    "description": "NMIXX가 ‘2026 대한민국 대중문화예술상’에서 문화체육관광부 장관 표창을 수상했다. NMIXX는 10월 29일 서울 중구 국립극장 해오름극장에서 열린 제17회 대한민국 대중문화예술상 시상식에서 ...",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "MSN",
+    "discoverySource": "bing-news-rss",
+    "query": "NMIXX Haewon Japan news",
+    "discoveredAt": "2026-12-02T03:59:28.498Z",
+    "status": "candidate",
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "thumbnailMetaFetch": {
+      "status": "missing",
+      "publisherArticleUrl": "https://www.msn.com/ko-kr/news/other/nmixx-%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD-%EB%8C%80%EC%A4%91%EB%AC%B8%ED%99%94%EC%98%88%EC%88%A0%EC%83%81-%EB%AC%B8%EC%B2%B4%EB%B6%80-%EC%9E%A5%EA%B4%80-%ED%91%9C%EC%B0%BD-%EC%88%98%EC%83%81/ar-AA2gnG8h",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.msn.com/ko-kr/news/other/nmixx-%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD-%EB%8C%80%EC%A4%91%EB%AC%B8%ED%99%94%EC%98%88%EC%88%A0%EC%83%81-%EB%AC%B8%EC%B2%B4%EB%B6%80-%EC%9E%A5%EA%B4%80-%ED%91%9C%EC%B0%BD-%EC%88%98%EC%83%81/ar-AA2gnG8h",
+      "resolvedArticleHost": "www.msn.com",
+      "fetchedAt": "2026-12-02T03:59:28.498Z",
+      "statusCode": 200,
+      "errorCode": ""
+    }
   },
   {
     "id": "23e59a79deaa9ebbe579",
