@@ -19,12 +19,12 @@
   },
   "evidence": {
     "cumulativeDiscoveryCandidates": 1059,
-    "currentRunCandidates": 46,
+    "currentRunCandidates": 48,
     "uniqueVideoRecords": 35,
     "queryYield": [
       {
         "query": "NMIXX Haewon Japan news",
-        "candidates": 9
+        "candidates": 10
       },
       {
         "query": "오해원 해외 활동",
@@ -44,7 +44,7 @@
       },
       {
         "query": "NMIXX Haewon television",
-        "candidates": 9
+        "candidates": 10
       }
     ],
     "highestYieldQueries": [
@@ -64,7 +64,7 @@
     "reason": "Insufficient human-reviewed relevance labels for strategy promotion."
   },
   "adaptation": {
-    "applied": "date-based editorial rotation plus exact 08:17 KST video and 17:17 KST photo packs",
+    "applied": "date-based editorial rotation plus explicit 08:17 KST video and 17:17 KST photo dispatch packs",
     "automaticPromotion": false,
     "destructiveFiltering": false,
     "protectedRules": [
