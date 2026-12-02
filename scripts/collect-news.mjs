@@ -15,7 +15,7 @@ export const SEARCH_PACKS = [
 ];
 export const VIDEO_SEARCH_PACK_INDEX = 6;
 export const SEARCHES = SEARCH_PACKS.flat();
-export function getDailySearches(day = new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Seoul'}), runSlot = Number(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul',hour:'2-digit',hourCycle:'h23'})), eventName = process.env.GITHUB_EVENT_NAME || '', scheduleExpression = process.env.GITHUB_EVENT_SCHEDULE || '', searchPackInput = process.env.GITHUB_EVENT_INPUTS_SEARCH_PACK || '') {
+export function getDailySearches(day = new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Seoul'}), runSlot = Number(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul',hour:'2-digit',hourCycle:'h23'})), eventName = '', scheduleExpression = '', searchPackInput = '') {
   const dayNumber = Math.floor(Date.parse(day+'T00:00:00Z') / 86400000);
   const requestedSlot = Number(runSlot);
   // Keep the existing two-slot test/API contract (0=morning, 1=evening),
@@ -607,7 +607,7 @@ export async function collectFeeds({queries=getDailySearches(),fetchImpl=fetch,n
 }
 async function main(){
  const path=resolve(ROOT,'data/discovery.json'),existing=JSON.parse(await readFile(path,'utf8')),now=new Date().toISOString();
- const queriesList=getDailySearches();
+ const queriesList=getDailySearches(undefined,undefined,process.env.GITHUB_EVENT_NAME||'',process.env.GITHUB_EVENT_SCHEDULE||'',process.env.GITHUB_EVENT_INPUTS_SEARCH_PACK||'');
  const {incoming,failures,queries,successfulQueries,bingSuccessfulQueries,bingFailures,googleCandidates,bingCandidates,publisherCandidates,publisherRss,rssImageSignals,bingRssImageSignals}=await collectFeeds({queries:queriesList,now});
  await persistQueryFailureHistory({runId:process.env.GITHUB_RUN_ID||'local-'+Date.now(),occurredAt:now,googleFailures:failures,bingFailures});
 
