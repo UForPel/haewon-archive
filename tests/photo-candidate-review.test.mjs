@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterPhotoCandidates, getPhotoCandidateStatus, normalizePhotoCandidateReviews, summarizePhotoCandidates } from '../js/photo-candidate-review.mjs';
+import { filterPhotoCandidates, getPhotoCandidateStatus, hasPhotoCandidatePreview, isRecentPhotoCandidate, normalizePhotoCandidateReviews, summarizePhotoCandidates } from '../js/photo-candidate-review.mjs';
 
 const candidates = [
   { id: 'a', url: 'https://news.example/a' },
@@ -21,5 +21,24 @@ test('local review labels are restricted to known candidate IDs and supported st
 });
 
 test('candidate summary separates pending, reviewed and published counts', () => {
-  assert.deepEqual(summarizePhotoCandidates(candidates, photos, { b: 'reviewed' }), { all: 3, pending: 1, reviewed: 1, published: 1 });
+  assert.deepEqual(summarizePhotoCandidates(candidates, photos, { b: 'reviewed' }), { all: 3, pending: 1, reviewed: 1, published: 1, recent: 0, 'with-preview': 0 });
+});
+
+
+test('recent and preview filters prioritize actionable photo candidates without hiding the full archive', () => {
+  const now = '2026-12-02T00:00:00.000Z';
+  const rows = [
+    { id: 'today', url: 'https://news.example/today', publishedAt: '2026-12-01T00:00:00.000Z', thumbnailUrl: 'https://img.example/today.jpg' },
+    { id: 'boundary', url: 'https://news.example/boundary', publishedAt: '2026-11-02T00:00:00.000Z', thumbnailUrl: '' },
+    { id: 'stale', url: 'https://news.example/stale', publishedAt: '2026-10-31T00:00:00.000Z', thumbnailUrl: 'https://img.example/stale.jpg' },
+    { id: 'future', url: 'https://news.example/future', publishedAt: '2026-12-03T00:00:00.000Z', thumbnailUrl: 'http://img.example/future.jpg' },
+    { id: 'unknown', url: 'https://news.example/unknown', publishedAt: 'not-a-date', thumbnailUrl: '' }
+  ];
+  assert.equal(isRecentPhotoCandidate(rows[1], now), true);
+  assert.equal(isRecentPhotoCandidate(rows[2], now), false);
+  assert.equal(isRecentPhotoCandidate(rows[3], now), false);
+  assert.equal(hasPhotoCandidatePreview(rows[3]), false);
+  assert.deepEqual(filterPhotoCandidates(rows, [], {}, 'recent', now).map(x => x.id), ['today', 'boundary']);
+  assert.deepEqual(filterPhotoCandidates(rows, [], {}, 'with-preview', now).map(x => x.id), ['today', 'stale']);
+  assert.deepEqual(summarizePhotoCandidates(rows, [], {}, now), { all: 5, pending: 5, reviewed: 0, published: 0, recent: 2, 'with-preview': 2 });
 });
