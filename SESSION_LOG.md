@@ -2842,3 +2842,26 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 - The 17:17 KST photo-only query has not run yet at this checkpoint. Require `event=schedule`, run-log `trigger=github_schedule`, and `scheduleExpression=17 * * * *` together. Measure candidate count, normalized unique URLs, relevance, source diversity and actual thumbnail HTTP status/content type separately.
 - Errors/omissions: web verifier could not fetch `i.ytimg.com` thumbnail files directly; do not claim the four new thumbnail URLs are HTTP-successful until repository audit runs. JYP robots.txt endpoint could not be independently fetched; no automated permission inference.
 - Next action: open PR, verify exact HEAD CI and inspect the new four-video thumbnail audit; after merge, inspect the next scheduled 17:17 KST photo-pack run.
+
+
+## 2026-12-02 — PR #149 / Production #657 final verification
+
+### PR and CI
+- PR #149: https://github.com/UForPel/haewon-archive/pull/149 — merged.
+- Exact PR HEAD `86026afe817a65009d65961b9a00d2583f63183f`; PR CI #234 / run `46786981254`: 300 tests, 300 pass, 0 fail; committed data validation passed (31 videos, 2 photo links, 1,042 discovery candidates).
+- Merge commit: `eb20d39838cd63702c39193315af4e5f633ffc78`.
+
+### Production #657
+- Run `46787031759`, event `push`, exact merge SHA `eb20d39838cd63702c39193315af4e5f633ffc78`; Actions conclusion success.
+- Job steps: tests/collection/validation/data commit, Pages config, artifact upload, deploy-pages and run-log finalization all succeeded.
+- Run log status is `partial`, not `success`: Bing RSS queries `NMIXX Haewon festival`, `해원 공연 행사`, and `Haewon public schedule` returned HTTP 200 `text/html`, redirected to `www.bing.com`; `retryAttempted:false`. Other Bing queries returned RSS. Google News 2 items; Newsis feed 100 direct HTTPS articles, 0 relevant Haewon candidates, 125 image candidates but 0 relevant candidates. Newsis raw image candidate count must not be represented as relevant photo count.
+- Production test summary: 300/300 pass, 0 fail. `data/videos.json` 31 schema-valid entries; validation also passed for photos, sources, 1,042 discovery candidates and run logs.
+- Video thumbnail response audit: 31/31 unique URLs HTTP 200 `image/jpeg`, 100%; no broken/non-image/unreachable/rate-limited results.
+- Data commit `f1676dd9099179329975c34608bbf325e25de7ed`; finalized run-log commit `9cb540602d5f7e8a5fa2f23a56a3d21fb999da77`.
+- Pages artifact `15559901928`, 1,095,097 bytes; upload and deploy-pages succeeded. Independent web open of https://uforpel.github.io/haewon-archive/ failed, so live visual/mobile QA remains unverified.
+
+### Protected data and remaining work
+- `data/discovery.json`: 1,042 records, unchanged SHA `056784168006b2d1f1b5d54eecb1e607e1e38c06`.
+- Legacy repeated-image group remains 273 records; no deletion/replacement. `data/photos.json` remains two official JYP source links; no preview URL was added because provider permission/preview derivative remains unverified.
+- Production #657 was a push event at 10:25 KST and `searchPack=4`; it is not the requested 17:17 KST photo-only schedule sample. The future schedule must match `event=schedule`, `trigger=github_schedule`, and `scheduleExpression=17 * * * *` and then report candidates, unique URLs, relevance, source diversity, and actual thumbnail HTTP success separately.
+- PR #92/#93/#94 remain open and untouched.

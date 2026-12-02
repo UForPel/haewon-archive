@@ -1821,3 +1821,13 @@ Stage summary: PR #121 code merged and deployed by Production #643; run-log, sou
 - Automated YouTube Atom and Data API search remain disabled for documented policy/lifecycle reasons. No source-policy or workflow change was made.
 - Official photo posts remain two link-only records. Full-size CloudFront images were observed in JYP Notice #570 but no approved preview derivative/embedding permission established.
 - Pending: PR and exact-head CI; merge and Production; verify post-merge video thumbnail audit; verify 17:17 KST photo-pack schedule tuple; independent browser/mobile visual QA.
+
+
+## 2026-12-02 — Post-merge Production #657
+- PR #149 merged; exact-head CI #234 passed 300/300 tests and committed archive validation.
+- Main after Production log finalization: `9cb540602d5f7e8a5fa2f23a56a3d21fb999da77`.
+- Production #657 Actions job and Pages deployment succeeded. Sanitized run-log status is `partial` due to three Bing RSS queries returning redirected HTML instead of RSS.
+- Archive videos: 31 (20 artist-official, 11 broadcaster-official). All 31 unique YouTube thumbnails: HTTP 200 image/jpeg, 100% success.
+- Discovery: 1,042 records unchanged; 273 shared legacy image assignments unchanged. Official photo links: 2; no provider-approved photo preview path established.
+- Pages artifact `15559901928` (1,095,097 bytes), deploy step succeeded. Independent live visual/mobile inspection remains unverified.
+- 17:17 KST photo-only scheduled run remains pending; #657 was a push event, not schedule.

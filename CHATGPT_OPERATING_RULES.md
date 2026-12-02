@@ -1289,3 +1289,10 @@ Continue with a real user-visible feature or measured source/data improvement, n
 - Do not enable YouTube Data API search until its 30-day refresh/deletion lifecycle and all relevant developer-policy requirements are implemented and reviewed.
 - For photo previews, require an explicitly provider-served preview/thumbnail path and a defensible permission basis. A full-size image URL exposed inside an official page is not automatically a permitted preview derivative.
 - At this checkpoint the requested 17:17 KST schedule is still pending; verify the exact event, trigger label, and cron expression together before recording a successful photo-only sample.
+
+
+## 2026-12-02 — Post-merge evidence and reporting correction
+- Separate Actions conclusion from the sanitized run-log status: Production #657's Actions job and Pages deploy succeeded, but the run log is `partial` because three Bing RSS requests returned redirected HTML instead of RSS.
+- Report video thumbnail response metrics from the current exact Production audit, not from prior counts: 31/31 HTTP 200 image/jpeg (100%).
+- Keep the 17:17 KST photo-only run pending until all three schedule identity fields match; a push run or a similar query pack is not a substitute.
+- A successful Pages deploy/artifact is not proof of a live visual/mobile inspection. The public Pages URL was not independently accessible to the current web verifier, so do not claim browser QA.

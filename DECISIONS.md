@@ -602,3 +602,12 @@ Decision: retain existing search pack and retry policies; the new nested audit r
 - Approved within existing manual-link policy: add four individually verified broadcaster fancam records from verified KBS Kpop and M2 channels. Archive count increases from 27 to 31; artist-official remains 20 and broadcaster-official becomes 11.
 - No photo preview URL was added. JYP Notice #570 exposes CloudFront original-image links, but their observed size and the absence of a documented preview derivative/embedding permission are insufficient to treat them as preview assets.
 - No change to protected source/security policy, workflow schedule, permissions, secrets, or automated source allowlist.
+
+
+## 2026-12-02 — Production #657 outcome and preservation
+- PR #149 merged after exact-head CI #234 passed 300/300 tests and committed archive validation.
+- Production #657 Actions completed successfully and Pages deployed, while the run log is correctly classified as `partial` due to three Bing RSS HTTP 200 HTML redirects. Preserve this distinction; do not count HTML as RSS success.
+- The new archive baseline is 31 videos: 20 artist-official and 11 broadcaster-official. All 31 unique YouTube thumbnail URLs passed HTTP 200 image/jpeg checks (100%).
+- Discovery data remains 1,042 records with the 273-record shared legacy thumbnail group unchanged. No existing `thumbnailUrl` or `thumbnailMetaFetch` records were intentionally modified.
+- No YouTube automated-access permission or JYP photo preview permission was added. Keep both source boundaries unchanged.
+- 17:17 KST photo-only schedule observation remains outstanding; do not substitute Production #657 push run.
