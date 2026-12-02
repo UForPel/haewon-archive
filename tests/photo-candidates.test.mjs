@@ -7,7 +7,7 @@ const row={title:'오해원 공항 사진',description:'Haewon airport photo',pu
 test('photo candidate requires Haewon relevance, photo signal and explicit HTTPS publisher URL',()=>{
  assert.ok(photoCandidateFromDiscovery(row));
  assert.equal(photoCandidateFromDiscovery({...row,publisherArticleUrl:'',url:'https://news.google.com/rss/articles/opaque'}),null);
- assert.equal(photoCandidateFromDiscovery({...row,title:'일반 연예 뉴스'}),null);
+ assert.equal(photoCandidateFromDiscovery({...row,title:'일반 연예 뉴스',description:'unrelated event coverage'}),null);
  assert.equal(photoCandidateFromDiscovery({...row,publisherArticleUrl:'http://news.example/photo'}),null);
 });
 
