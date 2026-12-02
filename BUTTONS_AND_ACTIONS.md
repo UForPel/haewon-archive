@@ -1903,3 +1903,8 @@ Haewon Archive 다음 작업을 계속해. 최신 main과 열린 PR, Actions 전
 ```
 
 - This documentation improvement is tracked in PR #169; exact-head CI run `46838157825` was still in progress at the last check. Do not merge until it completes successfully and the current head SHA is reconfirmed.
+
+## 2026-12-02 — Reliability gates added after user escalation
+- The next response must not merely apologize or repeat a generic continuation prompt. It must report the exact current state of PR #169 and its new exact-head CI, then verify the 17:17 KST photo schedule after its scheduled time.
+- Use the hard gates in CHATGPT_OPERATING_RULES.md: live baseline, all-page Actions inventory, exact-head CI, sequential verified writes, authorization-aware merge, claim ledger, status separation, and reconciliation of the response with SESSION_LOG.
+- The concise 2–4 bullet work summary belongs immediately above the clickable next action. State verified outcomes and pending/unverified items separately.
