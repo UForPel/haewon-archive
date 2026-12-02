@@ -10,18 +10,24 @@ export const SEARCH_PACKS = [
   ['오해원 방송','해원 엔믹스 기사','NMIXX Haewon appearance','Haewon NMIXX event','오해원 예능 출연','Haewon broadcast appearance'],
   ['오해원 사진','NMIXX Haewon photos','해원 팬사이트 프리뷰','Haewon fansite preview','site:newsis.com 오해원','site:newsis.com 엔믹스 해원'],
   ['오해원 팬미팅 기사','NMIXX Haewon festival','Haewon stage appearance news','해원 공연 행사','NMIXX Haewon showcase','Haewon public schedule'],
-  ['NMIXX Haewon Japan news','오해원 해외 활동','Haewon international interview','엔믹스 해원 활동 소식','Haewon radio appearance','NMIXX Haewon television']
+  ['NMIXX Haewon Japan news','오해원 해외 활동','Haewon international interview','엔믹스 해원 활동 소식','Haewon radio appearance','NMIXX Haewon television'],
+  ['site:youtube.com/watch NMIXX HAEWON fancam','site:youtube.com/watch 엔믹스 해원 직캠','site:youtube.com/watch 오해원 직캠','NMIXX HAEWON concert fancam','엔믹스 해원 콘서트 직캠','Haewon NMIXX focus cam']
 ];
+export const VIDEO_SEARCH_PACK_INDEX = 6;
 export const SEARCHES = SEARCH_PACKS.flat();
-export function getDailySearches(day = new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Seoul'}), runSlot = Number(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul',hour:'2-digit',hourCycle:'h23'})), eventName = process.env.GITHUB_EVENT_NAME || '', scheduleExpression = process.env.GITHUB_EVENT_SCHEDULE || '') {
+export function getDailySearches(day = new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Seoul'}), runSlot = Number(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul',hour:'2-digit',hourCycle:'h23'})), eventName = process.env.GITHUB_EVENT_NAME || '', scheduleExpression = process.env.GITHUB_EVENT_SCHEDULE || '', searchPackInput = process.env.GITHUB_EVENT_INPUTS_SEARCH_PACK || '') {
   const dayNumber = Math.floor(Date.parse(day+'T00:00:00Z') / 86400000);
   const requestedSlot = Number(runSlot);
   // Keep the existing two-slot test/API contract (0=morning, 1=evening),
   // while allowing production to pass the actual KST hour.
   const hour = requestedSlot === 0 ? 8 : requestedSlot === 1 ? 13 : requestedSlot;
+  // The 17:17 KST schedule remains photo-only. The 08:17 KST schedule is
+  // a separate video-candidate pass using only the already-approved RSS feeds.
   if (eventName === 'schedule' && hour === 17 && scheduleExpression === '17 * * * *') return SEARCH_PACKS[3];
+  if (eventName === 'schedule' && hour === 8 && scheduleExpression === '17 * * * *') return SEARCH_PACKS[VIDEO_SEARCH_PACK_INDEX];
+  if (eventName === 'workflow_dispatch' && searchPackInput === 'video') return SEARCH_PACKS[VIDEO_SEARCH_PACK_INDEX];
   const slot = hour >= 12 ? 1 : 0;
-  const editorialPacks = SEARCH_PACKS.filter((_, index) => index !== 3);
+  const editorialPacks = SEARCH_PACKS.filter((_, index) => index !== 3 && index !== VIDEO_SEARCH_PACK_INDEX);
   const index = ((dayNumber * 2 + slot) % editorialPacks.length + editorialPacks.length) % editorialPacks.length;
   return editorialPacks[index];
 }
