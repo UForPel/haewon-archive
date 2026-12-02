@@ -1831,3 +1831,13 @@ Stage summary: PR #121 code merged and deployed by Production #643; run-log, sou
 - Discovery: 1,042 records unchanged; 273 shared legacy image assignments unchanged. Official photo links: 2; no provider-approved photo preview path established.
 - Pages artifact `15559901928` (1,095,097 bytes), deploy step succeeded. Independent live visual/mobile inspection remains unverified.
 - 17:17 KST photo-only scheduled run remains pending; #657 was a push event, not schedule.
+
+
+## 2026-12-02 — Schedule and Bing diagnostic checkpoint
+- Main baseline revalidated: `c0707a5e26a58e566b1d42bd6ef5e9c8dfe5ecd4`; PR #92/#93/#94 untouched.
+- Actions inventory: 924/924 unique runs across 10 pages.
+- 17:17 KST target has not occurred yet at 10:42 KST. Historical scheduled run #651 matches event/trigger/cron metadata but started 15:56 KST on Dec 1 and used the earlier brand pack, so it is not a photo-pack sample.
+- Current news pack index 4 is not the photo pack. The six-query photo pack's candidate, unique URL, relevance, source diversity and actual image response metrics remain pending.
+- Current discovery: 1,042 records, 273 shared legacy image assignments. Two official JYP photo links; no permitted preview derivative established.
+- Bing failure history: 13 Bing HTML failures / 25 total query failures; recent runs #651 two and #657 three HTTP 200 text/html redirects to www.bing.com. New diagnostic-only code on branch captures body size/hash, safe path and coarse markers; no body storage or retries.
+- Code/tests/docs branch pending PR and exact-head CI. No policy, cron, source permission or protected data changed.
