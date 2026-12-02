@@ -69,3 +69,10 @@ test('video records distinguish artist, broadcaster and unverified channel origi
  const invalid={...unverified,origin:'unknown'};
  assert.ok(validateAgainstSchema(invalid,schema).length>0);
 });
+
+
+test('photo preview URL is optional but must use HTTPS', () => {
+  const withPreview = { ...photo, thumbnailUrl: 'https://images.example/photo.jpg' };
+  assert.deepEqual(validateAgainstSchema(withPreview, schema), []);
+  assert.ok(validateAgainstSchema({ ...photo, thumbnailUrl: 'http://images.example/photo.jpg' }, schema).length > 0);
+});
