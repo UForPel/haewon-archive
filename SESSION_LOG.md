@@ -3187,3 +3187,46 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 - Re-fetch current PR #169 head and wait for its new exact-head CI to pass before considering merge; re-fetch base/head and mergeability immediately before any merge.
 - After 17:17 KST, verify the photo schedule with Actions `event=schedule`, run log `trigger=github_schedule`, cron `17 * * * *`, KST hour 17 and photo pack selection. Compare persisted data/candidate deltas; never substitute a push run.
 - Record every verified and unverified result in the same cycle and keep the 2–4 bullet summary immediately above the next action button.
+
+## 2026-12-02 — Dedicated photo-pack dispatch and response controls
+
+### Baseline verified in this cycle
+- Live main at start: db1c242f669c081556cd18453bc39d1ecc2dee20; all seven operating documents were fetched from that exact main.
+- Open PRs: #92/#93/#94 only; their HEADs remain `79e00d01f8325374b9ad23005279382dba2dc4eb`, `72330ce466e684e3135f3838bd7847c57c8645a8`, and `77a22fd2be82665684be6d401e31c086b1d440e0`; none was modified.
+- Actions inventory: 983 runs across 10 pages (9×100 + 83). Latest schedule run #664 / `46810659596` started 13:33:09 KST, trigger `github_schedule`, expression `17 * * * *`, and completed successfully. No 17:17 KST schedule run was present by 17:19:34 KST.
+- Latest Production #673 / `46837403523` was `event=push`, not schedule. Its run log records 46 fetched news rows, 41 unique incoming, 3 new URL candidates, 0 added; it is not evidence of the photo pack.
+- Existing curated photos: 8. Current discovery and photo-candidate data remain the last persisted snapshot; no new photo data is claimed from the unobserved 17:17 slot.
+
+### Improvement implemented in PR branch
+- Add a dedicated photo dispatcher at 08:17 UTC (17:17 KST), mirroring the separate video dispatcher. It dispatches the collector with explicit `search_pack=photo`.
+- Hourly `17 * * * *` runs remain on editorial rotation; only `workflow_dispatch` with `search_pack=photo` selects photo queries. This prevents an hourly run from being misclassified as the dedicated photo pack.
+- Persist the validated `searchPackInput` in run logs, enabling future evidence checks to confirm both the workflow dispatch input and the selected pack.
+- Add unit tests for explicit photo/video pack selection and run-log input validation.
+- Update the response contract: separate copy button, next-development button, and archive-site button last.
+
+### Verification and remaining work
+- Code and documentation changes are prepared on `feat/dedicated-photo-dispatch-20261202`; CI and merge must be checked against the final exact HEAD before any merge.
+- The actual 17:17 KST photo dispatch and downstream Production run remain unverified until the workflow exists on main and a scheduled event is observed.
+- No data files were changed in this cycle; no photo-count increase is claimed.
+
+### PR #170 CI correction — 2026-12-02
+- First exact-head CI run `46840919555` on HEAD `6ce86ac412b5c3a2d34fd284b2054286fb767afe` failed 1 of 326 tests. The failing assertion was the pre-existing `recursive-improvement` test that still expected the photo pack to be selected by hourly `event=schedule` rather than explicit `workflow_dispatch`.
+- Root cause: the pack-selection contract was updated in `collect-news.mjs`, but the recursive-improvement fixture and its descriptive adaptation label were not updated in the same change.
+- Correction: update the improvement-cycle test to assert `workflow_dispatch` + `searchPackInput=photo` selects pack 3, and assert the hourly schedule does not select photo or video. Update the improvement-cycle report label to describe explicit dispatch.
+- Re-run the complete test suite on the new exact PR HEAD. Do not merge using the failed run.
+
+
+### Dispatch permission and push-loop guard correction — 2026-12-02
+- Further review found the Production job guard skipped every run whose actor was `github-actions[bot]`, including the downstream `workflow_dispatch` initiated by the dedicated dispatcher using `github.token`. That would block the new photo dispatch (and the existing video dispatch) from reaching the collector.
+- Fix: retain bot push-loop protection but allow `workflow_dispatch` events; add `.github/workflows/photo-dispatch.yml` to the Production workflow's `paths-ignore` so adding/updating the dispatcher does not launch an unintended push collection.
+- Extend workflow contract tests to cover the bot-dispatch exception, ignored dispatcher-only push, explicit photo input, and 17:17 KST cron. Re-run exact-head CI; do not merge until all tests and archive validation pass.
+
+
+### Workflow-contract test syntax correction — 2026-12-02
+- Exact-head CI run `46841246076` failed during test-module parsing because the newly added photo-dispatch assertion contained escaped quote characters outside a valid JavaScript string. This was a test-source syntax error, not a workflow or collector failure.
+- Corrected the assertion to use the same valid string-literal form as the existing video-dispatch contract test. The current branch head will receive a fresh exact-head CI run; do not use earlier green checks for merge.
+
+
+### Follow-up correction to photo workflow test — 2026-12-02
+- Exact-head CI run `46841333832` again failed at module parsing because the prior edit left escaped quote characters in the added photo assertion. The assertion is simplified to check the presence of `GITHUB_EVENT_INPUTS_SEARCH_PACK:` without duplicating the already-tested exact expression from the video contract.
+- A new exact-head CI is required; earlier successful CI on intermediate HEADs is not valid for merge.

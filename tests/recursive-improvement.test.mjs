@@ -13,11 +13,14 @@ test('daily query rotation is deterministic and bounded to editorial packs',()=>
  assert.equal(SEARCH_PACKS.length,7);
  assert.ok(SEARCH_PACKS.every(pack=>pack.length===6));
 });
-test('improvement cycle records the photo pack only for the exact scheduled 17:17 slot',()=>{
- const report=buildImprovementCycle({day:'2026-12-02',runSlot:17,eventName:'schedule',scheduleExpression:'17 * * * *'});
+test('improvement cycle records the photo pack only for explicit photo dispatch',()=>{
+ const report=buildImprovementCycle({day:'2026-12-02',runSlot:17,eventName:'workflow_dispatch',searchPackInput:'photo'});
  assert.equal(report.cycle.packIndex,3);
  assert.deepEqual(report.cycle.activeQueries,SEARCH_PACKS[3]);
  assert.equal(report.algorithmVersion,'1.3.0');
+ const scheduled=buildImprovementCycle({day:'2026-12-02',runSlot:17,eventName:'schedule',scheduleExpression:'17 * * * *'});
+ assert.notEqual(scheduled.cycle.packIndex,3);
+ assert.notEqual(scheduled.cycle.packIndex,6);
 });
 
 test('improvement cycle reports the explicitly dispatched video pack',()=>{

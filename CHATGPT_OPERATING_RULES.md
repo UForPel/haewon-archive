@@ -1518,3 +1518,10 @@ These gates take precedence over speed, conversational smoothness, and an appare
 
 ### Stop condition
 - When evidence is insufficient, stop the affected operation, preserve the last known good state, record the blocker and exact next verification step, and tell the user plainly. A truthful incomplete result is preferable to an invented completed result.
+
+
+### Response controls requested by the user (2026-12-02)
+- Keep the concise 2–4 bullet work summary immediately above the handoff controls.
+- Provide a separate 복사 button that copies the complete next-cycle prompt, and a separate 다음 개발 button that submits that same prompt into the conversation. Do not merge these controls or substitute plain text for the copy button.
+- Always provide an 아카이브 사이트 button as the final control in the response, linking to the canonical Pages URL in README.md: https://uforpel.github.io/haewon-archive/.
+- The site button must remain last even when GitHub/CI links are also present. Do not claim the prompt was copied unless the host action confirms it.

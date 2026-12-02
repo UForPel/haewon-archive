@@ -286,6 +286,13 @@
       "maxLength": 100,
       "pattern": "^([0-9*/, -]+)$"
     },
+    "searchPackInput": {
+      "enum": [
+        "rotating",
+        "photo",
+        "video"
+      ]
+    },
     "countsScope": {
       "type": "string",
       "maxLength": 100

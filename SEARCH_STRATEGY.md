@@ -194,3 +194,12 @@ Google News RSS wrapper links whose titles indicate YouTube/fancam are condition
 - Preservation: current `data/discovery.json` SHA remains `056784168006b2d1f1b5d54eecb1e607e1e38c06`, unchanged from the prior verified baseline; 1,042 discovery records remain. Quality metrics still report the 273-record legacy shared-image group, with automatic deletion/replacement false.
 - Full Actions inventory after Production #656: 920 runs across 10 pages (9×100 + 20), 920 unique IDs. Open PR #92/#93/#94 remain open and untouched.
 - Still unverified: direct visual browser/mobile QA; photo preview assets/embedding permission; automated YouTube search remains unavailable under current source policy; no automatic new video or photo ingestion occurred in Production #656.
+
+
+## 2026-12-02 — Dedicated 17:17 KST photo-pack dispatcher
+
+- The hourly `17 * * * *` collection schedule now always selects a rotating editorial pack; it must never be treated as photo-pack proof.
+- `.github/workflows/photo-dispatch.yml` schedules at `17 8 * * *` UTC (17:17 KST) and explicitly dispatches `collect-and-deploy.yml` with `search_pack=photo`.
+- `getDailySearches` selects the six-query photo pack only for `event=workflow_dispatch` and `search_pack=photo`. The video pack remains separately selected by `search_pack=video`.
+- Successful run logs preserve the sanitized `searchPackInput` so photo/video pack selection can be checked alongside Actions event metadata and `data/news-collection-status.json`.
+- GitHub scheduled events may be delayed; report actual dispatch and collection times from live run metadata and run logs, never assume the cron fired at its nominal minute.

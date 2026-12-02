@@ -12,7 +12,7 @@ function readJson(path) {
   return readFile(resolve(ROOT, path), 'utf8').then(JSON.parse);
 }
 
-export function buildRunLog({ runId, startedAt, finishedAt, queuedAt = '', trigger, scheduleExpression = '', status, newsStatus = {}, videoCount, photoCount, changedPaths = [] }) {
+export function buildRunLog({ runId, startedAt, finishedAt, queuedAt = '', trigger, scheduleExpression = '', searchPackInput = '', status, newsStatus = {}, videoCount, photoCount, changedPaths = [] }) {
   const itemsFetched = Number(status.itemsFetched) || 0;
   const itemsAdded = Number(status.itemsAdded) || 0;
   const itemsDuplicate = Number(status.itemsDuplicate) || 0;
@@ -89,6 +89,7 @@ export function buildRunLog({ runId, startedAt, finishedAt, queuedAt = '', trigg
     finishedAt,
     trigger: trigger === 'schedule' ? 'github_schedule' : trigger === 'workflow_dispatch' ? 'workflow_dispatch' : trigger === 'push' ? 'github_push' : trigger === 'manual' ? 'manual' : trigger === 'external_scheduler' ? 'external_scheduler' : 'unknown',
     ...(trigger === 'schedule' && typeof scheduleExpression === 'string' && scheduleExpression.trim() ? { scheduleExpression: scheduleExpression.trim() } : {}),
+    ...(trigger === 'workflow_dispatch' && ['rotating', 'photo', 'video'].includes(searchPackInput) ? { searchPackInput } : {}),
     ...(queuedAt && !Number.isNaN(Date.parse(queuedAt)) ? { queuedAt: new Date(queuedAt).toISOString(), queueDelayMs: Math.max(0, Date.parse(startedAt) - Date.parse(queuedAt)) } : {}),
     mode: 'production',
     status: overallStatus,
@@ -128,6 +129,7 @@ async function main() {
     runId, startedAt, finishedAt, queuedAt: process.env.RUN_CREATED_AT || '',
     trigger: process.env.GITHUB_EVENT_NAME || 'unknown',
     scheduleExpression: process.env.GITHUB_EVENT_SCHEDULE || '',
+    searchPackInput: process.env.GITHUB_EVENT_INPUTS_SEARCH_PACK || '',
     status, newsStatus, videoCount: videos.length, photoCount: photos.length, changedPaths
   });
   await mkdir(LOG_DIR, { recursive: true });
