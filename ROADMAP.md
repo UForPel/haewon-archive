@@ -1844,3 +1844,36 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 - [ ] Confirm actual github-actions[bot] downstream actor and retain bot push-loop guard.
 - [ ] Verify each Production test, validation, data commit, run-log, Pages artifact and Deploy step.
 - [ ] Perform browser/mobile visual QA separately; do not infer it from deployment success.
+
+
+## 2026-12-02 19:28 KST — Live preflight before dedicated dispatcher slots
+
+### Baseline and protection
+- Live main at preflight: `9f8c7f569707ee2e04715fce0eea691653d366d4`. Repository is public; default branch `main`.
+- All open PRs were enumerated: #92 HEAD `77a22fd2be82665684be6d401e31c086b1d440e0`, #93 HEAD `72330ce466e684e3135f3838bd7847c57c8645a8`, #94 HEAD `79e00d01f8325374b9ad23005279382dba2dc4eb`. All three remain open and were not modified.
+- Actions were paged to completion: 995 runs over 10 pages (pages 1–9: 100 each; page 10: 95). Event totals: push 677, pull_request 288, schedule 28, workflow_dispatch 2. Every observed run actor was `UForPel`.
+- All 28 schedule runs belong to `.github/workflows/collect-and-deploy.yml`; no video/photo dispatcher run is present. Latest hourly schedule run #46810659596 was created 2026-12-02T04:33:02Z. It is not evidence for either dedicated dispatcher.
+
+### Dispatcher configuration and future execution
+- Video workflow `.github/workflows/video-dispatch.yml`: cron `17 23 * * *` UTC (08:17 KST), dispatches `collect-and-deploy.yml` with `search_pack=video`.
+- Photo workflow `.github/workflows/photo-dispatch.yml`: cron `17 8 * * *` UTC (17:17 KST), dispatches `collect-and-deploy.yml` with `search_pack=photo`.
+- Both requested executions are future relative to this preflight (2026-12-03 08:17 and 17:17 KST). Neither dispatcher event=schedule nor downstream Production event=workflow_dispatch has occurred yet. Do not simulate either with a manual dispatch or count a push run as evidence.
+- Production workflow guard is present: `github.actor != 'github-actions[bot]' || github.event_name == 'workflow_dispatch'`. This statically permits explicit workflow_dispatch by the bot while blocking bot push-loop runs. Actual bot dispatch is unverified.
+- The two historical workflow_dispatch runs are #46806238064 (run #660, actor UForPel, failure) and #44209032164 (actor UForPel, success). No `github-actions[bot]` workflow_dispatch is observed.
+- Failure #46806238064 failed in the collection/test step; its persisted failure run-log reports `WORKFLOW_STEP_FAILED`, validation false, and deployment `not-reached`. The Pages steps were skipped. This is not a dedicated dispatcher execution.
+
+### Latest Production, artifact and visual QA
+- Latest Production #675 / run `46849902466`: event=push, actor `UForPel`, conclusion success, HEAD `f90f824be0f2b12650c5b8fe2db354a20018886f`. Job and collection, validation, run-log finalization, Pages artifact upload, and Deploy to GitHub Pages steps succeeded; failure-log steps were skipped.
+- Run-log `data/run-logs/46849902466.json` records `trigger=github_push`, success, validation passed, no query failures, and deployment success. Artifact `15588428007` (`github-pages`, 1,210,882 bytes) exists.
+- No direct browser/mobile visual inspection was performed; visual QA remains unverified.
+
+### Data baseline and protection
+- Main data blob SHAs: discovery `9d9178e3f87cc6bd55ef5a0e1bf39fc3459cc227`; photo-candidates `3e7d73458c30459035c52df12502dc6031859ea6`; photos `5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`; videos `058db69343c9b27b3875b7327a7557a015cd858`; news status `dfa6460ba26b942fa3d92d02b9ff34c81d8f4218`; improvement cycle `7cc993e9104c55881e6f3822cb12dbafea41365c`.
+- Counts: discovery 1,059 records / 1,059 unique URLs; videos 35 unique IDs (20 artist-official, 11 broadcaster-official, 4 unverified); photo candidates 29 (28 pending-review, 1 published); curated photos 8.
+- Discovery contains a largest shared-thumbnail group of exactly 273 records. It remains protected; no deletion, merge, or promotion was performed.
+- Current news collection status is editorial pack 5; improvement-cycle packIndex=5 and nextDayPackIndex=6. It is not evidence for video pack index 6 or photo pack index 3.
+- Next required independent checks: video dispatcher event=schedule + exact cron, downstream Production event=workflow_dispatch + actor + input `video` + run-log `searchPackInput=video` + pack index 6; photo equivalent with `photo`, `searchPackInput=photo`, pack index 3 and `news-collection-status.searchPack=3`. Compare actual before/after data, tests, validation, data commit, run-log, artifact and deploy for each run separately.
+
+### Scope of this preflight
+- No collector, cron, source policy, data, photo review status, or production workflow was changed. This is an evidence/documentation checkpoint only.
+- Browser visual QA, future dispatcher runs, downstream bot actor, and their data deltas remain pending/unverified.
