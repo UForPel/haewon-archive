@@ -40,14 +40,16 @@ test('eleven manually verified broadcaster fancams are present with source-provi
 });
 
 test('official JYP Haewon photo posts are linked without copying image files', () => {
-  assert.equal(photos.length, 2);
-  assert.ok(photos.some(photo => photo.url === 'https://nmixx.jype.com/notice/o42y9a6a?NoticeNumber=570'));
-  assert.ok(photos.some(photo => photo.url === 'https://nmixx.jype.com/notice/uhjhk3kx?NoticeNumber=554'));
-  for (const photo of photos) {
-    assert.equal(photo.sourceName, 'JYP / NMIXX 공식');
+  assert.equal(photos.length, 3);
+  const officialJypPhotos = photos.filter(photo => photo.sourceName === 'JYP / NMIXX 공식');
+  assert.equal(officialJypPhotos.length, 2);
+  assert.ok(officialJypPhotos.some(photo => photo.url === 'https://nmixx.jype.com/notice/o42y9a6a?NoticeNumber=570'));
+  assert.ok(officialJypPhotos.some(photo => photo.url === 'https://nmixx.jype.com/notice/uhjhk3kx?NoticeNumber=554'));
+  for (const photo of officialJypPhotos) {
     assert.match(photo.url, /^https:\/\/nmixx\.jype\.com\/notice\//);
     assert.match(photo.notes, /복제하지 않고/);
   }
+  assert.ok(photos.some(photo => photo.sourceName === 'SBS Star' && photo.publishedAt === '2026-12-02'));
 });
 
 test('manually curated YouTube source is registered as manual-link-only, not automated collection', () => {
