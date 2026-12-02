@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T07:54:05.172Z",
+  "generatedAt": "2026-12-02T08:00:45.049Z",
   "discoveryRelevance": {
     "totalCandidates": 1059,
     "articleCandidates": 866,
@@ -1351,12 +1351,12 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 37,
+    "bingNewsCandidates": 38,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 35,
     "newsCandidatesTotal": 1059,
-    "newsUniqueFetched": 42,
+    "newsUniqueFetched": 41,
     "newsAddedLastRun": 0,
     "duplicateBeforeMergeLastRun": 5,
     "duplicateGroupsCurrent": 1059,
@@ -1364,8 +1364,8 @@
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 47,
-      "after": 41,
+      "before": 46,
+      "after": 40,
       "collapsed": 6,
       "method": "normalized exact headline first; canonical URL fallback"
     },
@@ -3414,7 +3414,7 @@
     "sampledItems": 40,
     "checked": 41,
     "broken": [],
-    "rateLimited": 4,
+    "rateLimited": 0,
     "unreachable": 1,
     "thumbnailMissing": 673,
     "results": [
@@ -3493,8 +3493,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBUWHV3TFl4Q1paWTF4YnpPMlNnLTFobTJOTFhCTjNyRUFnWk5mNk93N1pEUTFCUlI2WncxY0pTVGFtQzFQNVJHSWFZOUdISEEyOEVOTWRnREQzN21D?oc=5",
-        "status": 429,
-        "ok": false
+        "status": 200,
+        "ok": true
       },
       {
         "kind": "article",
@@ -3571,8 +3571,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1sTVNKcnAyc0hQdVBCcGxsTkg1ZVZtbUdFc3QzRV9RS1RmVlVxWC1ncXhfUmpNaWMtcFlSNmI1Q0FxZ1Z1NXZNMHdHSEg2bU9oclNrUXJDcnFBQjNf?oc=5",
-        "status": 429,
-        "ok": false
+        "status": 200,
+        "ok": true
       },
       {
         "kind": "article",
@@ -3595,8 +3595,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBkQlMzX2loLTJLQldySXdGZVc3bGNLUFB1SklXLXRrM3Y0Qk5ZUjZ2NEkwYUo2ajRRR0R4MUY3akQySC0yS3BCLVBhZ2ZGNDZ0OThZMkpzd0Vzd0I1?oc=5",
-        "status": 429,
-        "ok": false
+        "status": 200,
+        "ok": true
       },
       {
         "kind": "article",
@@ -3637,8 +3637,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9MMVlCQ2JKOGxjSnpKbnBLOTkxQk1SMU00c21JS2FUakdjX1lLRXBydUdoTjBwaDM5MmRuUncxR0EtWTI1TEQwQmhjYl9PdjctcFEwd19zbXBJV1I0?oc=5",
-        "status": 429,
-        "ok": false
+        "status": 200,
+        "ok": true
       },
       {
         "kind": "article",
@@ -6322,7 +6322,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-02T07:54:05.204Z",
+    "generatedAt": "2026-12-02T08:00:45.094Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -8617,17 +8617,17 @@
     "total": 105,
     "counts": {
       "http-responded": 8,
-      "blocked": 0,
+      "blocked": 1,
       "paywall": 0,
       "not-found": 3,
-      "uncertain": 1
+      "uncertain": 0
     },
     "results": [
       {
         "articleId": "baaea643c6e7d0c5b9b4",
         "url": "https://www.sportskeeda.com/pop-culture/nmixx-s-haewon-diagnosed-covid-19",
-        "status": 405,
-        "state": "uncertain",
+        "status": 403,
+        "state": "blocked",
         "finalHost": "www.sportskeeda.com",
         "method": "HEAD"
       },
