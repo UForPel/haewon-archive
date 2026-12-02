@@ -1670,3 +1670,12 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 - Actions inventory: 932/932 unique runs across 10 pages. PR #92/#93/#94 remain open with original head SHAs `77a22fd2be82665684be6d401e31c086b1d440e0`, `72330ce466e684e3135f3838bd7847c57c8645a8`, and `79e00d01f8325374b9ad23005279382dba2dc4eb`; none was modified.
 - Static `index.html` and `js/app.js` were inspected. The public Pages URL `https://uforpel.github.io/haewon-archive/` remained inaccessible to the independent web verifier, so live desktop/mobile visual QA is still unverified despite successful artifact deployment.
 - Seven operating documents and SESSION_LOG now record this evidence. Protected source/collection/security/Gemini policies and existing archive data were not changed by PR #153.
+
+
+## 2026-12-02 — Video dispatch and persistence checkpoint
+1. Run the existing `workflow_dispatch` manually with `search_pack=video`; do not alter YouTube Atom/API gates. Verify direct URL provenance, distinct IDs, relevance, channel identity and thumbnail HTTP status/content type.
+2. Fix the semantic mismatch between `news.added` and persisted `data/discovery.json`: trace where `added` is computed and where discovery merge/write occurs; add a regression test that asserts metric counts match actual committed additions or rename/scope the metric.
+3. Preserve Bing HTML diagnostics and compare future response path/bytes/hash/signals. Do not store raw bodies or attempt access-control workarounds.
+4. After 2026-12-02 17:17 KST, inspect the exact scheduled photo run using all three predicates and report relevant candidates separately from raw image signals.
+5. Keep 1,042 discovery records and the 273 shared-image legacy group intact unless a separately reviewed, approved migration is proposed.
+
