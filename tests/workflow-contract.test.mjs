@@ -76,3 +76,10 @@ test('daily photo schedule dispatches the production workflow with an explicit p
   assert.match(production, /- photo/);
   assert.ok(production.includes('GITHUB_EVENT_INPUTS_SEARCH_PACK:'));
 });
+
+test('failure artifact uploads only the current run attempt failure log', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/collect-and-deploy.yml', import.meta.url), 'utf8');
+  assert.ok(workflow.includes("hashFiles(format('data/run-logs/{0}-attempt-{1}-failure.json', github.run_id, github.run_attempt)) != ''"));
+  assert.ok(workflow.includes('path: data/run-logs/${{ github.run_id }}-attempt-${{ github.run_attempt }}-failure.json'));
+  assert.doesNotMatch(workflow, /path: data\/run-logs\/\*-failure\.json/);
+});
