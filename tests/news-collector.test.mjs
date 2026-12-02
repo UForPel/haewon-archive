@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { isExplicitPublisherArticleUrl } from '../js/discovery-kind.mjs';
+import { isExplicitPublisherArticleUrl, extractExplicitYoutubeVideoUrls } from '../js/discovery-kind.mjs';
 import assert from 'node:assert/strict';
 import {parseRss,parseBingNewsRss,mergeCandidates,newsFeedUrl,bingNewsFeedUrl,relevanceScore,collectFeeds,shouldRetryThumbnailFetch,enrichThumbnails,getDailySearches,SEARCH_PACKS,SEARCHES,summarizeQueryPerformance,summarizeQueryPerformanceBySource,serializeQueryFailureHistory,mergeQueryFailureHistory} from '../scripts/collect-news.mjs';
 const fixture='<rss><channel><item><title>오해원 인터뷰</title><link>https://news.example/a</link><pubDate>Thu, 20 Nov 2026 02:00:00 GMT</pubDate><description>Haewon interview</description><source>News</source><media:thumbnail url="https://img.example/thumb.jpg" /></item></channel></rss>';
@@ -26,9 +26,12 @@ test('all query failures are reported without throwing inside collector',async()
  assert.equal(result.incoming.length,0);
 });
 
-test('news collector search list does not include fancam query',async()=>{
- const {SEARCHES}=await import('../scripts/collect-news.mjs');
- assert.ok(SEARCHES.every(query=>!/(fancam|직캠)/i.test(query)));
+test('dedicated video search pack contains fancam terms without mixing them into the photo pack',()=>{
+ const videoPack=SEARCH_PACKS[6],photoPack=SEARCH_PACKS[3];
+ assert.equal(videoPack.length,6);
+ assert.ok(videoPack.every(query=>/(fancam|직캠)/i.test(query)));
+ assert.ok(videoPack.some(query=>/site:youtube\\.com\\/watch/i.test(query)));
+ assert.ok(photoPack.every(query=>!/(fancam|직캠)/i.test(query)));
 });
 
 test('RSS YouTube video link is retained as a candidate with its thumbnail',()=>{const xml='<rss><channel><item><title>Haewon official stage video</title><link>https://www.youtube.com/watch?v=video123</link><description>Official clip</description><media:thumbnail url="https://img.example/youtube.jpg" /></item></channel></rss>';const [item]=parseRss(xml,'Haewon');assert.equal(item.url,'https://www.youtube.com/watch?v=video123');assert.equal(item.thumbnailUrl,'https://img.example/youtube.jpg');});
@@ -99,6 +102,22 @@ test('legacy HTTP 405 records previously mislabeled network-error also receive s
 });
 
 
+test('Bing RSS direct YouTube results stay video candidates and never enter publisher-page enrichment',async()=>{
+ const videoUrl='https://www.youtube.com/watch?v=abcdefghijk';
+ const discoveryUrl='https://www.bing.com/news/apiclick.aspx?url='+encodeURIComponent(videoUrl);
+ const xml='<rss><channel><item><title>NMIXX Haewon fancam</title><link>'+discoveryUrl+'</link><description>Haewon stage fancam</description></item></channel></rss>';
+ const [item]=parseBingNewsRss(xml,'NMIXX Haewon fancam','2026-12-02T00:00:00.000Z');
+ assert.equal(item.url,videoUrl);
+ assert.equal(item.publisherArticleUrl,'');
+ assert.equal(item.publisherHost,'');
+ assert.equal(isExplicitPublisherArticleUrl(videoUrl),false);
+ assert.deepEqual(extractExplicitYoutubeVideoUrls(item),[videoUrl]);
+ let fetchCount=0;
+ const enriched=await enrichThumbnails([item],{fetchImpl:async()=>{fetchCount++;return new Response('<html/>');}});
+ assert.equal(enriched.attempted,0);
+ assert.equal(fetchCount,0);
+});
+
 test('Bing RSS social destinations remain candidates but are not publisher articles or enrichment targets',async()=>{
  const postUrl='https://x.com/nmixxiee/status/2112842130163114298';
  const discoveryUrl='https://www.bing.com/news/apiclick.aspx?url='+encodeURIComponent(postUrl);
@@ -122,9 +141,9 @@ test('Bing RSS social destinations remain candidates but are not publisher artic
 test('news search packs rotate between twice-daily runs and expand topic coverage',()=>{
  const morning=getDailySearches('2026-11-25',0),evening=getDailySearches('2026-11-25',1);
  assert.notDeepEqual(morning,evening);
- assert.equal(SEARCH_PACKS.length,6);
+ assert.equal(SEARCH_PACKS.length,7);
  assert.ok(SEARCH_PACKS.every(pack=>pack.length===6));
- assert.equal(SEARCHES.length,36);
+ assert.equal(SEARCHES.length,42);
  assert.equal(new Set(SEARCHES).size,36,'all editorial query phrases must be unique');
  assert.ok(SEARCHES.some(query=>/interview/i.test(query)));
  assert.ok(SEARCHES.some(query=>/광고|brand|campaign/i.test(query)));
@@ -133,15 +152,16 @@ test('news search packs rotate between twice-daily runs and expand topic coverag
  assert.ok(SEARCHES.some(query=>/방송|broadcast|radio/i.test(query)));
 });
 
-test('only the exact 17:17 KST scheduled Production run selects the six-query photo pack',()=>{
+test('17:17 photo schedule and 08:17 video schedule remain separate; manual video dispatch is opt-in',()=>{
  const day='2026-12-02';
  assert.deepEqual(getDailySearches(day,17,'schedule','17 * * * *'),SEARCH_PACKS[3]);
- assert.equal(SEARCH_PACKS[3].length,6);
- assert.ok(SEARCH_PACKS[3].some(query=>/사진|photos/i.test(query)));
- assert.ok(SEARCH_PACKS[3].some(query=>/fansite|프리뷰/i.test(query)));
- assert.ok(SEARCH_PACKS[3].some(query=>/site:newsis\.com/i.test(query)));
+ assert.deepEqual(getDailySearches(day,8,'schedule','17 * * * *'),SEARCH_PACKS[6]);
+ assert.deepEqual(getDailySearches(day,11,'workflow_dispatch','','video'),SEARCH_PACKS[6]);
  assert.notDeepEqual(getDailySearches(day,17,'push','17 * * * *'),SEARCH_PACKS[3]);
  assert.notDeepEqual(getDailySearches(day,17,'schedule','0 * * * *'),SEARCH_PACKS[3]);
+ assert.notDeepEqual(getDailySearches(day,8,'push','17 * * * *'),SEARCH_PACKS[6]);
+ assert.equal(SEARCH_PACKS[3].length,6);
+ assert.equal(SEARCH_PACKS[6].length,6);
 });
 
 test('per-query quality metrics measure unique URLs, duplicate titles, relevance proxy and publication lag',()=>{
