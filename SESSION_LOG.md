@@ -3396,3 +3396,38 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 
 ### Scope
 - Documentation-only preflight. No production workflow, cron, collector, search policy, data file, candidate review state, or protected PR was changed.
+
+
+## 2026-12-02 22:20 KST — Third live preflight before 2026-12-03 dispatcher slots
+
+### Verified repository baseline
+- Live main: `b5b3e40de20d931bf5575cf6055e3674d3878d83` (matches the user-provided checkpoint). The latest commit is the docs-only merge of PR #176; exact PR-head verification was CI run #46863949500 on `c9fe85b2533a24153094c5c6372280ebb1995aa7`, conclusion success. No code or data change is made in this preflight.
+- Open PRs #92/#93/#94 remain open and untouched: #92 `77a22fd2be82665684be6d401e31c086b1d440e0`, #93 `72330ce466e684e3135f3838bd7847c57c8645a8`, #94 `79e00d01f8325374b9ad23005279382dba2dc4eb`.
+- Seven operating documents were reread from main: PROJECT_MEMORY, CHATGPT_OPERATING_RULES, DECISIONS, SESSION_LOG, PROJECT_STATUS, ROADMAP, BUTTONS_AND_ACTIONS.
+
+### Actions inventory and dispatcher status
+- Fully enumerated Actions pages 1–11: 1–9 = 100 each, page 10 = 97, page 11 = 0; GitHub total = 997 and retrieved = 997. Event counts: pull_request 290, push 677, schedule 28, workflow_dispatch 2. All 997 actors are UForPel.
+- All 28 schedule runs belong to `.github/workflows/collect-and-deploy.yml` (hourly Production), not either dedicated dispatcher. The two workflow_dispatch runs are also Production and actor UForPel; #46806238064 failed and #44209032164 succeeded. No `github-actions[bot]` run exists in this inventory.
+- Video dispatcher configuration: `.github/workflows/video-dispatch.yml`, cron `17 23 * * *` UTC (08:17 KST), downstream `search_pack=video`, actions:write. Photo dispatcher: `.github/workflows/photo-dispatch.yml`, cron `17 8 * * *` UTC (17:17 KST), downstream `search_pack=photo`, actions:write. These are configured, but neither 2026-12-03 slot has occurred as of 22:20 KST on 2026-12-02.
+- Production keeps cron `17 * * * *`; bot guard is `github.actor != 'github-actions[bot]' || github.event_name == 'workflow_dispatch'`. Static contract tests cover allowed bot workflow_dispatch and blocked bot push, but neither actual bot event has been observed. Do not substitute a push/manual run for the future scheduled dispatcher evidence.
+- Pack contract in `scripts/collect-news.mjs`: Photo index 3, Video index 6, only explicit workflow_dispatch inputs select these packs. Tests assert the indices and dispatcher contracts. `scripts/run-log.mjs` persists `searchPackInput` only for valid workflow_dispatch inputs.
+- Current `data/news-collection-status.json.searchPack=5`; `data/improvement-cycle.json.cycle.packIndex=5`, `nextDayPackIndex=6`. Neither proves the future photo/video pack execution.
+
+### Latest Production baseline (not dispatcher evidence)
+- Latest Production #675 / run `46849902466`: event=push, actor=UForPel, HEAD `f90f824be0f2b12650c5b8fe2db354a20018886f`, conclusion success. Job `verify-collect-deploy` succeeded. Test/collect/validate/commit, Pages configuration, artifact upload, metadata wait, Deploy to GitHub Pages and run-log finalization steps all succeeded.
+- Run-log `data/run-logs/46849902466.json`: trigger=github_push, status success, validation passed, deployment success; news fetched 48 / unique incoming 44 / new URL candidates 3 / added 0. This run must not be treated as video/photo dispatcher evidence.
+- Pages artifact `15588428007`, `github-pages`, 1,210,882 bytes, not expired. GitHub Pages configuration API read was unavailable through the current connector; deploy step and artifact are the verified claims. No browser-capable navigation/screenshot tool is available in this session, so browser/mobile visual QA remains unverified (not performed).
+
+### Data baseline and protections
+- Blob SHAs: discovery `9d9178e3f87cc6bd55ef5a0e1bf39fc3459cc227`; photo-candidates `3e7d73458c30459035c52df12502dc6031859ea6`; photos `5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`; videos `058db69343c9b27b3875b7327a7557a015cd858`; news status `dfa6460ba26b942fa3d92d02b9ff34c81d8f4218`; improvement cycle `7cc993e9104c55881e6f3822cb12dbafea41365c`.
+- Videos: 35 unique IDs/URLs; origin counts artist-official 20, broadcaster-official 11, unverified 4; sourceId counts nmixx-youtube 20, manual-youtube-curation 11, news-discovery-youtube 4. Photo candidates: 29 unique IDs/URLs, 28 pending-review and 1 published. Curated photos: 8. Discovery: 1,059 records/unique URLs; largest shared-thumbnail group = 273.
+- Latest commits touching videos `ea119edd3ee99e47d0aa726c131e66813de642f7` (2026-12-02T06:17:27Z), photo candidates/discovery `220c8f8be9202bacc055d6ac29a9d58e06ef8a7f` (2026-12-02T07:44:18Z), photos `d72c84bb88063b46403e1105dd5f2e631e1107ec` (2026-12-02T08:00:26Z). No post-slot data delta exists yet.
+- Preserve all 273 legacy shared-thumbnail records. Keep all pending photo candidates pending; never auto-register unreviewed photos.
+
+### Next verification gates
+- Video (2026-12-03 08:17 KST): independently prove dispatcher event=schedule and cron `17 23 * * *`; downstream Production event=workflow_dispatch, actor=github-actions[bot], input `search_pack=video`; run-log `searchPackInput=video`; pack index 6. Separately inspect test, validation, run-log finalization, data commit, artifact and Deploy step; compare video IDs/URLs/sourceIds/origin counts.
+- Photo (2026-12-03 17:17 KST): independently prove dispatcher event=schedule and cron `17 8 * * *`; downstream Production event=workflow_dispatch, actor=github-actions[bot], input `search_pack=photo`; run-log `searchPackInput=photo`; pack index 3 and `news-collection-status.searchPack=3`. Separately inspect test, validation, run-log finalization, data commit, artifact and Deploy step; compare discovery/candidate/photo URLs and review states.
+- Actual bot dispatch pass and bot push-loop prevention remain unverified; static guard is verified only. Browser/mobile visual QA remains unverified. The next cycle must not claim future runs or visual QA before evidence exists.
+
+### Scope
+- This is a documentation-only preflight. No collector, cron, workflow, source policy, data, photo review status, or protected PR was changed.
