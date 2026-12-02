@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T08:28:36.913Z",
+  "generatedAt": "2026-12-02T09:20:08.636Z",
   "discoveryRelevance": {
     "totalCandidates": 1059,
     "articleCandidates": 866,
@@ -1351,22 +1351,22 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 40,
+    "bingNewsCandidates": 38,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 35,
     "newsCandidatesTotal": 1059,
-    "newsUniqueFetched": 43,
+    "newsUniqueFetched": 44,
     "newsAddedLastRun": 0,
-    "duplicateBeforeMergeLastRun": 5,
+    "duplicateBeforeMergeLastRun": 4,
     "duplicateGroupsCurrent": 1059,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
       "before": 48,
-      "after": 42,
-      "collapsed": 6,
+      "after": 43,
+      "collapsed": 5,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 0,
@@ -6322,7 +6322,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-02T08:28:36.953Z",
+    "generatedAt": "2026-12-02T09:20:08.669Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -8616,11 +8616,11 @@
     "checked": 12,
     "total": 105,
     "counts": {
-      "http-responded": 8,
+      "http-responded": 7,
       "blocked": 1,
       "paywall": 0,
       "not-found": 3,
-      "uncertain": 0
+      "uncertain": 1
     },
     "results": [
       {
@@ -8642,10 +8642,11 @@
       {
         "articleId": "7a49d65f7b53c36a6e52",
         "url": "https://www.xportsnews.com/article/2224303",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.xportsnews.com",
-        "method": "HEAD"
+        "status": null,
+        "state": "uncertain",
+        "finalHost": "",
+        "method": "HEAD",
+        "error": "TimeoutError"
       },
       {
         "articleId": "dbb392fc3002c20eeb37",
