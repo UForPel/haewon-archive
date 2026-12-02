@@ -1800,3 +1800,24 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 - Starting curated photo count before this change: 6. This branch proposes 2 additional source-verified articles (8 total if CI and Production pass). Existing 273 protected Discovery image records, all video records and all pending photo candidates remain untouched.
 - PR #167 was merged as `32bde2beb197edc49e60048bfe7da0c39c5c28ac`; exact-head CI #268 / run `46836352199` passed 323/323 tests and committed archive validation. Production #672 / run `46836431125` was in progress at the time of this note.
 - PR #92/#93/#94 remain untouched. Next schedule check: today's 17:17 KST photo run must show exact `event=schedule`, `trigger=github_schedule`, `scheduleExpression=17 * * * *` and actual photo-pack selection; do not treat the 13:33 KST hourly run as the photo pack.
+
+
+## 2026-12-02 — PR #167/#168 merged; Production #672/#673 verified
+### Code and CI
+- PR #167 merged as `32bde2beb197edc49e60048bfe7da0c39c5c28ac`. Exact-head CI #268 / run `46836352199` passed 323/323 tests and committed archive validation. Photo review UI now has `최근 30일` and `미리보기 있음` filters, newest-first ordering, and existing pending/reviewed/published/all filters; browser review remains local-only.
+- PR #168 merged as `d72c84bb88063b46403e1105dd5f2e631e1107ec`. Exact-head CI #273 / run `46837258225` passed 325/325 tests and committed archive validation. Added optional HTTPS-only `thumbnailUrl` to photo schema and validator; photo list now displays publisher-hosted previews.
+- PR #168's first CI attempts exposed two real gaps: curated-content test still expected 6 photos after adding 2 (updated to 8), and schema rejected `thumbnailUrl` (updated archive-record schema and added tests). Final exact-head CI passed; earlier failures are retained in Actions history, not hidden.
+### Source-verified photo intake
+- Added two individually verified 2026-12-02 photo links with publisher-hosted image URLs: OSEN `G1112917612` (08:45) and XportsNews `2224936` (07:23). Both article text identifies Haewon at Gimpo Airport and representative image URLs returned image content. No image bytes copied or re-hosted.
+- Curated photo entries increased from 6 to 8; 2 entries now have HTTPS previews. Existing 6 records preserved. Photo candidates remain 29 total (28 pending-review, 1 published); no bulk promotion.
+- Discovery 1,059; videos 35 (20 artist-official, 11 broadcaster-official, 4 unverified); video thumbnail audit 35/35 HTTP 200 `image/jpeg`, 0 failures; 273 protected shared-image records unchanged.
+### Production and Pages
+- Production #672 / run `46836431125` succeeded, including Pages deploy; artifact `15582801193` (`github-pages`) was 1,188,178 bytes. News 47 fetched, 42 unique incoming, 3 new URL candidates, 0 added; Google 10, Bing 37, Newsis 0; no query failures.
+- Production #673 / run `46837403523` succeeded, including Pages deploy and finalized run log. Artifact `15581394379` (`github-pages`) was 1,194,181 bytes. News 46 fetched, 41 unique incoming, 3 new URL candidates, 0 added; Google 8, Bing 38, Newsis 0; no query failures; validation passed.
+- GitHub Pages deploy step and artifact are confirmed successful. Direct page fetch via the web preview tool was inaccessible, so no separate browser rendering claim is made.
+### Schedule and protection
+- Actions fully paged: 978 unique runs across 10 pages (675 push, 273 pull_request, 28 schedule, 2 workflow_dispatch).
+- At approximately 17:01 KST, today's 17:17 photo schedule was still pending. The latest schedule run #664 at 13:33 KST is not evidence of the photo pack. After 17:17 verify `event=schedule`, `trigger=github_schedule`, `scheduleExpression=17 * * * *`, KST hour 17 and photo pack index 3, then compare photo-candidate and curated-photo deltas.
+- No post-merge dedicated video dispatcher run observed; next due 2026-12-03 08:17 KST. Verify the dispatcher and downstream `workflow_dispatch` input `search_pack=video`.
+- PR #92/#93/#94 remain open and untouched at original HEADs `77a22fd2be82665684be6d401e31c086b1d440e0`, `72330ce466e684e3135f3838bd7847c57c8645a8`, `79e00d01f8325374b9ad23005279382dba2dc4eb`.
+- Main after Production #673 run-log finalization: `ddbbb276007e56917969f0203878910d6367a36f`.
