@@ -21,10 +21,10 @@ export function getDailySearches(day = new Date().toLocaleDateString('en-CA',{ti
   // Keep the existing two-slot test/API contract (0=morning, 1=evening),
   // while allowing production to pass the actual KST hour.
   const hour = requestedSlot === 0 ? 8 : requestedSlot === 1 ? 13 : requestedSlot;
-  // The 17:17 KST schedule remains photo-only. The 08:17 KST schedule is
-  // a separate video-candidate pass using only the already-approved RSS feeds.
+  // The hourly 08:17 KST run remains on the rotating editorial pack. The
+  // dedicated dispatcher alone selects the video pack via workflow_dispatch.
+  // The 17:17 KST hourly schedule remains photo-only.
   if (eventName === 'schedule' && hour === 17 && scheduleExpression === '17 * * * *') return SEARCH_PACKS[3];
-  if (eventName === 'schedule' && hour === 8 && scheduleExpression === '17 * * * *') return SEARCH_PACKS[VIDEO_SEARCH_PACK_INDEX];
   if (eventName === 'workflow_dispatch' && searchPackInput === 'video') return SEARCH_PACKS[VIDEO_SEARCH_PACK_INDEX];
   const slot = hour >= 12 ? 1 : 0;
   const editorialPacks = SEARCH_PACKS.filter((_, index) => index !== 3 && index !== VIDEO_SEARCH_PACK_INDEX);
