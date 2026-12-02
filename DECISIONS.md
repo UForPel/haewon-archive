@@ -673,3 +673,10 @@ Decision: retain existing search pack and retry policies; the new nested audit r
 - Rationale: the collector previously selected scheduled packs from the KST hour at job execution. Delayed GitHub schedule starts can make execution hour differ from intended slot; an explicit dispatch input makes video-pack selection deterministic.
 - Scope: no changes to YouTube API/Atom gates, source policy, archive schema, existing video/photo/discovery records, or protected thumbnail fields. New dispatcher requires `actions: write` only to dispatch the existing workflow.
 - Implementation branch: `fix/reliable-video-schedule-dispatch-20261202`; exact-head CI and production verification pending. PR #92/#93/#94 untouched.
+
+
+## 2026-12-02 — Video dispatcher merge outcome
+- PR #160 merged as `b9829d5aa8af0182411a266eefd94dd477edae8d` after exact-head CI #248 passed 311/311 tests and archive validation.
+- Dedicated daily dispatch workflow is now on main for 08:17 KST; hourly `17 * * * *` production cron remains unchanged. First dispatch is pending.
+- Production #665 / `46814664764` passed including Pages deploy, but it was a push/editorial pack 5 run, not a video dispatch. It persisted zero new Discovery records; archive remains 31 videos, 2 photos and 1,054 Discovery records.
+- PR #92/#93/#94 remain untouched. Do not claim end-to-end video discovery until the scheduled dispatch and persisted video delta are observed.
