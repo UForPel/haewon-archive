@@ -16,7 +16,9 @@
     "collect-youtube-search": "node scripts/collect-youtube-search.mjs",
     "gemini-review": "node scripts/gemini-review.mjs",
     "log:failure": "node scripts/failure-run-log.mjs",
-    "log:finalize": "node scripts/finalize-run-log.mjs"
+    "log:finalize": "node scripts/finalize-run-log.mjs",
+    "collect-photo-candidates": "node scripts/collect-photo-candidates.mjs",
+    "audit-video-thumbnails": "node scripts/audit-video-thumbnails.mjs"
   },
   "engines": {
     "node": ">=20"
