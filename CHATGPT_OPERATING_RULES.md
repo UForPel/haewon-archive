@@ -1296,3 +1296,11 @@ Continue with a real user-visible feature or measured source/data improvement, n
 - Report video thumbnail response metrics from the current exact Production audit, not from prior counts: 31/31 HTTP 200 image/jpeg (100%).
 - Keep the 17:17 KST photo-only run pending until all three schedule identity fields match; a push run or a similar query pack is not a substitute.
 - A successful Pages deploy/artifact is not proof of a live visual/mobile inspection. The public Pages URL was not independently accessible to the current web verifier, so do not claim browser QA.
+
+
+## 2026-12-02 — Schedule proof and Bing response diagnosis
+- Do not count a scheduled run merely because event, trigger, and cron match: it must also be after the target 17:17 KST time and must have selected the six-query photo pack. Historical run #651 was at 15:56 KST and used the earlier brand pack; exclude it.
+- Current time at this checkpoint is 10:42 KST, before today's target. Keep photo metrics unreported until a qualifying run exists.
+- Distinguish the six-query photo pack from all other rotating packs. Report candidate count, unique normalized URLs, relevance, source diversity, and actual image HTTP status/content type as separate metrics.
+- Bing HTTP 200 HTML redirects to `www.bing.com` are failures, not empty successful RSS. Do not retry blindly, impersonate browsers, use proxy relays, or bypass robots/terms. New telemetry stores only final path, response byte count, SHA-256 fingerprint and coarse challenge markers; never store HTML body or query-bearing redirect URL.
+- A provider's official page showing an image is not, by itself, permission to hotlink or reuse it. Require a documented preview derivative and permission; otherwise keep official source links only.
