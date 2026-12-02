@@ -1903,3 +1903,8 @@ Stage summary: PR #121 code merged and deployed by Production #643; run-log, sou
 - Current archive: 31 videos, 2 official photo links, 1,054 Discovery records. No video growth verified in this cycle.
 - Branch `fix/reliable-video-schedule-dispatch-20261202` adds a daily 08:17 KST scheduler that explicitly dispatches the existing production workflow with `search_pack=video`. Existing hourly cron remains unchanged.
 - Workflow contract test added. Status: IMPLEMENTED ON BRANCH; TESTED/CI, MERGED, DEPLOYED and VIDEO-YIELD are pending.
+
+
+## 2026-12-02 — Verified PR #160 merge and Production #665
+- PR #160 merged as b9829d5aa8af0182411a266eefd94dd477edae8d. Exact-head CI #248 / run 46814599795 passed 311/311 tests and committed archive validation. Production #665 / run 46814664764 completed successfully with Pages deployment; artifact 15573200800 (1,132,125 bytes). It was a push/editorial pack 5 run: 45 fetched, 41 unique incoming, 3 new URL candidates, 0 persisted Discovery additions. Current data: 31 videos, 2 official photo links, 1,054 Discovery records. No direct YouTube URL or new video was persisted. Dedicated scheduler workflow is merged and registered for 08:17 KST (23:17 UTC), but its first actual dispatch/input and video yield remain pending the next scheduled execution. Actions inventory: 945/945 unique runs across 10 pages (667 push, 248 pull_request, 28 schedule, 2 workflow_dispatch). PR #92/#93/#94 remain open at their original head SHAs and untouched.
+- Status: scheduler IMPLEMENTED, CI-TESTED, MERGED and main deployed. First scheduled dispatch and end-to-end video yield are NOT YET VERIFIED.
