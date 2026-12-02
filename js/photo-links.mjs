@@ -7,6 +7,7 @@ export function normalizePhotoEntry(entry) {
   const rawUrl = String(entry.url ?? '').trim();
   const publishedAt = String(entry.publishedAt ?? '').trim();
   const notes = String(entry.notes ?? '').trim();
+  const rawThumbnailUrl = String(entry.thumbnailUrl ?? '').trim();
 
   if (!title || title.length > 120) throw new Error('제목은 1~120자로 입력해 주세요.');
   if (!sourceName || sourceName.length > 80) throw new Error('출처 이름은 1~80자로 입력해 주세요.');
@@ -24,7 +25,7 @@ export function normalizePhotoEntry(entry) {
     throw new Error('게시 날짜를 확인해 주세요.');
   }
 
-  return {
+  const normalized = {
     id: String(entry.id ?? '').trim(),
     title,
     sourceName,
@@ -32,6 +33,15 @@ export function normalizePhotoEntry(entry) {
     publishedAt,
     notes
   };
+  if (rawThumbnailUrl) {
+    let parsedThumbnailUrl;
+    try { parsedThumbnailUrl = new URL(rawThumbnailUrl); } catch { throw new Error('올바른 미리보기 이미지 링크를 입력해 주세요.'); }
+    if (parsedThumbnailUrl.protocol !== 'https:' || parsedThumbnailUrl.username || parsedThumbnailUrl.password) {
+      throw new Error('미리보기 이미지는 https 링크만 등록할 수 있습니다.');
+    }
+    normalized.thumbnailUrl = parsedThumbnailUrl.href;
+  }
+  return normalized;
 }
 
 export function validatePhotoEntries(entries) {

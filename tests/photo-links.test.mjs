@@ -34,3 +34,11 @@ test('기존 항목과 가져온 항목을 링크 기준으로 합치고 최신�
   const merged = mergePhotoEntries([older], [newer]);
   assert.deepEqual(merged.map(item => item.url), [newer.url, older.url]);
 });
+
+
+test('HTTPS 미리보기 이미지 링크를 보존하고 비보안 이미지 URL은 거부한다', () => {
+  const preview = 'https://file.osen.co.kr/article/2026/12/02/example.jpg';
+  assert.equal(normalizePhotoEntry({ ...valid, thumbnailUrl: preview }).thumbnailUrl, preview);
+  assert.throws(() => normalizePhotoEntry({ ...valid, thumbnailUrl: 'http://images.example/photo.jpg' }), /https/);
+  assert.throws(() => normalizePhotoEntry({ ...valid, thumbnailUrl: 'javascript:alert(1)' }), /미리보기/);
+});
