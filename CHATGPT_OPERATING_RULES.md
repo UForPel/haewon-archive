@@ -1353,3 +1353,10 @@ Continue with a real user-visible feature or measured source/data improvement, n
 - Do not ask the user to launch routine scheduled collection in GitHub. The configured 08:17 KST slot is the video pack and 17:17 KST slot is the photo pack, selected by the existing hourly cron. Verify the actual Actions event, run-log trigger, exact expression and persisted delta before reporting a scheduled run.
 - If a manual dispatch is explicitly required, use a connected workflow-dispatch write action when available. If unavailable, say so; do not pretend to run it or push an artificial commit to simulate a dispatch.
 - Latest verified production: #663 / run `46807099219`, success including Pages; exact main after finalization `12669e588afe146d44b88ccf5d8cf2337bc72bec`.
+
+
+## 2026-12-02 — Scheduled video dispatch reliability improvement
+- A new dedicated workflow on branch `fix/reliable-video-schedule-dispatch-20261202` schedules at `17 23 * * *` UTC (08:17 KST) and explicitly dispatches `collect-and-deploy.yml` with `search_pack=video`.
+- Keep the existing hourly `17 * * * *` cron unchanged. The dedicated dispatcher avoids relying on the collector's execution-time KST hour when GitHub delays scheduled runs.
+- The production workflow ignores pushes that only change `.github/workflows/video-dispatch.yml`; this avoids a duplicate push-triggered production pass when the dispatcher is merged.
+- Workflow contract test added. Treat as implemented on branch only until exact-head CI, merge and first dispatched Production run are verified. Never ask the user to launch routine video collection manually.
