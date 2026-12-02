@@ -255,6 +255,11 @@ async function start() {
     const data = await loadArchiveData();
     videos = data.videos;
     count.textContent = videos.length.toLocaleString('ko-KR');
+    const videoThumbnailAudit = data.qualityMetrics?.videoThumbnailResponseAudit;
+    if (videoThumbnailAudit && Number.isFinite(videoThumbnailAudit.imageSuccessCount)) {
+      const coverageNote = document.querySelector('#video-coverage-note');
+      if (coverageNote) coverageNote.textContent += ' · 실제 썸네일 응답 확인 ' + videoThumbnailAudit.imageSuccessCount + '/' + videoThumbnailAudit.checked + '개 (' + (videoThumbnailAudit.imageSuccessRate ?? 0) + '%)';
+    }
     if (data.collectionStatus) {
       const status = data.collectionStatus;
       updated.textContent = status.lastSuccessAt ? '마지막 수집 ' + new Date(status.lastSuccessAt).toLocaleString('ko-KR') : '첫 수집 대기 중';
