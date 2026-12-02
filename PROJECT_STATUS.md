@@ -1878,3 +1878,12 @@ Stage summary: PR #121 code merged and deployed by Production #643; run-log, sou
 - Actions inventory: 932/932 unique runs across 10 pages. PR #92/#93/#94 remain open with original head SHAs `77a22fd2be82665684be6d401e31c086b1d440e0`, `72330ce466e684e3135f3838bd7847c57c8645a8`, and `79e00d01f8325374b9ad23005279382dba2dc4eb`; none was modified.
 - Static `index.html` and `js/app.js` were inspected. The public Pages URL `https://uforpel.github.io/haewon-archive/` remained inaccessible to the independent web verifier, so live desktop/mobile visual QA is still unverified despite successful artifact deployment.
 - Seven operating documents and SESSION_LOG now record this evidence. Protected source/collection/security/Gemini policies and existing archive data were not changed by PR #153.
+
+
+## 2026-12-02 — Video dispatch and persistence checkpoint
+- Main SHA: `f108b5b683f2d338829fed748e06b28176d32a06`. Latest Production #659 (`46792784620`) is a successful Actions push run but run-log status `partial`; it is not a video dispatch or photo schedule sample.
+- Videos: 31 persisted. Current discovery: 1,042 records, SHA `056784168006b2d1f1b5d54eecb1e607e1e38c06`; no direct YouTube watch/youtu.be URL appears among discovery records.
+- #659 reported `news.added=2` with no discovery count/SHA change. Persistence semantics unresolved; treat as metric-only until reconciled.
+- Bing #659: 5/6 queries returned identical 361-byte HTML response (HTTP 200, `www.bing.com/news/search`, SHA-256 `67168c0a5fb64075b2f1922cd5adc20e6ea4f6c83c404707be1807f453f651ec`). Exact cause unknown; no bypass/retry.
+- Video-only `workflow_dispatch` remains unexecuted because the connected GitHub integration has no dispatch action. Today's 17:17 KST photo-only run remains future at checkpoint; qualification predicates are event/schedule + trigger/github_schedule + exact expression.
+
