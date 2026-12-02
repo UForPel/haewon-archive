@@ -968,3 +968,12 @@ Do not enable a five-minute production loop until the external scheduler and sec
 - Current data: 35 videos; 8 curated photos; 29 photo candidates (28 pending review). Production #674: 48 fetched, 43 unique incoming, 3 new URL candidates, 0 added; Google 8, Bing 40, Newsis 0; no query failures.
 - Actions inventory: 990 runs across 10 pages (676 push, 284 pull_request, 28 schedule, 2 workflow_dispatch). PR #92/#93/#94 remain protected and unchanged.
 - Next: verify video dispatch at 2026-12-03 08:17 KST (`search_pack=video`, run-log `searchPackInput=video`, pack index 6) and photo dispatch at 2026-12-03 17:17 KST (`search_pack=photo`, run-log `searchPackInput=photo`, pack index 3). Compare persisted video/photo/discovery deltas and Pages deployment. Visual browser QA remains unverified.
+## 2026-12-02 — Dispatcher preflight and PR #172 production verification
+
+- Live main at close: `892dc1e490a127946e0ef7b63a545515cb129f62`. Actions inventory: 993 runs across 10 populated pages; open PRs #92/#93/#94 remain unchanged.
+- PR #170 merged; dispatcher files are configured for 08:17 KST video and 17:17 KST photo. The explicit input-to-pack mapping is tested (video index 6, photo index 3). Both 2026-12-03 executions remain future/pending.
+- Production #674 was a push/editorial pack 5 run, not dispatcher evidence. Its successful run nevertheless uploaded historical failure logs because of a wildcard.
+- PR #172 merged as `f90f824be0f2b12650c5b8fe2db354a20018886f`; exact-head CI 329/329 and archive validation passed. Production #675 succeeded on push: 329/329 tests, validation, run-log, Pages artifact and Deploy step succeeded; failure artifact steps were skipped. Final main `892dc1e490a127946e0ef7b63a545515cb129f62`.
+- Current data: discovery 1,059; videos 35 (20 artist-official, 11 broadcaster-official, 4 unverified); photos 8 (2 previews); photo candidates 29 (28 pending-review, 1 published). Four data files (discovery, photo-candidates, photos, videos) are blob-identical to the pre-PR #172 baseline. The 273 shared-image legacy group remains unchanged.
+- Workflow dispatch history contains only two user-actor runs; no `github-actions[bot]` downstream dispatch has been observed. Static guard/test is present; actual bot path remains unverified.
+- Pages deployment step succeeded but direct browser preview was inaccessible; live visual/mobile QA remains unverified.

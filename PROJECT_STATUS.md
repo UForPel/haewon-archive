@@ -2036,3 +2036,12 @@ Stage summary: PR #121 code merged and deployed by Production #643; run-log, sou
 - Pages artifact `15584913920` (`github-pages`) uploaded at 1,207,965 bytes. Browser visual QA was not verified.
 - Data snapshot: videos 35; curated photos 8; photo candidates 29 (28 pending review). Production #674 did not add new archive records.
 - Photo dispatcher scheduled at 17:17 KST via `.github/workflows/photo-dispatch.yml`, with explicit `search_pack=photo`; next expected run 2026-12-03. Video dispatcher next expected 08:17 KST 2026-12-03. Both downstream run-log inputs and data deltas remain pending verification.
+## 2026-12-02 — Current operational status after PR #172 and Production #675
+
+- Current main: `892dc1e490a127946e0ef7b63a545515cb129f62`.
+- PR #170 dispatcher implementation is merged. Dedicated schedules are configured: video 08:17 KST with `search_pack=video`; photo 17:17 KST with `search_pack=photo`. Actual 2026-12-03 scheduled executions are still pending.
+- PR #172 merged as `f90f824be0f2b12650c5b8fe2db354a20018886f`; it scopes failure-run-log artifacts to the current run/attempt. Exact-head CI passed 329/329 and archive validation.
+- Production #675 / `46849902466` passed 329/329 tests, validation, run-log finalization, Pages artifact upload and Deploy to GitHub Pages. Only the `github-pages` artifact was uploaded; failure-log steps were skipped. Trigger was push, not schedule.
+- Latest persisted dataset: 1,059 discovery records; 35 videos (20 artist-official, 11 broadcaster-official, 4 unverified); 8 curated photos (2 previews); 29 photo candidates (28 pending-review, 1 published). The 273 shared-thumbnail legacy group remains unchanged.
+- Actual `github-actions[bot]` workflow_dispatch has not yet been observed. Static guard and regression test allow explicit workflow_dispatch and block bot push loops.
+- Direct browser/mobile visual inspection of Pages remains unverified. PR #92/#93/#94 remain open and unchanged.

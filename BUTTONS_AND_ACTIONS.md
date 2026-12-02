@@ -1932,3 +1932,22 @@ Haewon Archive 다음 개발 주기를 진행해. 최신 main SHA, 열린 PR, Ac
 ### 응답 컨트롤
 - 2~4개 짧은 한국어 작업 요약 바로 아래에 전체 프롬프트 복사 버튼과 동일 프롬프트 제출 버튼을 별도로 제공한다.
 - 아카이브 사이트 버튼은 항상 마지막에 배치한다: https://uforpel.github.io/haewon-archive/.
+## 2026-12-02 — Handoff controls and next-cycle prompt after PR #172
+
+### 이번 주기 요약 (버튼 바로 위에 표시)
+- PR #170의 video/photo dispatcher 설정과 2026-12-03 실행 전 데이터 기준선을 확인했다. Actions 993건을 10개 페이지로 끝까지 확인했고, PR #92/#93/#94는 원래 HEAD 그대로 보호했다.
+- Production #674에서 과거 실패 로그가 정상 실행 artifact에 섞이는 오류를 발견해 PR #172로 수정했다. exact-head CI 329/329, Production #675 329/329, validation, Pages artifact 및 Deploy 단계가 모두 성공했고 잘못된 failure artifact는 더 이상 업로드되지 않았다.
+- Discovery 1,059, 영상 35, 정식 사진 8, 사진 후보 29(28 pending)이며 273개 레거시 공유 이미지 기록은 보존됐다. 12월 3일 video/photo 실제 dispatcher 실행과 bot workflow_dispatch는 아직 미확인이다.
+
+### 다음 개발 버튼 — 2026-12-03 video/photo dispatcher 실측
+```text
+Haewon Archive 다음 개발 주기를 진행해. 최신 main SHA, 열린 PR, Actions 전체 페이지, Production, 데이터 커밋, Pages와 일곱 운영 문서를 다시 실시간 확인해. PR #92/#93/#94는 절대 수정하지 마.
+
+2026-12-03 08:17 KST video dispatcher와 17:17 KST photo dispatcher를 각각 독립적으로 검증해. 각 dispatcher 자체 Actions event=schedule 및 cron 시각을 확인하고, downstream Production event=workflow_dispatch와 actor, 실제 search_pack 입력, run-log searchPackInput을 별도 증거로 대조해. video는 pack index 6, photo는 pack index 3 및 news-collection-status.searchPack까지 확인해. push 이벤트를 schedule 증거로 대체하지 마.
+
+video는 data/videos.json의 신규 고유 ID/URL, 중복, sourceId와 artist-official/broadcaster-official/unverified 분류 변화를 비교해. photo는 data/discovery.json, data/photo-candidates.json, data/photos.json의 실제 신규 URL, 중복, 검토 대기 및 정식 등록 차이를 비교해. 미검수 후보를 자동 등록하지 말고 273개 보호 레거시 공유 이미지 기록을 삭제·병합하지 마.
+
+github-actions[bot]의 실제 workflow_dispatch 통과 여부와 bot push-loop 차단도 확인해. 두 Production의 테스트, validation, run-log, 데이터 커밋, Pages artifact, Deploy to GitHub Pages를 각각 확인해. 브라우저 시각 검증은 실제 수행했을 때만 완료로 표시해. 실패·미확인·실제 데이터 변화를 SESSION_LOG와 관련 문서에 기록하고, 응답 마지막에는 작업 요약, 복사 버튼, 다음 개발 버튼, 아카이브 사이트 버튼을 순서대로 제공해.
+```
+
+- Main baseline for this handoff: `892dc1e490a127946e0ef7b63a545515cb129f62`. No schedule success is claimed until the 2026-12-03 slots have actually run.
