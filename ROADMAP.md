@@ -1710,3 +1710,11 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 - Added one current SBS Star photo-article link dated 2026-12-02 to curated `photos.json`; preserved the two existing JYP photo links.
 - Branch `feat/video-photo-candidate-ingestion-20261202` adds scripts to package and Production workflow, preserves candidate channel labels during Discovery-to-video sync, and adds tests. Branch totals: 35 videos, 1,058 Discovery records, 3 curated photo links. Thumbnail HTTP statuses, exact-head CI, merge, Production and Pages verification are pending.
 - YouTube Data API and Atom remain disabled. PR #92/#93/#94 untouched.
+
+
+## 2026-12-02 — Production #666 preservation failure and repair branch
+- PR #161 merged at `86c3d11c92ee84e63d436af769ca86a736ac8d89`; exact-head CI #250 / run `46822848515` passed 317/317 tests and archive validation.
+- Production #666 / run `46822907465` failed during `collect-news` at `assertExistingThumbnailFieldsPreserved`; Pages deployment was not reached. The failure run log `data/run-logs/46822907465-attempt-1-failure.json` was successfully committed to main and artifact `15576625724` uploaded.
+- Root cause: one new direct video candidate was added as a separate Discovery record whose normalized title matched a pre-existing Google News wrapper record. The title-first deduplicator merged the two and removed one existing record ID, triggering the preservation invariant. No evidence indicates any legacy thumbnail URL was rewritten; the run stopped before the Discovery file write.
+- Repair branch `fix/preserve-discovery-thumbnail-baseline-20261202`: remove the duplicate Discovery row while retaining the explicit YouTube URL and candidate provenance as nested `publicVideoCandidates` metadata on the existing wrapper record. Update `resolveYoutubeCandidates` to read nested candidate metadata directly, without inheriting the wrapper's thumbnail or decoding its opaque URL. This preserves the old record and its thumbnail fields while still allowing the direct URL to sync into `videos.json`.
+- New regression test covers nested candidate resolution. PR #92/#93/#94 remain untouched. Repair CI and a clean Production/Pages rerun are pending.
