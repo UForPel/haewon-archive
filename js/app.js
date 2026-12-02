@@ -174,6 +174,11 @@ function renderPhotos() {
   }
   visible.forEach(photo => {
     const card = document.createElement('article'); card.className = 'photo-card';
+    let preview = null;
+    if (/^https:\/\//i.test(String(photo.thumbnailUrl || ''))) {
+      preview = document.createElement('img'); preview.className = 'photo-card-image'; preview.loading = 'lazy'; preview.alt = photo.title + ' 미리보기'; preview.src = photo.thumbnailUrl;
+      preview.addEventListener('error', () => preview.remove(), { once: true });
+    }
     const details = document.createElement('div'); details.className = 'photo-card-details';
     const title = document.createElement('h3'); title.textContent = photo.title;
     const meta = document.createElement('p'); meta.className = 'photo-meta'; meta.textContent = photo.sourceName + ' · ' + photo.publishedAt;
@@ -188,7 +193,7 @@ function renderPhotos() {
       remove.addEventListener('click', () => { localPhotos = localPhotos.filter(item => item.url !== photo.url); saveLocalPhotos(); updateSourceOptions(); renderAll(); setPhotoStatus('이 브라우저의 임시 항목을 삭제했습니다.'); });
       actions.append(remove);
     }
-    card.append(details, actions);
+    card.append(...(preview ? [preview] : []), details, actions);
     addDetails(card, photo.notes, '저장 위치: ' + (isLocal ? '현재 브라우저' : '공개 저장소'), photo.url, '원문 게시물 열기 ↗');
     photoList.append(card);
   });
