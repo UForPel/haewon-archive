@@ -176,7 +176,7 @@ function renderPhotos() {
     const card = document.createElement('article'); card.className = 'photo-card';
     let preview = null;
     if (/^https:\/\//i.test(String(photo.thumbnailUrl || ''))) {
-      preview = document.createElement('img'); preview.className = 'photo-card-image'; preview.loading = 'lazy'; preview.alt = photo.title + ' 미리보기'; preview.src = photo.thumbnailUrl;
+      preview = document.createElement('img'); preview.className = 'photo-card-image'; preview.loading = 'lazy'; preview.decoding = 'async'; preview.alt = photo.title + ' 미리보기'; preview.src = photo.thumbnailUrl;
       preview.addEventListener('error', () => preview.remove(), { once: true });
     }
     const details = document.createElement('div'); details.className = 'photo-card-details';
