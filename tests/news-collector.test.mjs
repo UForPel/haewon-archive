@@ -181,10 +181,11 @@ test('news search packs rotate between twice-daily runs and expand topic coverag
  assert.ok(SEARCHES.some(query=>/방송|broadcast|radio/i.test(query)));
 });
 
-test('17:17 photo schedule and 08:17 video schedule remain separate; manual video dispatch is opt-in',()=>{
+test('17:17 photo schedule and explicit video dispatch stay separate without a duplicate hourly video pass',()=>{
  const day='2026-12-02';
  assert.deepEqual(getDailySearches(day,17,'schedule','17 * * * *'),SEARCH_PACKS[3]);
- assert.deepEqual(getDailySearches(day,8,'schedule','17 * * * *'),SEARCH_PACKS[6]);
+ assert.notDeepEqual(getDailySearches(day,8,'schedule','17 * * * *'),SEARCH_PACKS[6]);
+ assert.notDeepEqual(getDailySearches(day,8,'schedule','17 * * * *'),SEARCH_PACKS[3]);
  assert.deepEqual(getDailySearches(day,11,'workflow_dispatch','','video'),SEARCH_PACKS[6]);
  assert.notDeepEqual(getDailySearches(day,17,'push','17 * * * *'),SEARCH_PACKS[3]);
  assert.notDeepEqual(getDailySearches(day,17,'schedule','0 * * * *'),SEARCH_PACKS[3]);
