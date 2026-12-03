@@ -2146,3 +2146,10 @@ Continue Haewon Archive development from latest main. Review branch `feat/verifi
 
 ## 2026-12-03 16:12 KST — Next cycle after PR #182 CI success
 Next prompt: Continue Haewon Archive from latest main. Review PR #182 exact-head CI #47055763254 (333/333 tests and archive validation passed) and PR #181; do not merge without approval. Preserve PR #92/#93/#94, 273 legacy thumbnail assignments and all existing review states. After approved merge, verify the next scheduled Production creates only provenance-backed `pending-review` photo candidates and tests the broadcaster-specific video search pack; continue adding only genuinely new, verified and deduplicated public source links. Do not enable YouTube API/Atom or use manual dispatch as a substitute for scheduled runs.
+
+
+## 2026-12-03 — Next development cycle after provenance correction
+
+**What changed:** PR #182 collector now reads the actual persisted `thumbnailMetaCandidates[]` + `thumbnailMetaFetch` provenance contract. Strict audit finds 49 valid new article-image candidates (not 50; one syndicated URL mismatch rejected). Exact-head CI #47057250981 passed 334/334 tests and archive validation. Official broadcaster videos remain 11 (M2 5, KBS Kpop 6); MBCkpop/SBSKPOP have no verified rows yet. Main data and all 273 protected legacy assignments are unchanged.
+
+**Next prompt:** Continue Haewon Archive from live main and PR #182 exact HEAD. Keep PR #182 open and unmerged unless explicitly approved. Verify the next real scheduled Video and Photo dispatcher events; after approved merge, confirm 49 provenance-backed photo candidates appear only as `pending-review`, verify actual broadcaster channel IDs before adding official fancams, and compare the 273 legacy records plus every pre-existing review status. Preserve PR #92/#93/#94. Update SESSION_LOG and this handoff after exact-head CI and Production verification.
