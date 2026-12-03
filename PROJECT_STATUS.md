@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-11-27
+Last updated: 2026-12-03
 
 ## Governance documentation update (2026-11-19)
 - Added protected `SECURITY_POLICY.md` and `COLLECTION_RULES.md`.
@@ -2221,3 +2221,12 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Production run-specific tests, validation, finalization, data commit, artifact and deploy: **not applicable yet; no dispatcher Production exists**.
 - Browser QA: **unverified**.
 - This checkpoint makes no code, workflow, cron, archive-data, photo-review, or protected-PR changes.
+
+
+## Current live state (2026-12-03 15:28 KST; main baseline `8a1db7f`)
+- The independent hourly Production workflow is configured for `17 * * * *` UTC and runs tests, YouTube search discovery, Google/Bing/Newsis news collection, photo-candidate extraction, discovery-video sync, thumbnail audit, improvement/quality metrics, validation, run logging, data commit and Pages deployment.
+- The separate Photo dispatcher is configured for `17 8 * * *` UTC (17:17 KST) and dispatches Production with `search_pack=photo`. Its 2026-12-03 slot has not yet occurred at this checkpoint; no manual dispatch substitute is permitted.
+- Latest inspected hourly Production run #47040053563 succeeded (event `schedule`, hourly cron `17 * * * *`): 36 news items fetched, 27 unique incoming, 1 new item, no query failures; tests, validation, data commit, Pages artifact and deployment succeeded. This is not proof of the separate Photo dispatcher.
+- Live data snapshot: 1,060 discovery records, 35 videos, 8 curated photo links, 29 photo candidates (28 `pending-review`). The repeated legacy thumbnail URL remains on exactly 273 discovery records. Do not auto-promote candidates or modify the protected legacy group.
+- PR #181 adds homepage counters for videos, curated photo links and photo candidates awaiting review. Exact-head PR CI #47050696484 passed Unit tests and Validate committed archive data. PR remains open and unmerged; production UI is not deployed until merge and Pages deployment.
+- PR #92/#93/#94 remain protected and untouched.
