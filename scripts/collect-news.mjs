@@ -11,7 +11,7 @@ export const SEARCH_PACKS = [
   ['오해원 사진','NMIXX Haewon photos','해원 팬사이트 프리뷰','Haewon fansite preview','site:newsis.com 오해원','site:newsis.com 엔믹스 해원'],
   ['오해원 팬미팅 기사','NMIXX Haewon festival','Haewon stage appearance news','해원 공연 행사','NMIXX Haewon showcase','Haewon public schedule'],
   ['NMIXX Haewon Japan news','오해원 해외 활동','Haewon international interview','엔믹스 해원 활동 소식','Haewon radio appearance','NMIXX Haewon television'],
-  ['site:youtube.com/watch NMIXX HAEWON fancam','site:youtube.com/watch 엔믹스 해원 직캠','site:youtube.com/watch 오해원 직캠','NMIXX HAEWON concert fancam','엔믹스 해원 콘서트 직캠','Haewon NMIXX focus cam fancam']
+  ['site:youtube.com/watch "@MCOUNTDOWN" "NMIXX HAEWON" fancam','site:youtube.com/watch "KBS Kpop" "NMIXX HAEWON" fancam','site:youtube.com/watch "MBCkpop" "NMIXX HAEWON" fancam','site:youtube.com/watch "SBSKPOP" "NMIXX HAEWON" fancam','site:youtube.com/watch "NMIXX HAEWON" "Birthday Wish" fancam','site:youtube.com/watch "NMIXX HAEWON" "Heavy Serenade" fancam']
 ];
 export const PHOTO_SEARCH_PACK_INDEX = 3;
 export const VIDEO_SEARCH_PACK_INDEX = 6;
