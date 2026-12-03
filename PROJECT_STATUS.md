@@ -2239,3 +2239,13 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Main data remains 1,060 discovery, 35 videos, 8 photo links, 29 photo candidates (28 pending-review); 273 repeated legacy thumbnail assignments remain unchanged.
 - YouTube Data API and Atom remain disabled. Video pack index 6 remains bounded public RSS search; no new feed or scraping permission was introduced.
 - No merge, manual dispatch, workflow rerun, data promotion, or production deployment occurred in this cycle.
+
+
+## Live status — 2026-12-03 provenance correction (PR #182 remains open)
+
+- Latest main: `8a1db7f076bef020500a2f7e4b02d4bdf3e63578`; current main data remains 1,060 discovery / 35 videos / 8 curated photos / 29 photo candidates (28 pending-review, 1 published).
+- PR #182 remains open, mergeable and unmerged. Updated branch HEAD: `054534f0c6a928affaeb340162b13536b04c41ec`. Exact-head CI #47057250981 passed 334/334 tests and committed archive validation.
+- Corrected a collector/data-contract mismatch: production discovery records store image metadata in `thumbnailMetaCandidates[]` and fetch provenance in `thumbnailMetaFetch`, not a preassembled `thumbnailProvenance` object. Collector now derives and stores provenance only from exact article URL + exact approved metadata/image URL + HTTPS resolved article response.
+- Strict current-data audit: 49 unique records qualify for new photo review. One additional apparent candidate was rejected because the discovered syndication URL and actual fetched article URL did not match. Seven topic-framed rows were excluded. None of the 49 overlap existing candidates or curated photo links. They are not yet materialized; when collected they must all be `pending-review`.
+- Official broadcaster videos: 11 total (M2 5, KBS Kpop 6); MBCkpop 0 and SBSKPOP 0. Four uploader-unverified videos remain separate. Video pack index 6 has not yet been proven by a dedicated scheduled dispatcher run.
+- The 273-record legacy shared-thumbnail group is unchanged. PR #92/#93/#94 remain open and untouched; PR #181 remains open and unmerged. No production data or review state changed in this cycle.
