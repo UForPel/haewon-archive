@@ -62,3 +62,15 @@ test('video cards visibly distinguish official channels from unverified channels
  assert.ok(appSource.includes("unverified: '채널 미검수'"));
  assert.ok(appSource.includes("channelName = video.channelName"));
 });
+
+test('homepage exposes live counts for videos, curated photo links and pending photo review', async () => {
+ for (const id of ['video-count', 'photo-summary-count', 'candidate-summary-count']) {
+  assert.ok(html.includes('id="' + id + '"'), 'missing archive summary counter: ' + id);
+ }
+ assert.ok(html.includes('aria-label="아카이브 자료 현황"'));
+ const photoReviewUi = await readFile(new URL('../js/photo-candidate-review-ui.mjs', import.meta.url), 'utf8');
+ assert.ok(photoReviewUi.includes("document.querySelector('#candidate-summary-count')"));
+ assert.ok(photoReviewUi.includes("document.querySelector('#photo-summary-count')"));
+ assert.ok(photoReviewUi.includes('String(counts.pending)'));
+ assert.ok(photoReviewUi.includes('String(photos.length)'));
+});
