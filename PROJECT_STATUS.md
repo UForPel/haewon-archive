@@ -2265,3 +2265,16 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - Latest Production #47040053563 succeeded through Pages Deploy and run-log finalization. Latest data commit: `8a1db7f076bef020500f74b4468ce7b03c4e72`.
 - README-only changes are excluded by the Production push path filter; no new Pages deployment was triggered by PR #184. The last successful Pages deployment remains the verified live deployment. Do not conflate README landing-page update with a Pages deploy.
 - PR #182 remains unmerged. PR #92/#93/#94 remain open and untouched. The 273 legacy thumbnail assignments and all review states remain unchanged.
+
+## 2026-12-04 — Homepage counters and README live badge correction
+- PR #185 merged: `878b676e3366cef95ab2d428660a9799465fcc12`. Adds homepage counters for videos, curated photo links, and pending photo review; responsive wrapping; structural tests.
+- Original PR #181 was `dirty` / unmergeable because its branch diverged 6 ahead / 8 behind current main and overlapped main's post-base `PROJECT_STATUS.md` and `SESSION_LOG.md` edits. Its UI changes were ported independently; #181 closed unmerged as superseded by #185.
+- README PR CI badge no longer filters to `branch=main`; data commit badge now uses `?path=data`. Data JSON sources and count values were checked directly. Actual rendered Shields images remain visually unverified.
+- Exact-head CI #47203591829: success (Unit tests, archive validation).
+- Production #47203676267: event=push, success. Tests/collection/validation, data commit, Pages artifact upload, Deploy to GitHub Pages and final run-log all succeeded. Artifact #15773253452 (1,282,352 bytes).
+- Data delta from pre-Production merge SHA: discovery 1,060 → 1,087 (+27); videos 35 unchanged; curated photos 8 unchanged; photo candidates 29 → 31 (+2). Both new photo candidates are pending-review; prior 29 candidate rows unchanged; current status 30 pending-review / 1 published.
+- Legacy shared-thumbnail group remains exactly 273 records. No protected data/review state was modified.
+- Latest data commit `75c76ebb74825fa3213eb432e1c0788e87604523`; latest run-log finalization / main before this doc update `6cbba19e6637a836d4d2f3aeca9537b90db3486b`.
+- PR #182 remains open/unmerged. PR #92/#93/#94 remain open/unmerged and untouched.
+- Actions history audit: 1,035 runs across 11 pages (678 push / 326 pull_request / 29 schedule / 2 workflow_dispatch). Latest scheduled Production remains #47040053563; no later schedule run found, cause unknown. The successful #47203676267 is a push-triggered Production, not schedule proof.
+- Browser visual QA for Pages and Shields badges remains unverified; Pages deploy step itself is verified successful.

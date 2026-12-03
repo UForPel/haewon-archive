@@ -2171,3 +2171,12 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Latest Production #47040053563: overall success; data validation, Pages artifact upload, Deploy to GitHub Pages and run-log finalization succeeded.
 - README-only PR #184 did not trigger Production/Pages because the current workflow ignores Markdown-only pushes. Treat the Pages deployment badge as the latest Production pipeline state, and open the run to confirm the Deploy step; do not claim this README merge itself deployed Pages.
 - Safeguards rechecked: PR #182 open/unmerged; PR #92/#93/#94 open/unmerged; archive data blobs unchanged; 273 protected legacy thumbnail assignments preserved; no pending-review promotion.
+
+## Homepage live counters + README dashboard audit — 2026-12-04
+- Homepage now displays live data-backed counters for accumulated videos, curated photo links and pending photo review. Pending candidates are not presented as published photos; browser-local review state can affect the pending count.
+- Narrow layouts wrap the counters and keep the update timestamp distinct. Regression coverage is in `tests/index-structure.test.mjs`.
+- README PR CI badge is unfiltered by branch so PR refs can contribute; latest data commit badge uses `path=data`. Dynamic JSON badges point to the four current main data arrays.
+- README destinations: latest main commit, open PR list, PR CI, Production + Pages, Video/Photo dispatcher, latest data commit, raw data sources, Pages URL/settings.
+- Dashboard verification boundary: URL structure and underlying GitHub JSON values were checked; actual Shields SVG rendering and live browser appearance remain unverified.
+- Exact-head test/validation: PR #185 run #47203591829 passed. Merge: `878b676e3366cef95ab2d428660a9799465fcc12`. Production/Pages run #47203676267 succeeded; Pages artifact #15773253452; Deploy to GitHub Pages step success.
+- Safeguards: PR #182 remains unmerged; PR #92/#93/#94 unchanged; no candidate auto-promotion; all previous candidate rows preserved; legacy shared-thumbnail group remains 273.

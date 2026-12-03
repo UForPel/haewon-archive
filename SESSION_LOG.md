@@ -3570,3 +3570,31 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Latest Production remains #47040053563 (event=schedule, conclusion=success); collection/test/validation, data commit, Pages artifact, Deploy to GitHub Pages and run-log finalization all succeeded. Latest data commit remains `8a1db7f076bef020500f74b4468ce7b03c4e72`.
 - Important deployment boundary: the current Production workflow ignores Markdown-only pushes. Therefore the README merge updates GitHub's repository landing page immediately, but does not trigger a new Pages deployment. The Pages site and last successful deployment were confirmed separately; this README-only merge is not claimed as a new Pages deployment.
 - Dashboard badges use Shields dynamic JSON and GitHub workflow status endpoints; external badge cache may lag. The exact raw JSON links and Actions links are provided beside them.
+
+## 2026-12-04 06:12 KST — README badge audit and homepage counters integrated
+
+### Main / PR integration diagnosis
+- User's requested starting main `277a0a8ac2b44dec02da19e9927451763f0c4843` was re-read and matched exactly.
+- PR #181: base `8a1db7f076bef020500a2f7e4b02d4bdf3e63578`, head `53cde356e03d82d5d9cbe74d00e36fdcb2356e00`; GitHub reported `mergeable=false`, `mergeable_state=dirty`. Compared with current main it was 6 commits ahead / 8 behind (diverged). Its six changed files included `PROJECT_STATUS.md` and `SESSION_LOG.md`, which were also changed on main after the common base; the UI/CSS/test changes were independently portable. GitHub did not expose a definitive per-file conflict list, so the docs overlap is the confirmed collision surface, not a claim that GitHub named every conflict.
+- Reapplied only the homepage UI/CSS/tests and README badge fixes on current main as PR #185. Exact-head CI #47203591829 succeeded (Unit tests + Validate committed archive data). PR #185 merged as `878b676e3366cef95ab2d428660a9799465fcc12`. Original PR #181 was closed unmerged as superseded. No code was lost; PR #181's UI delta is in #185.
+- PR #182 remains open/unmerged at `029be4278f41320c1e161ae12c8cf06426535081`. PR #92/#93/#94 remain open/unmerged and untouched.
+
+### README badge audit / homepage UI
+- Corrected PR CI badge to omit `branch=main`, because pull_request runs execute on feature branch refs and a main-only filter can misrepresent PR CI.
+- Corrected latest data commit badge to use `?path=data` rather than treating `data` as the branch segment.
+- Verified the README contains the corrected badge URLs and all four dynamic JSON data sources. Directly read the public main JSON arrays. The Shields SVG/image rendering itself could not be visually fetched by the available web verifier; treat rendered appearance as unverified until a real browser inspection.
+- PR #185 adds homepage counts for videos, curated photo links and pending photo review. The count is data-driven; pending review is distinct from published/curated photos. CSS wraps the counters on narrow screens and separates update timestamp. Structural regression tests cover all three IDs and the data bindings.
+
+### Production / data / Pages evidence
+- Merge push triggered Production run #47203676267 (event=`push`, head `878b676e3366cef95ab2d428660a9799465fcc12`). Run succeeded. Tests/collection/validation/data commit, Pages configuration, artifact upload, Deploy to GitHub Pages and final run-log step all succeeded.
+- Pages artifact: `15773253452`, name `github-pages`, 1,282,352 bytes. Deploy step conclusion: success.
+- Run log `data/run-logs/47203676267.json`: `trigger=github_push`, `status=success`, `durationMs=90063`, validation passed, deployment outcome success. News fetched 63, unique incoming 59, new URL candidates 28, added 27; Google News 33, Bing 30, Newsis 0; no query failures.
+- Data commit `75c76ebb74825fa3213eb432e1c0788e87604523`; finalized run-log commit / current main before this documentation update: `6cbba19e6637a836d4d2f3aeca9537b90db3486b`.
+- Data delta against merge SHA `878b676e3366cef95ab2d428660a9799465fcc12`: discovery 1,060 → 1,087 (+27); videos 35 → 35; curated photos 8 → 8; photo candidates 29 → 31 (+2). Both new candidates are `pending-review`; all 29 existing candidate rows are byte-identical and none were removed/promoted. Current candidate states: 30 pending-review, 1 published.
+- The repeated legacy thumbnail URL still appears on exactly 273 discovery records. No photos/videos were changed by this collection.
+- Latest `news-collection-status.searchPack=2`; this push run is not evidence of the scheduled Photo or Video dispatcher.
+
+### Actions / open risks
+- Audited all 1,035 Actions runs across 11 pages: 678 push, 326 pull_request, 29 schedule, 2 workflow_dispatch. The latest observed scheduled Production is still #47040053563 (2026-12-03T05:05:47Z, event=schedule); no later schedule event appears in the full retrieved history despite the hourly cron. Cause is not established; do not call it a confirmed GitHub scheduler failure.
+- Latest Production for this change is #47203676267 (push) and Pages deploy succeeded. The Pages workflow step is verified; independent visual inspection of the public site and Shields SVGs remains unverified because the web verifier could not open those external/public pages.
+- Protected PR review lists #92/#93/#94 were empty at this audit and remain unmodified; all 273 legacy assignments and pre-existing candidate review states are preserved.
