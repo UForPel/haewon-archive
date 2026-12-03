@@ -2138,3 +2138,12 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Production run-specific tests, validation, finalization, data commit, artifact and deploy: **not applicable yet; no dispatcher Production exists**.
 - Browser QA: **unverified**.
 - This checkpoint makes no code, workflow, cron, archive-data, photo-review, or protected-PR changes.
+
+
+## 2026-12-03 — Next-cycle handoff (PR #182 still unmerged)
+
+**What was verified:** main `8a1db7f`; PR #182 exact HEAD `029be4278f41320c1e161ae12c8cf06426535081`; exact-head CI #47057828693 passed 334/334 and validates 36 videos / 9 photo links / 1,060 discovery on the PR branch. Main has 35 videos / 11 official broadcaster videos and 8 photo links. PR branch has 36 / 12 official and 9 photo links; SBSKPOP ZOOM `ya3P39zvORI` is PR-only. Photo provenance: 49 prospective exact-match records, not materialized. Existing candidates remain 29 (28 pending-review, 1 published). Legacy shared-thumbnail group remains 273.
+
+**Scheduler truth:** full 1,031 Actions history has no Video or Photo dispatcher workflow run. Video 08:17 KST has no observed schedule execution; Photo 17:17 KST was still future at audit time. Latest Production #47040053563 is only the normal hourly schedule, not a dispatcher. It succeeded; data commit `6a59fd1`, finalized run-log commit `8a1db7f`, Pages artifact `15688118246`, Deploy to GitHub Pages success. No manual dispatch was used.
+
+**Next prompt:** Continue Haewon Archive from the live main and PR #182. Keep PR #182 open and unmerged. Verify the actual 17:17 KST Photo dispatcher after its scheduled slot, and investigate the missing 08:17 KST Video dispatcher run without manual dispatch. Prove dispatcher event → downstream Production `workflow_dispatch` / `github-actions[bot]` / explicit input → run-log pack index → tests → validation → data commit → artifact → Pages. Only after user-approved merge, verify the 49 new exact-provenance records materialize as `pending-review`; preserve all prior review states and the 273 legacy records. Update SESSION_LOG and this handoff again.
