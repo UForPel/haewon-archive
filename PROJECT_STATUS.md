@@ -2249,3 +2249,11 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Strict current-data audit: 49 unique records qualify for new photo review. One additional apparent candidate was rejected because the discovered syndication URL and actual fetched article URL did not match. Seven topic-framed rows were excluded. None of the 49 overlap existing candidates or curated photo links. They are not yet materialized; when collected they must all be `pending-review`.
 - Official broadcaster videos: 11 total (M2 5, KBS Kpop 6); MBCkpop 0 and SBSKPOP 0. Four uploader-unverified videos remain separate. Video pack index 6 has not yet been proven by a dedicated scheduled dispatcher run.
 - The 273-record legacy shared-thumbnail group is unchanged. PR #92/#93/#94 remain open and untouched; PR #181 remains open and unmerged. No production data or review state changed in this cycle.
+
+
+## Content acquisition update — SBS official FaceCam added on PR #182 branch
+
+- Verified the SBSKPOP ZOOM official channel identity and added the previously absent Haewon FaceCam `ya3P39zvORI` to the PR #182 branch only.
+- PR branch: 36 videos total, 12 verified broadcaster videos (M2 5 / KBS Kpop 6 / SBSKPOP ZOOM 1), 0 MBCkpop. Four uploader-unverified records remain separate. Main remains 35 / 11 until approval and merge.
+- New row stores direct watch URL, verified channel ID `UCM3jwNRfl5-W8VzgT6DsaEQ`, origin `broadcaster-official`, and source-provided YouTube thumbnail pattern. No media binary is copied or rehosted.
+- Photo provenance correction remains: 49 strict eligible records, one syndication mismatch rejected; no candidate materialization until approved merge and subsequent Production. Pending-review-only policy remains.
