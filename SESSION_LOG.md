@@ -3689,3 +3689,16 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Last established data baselines: discovery `9d9178e3f87cc6bd55ef5a0e1bf39fc3459cc227`; photo candidates `3e7d73458c30459035c52df12502dc6031859ea6`; curated photos `5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`. No post-slot delta measured.
 - The 273 protected legacy records and `pending-review` statuses remain unchanged; no data files modified and no candidate promoted.
 - Stop at the time gate; resume only after 17:17 KST has elapsed.
+
+
+## 2026-12-03 15:26 KST — Photo dispatcher pre-slot wait checkpoint
+
+- Live local clock: `2026-12-03T15:26:48+09:00`; scheduled Photo slot `2026-12-03 17:17 KST` (cron `17 8 * * *`) remains 1h 50m 12s in the future. The required time gate is not met.
+- Latest repository commit rechecked: `8a1db7f076bef020500a2f7e4b02d4bdf3e63578` (latest main baseline).
+- Protected PRs #92/#93/#94 rechecked in GitHub search; each remains open. No changes made to these PRs.
+- PR #180 remains the documentation-only wait-gate branch; this checkpoint is appended there and is not merged.
+- No scheduled dispatcher or Production runtime inspection was performed because the scheduled slot has not elapsed. No manual dispatch, workflow rerun, or push substitute was used.
+- Schedule → `github-actions[bot]` → Production → run-log → Photo pack index 3 → tests → validation → data commit → artifact → Pages Deploy remains pending/unverified, not failed.
+- Last established data baselines remain discovery `9d9178e3f87cc6bd55ef5a0e1bf39fc3459cc227`; photo candidates `3e7d73458c30459035c52df12502dc6031859ea6`; curated photos `5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`. No post-slot delta has been measured.
+- The 273 protected legacy records and `pending-review` states have not been changed; no data files were modified and no candidate was promoted.
+- Stop at the time gate. Resume runtime verification only after 17:17 KST has elapsed.
