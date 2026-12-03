@@ -3554,3 +3554,13 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 
 ### Next gate
 Keep PR #182 open and unmerged. After the user-approved merge only, verify the next genuine scheduled Production run for photo-candidate materialization and Video pack index 6. Confirm the 49 strict candidates carry provenance and remain `pending-review`, compare all prior review states and the 273-record protected group, and verify newly discovered broadcaster videos by channel identity before classifying them as official.
+
+
+## 2026-12-03 — Verified SBSKPOP ZOOM fancam added to PR #182
+
+- Additional public-source verification found SBSKPOP ZOOM's direct Haewon FaceCam `ya3P39zvORI` for "긴 소원 (Birthday Wish)" at SBS Inkigayo 261025. The YouTube channel page identifies channel ID `UCM3jwNRfl5-W8VzgT6DsaEQ` and describes SBSKPOP ZOOM as an official SBS digital K-pop subchannel; the video listing identifies SBSKPOP ZOOM as uploader and gives publication date 2026-10-27. The SBSKPOP X INKIGAYO account also shared the exact direct video URL.
+- Checked the video ID against the current archive before insertion: it was absent from all 35 existing video rows. Added one record only to PR #182's `data/videos.json` with channel ID, direct watch URL, official broadcaster origin, manual-link curation source and YouTube preview URL. No YouTube API/Atom collection was enabled.
+- PR #182 branch video count is now 36; broadcaster-official count is now 12: M2 5, KBS Kpop 6, SBSKPOP ZOOM 1. MBCkpop remains 0. The 4 unverified uploader records remain unverified and are not counted as official. Main remains at 35 videos / 11 official broadcaster videos until PR approval and merge.
+- Updated `tests/curated-content.test.mjs` to assert the SBSKPOP ZOOM channel ID and 12 verified broadcaster videos. Exact-head CI for the final branch revision is pending at the time of this entry.
+- The strict persisted photo provenance audit remains 49 eligible records (not 50); the syndicated Yahoo URL mismatch remains excluded. Current main photo candidates remain 29 (28 pending-review, 1 published), and none of the 49 has been materialized or promoted.
+- PR #182 remains open and unmerged. Main data, 273 protected legacy thumbnail assignments, PR #92/#93/#94 and existing review states remain unchanged.
