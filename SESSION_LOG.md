@@ -3491,3 +3491,35 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Production run-specific tests, validation, finalization, data commit, artifact and deploy: **not applicable yet; no dispatcher Production exists**.
 - Browser QA: **unverified**.
 - This checkpoint makes no code, workflow, cron, archive-data, photo-review, or protected-PR changes.
+
+
+## 2026-12-03 10:48 KST — Photo dispatcher pre-slot wait gate
+
+### Time gate and live HEAD
+- Re-read the live \`main\` ref from GitHub: \`5cf5ceb19a051cfde0cf50a9e025c81e2f6efa43\`, exactly matching the requested starting SHA.
+- Current local time supplied for this verification is 10:48 KST. The Photo dispatcher slot is 17:17 KST (08:17 UTC), still 6 hours 29 minutes in the future.
+- Per the time gate, stop at this pre-slot checkpoint. Do not poll for or invent a future run; do not manually dispatch or use push as a substitute. The scheduled run is **pending**, not passed or failed.
+
+### Protected PRs
+- Live GitHub API confirms PR #92, #93, and #94 are all still open. No PR metadata, branch, review, or contents were modified.
+
+### Baseline retained for post-slot comparison
+- \`data/discovery.json\` baseline blob SHA: \`9d9178e3f87cc6bd55ef5a0e1bf39fc3459cc227\`.
+- \`data/photo-candidates.json\` baseline blob SHA: \`3e7d73458c30459035c52df12502dc6031859ea6\`.
+- \`data/photos.json\` baseline blob SHA: \`5c0e01c3e7c78e39e3ad372bdfaf0228197d501f\`.
+- Last recorded pre-slot baseline: discovery 1,059 records / 1,059 unique URLs with the protected shared-thumbnail group at 273; photo candidates 29 records / 29 unique URLs (28 \`pending-review\`, 1 \`published\`); curated photos 8. The last recorded \`news-collection-status.searchPack\` was 5, not Photo index 3.
+- These are pre-slot baselines only. No post-slot data delta has been measured; do not describe the future run as zero-change. Preserve all 273 records and do not auto-register pending-review candidates.
+
+### Evidence still required after 17:17 KST
+- Dispatcher: genuine \`event=schedule\`, cron \`17 8 * * *\`.
+- Downstream Production: \`event=workflow_dispatch\`, actor \`github-actions[bot]\`, input \`search_pack=photo\`; matching run-log \`searchPackInput=photo\`.
+- Photo pack index 3 and \`news-collection-status.searchPack=3\`.
+- Separately verify Production tests, archive validation, run-log finalization, data commit, Pages artifact, and Deploy to GitHub Pages; then compare URLs, duplicates, and candidate \`reviewStatus\` to the baseline SHAs above.
+- Actual bot dispatch and bot push-loop protection require genuine runtime event evidence. Browser visual verification remains unverified unless performed in a real browser.
+
+### Disposition
+- Photo scheduled execution: **pending future slot**.
+- Dispatcher/downstream/actor/input/run-log/pack-index and Production pipeline: **not yet observable; not a failure**.
+- Post-slot data delta: **not measured**.
+- Browser verification: **unverified**.
+- This checkpoint is documentation-only; no workflow, cron, source policy, archive data, candidate review state, or protected PR was changed.
