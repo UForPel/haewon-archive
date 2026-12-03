@@ -3559,3 +3559,14 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - README는 Markdown 변경이므로 현재 Production workflow의 `paths-ignore: '*.md'` 규칙상 push만으로 Pages Production이 자동 재실행되지 않음. README는 GitHub 저장소 첫 화면에 반영되지만, 이번 커밋 SHA를 기준으로 한 Pages 재배포는 별도 증거 없이는 주장하지 않음.
 - Shields 배지 갱신은 외부 캐시 지연 가능성이 있어 원본 JSON/Actions 링크를 함께 제공.
 - PR #182 미병합, PR #92/#93/#94 보호, 273 legacy rows와 모든 review state 보존.
+
+## 2026-12-03 — README dashboard merged and verified
+- PR #184 merged successfully with squash commit `61a9d6a2a224de3061b7bf65975cacb0295d6cc1`; final PR head `3327e4e36a618eb4f6c99fae0e845b9eb1bcf87b`.
+- Exact-head PR CI #47066300504 succeeded: Unit tests and Validate committed archive data both passed.
+- Main now points to `61a9d6a2a224de3061b7bf65975cacb0295d6cc1`. README dashboard is live on the GitHub repository landing page.
+- Dynamic JSON badges are wired to the public main arrays for videos, curated photos, photo candidates and discovery records. The audited counts remain 35 / 8 / 29 (28 pending-review, 1 published) / 1,060.
+- Data blobs are unchanged from the pre-merge baseline: videos `058db69343c9b27b3875b7327a7557a015cd858d`, photos `5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`, photo candidates `3e7d73458c30459035c52df12502dc6031859ea6`, discovery `207056ef6221a9077e9702158109191394d75bf5`. The repeated legacy thumbnail assignment remains 273 records; no candidate/review state was changed.
+- PR #182 remains open and unmerged at exact HEAD `029be4278f41320c1e161ae12c8cf06426535081`. PR #92/#93/#94 remain open and unmerged; their review lists and all existing archive review states were not modified.
+- Latest Production remains #47040053563 (event=schedule, conclusion=success); collection/test/validation, data commit, Pages artifact, Deploy to GitHub Pages and run-log finalization all succeeded. Latest data commit remains `8a1db7f076bef020500f74b4468ce7b03c4e72`.
+- Important deployment boundary: the current Production workflow ignores Markdown-only pushes. Therefore the README merge updates GitHub's repository landing page immediately, but does not trigger a new Pages deployment. The Pages site and last successful deployment were confirmed separately; this README-only merge is not claimed as a new Pages deployment.
+- Dashboard badges use Shields dynamic JSON and GitHub workflow status endpoints; external badge cache may lag. The exact raw JSON links and Actions links are provided beside them.

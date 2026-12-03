@@ -2256,3 +2256,12 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - README-only commits are ignored by the current Production workflow push path filter (`*.md`); a Pages deployment for this README commit is therefore not claimed. Repository README updates immediately after merge; Pages remains on the last verified deployment until a deployment-triggering change/run.
 - PR #182 remains unmerged; PR #92/#93/#94 and the 273 protected legacy thumbnail assignments plus existing review states remain untouched.
 - Pending: exact-head CI for the dashboard branch; merge only after successful checks and rechecking base/head; verify Pages separately if a deployment is triggered.
+
+## README dashboard — merged state (2026-12-03)
+- <strong>Implemented and merged:</strong> PR #184, squash commit `61a9d6a2a224de3061b7bf65975cacb0295d6cc1`.
+- Exact-head CI #47066300504: success; Unit tests and Validate committed archive data passed.
+- GitHub README landing page now shows current main, open PR count, PR CI, Production + Pages workflow, Video/Photo dispatcher workflows, latest data commit and JSON-backed live record counts.
+- Verified main data counts: 35 videos, 8 curated photo links, 29 photo candidates (28 pending-review / 1 published), 1,060 discovery records. Data blobs remained identical across the README merge.
+- Latest Production #47040053563 succeeded through Pages Deploy and run-log finalization. Latest data commit: `8a1db7f076bef020500f74b4468ce7b03c4e72`.
+- README-only changes are excluded by the Production push path filter; no new Pages deployment was triggered by PR #184. The last successful Pages deployment remains the verified live deployment. Do not conflate README landing-page update with a Pages deploy.
+- PR #182 remains unmerged. PR #92/#93/#94 remain open and untouched. The 273 legacy thumbnail assignments and all review states remain unchanged.

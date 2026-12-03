@@ -2164,3 +2164,10 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Production + Pages badge reflects the overall collect/deploy workflow. Confirm the individual `Deploy to GitHub Pages` step before treating Pages as deployed.
 - All dashboard destinations are ordinary accessible Markdown links; no inert controls or additional UI button handlers.
 - Regression coverage: `tests/readme-dashboard.test.mjs` checks required dashboard links, live JSON badge sources, and safeguards.
+
+## README dashboard merge/verification closeout — 2026-12-03
+- PR #184 merged as `61a9d6a2a224de3061b7bf65975cacb0295d6cc1`; exact-head CI #47066300504 passed Unit tests and archive validation.
+- README dashboard links are live on the repository front page. Dynamic count badges read the current public JSON arrays.
+- Latest Production #47040053563: overall success; data validation, Pages artifact upload, Deploy to GitHub Pages and run-log finalization succeeded.
+- README-only PR #184 did not trigger Production/Pages because the current workflow ignores Markdown-only pushes. Treat the Pages deployment badge as the latest Production pipeline state, and open the run to confirm the Deploy step; do not claim this README merge itself deployed Pages.
+- Safeguards rechecked: PR #182 open/unmerged; PR #92/#93/#94 open/unmerged; archive data blobs unchanged; 273 protected legacy thumbnail assignments preserved; no pending-review promotion.
