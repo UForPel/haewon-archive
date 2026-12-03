@@ -3459,3 +3459,35 @@ Evidence: Production run https://github.com/UForPel/haewon-archive/actions/runs/
 ### Scope and next gate
 - This was a read-only verification checkpoint before the Photo slot. No code, workflow, cron, source policy, archive data, candidate review state, or protected PR #92/#93/#94 was changed.
 - After 17:17 KST, independently verify Photo dispatcher `event=schedule`, exact cron, downstream Production `event=workflow_dispatch`, actor `github-actions[bot]`, input `search_pack=photo`, run-log `searchPackInput=photo`, pack index 3 and `news-collection-status.searchPack=3`; separately inspect tests, validation, finalization, data commit, artifact and Deploy step, then compare actual data deltas. Recheck Video later only if a genuine scheduled event appears.
+
+
+## 2026-12-03 10:12 KST — Photo dispatcher pre-slot checkpoint
+
+### Time gate
+- The user's local time is 2026-12-03 10:12 KST. The dedicated Photo slot is 17:17 KST (08:17 UTC), therefore it is in the future by 7 hours 5 minutes.
+- This is a **pre-slot baseline only**. Do not label the Photo dispatcher successful or failed yet. Do not use push or manual workflow_dispatch as a substitute. Verify only after the scheduled slot has elapsed and genuine GitHub schedule evidence is available.
+
+### Live repository and protected PRs
+- Live main was re-read from GitHub and remains `c7f5238373e1d7269a630a13e9835e95941989da`, matching the requested starting SHA.
+- All seven operating documents were read from main before this checkpoint.
+- All 999 Actions runs were paged across 10 pages. Event counts: `pull_request=292`, `push=677`, `schedule=28`, `workflow_dispatch=2`. No run path for `.github/workflows/photo-dispatch.yml` or `.github/workflows/video-dispatch.yml` exists in the inventory. The latest run at check time is PR verification #46997499764; latest Production remains #675 / `46849902466`, a push by `UForPel`, not Photo dispatcher evidence.
+- PR #92, #93, #94 remain open and were not modified.
+- Live Photo workflow config SHA `436506b649d320ae3484555d587512a91ad8030f`; exact schedule cron `17 8 * * *` UTC (17:17 KST); downstream command explicitly passes `search_pack=photo`. This verifies static configuration only, not runtime dispatch.
+- Live Video workflow config SHA `92ec2bdb1b86f8711904a2312608788447a8f8be`; no need to recheck Video unless a genuine delayed Video schedule event appears.
+
+### Immutable pre-slot data baseline (main)
+- `data/discovery.json`: blob SHA `9d9178e3f87cc6bd55ef5a0e1bf39fc3459cc227`; 1,059 records, 1,059 unique URLs. The legacy shared-thumbnail URL group remains exactly 273 records.
+- `data/photo-candidates.json`: blob SHA `3e7d73458c30459035c52df12502dc6031859ea6`; 29 records, 29 unique URLs; 28 `pending-review`, 1 `published`.
+- `data/photos.json`: blob SHA `5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`; 8 curated photo records, 8 unique URLs.
+- `data/news-collection-status.json`: blob SHA `dfa6460ba26b942fa3d92d02b9ff34c81d8f4218`; `searchPack=5`, not the expected Photo pack index 3. No Photo dispatcher run has been observed yet.
+- No new Photo URL, candidate status change, curated photo addition, or 273-record protected-group change is attributable to this future slot at 10:12 KST. Pending-review items must never be auto-promoted.
+
+### Required post-slot proof (not yet available)
+After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron `17 8 * * *`, then connect its dispatch action to downstream Production with `event=workflow_dispatch`, actor `github-actions[bot]`, input `search_pack=photo`, and run-log `searchPackInput=photo`. Verify pack index 3 and `news-collection-status.searchPack=3`. Separately verify that Production's tests, archive validation, final run-log finalization, data commit, Pages artifact, and Deploy to GitHub Pages all succeeded. Compare post-run discovery/candidate/photo URLs and reviewStatus against the exact blob SHAs above. Check bot push-loop protection only from actual runtime event evidence. Browser visual QA remains unverified unless performed in a real browser.
+
+### Current disposition
+- Photo: **pending future schedule**, not pass/fail.
+- Dispatcher/downstream/actor/input/run-log/pack-index: **not yet observed**.
+- Production run-specific tests, validation, finalization, data commit, artifact and deploy: **not applicable yet; no dispatcher Production exists**.
+- Browser QA: **unverified**.
+- This checkpoint makes no code, workflow, cron, archive-data, photo-review, or protected-PR changes.
