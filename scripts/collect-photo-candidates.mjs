@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const HAEWON=/(?:오해원|해원|haewon)/i;
 const PHOTO=/(?:사진|포토|화보|공항|출국|입국|팬사이트|프리뷰|photo|pictorial|airport|fansite|preview|concept photo|gallery)/i;
-const BODY_IMAGE_TOPIC=/(?:야윈|슬림|다이어트|체중|몸매|외모\\s*고민|마른|살이?\\s*빠|slimmer|slim|weight\\s*loss|body\\s*image)/i;
+const BODY_IMAGE_TOPIC=/(?:야윈|슬림|다이어트|체중|몸매|외모\s*고민|마른|살이?\s*빠|slimmer|slim|weight\s*loss|body\s*image)/i;
 const APPROVED_IMAGE_META=new Set(['og:image','twitter:image']);
 
 function articleImageProvenance(item,url){
@@ -70,7 +70,7 @@ async function main(){
  const path=resolve(ROOT,'data/photo-candidates.json');
  let existing=[];try{existing=JSON.parse(await readFile(path,'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
  const merged=mergePhotoCandidates(existing,discovery,photos);
- await writeFile(path,JSON.stringify(merged,null,2)+'\\n');
+ await writeFile(path,JSON.stringify(merged,null,2)+'\n');
  console.log(JSON.stringify({status:'success',discovery:discovery.length,candidates:merged.length,pendingReview:merged.filter(x=>x.status==='pending-review').length,curatedPhotos:photos.length}));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(error=>{console.error(error);process.exitCode=1});
