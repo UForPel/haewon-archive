@@ -2232,3 +2232,17 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Full Actions history: 1,031 runs, pages 1–11. No Video/Photo dispatcher workflow run found. Video 08:17 KST slot has no observed run; Photo 17:17 KST slot was still future at audit time 16:34 KST.
 - Latest normal hourly Production #47040053563 succeeded (event schedule, actor UForPel). Data commit `6a59fd1d52b10de8b926bcd113807605283a4ee2`; finalized run-log commit `8a1db7f076bef020500a2f7e4b02d4bdf3e63578`; Pages artifact `15688118246` 1,257,262 bytes; Deploy to GitHub Pages success.
 - No dispatcher was manually triggered. PR #182 remains unmerged. PR #92/#93/#94 untouched.
+
+## Live operational checkpoint — 2026-12-03 16:59 KST
+
+- `main`: `16a6de11a41b9fda5ff6e07978fdaf50f8d3906a`.
+- PR #182: Open / Unmerged; exact HEAD `029be4278f41320c1e161ae12c8cf06426535081`; exact-head CI #47057828693 succeeded (334/334 tests + archive validation). Do not merge.
+- PR #92/#93/#94: Open; no changes made.
+- Video dispatcher 08:17 KST: workflow file exists on default branch with cron `17 23 * * *` UTC and `search_pack=video`, but a complete 1,031-run Actions history audit found no dispatcher workflow run. No downstream `workflow_dispatch`, bot actor, or pack-specific run-log exists. Slot is unobserved/failed to dispatch; exact platform root cause is not established. No manual run was used.
+- Photo dispatcher 17:17 KST: workflow config exists with cron `17 8 * * *` UTC and `search_pack=photo`; at 16:59 KST the scheduled time had not arrived. Runtime result is pending.
+- Main data: 1,060 unique discovery URLs; 273 protected shared-thumbnail records; 29 photo candidates (28 pending-review, 1 published); 8 curated photo links. The 49 exact-provenance candidate additions are only proposed on unmerged PR #182 and are not materialized. Existing statuses unchanged.
+- Latest Production #47040053563 is normal hourly schedule `17 * * * *`, `searchPack=1`; it is not a dispatcher. Data commit `6a59fd1d52b10de8b926bcd113807605283a4ee2`; Pages artifact `15688118246`; Deploy succeeded. Browser visual QA remains unverified.
+
+### Required next verification
+After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `workflow_dispatch` → `search_pack=photo` → run-log `searchPackInput=photo` / pack index 3 → tests → validation → data commit → artifact → Pages deploy. Compare all existing review states and 273 protected records. No manual dispatch; no PR #182 merge.
+
