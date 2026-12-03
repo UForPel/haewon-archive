@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-11-27
+Last updated: 2026-12-03
 
 ## Governance documentation update (2026-11-19)
 - Added protected `SECURITY_POLICY.md` and `COLLECTION_RULES.md`.
@@ -2229,3 +2229,13 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Main baseline remains 1,060 discovery / 35 videos / 8 curated photo links / 29 candidates (28 pending). The 273 repeated legacy thumbnail assignments remain unchanged.
 - YouTube API/Atom remains disabled. The M2 fancam result checked in research was already archived, so no duplicate video record was added.
 - Await exact-head PR CI; no merge or production deployment performed.
+
+
+## Current live state (2026-12-03 16:12 KST; main `8a1db7f`)
+- PR #182 proposes provenance-backed photo-review intake and broadcaster-specific bounded video search terms. Exact-head CI #47055763254 passed 333/333 tests and committed archive validation. PR remains open and unmerged.
+- PR #181 remains open and unmerged. PR #92/#93/#94 remain protected, open and untouched.
+- PR #182 branch adds one SBS Star photo-article link (source URL only); no new video row was added because researched M2 fancam `UC8IW1jlQRM` was already archived.
+- Photo candidate intake will accept exact HTTPS publisher/article-bound `og:image` / `twitter:image` provenance for Haewon-related article records even without photo keywords, while excluding body-image/weight-loss framing and preserving prior review state. 50 existing discovery records meet the added gate; they remain unmaterialized until a future Production run after merge and must be `pending-review`.
+- Main data remains 1,060 discovery, 35 videos, 8 photo links, 29 photo candidates (28 pending-review); 273 repeated legacy thumbnail assignments remain unchanged.
+- YouTube Data API and Atom remain disabled. Video pack index 6 remains bounded public RSS search; no new feed or scraping permission was introduced.
+- No merge, manual dispatch, workflow rerun, data promotion, or production deployment occurred in this cycle.
