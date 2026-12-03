@@ -19,3 +19,32 @@ test('photo candidates are append-only by URL and exclude already curated photo 
  assert.deepEqual(mergePhotoCandidates([], [row], [{url:row.publisherArticleUrl}]),[]);
  assert.equal(mergePhotoCandidates([candidate], [{...row,title:'updated title'}], [])[0].id,candidate.id);
 });
+
+
+test('provenance-backed publisher image previews can enter review without photo wording',()=>{
+ const imageRow={...row,title:'NMIXX 해원 방송 인터뷰',description:'Haewon interview',thumbnailProvenance:{source:'og:image',url:row.thumbnailUrl,articleUrl:row.publisherArticleUrl,observedAt:'2026-12-02T00:00:00Z'}};
+ const candidate=photoCandidateFromDiscovery(imageRow);
+ assert.ok(candidate);
+ assert.equal(candidate.candidateSource,'public-article-image-preview');
+ assert.equal(candidate.status,'pending-review');
+});
+
+test('article image preview requires exact article and image provenance and an approved metadata field',()=>{
+ const provenance={source:'og:image',url:row.thumbnailUrl,articleUrl:row.publisherArticleUrl,observedAt:'2026-12-02T00:00:00Z'};
+ assert.equal(photoCandidateFromDiscovery({...row,title:'NMIXX Haewon interview',description:'interview',thumbnailProvenance:{...provenance,articleUrl:'https://other.example/article'}}),null);
+ assert.equal(photoCandidateFromDiscovery({...row,title:'NMIXX Haewon interview',description:'interview',thumbnailProvenance:{...provenance,url:'https://img.example/other.jpg'}}),null);
+ assert.equal(photoCandidateFromDiscovery({...row,title:'NMIXX Haewon interview',description:'interview',thumbnailProvenance:{...provenance,source:'unknown:image'}}),null);
+ assert.equal(photoCandidateFromDiscovery({...row,title:'NMIXX Haewon interview',description:'interview',thumbnailProvenance:provenance,thumbnailUrl:'http://img.example/photo.jpg'}),null);
+});
+
+test('body-image and weight-loss framing is not added to the photo review queue',()=>{
+ const sensitive={...row,title:'NMIXX Haewon slimmer look',description:'weight loss discussion',thumbnailProvenance:{source:'og:image',url:row.thumbnailUrl,articleUrl:row.publisherArticleUrl,observedAt:'2026-12-02T00:00:00Z'}};
+ assert.equal(photoCandidateFromDiscovery(sensitive),null);
+});
+
+test('existing review state is preserved when candidate metadata is refreshed',()=>{
+ const candidate=photoCandidateFromDiscovery(row);
+ const existing={...candidate,status:'published'};
+ const merged=mergePhotoCandidates([existing],[{...row,title:'updated title'}],[]);
+ assert.equal(merged[0].status,'published');
+});
