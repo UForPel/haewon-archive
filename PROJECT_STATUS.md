@@ -2246,3 +2246,13 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 ### Required next verification
 After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `workflow_dispatch` → `search_pack=photo` → run-log `searchPackInput=photo` / pack index 3 → tests → validation → data commit → artifact → Pages deploy. Compare all existing review states and 273 protected records. No manual dispatch; no PR #182 merge.
 
+
+## README live operations dashboard — 2026-12-03
+- Implemented in branch `feat/readme-live-operations-dashboard`: README top-level dashboard links current main commit, open PR queue, PR CI, Production + Pages workflow, Video/Photo dispatcher workflows, latest data commit and GitHub Pages.
+- JSON-backed dynamic badges use public raw main files and `$.length` for `data/videos.json`, `data/photos.json`, `data/photo-candidates.json`, and `data/discovery.json`; no manually maintained count literals.
+- Current audited data snapshot: 35 videos, 8 curated photo links, 29 photo candidates (28 pending-review / 1 published), 1,060 discovery records.
+- Candidate totals are explicitly not presented as curated photos. Dispatcher badges are last-workflow-status indicators only, not proof of `event=schedule`; Pages deployment success must be checked at the named Deploy step.
+- Exact latest baseline Production #47040053563 succeeded through Deploy to GitHub Pages. This run predates the README change.
+- README-only commits are ignored by the current Production workflow push path filter (`*.md`); a Pages deployment for this README commit is therefore not claimed. Repository README updates immediately after merge; Pages remains on the last verified deployment until a deployment-triggering change/run.
+- PR #182 remains unmerged; PR #92/#93/#94 and the 273 protected legacy thumbnail assignments plus existing review states remain untouched.
+- Pending: exact-head CI for the dashboard branch; merge only after successful checks and rechecking base/head; verify Pages separately if a deployment is triggered.

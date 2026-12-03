@@ -7,6 +7,38 @@
 - 현재 자동 수집: 승인된 Google News/Bing News/Newsis RSS 후보 발견과 기존 영상·사진 데이터 검증. YouTube Atom 자동 수집은 정책 검토로 비활성화
 - 기존 자동 실행: GitHub Actions 시간당 1회 목표 (UTC 매시 17분, 실제 실행은 Actions 대기열에 따라 지연될 수 있음)
 
+## 운영 대시보드 (실시간)
+
+> 배지는 GitHub의 현재 `main` 및 공개 데이터 JSON을 조회합니다. 배지 캐시/외부 Shields 갱신 지연은 있을 수 있으므로, 상세 판단은 각 원본 링크와 Actions 실행 기록을 확인하세요. 숫자 배지는 저장된 레코드 수이며, 후보는 정식 아카이브 수에 합산하지 않습니다.
+
+| 영역 | 현재 상태 | 상세 확인 |
+|---|---|---|
+| Main | ![main](https://img.shields.io/github/last-commit/UForPel/haewon-archive?label=main) | [최신 커밋](https://github.com/UForPel/haewon-archive/commits/main) |
+| 열린 PR | ![open PRs](https://img.shields.io/github/issues-pr-raw/UForPel/haewon-archive?label=open%20PRs) | [전체 PR](https://github.com/UForPel/haewon-archive/pulls) |
+| PR CI | ![PR CI](https://img.shields.io/github/actions/workflow/status/UForPel/haewon-archive/pull-request-verification.yml?branch=main&label=PR%20CI) | [CI 실행 이력](https://github.com/UForPel/haewon-archive/actions/workflows/pull-request-verification.yml) |
+| Production + Pages | ![Production and Pages](https://img.shields.io/github/actions/workflow/status/UForPel/haewon-archive/collect-and-deploy.yml?branch=main&label=Production%20%2B%20Pages) | [Production 실행 및 배포 단계](https://github.com/UForPel/haewon-archive/actions/workflows/collect-and-deploy.yml) |
+| Video dispatcher | ![Video dispatcher](https://img.shields.io/github/actions/workflow/status/UForPel/haewon-archive/video-dispatch.yml?branch=main&label=Video%20dispatcher) | [Video dispatcher 실행 이력](https://github.com/UForPel/haewon-archive/actions/workflows/video-dispatch.yml) |
+| Photo dispatcher | ![Photo dispatcher](https://img.shields.io/github/actions/workflow/status/UForPel/haewon-archive/photo-dispatch.yml?branch=main&label=Photo%20dispatcher) | [Photo dispatcher 실행 이력](https://github.com/UForPel/haewon-archive/actions/workflows/photo-dispatch.yml) |
+| 최근 데이터 커밋 | ![data commit](https://img.shields.io/github/last-commit/UForPel/haewon-archive/data?label=data) | [data 변경 이력](https://github.com/UForPel/haewon-archive/commits/main/data) |
+| GitHub Pages | [서비스 열기](https://uforpel.github.io/haewon-archive/) | [배포 workflow](https://github.com/UForPel/haewon-archive/actions/workflows/collect-and-deploy.yml) · [Pages 설정](https://github.com/UForPel/haewon-archive/settings/pages) |
+
+### 저장 데이터 (main 기준, 자동 갱신)
+
+| 데이터 | 현재 레코드 수 | 원본 |
+|---|---:|---|
+| 영상 아카이브 | ![videos](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FUForPel%2Fhaewon-archive%2Fmain%2Fdata%2Fvideos.json%3Fraw%3D1&query=%24.length&label=videos&color=blue) | [data/videos.json](data/videos.json) |
+| 정식 사진 링크 | ![curated photos](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FUForPel%2Fhaewon-archive%2Fmain%2Fdata%2Fphotos.json%3Fraw%3D1&query=%24.length&label=curated%20photos&color=blue) | [data/photos.json](data/photos.json) |
+| 사진 검토 후보 | ![photo candidates](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FUForPel%2Fhaewon-archive%2Fmain%2Fdata%2Fphoto-candidates.json%3Fraw%3D1&query=%24.length&label=photo%20candidates&color=blue) | [data/photo-candidates.json](data/photo-candidates.json) |
+| 발견 기사 후보 | ![discovery candidates](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FUForPel%2Fhaewon-archive%2Fmain%2Fdata%2Fdiscovery.json%3Fraw%3D1&query=%24.length&label=discovery%20candidates&color=blue) | [data/discovery.json](data/discovery.json) |
+
+**지표 해석 및 보호 규칙**
+- 사진 검토 후보는 정식 사진 링크가 아닙니다. `pending-review` 상태는 사람의 검토 전까지 유지하며 자동 승격하지 않습니다.
+- Video/Photo dispatcher의 workflow 배지는 마지막 workflow 상태만 나타냅니다. `event=schedule` 실행 증거, cron, bot actor, downstream `workflow_dispatch` 입력은 실행 상세를 열어 각각 확인해야 합니다.
+- Production + Pages 배지는 하나의 Production workflow 상태입니다. Pages가 실제 배포됐는지는 해당 실행의 `Deploy to GitHub Pages` step 성공 여부로 확인합니다.
+- PR #182는 별도 승인 전 병합하지 않습니다. 보호 PR [#92](https://github.com/UForPel/haewon-archive/pull/92), [#93](https://github.com/UForPel/haewon-archive/pull/93), [#94](https://github.com/UForPel/haewon-archive/pull/94) 및 273개 레거시 썸네일 기록과 기존 review 상태를 변경하지 않습니다.
+
+---
+
 ## 자동 발견 및 개선 루프
 
 - 공개 뉴스 RSS 검색어 4개를 자동 탐색해 `data/discovery.json` 후보를 축적

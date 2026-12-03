@@ -2156,3 +2156,11 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 
 **바로가기:** [Haewon Archive 사이트](https://uforpel.github.io/haewon-archive/) · [GitHub 저장소](https://github.com/UForPel/haewon-archive) · [PR #182](https://github.com/UForPel/haewon-archive/pull/182) · [Actions](https://github.com/UForPel/haewon-archive/actions)
 
+
+## README live operations dashboard — 2026-12-03
+- GitHub README dashboard links: latest main commit, open PRs, PR verification workflow, Production + Pages workflow, Video dispatcher, Photo dispatcher, latest data commits, GitHub Pages site and Pages settings.
+- Dynamic data badges: video records, curated photo links, photo-review candidates, discovery candidates. Badge values read the public JSON arrays on `main`; candidate counts are not curated-photo counts.
+- Dispatcher workflow badges show only the last workflow conclusion. Users must open the run to verify schedule event, cron, actor and downstream dispatch inputs.
+- Production + Pages badge reflects the overall collect/deploy workflow. Confirm the individual `Deploy to GitHub Pages` step before treating Pages as deployed.
+- All dashboard destinations are ordinary accessible Markdown links; no inert controls or additional UI button handlers.
+- Regression coverage: `tests/readme-dashboard.test.mjs` checks required dashboard links, live JSON badge sources, and safeguards.

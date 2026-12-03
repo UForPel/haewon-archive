@@ -3535,3 +3535,27 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Latest normal Production #47040053563 is a regular `schedule` run by `UForPel`, not a dispatcher or downstream `workflow_dispatch`; its run log records `trigger=github_schedule`, cron `17 * * * *`, `searchPack=1`, successful validation and deployment. It is not evidence of Video or Photo pack execution. Its data commit is `6a59fd1d52b10de8b926bcd113807605283a4ee2`, finalized run-log commit `8a1db7f076bef020500f74b4468ce7c2198a0de4` (main HEAD as previously recorded), Pages artifact `15688118246`, Deploy to GitHub Pages succeeded.
 - Next: after 17:17 KST, verify the genuine Photo schedule event, bot actor, downstream `workflow_dispatch`, explicit input, run-log, pack index 3, tests, validation, data commit, artifact and Pages. Do not substitute a manual run. Keep PR #182 unmerged; after explicit approval and a later Production only, verify all 49 rows materialize solely as `pending-review`, with prior review states and the 273 protected records unchanged.
 
+
+## 2026-12-03 — README live operations dashboard
+
+### 요청 및 기준선
+- 사용자 요청: GitHub 저장소 첫 화면에서 main, PR, CI, Production, 데이터 수, 최근 데이터 커밋, dispatcher, Pages 상태를 파악할 수 있는 운영 대시보드 구현.
+- 최신 main: `0da124d20aa4851c0943f44f6ea0bce7b03c4e72` (2026-12-03 08:03:00Z).
+- 직접 읽은 데이터: videos 35, curated photos 8, photo candidates 29 (28 `pending-review`, 1 `published`), discovery 1,060.
+- 최근 Production #47040053563: event=schedule, conclusion=success. Unit tests/collection/validation/data commit/Pages artifact/Deploy to GitHub Pages 모두 success. 이는 README 변경 전 실행임.
+- PR #182 HEAD `029be4278f41320c1e161ae12c8cf06426535081`, exact-head CI #47057828693 success; 병합 금지 유지.
+- PR #181 HEAD `53cde356e03d82d5d9cbe74d00e36fdcb2356e00`, exact-head CI #47050874268 success이나 main과의 통합 상태는 별도 해결 필요. 이번 README 작업에 병합하지 않음.
+- PR #92/#93/#94는 open/unmerged 상태로 확인. 보호 데이터 273개 및 기존 review 상태는 수정하지 않음.
+
+### 구현
+- README 첫 화면 상단에 main 최신 커밋, 열린 PR, PR CI, Production+Pages, Video/Photo dispatcher, 최근 data 커밋, Pages 링크를 배치.
+- videos/photos/photo-candidates/discovery JSON의 `$.length`를 Shields dynamic JSON badge로 연결해 수동 숫자 고정을 제거.
+- 후보와 정식 사진 링크를 별도 표시하고 pending-review 자동 승격 금지 및 dispatcher badge 해석 제한을 명시.
+- SESSION_LOG, PROJECT_STATUS, BUTTONS_AND_ACTIONS에 이번 주기 기록.
+
+### 검증 및 미완료
+- 기준선 데이터 및 최신 Actions/PR/Production 상태는 실시간 조회 완료.
+- README 전용 회귀 테스트와 exact-head PR CI는 이 커밋 이후 실행 필요.
+- README는 Markdown 변경이므로 현재 Production workflow의 `paths-ignore: '*.md'` 규칙상 push만으로 Pages Production이 자동 재실행되지 않음. README는 GitHub 저장소 첫 화면에 반영되지만, 이번 커밋 SHA를 기준으로 한 Pages 재배포는 별도 증거 없이는 주장하지 않음.
+- Shields 배지 갱신은 외부 캐시 지연 가능성이 있어 원본 JSON/Actions 링크를 함께 제공.
+- PR #182 미병합, PR #92/#93/#94 보호, 273 legacy rows와 모든 review state 보존.
