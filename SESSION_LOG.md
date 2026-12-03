@@ -3504,3 +3504,12 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Refined Video search pack index 6 from generic fancam phrases to six bounded public-RSS queries targeting official broadcaster watch-page results (M2/M COUNTDOWN, KBS Kpop, MBCkpop, SBSKPOP) and two recent performance titles. The M2 verified result `UC8IW1jlQRM` was checked but already existed in `videos.json`; no duplicate was added.
 - No discovery.json, existing video records, or existing photo-candidate statuses were changed. The 273 protected legacy assignments remain untouched. Automated YouTube API/Atom collection remains disabled.
 - PR #181 was not changed. New changes are isolated in `feat/verified-haewon-content-and-photo-candidates`; exact-head CI is pending. After merge, the next scheduled Production run should materialize the expanded `pending-review` candidates. Browser visual QA remains unverified.
+
+
+## 2026-12-03 16:08 KST — PR #182 first CI failure and correction
+
+- Exact-head PR CI run #47055470071 for `ebfe582aac7583677498c81b5257f1128671c9e9` failed: Unit tests 326 passed / 2 failed; archive validation was skipped.
+- Failure 1: the photo candidate collector's newly added HTTPS provenance regex was over-escaped and failed module parsing (`SyntaxError: Invalid regular expression flags`). Corrected the regex literal and the body-image topic whitespace patterns.
+- Failure 2: `tests/curated-content.test.mjs` still expected 8 photo links after the intentional SBS Star addition; update the assertion to 9 and assert the new source URL.
+- No production or main data was changed by the failed PR CI. Existing main baseline remains unchanged; PR #92/#93/#94 remain protected and untouched.
+- A new exact-head PR CI run is required after these corrections; do not merge until it passes.
