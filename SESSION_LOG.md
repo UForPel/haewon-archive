@@ -3513,3 +3513,11 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Failure 2: `tests/curated-content.test.mjs` still expected 8 photo links after the intentional SBS Star addition; update the assertion to 9 and assert the new source URL.
 - No production or main data was changed by the failed PR CI. Existing main baseline remains unchanged; PR #92/#93/#94 remain protected and untouched.
 - A new exact-head PR CI run is required after these corrections; do not merge until it passes.
+
+
+## 2026-12-03 16:10 KST — PR #182 second CI failure and URL validation correction
+
+- Exact-head CI #47055624865 failed in Unit tests: 327 tests ran, one failed in the new provenance-backed image candidate case. The HTTPS regex still expected an extra slash; the first fix corrected escaping but not the pattern itself.
+- Replaced the fragile regex with the URL parser and explicit `protocol === 'https:'`, username and password checks. Article URL and image URL provenance must still match exactly, and metadata source remains limited to `og:image` / `twitter:image`.
+- Curated photo count assertion was updated to 9 and now includes the SBS Star link. The previous CI's 8-versus-9 mismatch is resolved in the branch.
+- Production main data remains unchanged; the failure is confined to PR CI. Exact-head CI must pass before review or merge.
