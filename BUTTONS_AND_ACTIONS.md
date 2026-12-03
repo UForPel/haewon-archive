@@ -2142,3 +2142,7 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 
 ## 2026-12-03 — Next development prompt after source and collector refinement
 Continue Haewon Archive development from latest main. Review branch `feat/verified-haewon-content-and-photo-candidates` and its exact-head CI. Preserve PR #92/#93/#94, all 273 legacy thumbnail assignments and all existing review states. Keep new article-image records `pending-review`, do not auto-publish, and do not enable YouTube API/Atom. After merge approval, inspect the next scheduled Production result for the expanded photo-review queue and broadcaster-specific video search pack; continue discovering genuinely new, deduplicated Haewon fancams and public photo links.
+
+
+## 2026-12-03 16:12 KST — Next cycle after PR #182 CI success
+Next prompt: Continue Haewon Archive from latest main. Review PR #182 exact-head CI #47055763254 (333/333 tests and archive validation passed) and PR #181; do not merge without approval. Preserve PR #92/#93/#94, 273 legacy thumbnail assignments and all existing review states. After approved merge, verify the next scheduled Production creates only provenance-backed `pending-review` photo candidates and tests the broadcaster-specific video search pack; continue adding only genuinely new, verified and deduplicated public source links. Do not enable YouTube API/Atom or use manual dispatch as a substitute for scheduled runs.
