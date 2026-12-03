@@ -3491,3 +3491,37 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Production run-specific tests, validation, finalization, data commit, artifact and deploy: **not applicable yet; no dispatcher Production exists**.
 - Browser QA: **unverified**.
 - This checkpoint makes no code, workflow, cron, archive-data, photo-review, or protected-PR changes.
+
+
+## 2026-12-03 — PR #182 exact-head, protected data, scheduled dispatch and Production audit
+
+### Live refs and review boundary
+- Live main at audit start: `8a1db7f076bef020500a2f7e4b02d4bdf3e63578`.
+- PR #182 remains Open / Unmerged at exact HEAD `029be4278f41320c1e161ae12c8cf06426535081`. Exact-head CI run #47057828693 succeeded: 334/334 tests passed, 0 failed; archive validation passed with 36 video entries, 9 photo links and 1,060 discovery entries. Do not merge PR #182 without explicit user approval.
+- PR #181 and protected PRs #92/#93/#94 remain Open / Unmerged. No protected PR was edited.
+- All seven operating documents were read from live main before this audit.
+
+### Content counts — main versus PR #182
+- Main: 35 videos, 11 broadcaster-official (M2 5, KBS Kpop 6); 8 curated photo links; 29 photo candidates (28 `pending-review`, 1 `published`).
+- PR #182: 36 videos, 12 broadcaster-official (M2 5, KBS Kpop 6, SBSKPOP ZOOM 1); 9 curated photo links; existing photo candidate file remains 29 (28 pending-review, 1 published).
+- New SBSKPOP ZOOM FaceCam `ya3P39zvORI`, channel ID `UCM3jwNRfl5-W8VzgT6DsaEQ`, exists only on PR #182. It is absent from main. Do not report 12 as the live main count.
+- No new official MBCkpop video is verified in this cycle.
+
+### Photo provenance audit
+- Recomputed against the persisted discovery shape (`thumbnailMetaCandidates[]` and `thumbnailMetaFetch`): 59 Haewon/no-photo-keyword rows have approved image metadata; 57 have direct HTTPS article and image URLs; 7 are excluded by body-image topic guard; 50 remain; one is rejected because `thumbnailMetaFetch.publisherArticleUrl` does not exactly match `publisherArticleUrl`; **49** pass the strict exact article-fetch + exact approved metadata image URL + HTTPS provenance gate.
+- All 49 are unique and overlap neither the existing 29 photo candidate URLs nor the PR's 9 curated photo links.
+- The 49 are audit-qualified prospective records, not materialized records. The main and PR candidate files remain 29 with statuses 28 `pending-review` and 1 `published`. If/when materialized after approved merge, all 49 new records must start and remain `pending-review`; no automatic promotion.
+- The repeated legacy thumbnail URL still maps to exactly 273 discovery records. No legacy record, candidate review state, or existing photo link was changed by this audit.
+
+### Actions / scheduler / Production
+- Enumerated all 1,031 Actions workflow runs across pages 1–11 (page 12 empty). Event totals: 323 `pull_request`, 29 `schedule`, 677 `push`, 2 `workflow_dispatch`.
+- No run named `Scheduled video discovery dispatch` or `Scheduled photo discovery dispatch` appears in the full Actions history. The expected Video dispatcher slot (08:17 KST) had passed at audit time, so its actual scheduled execution is **not verified / no run found**. Photo dispatcher slot (17:17 KST) had not yet arrived at audit time (16:34 KST), so its execution remains **pending**, not failed or passed. No manual dispatch or rerun was used to imitate a schedule.
+- Latest Production #47040053563 is a normal hourly `schedule` run by `UForPel`, not a dedicated dispatcher run. Its run log records `trigger=github_schedule`, `scheduleExpression=17 * * * *`, success, queue delay 7 seconds, 36 news fetches / 27 unique incoming / 1 article added, and no new YouTube video discovery.
+- Production data commit: `6a59fd1d52b10de8b926bcd113807605283a4ee2` (`data: refresh archive discovery and improvement cycle`), including 1 new discovery candidate and refreshed collection/metrics/run-log data. Finalized run-log commit: `8a1db7f076bef020500a2f7e4b02d4bdf3e63578` (`ops: finalize production run timing 47040053563`).
+- Production job #144025834565 succeeded. Pages artifact `15688118246` (`github-pages`, 1,257,262 bytes) uploaded successfully; Deploy to GitHub Pages reported success; run-log finalization and bot push to main succeeded. The public website itself was not independently accessible through the web page reader, so browser/mobile visual QA remains unverified.
+- The latest Production is not evidence of the PR #182 collector or its 49 candidate materialization; PR #182 remains unmerged.
+
+### Next gate
+1. After the 17:17 KST photo slot, check for a real `schedule` event from `Scheduled photo discovery dispatch`; verify downstream Production `workflow_dispatch`, actor `github-actions[bot]`, input `search_pack=photo`, run-log `searchPackInput=photo`, pack index 3, data commit, artifact and Pages deployment.
+2. Investigate why the 08:17 KST Video dispatcher has no run record. Do not manually dispatch and label it scheduled.
+3. Keep PR #182 open/unmerged until user approval. After approved merge and subsequent Production only, verify the 49 provenance-backed records materialize as `pending-review` and compare all previous review statuses and the 273 protected records.
