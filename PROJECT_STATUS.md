@@ -2221,3 +2221,14 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Production run-specific tests, validation, finalization, data commit, artifact and deploy: **not applicable yet; no dispatcher Production exists**.
 - Browser QA: **unverified**.
 - This checkpoint makes no code, workflow, cron, archive-data, photo-review, or protected-PR changes.
+
+
+## 2026-12-03 — Live audit: PR #182 and scheduler evidence
+
+- Live main: `8a1db7f076bef020500a2f7e4b02d4bdf3e63578`.
+- PR #182: Open / Unmerged, HEAD `029be4278f41320c1e161ae12c8cf06426535081`; exact-head CI #47057828693: 334/334 tests passed; committed data validation passed (36 videos, 9 photo links, 1,060 discovery).
+- Main versus PR: 35 / 11 official broadcaster videos versus 36 / 12; SBSKPOP ZOOM `ya3P39zvORI` exists only in PR. Main photo links 8; PR photo links 9.
+- Strict photo provenance audit: 49 prospective candidates pass; 1 article/fetch URL mismatch rejected; 7 body-image-topic exclusions. No new candidates are materialized; existing candidate file is 29 (28 pending-review, 1 published). Protected repeated thumbnail group remains 273.
+- Full Actions history: 1,031 runs, pages 1–11. No Video/Photo dispatcher workflow run found. Video 08:17 KST slot has no observed run; Photo 17:17 KST slot was still future at audit time 16:34 KST.
+- Latest normal hourly Production #47040053563 succeeded (event schedule, actor UForPel). Data commit `6a59fd1d52b10de8b926bcd113807605283a4ee2`; finalized run-log commit `8a1db7f076bef020500a2f7e4b02d4bdf3e63578`; Pages artifact `15688118246` 1,257,262 bytes; Deploy to GitHub Pages success.
+- No dispatcher was manually triggered. PR #182 remains unmerged. PR #92/#93/#94 untouched.
