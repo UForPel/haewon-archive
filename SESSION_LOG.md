@@ -3491,3 +3491,16 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Production run-specific tests, validation, finalization, data commit, artifact and deploy: **not applicable yet; no dispatcher Production exists**.
 - Browser QA: **unverified**.
 - This checkpoint makes no code, workflow, cron, archive-data, photo-review, or protected-PR changes.
+
+
+## 2026-12-03 15:28 KST — Parallel development resumed; homepage archive counts
+
+- Correction to prior operating behavior: only the 17:17 KST Photo dispatcher runtime proof is time-gated. Independent content collection, site improvements, tests and data-quality work must continue before that slot; do not idle the whole project while waiting.
+- Live main at review: `8a1db7f076bef020500a2f7e4b02d4bdf3e63578`. PR #92/#93/#94 remain open and untouched.
+- Current main data snapshot: 1,060 discovery records (`data/discovery.json`, blob `207056ef6221a9077e9702158109191394d75bf5`); 35 video records (`data/videos.json`, blob `058db69343c9b27b3875b7327a7557a015cd858d`); 8 curated photo links (`data/photos.json`, blob `5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`); 29 photo candidates, 28 `pending-review` (`data/photo-candidates.json`, blob `3e7d73458c30459035c52df12502dc6031859ea6`).
+- Recomputed the discovery thumbnail URL frequency: the protected Google-hosted legacy thumbnail URL still occurs exactly 273 times. The candidate and curated-photo blob SHAs are unchanged from the pre-slot baseline; no candidate was promoted.
+- Production #47040053563 is an hourly `event=schedule` run with `scheduleExpression=17 * * * *`, not evidence for the separate 17:17 KST Photo dispatcher. It completed successfully: Google News 3, Bing News 33, Newsis 0 items; 36 fetched, 27 unique incoming, 1 new news item, no query failures; tests, collection, validation, data commit, Pages artifact and Deploy all succeeded. Run log: `data/run-logs/47040053563.json`. This demonstrates the independent hourly pipeline is already collecting; it does not prove the Photo dispatcher slot.
+- Site improvement opened as PR #181: add homepage counters for videos, curated photo links and candidates awaiting review, with responsive wrapping and structural regression coverage. Exact head `1f39557776e5e11b4be4a03223094dba5b197ce6`; PR verification run #47050696484 completed successfully, Unit tests and Validate committed archive data both passed. PR remains open; no merge performed.
+- Scope of PR #181 is UI/CSS/tests plus this documentation update only. No workflow, collector, source policy, secrets, archive data, 273-record legacy group, or candidate review state changed.
+- Photo dispatcher 17:17 KST remains a separate future verification gate. No manual dispatch or workflow rerun was used.
+- Next independent development: inspect the hourly photo/news collection quality and improve source coverage without promoting pending-review candidates; then inspect the next genuine scheduled dispatcher event after 17:17 KST.
