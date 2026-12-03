@@ -3491,3 +3491,16 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Production run-specific tests, validation, finalization, data commit, artifact and deploy: **not applicable yet; no dispatcher Production exists**.
 - Browser QA: **unverified**.
 - This checkpoint makes no code, workflow, cron, archive-data, photo-review, or protected-PR changes.
+
+
+## 2026-12-03 16:05 KST — Photo candidate coverage and broadcaster fancam search refinement
+
+- Rechecked main `8a1db7f076bef020500a2f7e4b02d4bdf3e63578`, PR #181 (open, unmerged), recent Actions, latest Production #47040053563, seven operating documents, and PR #92/#93/#94. Protected PRs #92/#93/#94 remain open and untouched.
+- Main baseline data: discovery 1,060 (`207056ef6221a9077e9702158109191394d75bf5`), videos 35 (`058db69343c9b27b3875b7327a7557a015cd858d`), photos 8 (`5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`), photo candidates 29 with 28 `pending-review` (`3e7d73458c30459035c52df12502dc6031859ea6`). The protected legacy thumbnail URL remains assigned to 273 discovery records.
+- Latest Production #47040053563 is a successful hourly schedule run with `searchPack=1`, not the dedicated Photo pack index 3 or Video pack index 6. No manual dispatch or rerun was used.
+- Collection gap: `collect-photo-candidates.mjs` accepted only photo-keyword matches even where discovery already held a direct HTTPS publisher article URL and an exact article-bound `og:image` / `twitter:image` provenance pair. A scan found 56 such Haewon-linked image-backed records without photo wording; six were excluded because their text centered on body-image/weight-loss framing. The remaining 50 are eligible for separate `pending-review` candidate creation after the collector change runs. They are not standalone-photo assertions and will not be auto-published.
+- Collector improvement: accept only exact HTTPS article/image provenance pairs from `og:image` or `twitter:image` when the text lacks explicit photo keywords; exclude body-image/weight-loss framing; preserve existing candidate review status. Added regression tests for provenance binding, source restrictions, sensitive-topic exclusion and review-state preservation.
+- Added one SBS Star photo-article source link dated 2026-12-02. Only the source link and attribution are stored; no image binary is copied or rehosted.
+- Refined Video search pack index 6 from generic fancam phrases to six bounded public-RSS queries targeting official broadcaster watch-page results (M2/M COUNTDOWN, KBS Kpop, MBCkpop, SBSKPOP) and two recent performance titles. The M2 verified result `UC8IW1jlQRM` was checked but already existed in `videos.json`; no duplicate was added.
+- No discovery.json, existing video records, or existing photo-candidate statuses were changed. The 273 protected legacy assignments remain untouched. Automated YouTube API/Atom collection remains disabled.
+- PR #181 was not changed. New changes are isolated in `feat/verified-haewon-content-and-photo-candidates`; exact-head CI is pending. After merge, the next scheduled Production run should materialize the expanded `pending-review` candidates. Browser visual QA remains unverified.
