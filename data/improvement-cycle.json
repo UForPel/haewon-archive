@@ -2,55 +2,55 @@
   "schemaVersion": "1.0.0",
   "algorithm": "bounded-recursive-imitation",
   "algorithmVersion": "1.3.0",
-  "day": "2026-12-02",
+  "day": "2026-12-03",
   "timeZone": "Asia/Seoul",
   "cycle": {
-    "packIndex": 5,
+    "packIndex": 1,
     "packCount": 7,
     "activeQueries": [
-      "NMIXX Haewon Japan news",
-      "오해원 해외 활동",
-      "Haewon international interview",
-      "엔믹스 해원 활동 소식",
-      "Haewon radio appearance",
-      "NMIXX Haewon television"
+      "Haewon NMIXX interview",
+      "오해원 인터뷰",
+      "NMIXX Haewon magazine",
+      "Haewon NMIXX editorial",
+      "해원 화보 인터뷰",
+      "Haewon brand campaign"
     ],
-    "nextDayPackIndex": 6
+    "nextDayPackIndex": 2
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 1059,
-    "currentRunCandidates": 48,
+    "cumulativeDiscoveryCandidates": 1060,
+    "currentRunCandidates": 36,
     "uniqueVideoRecords": 35,
     "queryYield": [
       {
-        "query": "NMIXX Haewon Japan news",
+        "query": "Haewon NMIXX interview",
+        "candidates": 9
+      },
+      {
+        "query": "오해원 인터뷰",
+        "candidates": 5
+      },
+      {
+        "query": "NMIXX Haewon magazine",
         "candidates": 10
       },
       {
-        "query": "오해원 해외 활동",
-        "candidates": 8
+        "query": "Haewon NMIXX editorial",
+        "candidates": 12
       },
       {
-        "query": "Haewon international interview",
-        "candidates": 1
+        "query": "해원 화보 인터뷰",
+        "candidates": 0
       },
       {
-        "query": "엔믹스 해원 활동 소식",
-        "candidates": 19
-      },
-      {
-        "query": "Haewon radio appearance",
-        "candidates": 1
-      },
-      {
-        "query": "NMIXX Haewon television",
-        "candidates": 9
+        "query": "Haewon brand campaign",
+        "candidates": 0
       }
     ],
     "highestYieldQueries": [
-      "엔믹스 해원 활동 소식",
-      "NMIXX Haewon Japan news",
-      "NMIXX Haewon television"
+      "Haewon NMIXX editorial",
+      "NMIXX Haewon magazine",
+      "Haewon NMIXX interview"
     ]
   },
   "evaluation": {
