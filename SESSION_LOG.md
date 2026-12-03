@@ -3649,3 +3649,17 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Last established data baselines: discovery `9d9178e3f87cc6bd55ef5a0e1bf39fc3459cc227`; photo candidates `3e7d73458c30459035c52df12502dc6031859ea6`; curated photos `5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`. No post-slot delta measured.
 - The 273 protected legacy records and `pending-review` states were left unchanged. No data files changed and no candidate was promoted.
 - Stop at the time gate; resume only after 17:17 KST has elapsed.
+
+
+## 2026-12-03 13:45 KST — Photo dispatcher pre-slot wait checkpoint
+
+- Live local clock: `2026-12-03T13:45:05+09:00`; Photo dispatcher scheduled slot `2026-12-03 17:17 KST` (cron `17 8 * * *`) remains 3h 31m 55s in the future. The time gate is not met.
+- Latest main rechecked: `5cf5ceb19a051cfde0cf50a9e025c81e2f6efa43`.
+- Open PRs #92/#93/#94 rechecked: #92 open, #93 open, #94 open. No changes made.
+- All seven operating documents were re-fetched from main: `PROJECT_MEMORY.md` (d708500d41aaf0a2bea8450b46581ee3bfb9c118); `CHATGPT_OPERATING_RULES.md` (3b8450e24e5716b4359f50c336e85eaae874e1b2); `DECISIONS.md` (288f11d2b51dd8cba51152cac8bb4ae12da16b9f); `SESSION_LOG.md` (f43aa607cbfdb2d0598e50f16a6e748fbb513f14); `PROJECT_STATUS.md` (9010cb447511cd6532d81f66627b8e07772db604); `ROADMAP.md` (e4aa35f912adca0db43a583fa2483fb9cc0ee3b9); `BUTTONS_AND_ACTIONS.md` (ca39e584dc7f64284ba4dab029b18b26dc6a236b).
+- PR #180 is open; this documentation-only wait checkpoint is appended on the existing docs branch, not merged.
+- Because 17:17 KST has not elapsed, no scheduled dispatcher/Production runtime inspection was performed. No manual dispatch, workflow rerun, or push substitute was used.
+- Schedule → `github-actions[bot]` → Production → run-log → Photo pack index 3 → tests → validation → data commit → artifact → Pages Deploy remains pending/unverified, not failed.
+- Last established data baselines: discovery `9d9178e3f87cc6bd55ef5a0e1bf39fc3459cc227`; photo candidates `3e7d73458c30459035c52df12502dc6031859ea6`; curated photos `5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`. No post-slot delta is measured.
+- The 273 protected legacy records and `pending-review` statuses remain unchanged; no data file was modified and no candidate was promoted.
+- Stop at the time gate; resume only after the scheduled time has elapsed.
