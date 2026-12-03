@@ -2253,3 +2253,28 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Post-slot data delta: **not measured**.
 - Browser verification: **unverified**.
 - This checkpoint is documentation-only; no workflow, cron, source policy, archive data, candidate review state, or protected PR was changed.
+
+
+## 2026-12-03 11:06 KST — Photo dispatcher time-gate recheck
+
+### Live time gate
+- Queried the current local clock: \`2026-12-03T11:06:07+09:00\`.
+- The requested Photo slot is \`2026-12-03 17:17 KST\` (\`08:17 UTC\`, cron \`17 8 * * *\`), still 6 hours 11 minutes in the future.
+- Therefore this cycle stops at the pre-slot gate. No Actions run was treated as the target scheduled execution, and no manual dispatch or push was used as a substitute.
+
+### Live GitHub state
+- Re-read \`refs/heads/main\`: \`5cf5ceb19a051cfde0cf50a9e025c81e2f6efa43\`, matching the requested starting SHA.
+- Re-read PR #92, #93, and #94 from GitHub: all remain open. None was modified.
+- PR #180 remains an open draft documentation PR for this pre-slot checkpoint; it is not merged.
+
+### Runtime and data disposition
+- Dispatcher schedule, downstream Production dispatch, \`github-actions[bot]\` actor, \`search_pack=photo\`, run-log \`searchPackInput=photo\`, Photo pack index 3, and \`news-collection-status.searchPack=3\`: **not checked because the target slot is still in the future**.
+- Production tests, archive validation, run-log finalization, data commit, Pages artifact, and Deploy to GitHub Pages: **not yet applicable / not verified**.
+- Baseline SHAs remain the previously recorded pre-slot references: discovery \`9d9178e3f87cc6bd55ef5a0e1bf39fc3459cc227\`, photo candidates \`3e7d73458c30459035c52df12502dc6031859ea6\`, photos \`5c0e01c3e7c78e39e3ad372bdfaf0228197d501f\`. No post-slot comparison was performed.
+- Data delta: **not measured**, not zero. Duplicate counts and \`reviewStatus\` changes: **not measured**. The 273 protected records and pending-review no-auto-promotion rule remain mandatory; no archive data was changed by this documentation checkpoint.
+- Bot dispatch and bot push-loop protection: **not verified; no runtime event evidence collected**. Browser visual verification: **unverified**.
+
+### Disposition
+- Photo dispatcher: **pending future schedule**, neither pass nor failure.
+- No runtime claim is made. Re-run the full schedule-to-Production-to-data-to-Pages evidence chain only after 17:17 KST has elapsed.
+- Documentation-only update; no workflow, cron, source policy, archive data, candidate review state, or protected PR #92/#93/#94 was changed.
