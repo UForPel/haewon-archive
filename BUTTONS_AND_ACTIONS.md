@@ -2138,3 +2138,25 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Production run-specific tests, validation, finalization, data commit, artifact and deploy: **not applicable yet; no dispatcher Production exists**.
 - Browser QA: **unverified**.
 - This checkpoint makes no code, workflow, cron, archive-data, photo-review, or protected-PR changes.
+
+
+## 2026-12-03 — Next development prompt after source and collector refinement
+Continue Haewon Archive development from latest main. Review branch `feat/verified-haewon-content-and-photo-candidates` and its exact-head CI. Preserve PR #92/#93/#94, all 273 legacy thumbnail assignments and all existing review states. Keep new article-image records `pending-review`, do not auto-publish, and do not enable YouTube API/Atom. After merge approval, inspect the next scheduled Production result for the expanded photo-review queue and broadcaster-specific video search pack; continue discovering genuinely new, deduplicated Haewon fancams and public photo links.
+
+
+## 2026-12-03 16:12 KST — Next cycle after PR #182 CI success
+Next prompt: Continue Haewon Archive from latest main. Review PR #182 exact-head CI #47055763254 (333/333 tests and archive validation passed) and PR #181; do not merge without approval. Preserve PR #92/#93/#94, 273 legacy thumbnail assignments and all existing review states. After approved merge, verify the next scheduled Production creates only provenance-backed `pending-review` photo candidates and tests the broadcaster-specific video search pack; continue adding only genuinely new, verified and deduplicated public source links. Do not enable YouTube API/Atom or use manual dispatch as a substitute for scheduled runs.
+
+
+## 2026-12-03 — Next development cycle after provenance correction
+
+**What changed:** PR #182 collector now reads the actual persisted `thumbnailMetaCandidates[]` + `thumbnailMetaFetch` provenance contract. Strict audit finds 49 valid new article-image candidates (not 50; one syndicated URL mismatch rejected). Exact-head CI #47057250981 passed 334/334 tests and archive validation. Official broadcaster videos remain 11 (M2 5, KBS Kpop 6); MBCkpop/SBSKPOP have no verified rows yet. Main data and all 273 protected legacy assignments are unchanged.
+
+**Next prompt:** Continue Haewon Archive from live main and PR #182 exact HEAD. Keep PR #182 open and unmerged unless explicitly approved. Verify the next real scheduled Video and Photo dispatcher events; after approved merge, confirm 49 provenance-backed photo candidates appear only as `pending-review`, verify actual broadcaster channel IDs before adding official fancams, and compare the 273 legacy records plus every pre-existing review status. Preserve PR #92/#93/#94. Update SESSION_LOG and this handoff after exact-head CI and Production verification.
+
+
+## 2026-12-03 — Updated next-cycle handoff after SBS official video verification
+
+**Current PR branch result:** PR #182 includes one newly verified SBSKPOP ZOOM Haewon FaceCam (`ya3P39zvORI`) with official channel ID `UCM3jwNRfl5-W8VzgT6DsaEQ`. Branch count is 36 videos / 12 official broadcaster videos (M2 5, KBS Kpop 6, SBSKPOP ZOOM 1). Main remains 35 / 11 until approved merge. Photo audit: 49 strict article-bound provenance candidates, not 50; one syndication mismatch rejected. Exact-head CI for the latest content change is pending.
+
+**Next prompt:** Continue Haewon Archive from live main and PR #182's exact latest HEAD. Keep PR #182 open and unmerged unless explicitly approved. Verify exact-head CI, preserve PR #92/#93/#94 and all 273 legacy thumbnail assignments, then after approval verify the real scheduled Photo and Video dispatcher runs. Confirm the 49 new article-image records are materialized only as `pending-review`, verify channel IDs for every new official fancam, and compare all existing review states before and after Production.

@@ -19,10 +19,11 @@ const curatedVideoIds = [
   'tQMmV0IWUI4',
   'eCBEeZ0RrVA',
   'dl3vi3V4abE',
-  'IcfIkhbbtjg'
+  'IcfIkhbbtjg',
+  'ya3P39zvORI'
 ];
 
-test('eleven manually verified broadcaster fancams are present with source-provided YouTube preview URL pattern', () => {
+test('twelve manually verified broadcaster fancams are present with source-provided YouTube preview URL pattern', () => {
   for (const id of curatedVideoIds) {
     const item = videos.find(video => video.id === id);
     assert.ok(item, 'missing curated video ' + id);
@@ -35,13 +36,15 @@ test('eleven manually verified broadcaster fancams are present with source-provi
   }
   assert.equal(new Set(videos.map(video => video.id)).size, videos.length);
   const curated = videos.filter(video => curatedVideoIds.includes(video.id));
-  assert.equal(curated.length, 11);
+  assert.equal(curated.length, 12);
   assert.equal(curated.filter(video => video.channelName === 'KBS Kpop').length, 6);
   assert.equal(curated.filter(video => video.channelName === 'M2').length, 5);
+  assert.equal(curated.filter(video => video.channelName === 'SBSKPOP ZOOM').length, 1);
+  assert.equal(curated.find(video => video.id === 'ya3P39zvORI').channelId, 'UCM3jwNRfl5-W8VzgT6DsaEQ');
 });
 
 test('verified Haewon photo articles are linked without copying image files', () => {
-  assert.equal(photos.length, 8);
+  assert.equal(photos.length, 9);
   const officialJypPhotos = photos.filter(photo => photo.sourceName === 'JYP / NMIXX 공식');
   assert.equal(officialJypPhotos.length, 2);
   assert.ok(officialJypPhotos.some(photo => photo.url === 'https://nmixx.jype.com/notice/o42y9a6a?NoticeNumber=570'));
@@ -49,6 +52,7 @@ test('verified Haewon photo articles are linked without copying image files', ()
   assert.ok(photos.some(photo => photo.sourceName === 'OSEN' && photo.url === 'https://www.osen.co.kr/article/G1112917592'));
   assert.ok(photos.some(photo => photo.sourceName === '조선비즈' && photo.url.includes('HFSTCOLGGIYTGODCHEZTSYJZMQ')));
   assert.ok(photos.some(photo => photo.sourceName === '조선비즈' && photo.url.includes('MFRTCYJUGQYDGNBRMRRTKZJUGM')));
+  assert.ok(photos.some(photo => photo.sourceName === 'SBS Star' && photo.url === 'https://sbsstar.net/article/N1008873486/nmixxs-haewon-checks-her-look-and-poses-with-a-cheek-poke'));
   for (const photo of photos) assert.match(photo.notes, /원문|복제하지 않고/);
 });
 test('verified Newsen candidate uses publisher timestamp instead of stale RSS date', () => {

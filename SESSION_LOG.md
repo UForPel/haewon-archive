@@ -3491,3 +3491,76 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Production run-specific tests, validation, finalization, data commit, artifact and deploy: **not applicable yet; no dispatcher Production exists**.
 - Browser QA: **unverified**.
 - This checkpoint makes no code, workflow, cron, archive-data, photo-review, or protected-PR changes.
+
+
+## 2026-12-03 16:05 KST — Photo candidate coverage and broadcaster fancam search refinement
+
+- Rechecked main `8a1db7f076bef020500a2f7e4b02d4bdf3e63578`, PR #181 (open, unmerged), recent Actions, latest Production #47040053563, seven operating documents, and PR #92/#93/#94. Protected PRs #92/#93/#94 remain open and untouched.
+- Main baseline data: discovery 1,060 (`207056ef6221a9077e9702158109191394d75bf5`), videos 35 (`058db69343c9b27b3875b7327a7557a015cd858d`), photos 8 (`5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`), photo candidates 29 with 28 `pending-review` (`3e7d73458c30459035c52df12502dc6031859ea6`). The protected legacy thumbnail URL remains assigned to 273 discovery records.
+- Latest Production #47040053563 is a successful hourly schedule run with `searchPack=1`, not the dedicated Photo pack index 3 or Video pack index 6. No manual dispatch or rerun was used.
+- Collection gap: `collect-photo-candidates.mjs` accepted only photo-keyword matches even where discovery already held a direct HTTPS publisher article URL and an exact article-bound `og:image` / `twitter:image` provenance pair. A scan found 56 such Haewon-linked image-backed records without photo wording; six were excluded because their text centered on body-image/weight-loss framing. The remaining 50 are eligible for separate `pending-review` candidate creation after the collector change runs. They are not standalone-photo assertions and will not be auto-published.
+- Collector improvement: accept only exact HTTPS article/image provenance pairs from `og:image` or `twitter:image` when the text lacks explicit photo keywords; exclude body-image/weight-loss framing; preserve existing candidate review status. Added regression tests for provenance binding, source restrictions, sensitive-topic exclusion and review-state preservation.
+- Added one SBS Star photo-article source link dated 2026-12-02. Only the source link and attribution are stored; no image binary is copied or rehosted.
+- Refined Video search pack index 6 from generic fancam phrases to six bounded public-RSS queries targeting official broadcaster watch-page results (M2/M COUNTDOWN, KBS Kpop, MBCkpop, SBSKPOP) and two recent performance titles. The M2 verified result `UC8IW1jlQRM` was checked but already existed in `videos.json`; no duplicate was added.
+- No discovery.json, existing video records, or existing photo-candidate statuses were changed. The 273 protected legacy assignments remain untouched. Automated YouTube API/Atom collection remains disabled.
+- PR #181 was not changed. New changes are isolated in `feat/verified-haewon-content-and-photo-candidates`; exact-head CI is pending. After merge, the next scheduled Production run should materialize the expanded `pending-review` candidates. Browser visual QA remains unverified.
+
+
+## 2026-12-03 16:08 KST — PR #182 first CI failure and correction
+
+- Exact-head PR CI run #47055470071 for `ebfe582aac7583677498c81b5257f1128671c9e9` failed: Unit tests 326 passed / 2 failed; archive validation was skipped.
+- Failure 1: the photo candidate collector's newly added HTTPS provenance regex was over-escaped and failed module parsing (`SyntaxError: Invalid regular expression flags`). Corrected the regex literal and the body-image topic whitespace patterns.
+- Failure 2: `tests/curated-content.test.mjs` still expected 8 photo links after the intentional SBS Star addition; update the assertion to 9 and assert the new source URL.
+- No production or main data was changed by the failed PR CI. Existing main baseline remains unchanged; PR #92/#93/#94 remain protected and untouched.
+- A new exact-head PR CI run is required after these corrections; do not merge until it passes.
+
+
+## 2026-12-03 16:10 KST — PR #182 second CI failure and URL validation correction
+
+- Exact-head CI #47055624865 failed in Unit tests: 327 tests ran, one failed in the new provenance-backed image candidate case. The HTTPS regex still expected an extra slash; the first fix corrected escaping but not the pattern itself.
+- Replaced the fragile regex with the URL parser and explicit `protocol === 'https:'`, username and password checks. Article URL and image URL provenance must still match exactly, and metadata source remains limited to `og:image` / `twitter:image`.
+- Curated photo count assertion was updated to 9 and now includes the SBS Star link. The previous CI's 8-versus-9 mismatch is resolved in the branch.
+- Production main data remains unchanged; the failure is confined to PR CI. Exact-head CI must pass before review or merge.
+
+
+## 2026-12-03 16:12 KST — PR #182 exact-head CI passed; final checkpoint
+
+- Final PR #182 HEAD: `7e320a49b814c8cbc252957858100dd4922878b8`.
+- Exact-head Pull request verification run #47055763254 completed successfully. Unit tests: **333/333 passed**; `Validate committed archive data`: **success**. Run URL: https://github.com/UForPel/haewon-archive/actions/runs/47055763254
+- PR #182 remains Open and mergeable, not merged. PR #181 remains Open and unmerged. No merge was performed.
+- Latest main rechecked: `8a1db7f076bef020500a2f7e4b02d4bdf3e63578`. PR #92/#93/#94 remain Open, unmerged and untouched.
+- Main data rechecked after CI: discovery 1,060 / blob `207056ef6221a9077e9702158109191394d75bf5`; videos 35 / blob `058db69343c9b27b3875b7327a7557a015cd858d`; photos 8 / blob `5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`; photo candidates 29 (28 `pending-review`, 1 `published`) / blob `3e7d73458c30459035c52df12502dc6031859ea6`. The protected repeated legacy thumbnail assignment remains exactly 273 records.
+- PR #182 branch data contains 9 curated photo links (one new SBS Star article link, source link only). It does not change main until approved merge.
+- No new video row was added: the researched M2 verified fancam `UC8IW1jlQRM` was already present in main. Video pack index 6 was refined to target official broadcaster YouTube watch-page results through public RSS search; this query pack has not yet been exercised by a scheduled video dispatcher in this cycle.
+- The collector code change will admit only exact article-bound HTTPS `og:image` / `twitter:image` provenance when photo wording is absent; 50 current records meet this gate after excluding six body-image/weight-loss-topic records. These are potential article-image review candidates, not standalone photo posts. They will be materialized as `pending-review` only by a later Production run after merge; the current main candidate file remains unchanged.
+- YouTube Data API and Atom remain disabled. No direct feed scraping, image copying/rehosting, manual dispatch, workflow rerun, or production deployment was performed. Browser/mobile visual QA remains unverified.
+- First two PR #182 CI attempts failed due to an over-escaped URL regex and stale photo-count test; both failures were diagnosed, logged, corrected, and followed by the successful exact-head run above.
+
+
+## 2026-12-03 — PR #182 persisted provenance audit and exact-head correction
+
+- Re-read the live repository main, all 1,025 Actions runs across 11 populated pages (pages 12–15 empty), the seven operating documents, PR #182, PR #181, and protected PRs #92/#93/#94.
+- Main remains `8a1db7f076bef020500a2f7e4b02d4bdf3e63578`. PR #182 remains Open, mergeable and unmerged; its updated exact HEAD is `054534f0c6a928affaeb340162b13536b04c41ec`. No merge was performed.
+- Exact-head PR CI #47057250981 succeeded for that SHA: 334/334 unit tests passed, and `Validate committed archive data` passed. The validation log confirmed 35 videos, 9 branch photo links, 1,060 discovery records and 247 run-log entries. Run: https://github.com/UForPel/haewon-archive/actions/runs/47057250981.
+- A production-data shape mismatch was found during independent provenance audit: discovery records persist image evidence in `thumbnailMetaCandidates[]` and fetch evidence in `thumbnailMetaFetch`; they do not persist the `thumbnailProvenance` object assumed by the first PR #182 collector implementation. The original code would therefore fail to admit the real stored article-image candidates despite passing synthetic tests.
+- Corrected `scripts/collect-photo-candidates.mjs` to require: exact `thumbnailMetaFetch.publisherArticleUrl === publisherArticleUrl`; fetch status `assigned` or `found`; HTTPS resolved article URL; exact equality between the selected `og:image`/`twitter:image` metadata URL and stored HTTPS `thumbnailUrl`; and no URL credentials. The emitted candidate now retains a compact `thumbnailProvenance` record (requested article, resolved article URL/host, image URL, metadata source, fetch timestamp/status). Regression tests now use the actual persisted field shape and reject syndication URL mismatches.
+- Recounted the current 1,060 discovery records with the strict persisted-data gate: 59 Haewon-related rows have approved metadata without photo wording; 57 have direct HTTPS article and image URLs; seven are excluded by the body-image topic guard; 50 remain at that stage. One of those 50 has a Yahoo syndication mismatch between the discovery article URL and the metadata fetch article URL and is rejected. Therefore **49**, not 50, currently meet the strict exact-article provenance gate. All 49 are unique and do not overlap the 29 existing photo candidates or 8 curated photo links. The earlier 50-eligible claim is corrected.
+- Current main archive remains unchanged: 1,060 discovery records; 35 videos; 8 curated photo links; 29 photo candidates (28 `pending-review`, 1 `published`). The protected repeated legacy thumbnail group remains exactly 273 records. No new candidate was materialized and no review status changed in this cycle.
+- Verified actual official broadcaster video count remains 11 of 35: M2 5 and KBS Kpop 6. MBCkpop and SBSKPOP currently have zero verified official-channel rows. The four remaining unverified uploads are not counted as official. The refined Video pack index 6 has not yet produced a verified scheduled-dispatch result; no duplicate M2 video row was added.
+- PR #182 branch has 9 curated photo links (the one SBS Star source-link addition; no image binary copied or rehosted). Main still has 8 until an approved merge.
+- Latest Production #47040053563 is a normal `schedule` Production run by `UForPel`, not a dedicated dispatcher event. Its tests/collection/validation, Pages artifact `15688118246` (1,257,262 bytes), Deploy to GitHub Pages and run-log finalization succeeded. This does not verify PR #182 changes in Production.
+- PR #181 remains open/unmerged. PR #92/#93/#94 remain open and untouched. YouTube Data API/Atom remain disabled. No manual dispatch, workflow rerun, archive-data commit, candidate promotion, or Production deployment was performed for PR #182.
+- Browser/mobile visual QA remains unverified.
+
+### Next gate
+Keep PR #182 open and unmerged. After the user-approved merge only, verify the next genuine scheduled Production run for photo-candidate materialization and Video pack index 6. Confirm the 49 strict candidates carry provenance and remain `pending-review`, compare all prior review states and the 273-record protected group, and verify newly discovered broadcaster videos by channel identity before classifying them as official.
+
+
+## 2026-12-03 — Verified SBSKPOP ZOOM fancam added to PR #182
+
+- Additional public-source verification found SBSKPOP ZOOM's direct Haewon FaceCam `ya3P39zvORI` for "긴 소원 (Birthday Wish)" at SBS Inkigayo 261025. The YouTube channel page identifies channel ID `UCM3jwNRfl5-W8VzgT6DsaEQ` and describes SBSKPOP ZOOM as an official SBS digital K-pop subchannel; the video listing identifies SBSKPOP ZOOM as uploader and gives publication date 2026-10-27. The SBSKPOP X INKIGAYO account also shared the exact direct video URL.
+- Checked the video ID against the current archive before insertion: it was absent from all 35 existing video rows. Added one record only to PR #182's `data/videos.json` with channel ID, direct watch URL, official broadcaster origin, manual-link curation source and YouTube preview URL. No YouTube API/Atom collection was enabled.
+- PR #182 branch video count is now 36; broadcaster-official count is now 12: M2 5, KBS Kpop 6, SBSKPOP ZOOM 1. MBCkpop remains 0. The 4 unverified uploader records remain unverified and are not counted as official. Main remains at 35 videos / 11 official broadcaster videos until PR approval and merge.
+- Updated `tests/curated-content.test.mjs` to assert the SBSKPOP ZOOM channel ID and 12 verified broadcaster videos. Exact-head CI for the final branch revision is pending at the time of this entry.
+- The strict persisted photo provenance audit remains 49 eligible records (not 50); the syndicated Yahoo URL mismatch remains excluded. Current main photo candidates remain 29 (28 pending-review, 1 published), and none of the 49 has been materialized or promoted.
+- PR #182 remains open and unmerged. Main data, 273 protected legacy thumbnail assignments, PR #92/#93/#94 and existing review states remain unchanged.
