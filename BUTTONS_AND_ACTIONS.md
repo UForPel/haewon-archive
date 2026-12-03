@@ -2138,3 +2138,7 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Production run-specific tests, validation, finalization, data commit, artifact and deploy: **not applicable yet; no dispatcher Production exists**.
 - Browser QA: **unverified**.
 - This checkpoint makes no code, workflow, cron, archive-data, photo-review, or protected-PR changes.
+
+
+## 2026-12-03 — Next development prompt after source and collector refinement
+Continue Haewon Archive development from latest main. Review branch `feat/verified-haewon-content-and-photo-candidates` and its exact-head CI. Preserve PR #92/#93/#94, all 273 legacy thumbnail assignments and all existing review states. Keep new article-image records `pending-review`, do not auto-publish, and do not enable YouTube API/Atom. After merge approval, inspect the next scheduled Production result for the expanded photo-review queue and broadcaster-specific video search pack; continue discovering genuinely new, deduplicated Haewon fancams and public photo links.
