@@ -1183,3 +1183,12 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Production run-specific tests, validation, finalization, data commit, artifact and deploy: **not applicable yet; no dispatcher Production exists**.
 - Browser QA: **unverified**.
 - This checkpoint makes no code, workflow, cron, archive-data, photo-review, or protected-PR changes.
+
+
+## Current status — 2026-12-03 live PR #182 and dispatcher audit
+- Live main `8a1db7f076bef020500a2f7e4b02d4bdf3e63578`; PR #182 remains Open / Unmerged at `029be4278f41320c1e161ae12c8cf06426535081`.
+- Exact-head CI #47057828693: 334/334 tests pass; validation confirms PR branch has 36 videos, 9 photo links, 1,060 discovery entries.
+- Main has 35 videos / 11 official broadcaster videos / 8 photo links. PR #182 has 36 / 12 / 9. New SBSKPOP ZOOM `ya3P39zvORI` is PR-only.
+- 49 article-bound photo provenance candidates qualify but are not materialized. Existing photo-candidate file remains 29 (28 pending-review, 1 published). 273 repeated legacy thumbnail records remain unchanged.
+- All 1,031 Actions runs (11 pages) checked. No dedicated Video or Photo dispatcher workflow run found. Video slot 08:17 KST has no observed run; Photo 17:17 KST was still pending at audit time. Do not call a normal hourly Production schedule a dispatcher execution.
+- Latest hourly Production #47040053563 succeeded; data commit `6a59fd1`; finalized run-log commit `8a1db7f`; Pages artifact `15688118246`; Deploy to GitHub Pages succeeded. Browser visual QA remains unverified.
