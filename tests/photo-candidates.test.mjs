@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { photoCandidateFromDiscovery, mergePhotoCandidates } from '../scripts/collect-photo-candidates.mjs';
 
 const row={title:'오해원 공항 사진',description:'Haewon airport photo',publisherArticleUrl:'https://news.example/haewon-photo',sourceName:'Example News',publishedAt:'2026-12-02T00:00:00Z',thumbnailUrl:'https://img.example/photo.jpg',discoveredAt:'2026-12-02T01:00:00Z'};
+const provenanceRow={...row,title:'NMIXX 해원 방송 인터뷰',description:'Haewon interview',thumbnailMetaCandidates:[{source:'og:image',url:row.thumbnailUrl,priority:1}],thumbnailMetaFetch:{status:'assigned',publisherArticleUrl:row.publisherArticleUrl,resolvedArticleUrl:row.publisherArticleUrl,resolvedArticleHost:'news.example',fetchedAt:'2026-12-02T00:00:00Z',statusCode:200}};
 
 test('photo candidate requires Haewon relevance, photo signal and explicit HTTPS publisher URL',()=>{
  assert.ok(photoCandidateFromDiscovery(row));
@@ -20,25 +21,29 @@ test('photo candidates are append-only by URL and exclude already curated photo 
  assert.equal(mergePhotoCandidates([candidate], [{...row,title:'updated title'}], [])[0].id,candidate.id);
 });
 
-
-test('provenance-backed publisher image previews can enter review without photo wording',()=>{
- const imageRow={...row,title:'NMIXX 해원 방송 인터뷰',description:'Haewon interview',thumbnailProvenance:{source:'og:image',url:row.thumbnailUrl,articleUrl:row.publisherArticleUrl,observedAt:'2026-12-02T00:00:00Z'}};
- const candidate=photoCandidateFromDiscovery(imageRow);
+test('stored metadata candidate and fetch record establish article-bound image provenance',()=>{
+ const candidate=photoCandidateFromDiscovery(provenanceRow);
  assert.ok(candidate);
  assert.equal(candidate.candidateSource,'public-article-image-preview');
  assert.equal(candidate.status,'pending-review');
+ assert.deepEqual(candidate.thumbnailProvenance,{articleUrl:row.publisherArticleUrl,resolvedArticleUrl:row.publisherArticleUrl,resolvedArticleHost:'news.example',url:row.thumbnailUrl,source:'og:image',observedAt:'2026-12-02T00:00:00Z',fetchStatus:'assigned',statusCode:200});
 });
 
-test('article image preview requires exact article and image provenance and an approved metadata field',()=>{
- const provenance={source:'og:image',url:row.thumbnailUrl,articleUrl:row.publisherArticleUrl,observedAt:'2026-12-02T00:00:00Z'};
- assert.equal(photoCandidateFromDiscovery({...row,title:'NMIXX Haewon interview',description:'interview',thumbnailProvenance:{...provenance,articleUrl:'https://other.example/article'}}),null);
- assert.equal(photoCandidateFromDiscovery({...row,title:'NMIXX Haewon interview',description:'interview',thumbnailProvenance:{...provenance,url:'https://img.example/other.jpg'}}),null);
- assert.equal(photoCandidateFromDiscovery({...row,title:'NMIXX Haewon interview',description:'interview',thumbnailProvenance:{...provenance,source:'unknown:image'}}),null);
- assert.equal(photoCandidateFromDiscovery({...row,title:'NMIXX Haewon interview',description:'interview',thumbnailProvenance:provenance,thumbnailUrl:'http://img.example/photo.jpg'}),null);
+test('article image preview requires exact requested article, image URL and approved metadata field',()=>{
+ assert.equal(photoCandidateFromDiscovery({...provenanceRow,thumbnailMetaFetch:{...provenanceRow.thumbnailMetaFetch,publisherArticleUrl:'https://other.example/article'}}),null);
+ assert.equal(photoCandidateFromDiscovery({...provenanceRow,thumbnailMetaCandidates:[{source:'og:image',url:'https://img.example/other.jpg'}]}),null);
+ assert.equal(photoCandidateFromDiscovery({...provenanceRow,thumbnailMetaCandidates:[{source:'jsonld:image',url:row.thumbnailUrl}]}),null);
+ assert.equal(photoCandidateFromDiscovery({...provenanceRow,thumbnailUrl:'http://img.example/photo.jpg'}),null);
+ assert.equal(photoCandidateFromDiscovery({...provenanceRow,thumbnailMetaFetch:{...provenanceRow.thumbnailMetaFetch,resolvedArticleUrl:'http://news.example/article'}}),null);
+});
+
+test('syndicated image provenance from a different fetched article is rejected',()=>{
+ const syndicated={...provenanceRow,publisherArticleUrl:'https://ca.news.yahoo.com/original-story',thumbnailMetaFetch:{...provenanceRow.thumbnailMetaFetch,publisherArticleUrl:'https://www.yahoo.com/other-story',resolvedArticleUrl:'https://www.yahoo.com/other-story'}};
+ assert.equal(photoCandidateFromDiscovery(syndicated),null);
 });
 
 test('body-image and weight-loss framing is not added to the photo review queue',()=>{
- const sensitive={...row,title:'NMIXX Haewon slimmer look',description:'weight loss discussion',thumbnailProvenance:{source:'og:image',url:row.thumbnailUrl,articleUrl:row.publisherArticleUrl,observedAt:'2026-12-02T00:00:00Z'}};
+ const sensitive={...provenanceRow,title:'NMIXX Haewon slimmer look',description:'weight loss discussion'};
  assert.equal(photoCandidateFromDiscovery(sensitive),null);
 });
 
