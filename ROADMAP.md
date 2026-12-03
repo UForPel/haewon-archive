@@ -2011,3 +2011,12 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Production run-specific tests, validation, finalization, data commit, artifact and deploy: **not applicable yet; no dispatcher Production exists**.
 - Browser QA: **unverified**.
 - This checkpoint makes no code, workflow, cron, archive-data, photo-review, or protected-PR changes.
+
+
+## 2026-12-03 — Next operational gates
+- [ ] Verify real Video dispatcher schedule event at 08:17 KST; no matching workflow run exists in the 1,031-run history audited on 2026-12-03.
+- [ ] Verify real Photo dispatcher schedule event at 17:17 KST; slot was still pending at 16:34 KST during the audit.
+- [ ] Do not substitute manual dispatch for schedule evidence. Verify downstream Production actor/input/run-log/pack index, data commit, artifact and Pages separately.
+- [ ] Keep PR #182 open and unmerged pending explicit user approval.
+- [ ] After approved merge and subsequent Production, verify 49 exact-provenance photo records are newly materialized only as `pending-review`; preserve all prior statuses and the 273-record legacy thumbnail group.
+- [ ] Continue official broadcaster verification by channel ID; main currently has 11 official videos, PR #182 has 12.
