@@ -19,10 +19,11 @@ const curatedVideoIds = [
   'tQMmV0IWUI4',
   'eCBEeZ0RrVA',
   'dl3vi3V4abE',
-  'IcfIkhbbtjg'
+  'IcfIkhbbtjg',
+  'ya3P39zvORI'
 ];
 
-test('eleven manually verified broadcaster fancams are present with source-provided YouTube preview URL pattern', () => {
+test('twelve manually verified broadcaster fancams are present with source-provided YouTube preview URL pattern', () => {
   for (const id of curatedVideoIds) {
     const item = videos.find(video => video.id === id);
     assert.ok(item, 'missing curated video ' + id);
@@ -35,9 +36,11 @@ test('eleven manually verified broadcaster fancams are present with source-provi
   }
   assert.equal(new Set(videos.map(video => video.id)).size, videos.length);
   const curated = videos.filter(video => curatedVideoIds.includes(video.id));
-  assert.equal(curated.length, 11);
+  assert.equal(curated.length, 12);
   assert.equal(curated.filter(video => video.channelName === 'KBS Kpop').length, 6);
   assert.equal(curated.filter(video => video.channelName === 'M2').length, 5);
+  assert.equal(curated.filter(video => video.channelName === 'SBSKPOP ZOOM').length, 1);
+  assert.equal(curated.find(video => video.id === 'ya3P39zvORI').channelId, 'UCM3jwNRfl5-W8VzgT6DsaEQ');
 });
 
 test('verified Haewon photo articles are linked without copying image files', () => {
