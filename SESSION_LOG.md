@@ -3521,3 +3521,17 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Replaced the fragile regex with the URL parser and explicit `protocol === 'https:'`, username and password checks. Article URL and image URL provenance must still match exactly, and metadata source remains limited to `og:image` / `twitter:image`.
 - Curated photo count assertion was updated to 9 and now includes the SBS Star link. The previous CI's 8-versus-9 mismatch is resolved in the branch.
 - Production main data remains unchanged; the failure is confined to PR CI. Exact-head CI must pass before review or merge.
+
+
+## 2026-12-03 16:12 KST — PR #182 exact-head CI passed; final checkpoint
+
+- Final PR #182 HEAD: `7e320a49b814c8cbc252957858100dd4922878b8`.
+- Exact-head Pull request verification run #47055763254 completed successfully. Unit tests: **333/333 passed**; `Validate committed archive data`: **success**. Run URL: https://github.com/UForPel/haewon-archive/actions/runs/47055763254
+- PR #182 remains Open and mergeable, not merged. PR #181 remains Open and unmerged. No merge was performed.
+- Latest main rechecked: `8a1db7f076bef020500a2f7e4b02d4bdf3e63578`. PR #92/#93/#94 remain Open, unmerged and untouched.
+- Main data rechecked after CI: discovery 1,060 / blob `207056ef6221a9077e9702158109191394d75bf5`; videos 35 / blob `058db69343c9b27b3875b7327a7557a015cd858d`; photos 8 / blob `5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`; photo candidates 29 (28 `pending-review`, 1 `published`) / blob `3e7d73458c30459035c52df12502dc6031859ea6`. The protected repeated legacy thumbnail assignment remains exactly 273 records.
+- PR #182 branch data contains 9 curated photo links (one new SBS Star article link, source link only). It does not change main until approved merge.
+- No new video row was added: the researched M2 verified fancam `UC8IW1jlQRM` was already present in main. Video pack index 6 was refined to target official broadcaster YouTube watch-page results through public RSS search; this query pack has not yet been exercised by a scheduled video dispatcher in this cycle.
+- The collector code change will admit only exact article-bound HTTPS `og:image` / `twitter:image` provenance when photo wording is absent; 50 current records meet this gate after excluding six body-image/weight-loss-topic records. These are potential article-image review candidates, not standalone photo posts. They will be materialized as `pending-review` only by a later Production run after merge; the current main candidate file remains unchanged.
+- YouTube Data API and Atom remain disabled. No direct feed scraping, image copying/rehosting, manual dispatch, workflow rerun, or production deployment was performed. Browser/mobile visual QA remains unverified.
+- First two PR #182 CI attempts failed due to an over-escaped URL regex and stale photo-count test; both failures were diagnosed, logged, corrected, and followed by the successful exact-head run above.
