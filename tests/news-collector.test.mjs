@@ -52,7 +52,13 @@ test('dedicated video search pack contains fancam terms without mixing them into
  const videoPack=SEARCH_PACKS[6],photoPack=SEARCH_PACKS[3];
  assert.equal(videoPack.length,6);
  assert.ok(videoPack.every(query=>/(fancam|직캠)/i.test(query)));
- assert.ok(videoPack.some(query=>query.includes('site:youtube.com/watch')));
+ assert.ok(videoPack.every(query=>query.includes('site:youtube.com/watch')));
+ assert.ok(videoPack.some(query=>query.includes('@MCOUNTDOWN')));
+ assert.ok(videoPack.some(query=>query.includes('KBS Kpop')));
+ assert.ok(videoPack.some(query=>query.includes('MBCkpop')));
+ assert.ok(videoPack.some(query=>query.includes('SBSKPOP')));
+ assert.ok(videoPack.some(query=>query.includes('Birthday Wish')));
+ assert.ok(videoPack.some(query=>query.includes('Heavy Serenade')));
  assert.ok(photoPack.every(query=>!/(fancam|직캠)/i.test(query)));
 });
 
