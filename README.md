@@ -13,13 +13,13 @@
 
 | 영역 | 현재 상태 | 상세 확인 |
 |---|---|---|
-| Main | ![main](https://img.shields.io/github/last-commit/UForPel/haewon-archive/main?label=main) | [최신 커밋](https://github.com/UForPel/haewon-archive/commits/main) |
+| Main | ![main](https://img.shields.io/github/last-commit/UForPel/haewon-archive?label=main) | [최신 커밋](https://github.com/UForPel/haewon-archive/commits/main) |
 | 열린 PR | ![open PRs](https://img.shields.io/github/issues-pr-raw/UForPel/haewon-archive?label=open%20PRs) | [전체 PR](https://github.com/UForPel/haewon-archive/pulls) |
 | PR CI | ![PR CI](https://img.shields.io/github/actions/workflow/status/UForPel/haewon-archive/pull-request-verification.yml?branch=main&label=PR%20CI) | [CI 실행 이력](https://github.com/UForPel/haewon-archive/actions/workflows/pull-request-verification.yml) |
 | Production + Pages | ![Production and Pages](https://img.shields.io/github/actions/workflow/status/UForPel/haewon-archive/collect-and-deploy.yml?branch=main&label=Production%20%2B%20Pages) | [Production 실행 및 배포 단계](https://github.com/UForPel/haewon-archive/actions/workflows/collect-and-deploy.yml) |
 | Video dispatcher | ![Video dispatcher](https://img.shields.io/github/actions/workflow/status/UForPel/haewon-archive/video-dispatch.yml?branch=main&label=Video%20dispatcher) | [Video dispatcher 실행 이력](https://github.com/UForPel/haewon-archive/actions/workflows/video-dispatch.yml) |
 | Photo dispatcher | ![Photo dispatcher](https://img.shields.io/github/actions/workflow/status/UForPel/haewon-archive/photo-dispatch.yml?branch=main&label=Photo%20dispatcher) | [Photo dispatcher 실행 이력](https://github.com/UForPel/haewon-archive/actions/workflows/photo-dispatch.yml) |
-| 최근 데이터 커밋 | ![data commit](https://img.shields.io/github/last-commit/UForPel/haewon-archive/main/data?label=data) | [data 변경 이력](https://github.com/UForPel/haewon-archive/commits/main/data) |
+| 최근 데이터 커밋 | ![data commit](https://img.shields.io/github/last-commit/UForPel/haewon-archive/data?label=data) | [data 변경 이력](https://github.com/UForPel/haewon-archive/commits/main/data) |
 | GitHub Pages | [서비스 열기](https://uforpel.github.io/haewon-archive/) | [배포 workflow](https://github.com/UForPel/haewon-archive/actions/workflows/collect-and-deploy.yml) · [Pages 설정](https://github.com/UForPel/haewon-archive/settings/pages) |
 
 ### 저장 데이터 (main 기준, 자동 갱신)
