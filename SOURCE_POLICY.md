@@ -165,3 +165,11 @@ YouTube's Terms prohibit automated access except public search engines following
 - Google freshness filter: successful post-filter runs #630, #632, and #633 each returned two candidates, both within 30 days; #631 had six HTTP 503 failures and is excluded from freshness inference. Bing metrics remain independent (19 candidates; 3 within 30 days, 5 within 31–90 days, 11 older than 90 days).
 - Image safety: bounded HEAD-only validation, HTTPS Newsis-owned final host, image/* content type, existing retry/backoff, duplicate rejection, no image-body download, no Google wrapper decoding. Keep all 273 legacy shared assignments unchanged.
 - Production #633 console summary is aggregate-only; Pages artifact 15286579858 deployed successfully.
+
+
+## 2026-12-03 — Manually verified photo source addition and video search refinement
+
+- Added one SBS Star public photo-article link for Haewon's 2026-12-02 airport departure. Only the article URL and attribution are stored; no original image is copied or rehosted.
+- Updated the bounded Video search pack to focus its public RSS search queries on direct YouTube watch URLs associated with M2/M COUNTDOWN, KBS Kpop, MBCkpop and SBSKPOP, plus current performance-title terms. This is search-engine RSS discovery only; it does not poll YouTube Atom, call YouTube Data API, crawl channel pages, or enable new automated publisher feeds.
+- A live search result for M2's 2026-05-14 Heavy Serenade fancam was checked against `data/videos.json` and found already present (ID `UC8IW1jlQRM`); no duplicate video record was added.
+- Automated YouTube collection remains disabled pending a compliant refresh/deletion lifecycle. JYP Gallery/Notice and social platforms remain manual-link-only unless permission is independently reviewed.
