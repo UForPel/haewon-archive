@@ -31,6 +31,10 @@ if (host) {
   function render() {
     const counts = summarizePhotoCandidates(candidates, photos, reviews);
     summary.textContent = '전체 ' + counts.all + '개 · 미검토 ' + counts.pending + '개 · 검토 완료 ' + counts.reviewed + '개 · 정식 등록 ' + counts.published + '개';
+    const candidateSummary = document.querySelector('#candidate-summary-count');
+    const photoSummary = document.querySelector('#photo-summary-count');
+    if (candidateSummary) candidateSummary.textContent = String(counts.pending);
+    if (photoSummary) photoSummary.textContent = String(photos.length);
     for (const [key, button] of Object.entries(buttons)) {
       button.classList.toggle('active', key === filter);
       button.setAttribute('aria-pressed', String(key === filter));
