@@ -10,7 +10,8 @@ const BODY_IMAGE_TOPIC=/(?:야윈|슬림|다이어트|체중|몸매|외모\s*고
 const APPROVED_IMAGE_META=new Set(['og:image','twitter:image']);
 function hasArticleBoundImagePreview(item,url){
   const provenance=item.thumbnailProvenance||{};
-  return /^https:\/\/\//i.test(String(item.thumbnailUrl||'')) &&
+  let imageUrl;try{imageUrl=new URL(String(item.thumbnailUrl||''));}catch{return false;}
+  return imageUrl.protocol==='https:' && !imageUrl.username && !imageUrl.password &&
     provenance.articleUrl===url && provenance.url===item.thumbnailUrl &&
     APPROVED_IMAGE_META.has(String(provenance.source||'').toLowerCase());
 }
