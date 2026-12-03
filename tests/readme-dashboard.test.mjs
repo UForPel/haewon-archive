@@ -7,13 +7,13 @@ const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
 test('README exposes live operational status and navigation', () => {
   for (const marker of [
     '## 운영 대시보드 (실시간)',
-    'github/last-commit/UForPel/haewon-archive/main',
+    'github/last-commit/UForPel/haewon-archive?label=main',
     'github/issues-pr-raw/UForPel/haewon-archive',
     'pull-request-verification.yml',
     'collect-and-deploy.yml',
     'video-dispatch.yml',
     'photo-dispatch.yml',
-    'github/last-commit/UForPel/haewon-archive/main/data',
+    'github/last-commit/UForPel/haewon-archive/data?label=data',
     'https://uforpel.github.io/haewon-archive/'
   ]) assert.ok(readme.includes(marker), `README dashboard missing: ${marker}`);
 });
