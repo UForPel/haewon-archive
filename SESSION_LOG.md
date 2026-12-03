@@ -3623,3 +3623,16 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Schedule → bot dispatch → Production → run-log → pack index 3 → tests → validation → data commit → Pages artifact/Deploy remain pending/not verified, not failed.
 - Existing data baselines remain as last rechecked: discovery `9d9178e3f87cc6bd55ef5a0e1bf39fc3459cc227`; photo candidates `3e7d73458c30459035c52df12502dc6031859ea6`; curated photos `5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`. No post-slot delta measured. Preserve the 273 protected records and all `pending-review` states; no promotion or data mutation performed.
 - Stop at the time gate and resume only after 17:17 KST has elapsed.
+
+
+## 2026-12-03 12:09 KST — Photo dispatcher pre-slot wait checkpoint
+
+- Live local clock: `2026-12-03T12:09:04+09:00`; scheduled Photo slot `2026-12-03 17:17 KST` (cron `17 8 * * *`) is 5h 7m 56s ahead. Time gate is not met.
+- Latest main rechecked: `5cf5ceb19a051cfde0cf50a9e025c81e2f6efa43`.
+- Protected PRs: #92 open, #93 open, #94 open. No modifications made.
+- PR #180 remains open; this checkpoint is recorded on its documentation branch only.
+- Because the scheduled time is in the future, no dispatcher or Production runtime inspection was attempted. No manual dispatch, workflow rerun, or push substitute was used.
+- Required chain (schedule → `github-actions[bot]` → Production → run-log → photo pack index 3 → tests → validation → data commit → artifact → Pages Deploy) is pending and unverified, not failed.
+- Last established data baselines remain discovery `9d9178e3f87cc6bd55ef5a0e1bf39fc3459cc227`, photo candidates `3e7d73458c30459035c52df12502dc6031859ea6`, curated photos `5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`. No post-slot delta exists yet; no zero-delta claim is made.
+- The 273 protected legacy records and all `pending-review` statuses were left unchanged; no data files were written and no candidate was promoted.
+- Stop at the time gate; resume post-slot only if the actual clock is later than 17:17 KST.
