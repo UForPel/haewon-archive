@@ -2221,3 +2221,11 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Production run-specific tests, validation, finalization, data commit, artifact and deploy: **not applicable yet; no dispatcher Production exists**.
 - Browser QA: **unverified**.
 - This checkpoint makes no code, workflow, cron, archive-data, photo-review, or protected-PR changes.
+
+
+## 2026-12-03 16:05 KST — Content acquisition improvement branch
+- Branch `feat/verified-haewon-content-and-photo-candidates` adds one SBS Star Haewon airport photo-article link, refines Video search pack index 6 toward direct public RSS indexed official broadcaster video links, and broadens photo-candidate intake to exact provenance-backed article images.
+- Photo candidates without explicit photo wording are accepted only when HTTPS `og:image` or `twitter:image` provenance exactly matches both the publisher article URL and stored thumbnail URL. Body-image/weight-loss topic framing is excluded. New records remain `pending-review`; existing review states are preserved.
+- Main baseline remains 1,060 discovery / 35 videos / 8 curated photo links / 29 candidates (28 pending). The 273 repeated legacy thumbnail assignments remain unchanged.
+- YouTube API/Atom remains disabled. The M2 fancam result checked in research was already archived, so no duplicate video record was added.
+- Await exact-head PR CI; no merge or production deployment performed.
