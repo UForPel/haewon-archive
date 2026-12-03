@@ -3579,3 +3579,35 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 ### Disposition
 - End this cycle at the pre-slot gate as requested. Resume only after 17:17 KST has elapsed, then prove the complete schedule → bot dispatch → Production → run-log → data → artifact → Pages chain from genuine runtime evidence.
 - Documentation-only SESSION_LOG append on PR #180 branch; no workflow, cron, code, archive data, candidate review state, main, or protected PR #92/#93/#94 was changed.
+
+
+## 2026-12-03 12:00 KST — Photo dispatcher pre-slot wait gate (fresh time and GitHub recheck)
+
+### Time gate
+- Queried the current local clock: `2026-12-03T12:00:55+09:00`.
+- The dedicated Photo dispatcher slot is `2026-12-03 17:17 KST` (`08:17 UTC`, cron `17 8 * * *`), still 5 hours 16 minutes 5 seconds in the future.
+- The required post-slot condition is not met. Stop at this pre-slot checkpoint; do not inspect or claim a target schedule run, do not manually dispatch, and do not use a push as a substitute. Scheduled execution is **pending**, not passed or failed.
+
+### Live GitHub recheck
+- Latest main re-read from GitHub: `5cf5ceb19a051cfde0cf50a9e025c81e2f6efa43`.
+- PR #92, #93 and #94 re-read from the open-PR listing; all remain open and untouched.
+- PR #180 remains the open draft documentation PR. This wait-gate note is appended to its existing branch only; it is not merged.
+- Re-read all seven operating documents from main: `PROJECT_MEMORY.md`, `CHATGPT_OPERATING_RULES.md`, `DECISIONS.md`, `SESSION_LOG.md`, `PROJECT_STATUS.md`, `ROADMAP.md`, and `BUTTONS_AND_ACTIONS.md`.
+
+### Data baseline re-confirmed from current main
+- `data/discovery.json`: blob SHA `9d9178e3f87cc6bd55ef5a0e1bf39fc3459cc227`.
+- `data/photo-candidates.json`: blob SHA `3e7d73458c30459035c52df12502dc6031859ea6`.
+- `data/photos.json`: blob SHA `5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`.
+- `data/news-collection-status.json`: blob SHA `dfa6460ba26b942fa3d92d02b9ff34c81d8f4218`; current recorded `searchPack=5`, not Photo pack index 3.
+- Last recorded counts remain 1,059 discovery records / 1,059 unique URLs with the protected shared-thumbnail group at 273; 29 photo candidates / 29 unique URLs (28 `pending-review`, 1 `published`); 8 curated photos.
+- These unchanged SHAs establish that the main-branch baseline has not changed since the prior checkpoint. They do not establish a post-slot data delta. Delta remains **not measured**, not zero. Preserve all 273 protected records; never auto-promote `pending-review`.
+
+### Runtime and deployment disposition
+- Dispatcher `event=schedule` / cron `17 8 * * *`, downstream Production `event=workflow_dispatch`, actor `github-actions[bot]`, input `search_pack=photo`, matching run-log `searchPackInput=photo`, and pack index 3: **not checked because the slot is still in the future**.
+- Production tests, archive validation, run-log finalization, data commit, Pages artifact, and Pages Deploy: **not applicable yet / not verified**.
+- Bot dispatch linkage and push-loop protection: **not verified; no runtime evidence collected**.
+- Browser visual QA: **unverified**.
+
+### Disposition
+- End this cycle at the pre-slot gate as requested. Re-run the full schedule → bot dispatch → Production → run-log → data → artifact → Pages evidence chain only after 17:17 KST has elapsed.
+- Documentation-only SESSION_LOG append on PR #180 branch. No workflow, cron, source policy, code, archive data, candidate review state, main, or protected PR #92/#93/#94 was changed.
