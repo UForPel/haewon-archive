@@ -173,3 +173,10 @@ YouTube's Terms prohibit automated access except public search engines following
 - Updated the bounded Video search pack to focus its public RSS search queries on direct YouTube watch URLs associated with M2/M COUNTDOWN, KBS Kpop, MBCkpop and SBSKPOP, plus current performance-title terms. This is search-engine RSS discovery only; it does not poll YouTube Atom, call YouTube Data API, crawl channel pages, or enable new automated publisher feeds.
 - A live search result for M2's 2026-05-14 Heavy Serenade fancam was checked against `data/videos.json` and found already present (ID `UC8IW1jlQRM`); no duplicate video record was added.
 - Automated YouTube collection remains disabled pending a compliant refresh/deletion lifecycle. JYP Gallery/Notice and social platforms remain manual-link-only unless permission is independently reviewed.
+
+
+## 2026-12-03 — SBSKPOP ZOOM channel verification
+
+- Verified `SBSKPOP ZOOM` as an official SBS digital K-pop subchannel. Channel ID: `UCM3jwNRfl5-W8VzgT6DsaEQ`.
+- Added direct official Haewon FaceCam URL `https://www.youtube.com/watch?v=ya3P39zvORI` to PR #182 only, with `origin=broadcaster-official` and `sourceId=manual-youtube-curation`.
+- This is a manually verified source-link record, not authorization for channel crawling, Atom polling or automated YouTube API access. Existing YouTube API/Atom restrictions remain unchanged.
