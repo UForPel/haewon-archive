@@ -2060,3 +2060,12 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - After 17:17 KST, recheck the Photo dispatcher for an actual schedule event aligned to cron `17 8 * * *`; verify timestamp, downstream `workflow_dispatch`, bot actor, `search_pack=photo`, run-log, pack index 3, tests, validation, data commit, artifact and Pages deployment independently.
 - Keep the 15:50 KST run as a separate unexplained mismatch unless GitHub evidence identifies its cause. Continue investigating the Monitor's missing executions without changing permissions or adding write actions.
 - Preserve #182/#180/#92/#93/#94, 273 legacy records, existing candidate review states, and all source restrictions.
+
+
+## 2026-12-04 16:31 KST — Dedicated dispatcher early-event corroboration
+
+- Additional read-only comparison found the Video dispatcher #47214131672 is also a completed `event=schedule` run. Its exact run-head workflow `3973368dc8b3e68860489d34cbe8a5b1f374e212` configures cron `17 23 * * *` UTC (08:17 KST on 2026-12-04), while GitHub records the run at `2026-12-03T22:08:06Z` (07:08:06 KST), 68 minutes 54 seconds before the nominal slot.
+- Downstream Production #47214150199 is `event=workflow_dispatch`, actor `github-actions[bot]`, and its successful run-log records `searchPackInput=video`.
+- Together with Photo dispatcher #47284428630 (15:50:13 KST versus 17:17 KST, 86 minutes 47 seconds early), this establishes that both dedicated dispatchers have observed early schedule-event timestamps. It does **not** establish why. Preserve the cause as **UNCONFIRMED**; do not change cron, infer a timezone transformation, or replace schedule evidence with manual dispatch.
+- GitHub's public Actions documentation notes schedule events may be delayed or dropped during high load; that guidance does not explain these earlier-than-cron timestamps. See https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows.
+- The 2026-12-04 17:17 KST Photo slot remains pending as of 16:31 KST.
