@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-04T01:09:07.738Z",
+  "generatedAt": "2026-12-04T02:21:02.751Z",
   "discoveryRelevance": {
-    "totalCandidates": 1314,
-    "articleCandidates": 912,
+    "totalCandidates": 1316,
+    "articleCandidates": 914,
     "videoCandidates": 402,
-    "verifiedPublisherArticles": 174,
+    "verifiedPublisherArticles": 176,
     "verifiedHaewonArticles": 110,
-    "verifiedPublisherArticlesWithProvenanceThumbnail": 124,
+    "verifiedPublisherArticlesWithProvenanceThumbnail": 126,
     "verifiedHaewonWithProvenanceThumbnail": 77,
     "haewonTitleMatches": 636,
-    "nmixxTitleMatches": 699,
+    "nmixxTitleMatches": 701,
     "otherArticleCandidates": 114,
     "defaultScope": "haewon-title-match"
   },
@@ -31,12 +31,12 @@
     "interpretation": "Only explicit HTTPS YouTube video URLs found as complete URL values in public discovery metadata can identify a video for thumbnail matching. Repeated unverified wrapper images are counted but never treated as video thumbnails; opaque news-wrapper URLs are not decoded."
   },
   "articleUrlProvenance": {
-    "totalItems": 1314,
-    "itemsWithPublisherArticleUrl": 177,
-    "bingNewsItems": 181,
+    "totalItems": 1316,
+    "itemsWithPublisherArticleUrl": 179,
+    "bingNewsItems": 183,
     "newsisRssItems": 2,
     "candidateSourceCounts": {
-      "bing-news-rss-explicit-url-param": 188,
+      "bing-news-rss-explicit-url-param": 191,
       "public-index-explicit-youtube-url": 3,
       "newsis-rss-explicit-https-link": 2
     },
@@ -89,6 +89,7 @@
       "www.khgames.co.kr": 1,
       "www.globale.co.kr": 1,
       "www.news33.net": 1,
+      "sisa-news.com": 1,
       "www.ilovepcbang.com": 1,
       "www.slist.kr": 1,
       "ent.sbs.co.kr": 1,
@@ -99,6 +100,7 @@
       "www.broadwayworld.com": 1,
       "www.gamemeca.com": 1,
       "www.sisunnews.co.kr": 1,
+      "www.ittimes.com": 1,
       "enter.etoday.co.kr": 1,
       "www.hg-times.com": 1,
       "www.fnnews.com": 1,
@@ -162,6 +164,7 @@
       "www.khgames.co.kr": 1,
       "www.globale.co.kr": 1,
       "www.news33.net": 1,
+      "sisa-news.com": 1,
       "www.ilovepcbang.com": 1,
       "www.slist.kr": 1,
       "ent.sbs.co.kr": 1,
@@ -173,6 +176,7 @@
       "www.broadwayworld.com": 1,
       "www.gamemeca.com": 1,
       "www.sisunnews.co.kr": 1,
+      "www.ittimes.com": 1,
       "enter.etoday.co.kr": 1,
       "www.hg-times.com": 1,
       "www.fnnews.com": 1,
@@ -380,16 +384,16 @@
       "www.obsnews.co.kr": 1
     },
     "discoveryWrapperHosts": {
-      "www.bing.com": 181,
+      "www.bing.com": 183,
       "zzalbox.com": 3,
       "www.newsis.com": 2
     }
   },
   "thumbnailProvenance": {
-    "assignedTotal": 404,
+    "assignedTotal": 406,
     "assignedBySource": {
       "unverified-legacy": 276,
-      "og:image": 109,
+      "og:image": 111,
       "twitter:image": 14,
       "link:image_src": 2,
       "newsis-rss:rss-description-html": 2,
@@ -400,7 +404,7 @@
     "sourceProvenanceCoverage": 32
   },
   "thumbnailMissingDiagnostics": {
-    "items": 1314,
+    "items": 1316,
     "missing": 910,
     "classified": 910,
     "unclassified": 0,
@@ -1082,6 +1086,14 @@
         "reasons": {}
       },
       {
+        "source": "시사뉴스",
+        "items": 1,
+        "missing": 0,
+        "missingWithPublisherArticleUrl": 0,
+        "missingWithSourceSiteUrl": 0,
+        "reasons": {}
+      },
+      {
         "source": "시선뉴스",
         "items": 1,
         "missing": 0,
@@ -1091,6 +1103,14 @@
       },
       {
         "source": "싱글리스트",
+        "items": 1,
+        "missing": 0,
+        "missingWithPublisherArticleUrl": 0,
+        "missingWithSourceSiteUrl": 0,
+        "reasons": {}
+      },
+      {
+        "source": "아이티타임스",
         "items": 1,
         "missing": 0,
         "missingWithPublisherArticleUrl": 0,
@@ -1180,10 +1200,10 @@
     ]
   },
   "thumbnailAudit": {
-    "items": 1314,
-    "withThumbnail": 404,
+    "items": 1316,
+    "withThumbnail": 406,
     "missing": 910,
-    "uniqueThumbnailUrls": 132,
+    "uniqueThumbnailUrls": 134,
     "repeatedUrlGroups": 1,
     "repeatedItems": 272,
     "uniqueImageCoverage": 10,
@@ -1394,6 +1414,10 @@
         "count": 1
       },
       {
+        "host": "sisa-news.com",
+        "count": 1
+      },
+      {
         "host": "cdn.ilovepcbang.com",
         "count": 1
       },
@@ -1427,6 +1451,10 @@
       },
       {
         "host": "cdn.sisunnews.co.kr",
+        "count": 1
+      },
+      {
+        "host": "cdn.ittimes.com",
         "count": 1
       },
       {
@@ -1551,22 +1579,22 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 31,
+    "bingNewsCandidates": 37,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 35,
-    "newsCandidatesTotal": 1314,
-    "newsUniqueFetched": 51,
-    "newsAddedLastRun": 7,
-    "duplicateBeforeMergeLastRun": 3,
-    "duplicateGroupsCurrent": 1314,
+    "newsCandidatesTotal": 1316,
+    "newsUniqueFetched": 54,
+    "newsAddedLastRun": 2,
+    "duplicateBeforeMergeLastRun": 4,
+    "duplicateGroupsCurrent": 1316,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 54,
-      "after": 49,
-      "collapsed": 5,
+      "before": 58,
+      "after": 52,
+      "collapsed": 6,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 0,
@@ -1581,41 +1609,55 @@
       "failed": 0
     },
     "thumbnailEnrichment": {
-      "attempted": 3,
-      "found": 0,
-      "assigned": 0,
+      "attempted": 2,
+      "found": 2,
+      "assigned": 2,
       "duplicateRejected": 0,
       "wrapperOnly": 0,
-      "missing": 2,
-      "failed": 1,
+      "missing": 0,
+      "failed": 0,
       "results": [
         {
-          "id": "66bbdcc1dc73cd003b14",
-          "status": "missing",
-          "candidate": null,
-          "candidates": [],
-          "publisherArticleUrl": "https://www.msn.com/ko-kr/gaming/mmo/%EB%84%A5%EC%8A%A8-%EC%84%9C%EB%93%A0%EC%96%B4%ED%83%9D%EC%97%90-%EC%97%94%EB%AF%B9%EC%8A%A4-%EC%BA%90%EB%A6%AD%ED%84%B0-%EC%B6%9C%EC%8B%9C-300%EC%9D%BC-%EB%88%84%EC%A0%81%EC%9C%BC%EB%A1%9C-%ED%98%9C%ED%83%9D-%EC%91%A5/ar-AA2iOAvO",
+          "id": "827b8a9d3776bc4939db",
+          "status": "assigned",
+          "candidate": {
+            "url": "https://www.sisa-news.com/data/photos/20261249/art_179626256076_56de5c.jpg",
+            "source": "og:image",
+            "priority": 1
+          },
+          "candidates": [
+            {
+              "url": "https://www.sisa-news.com/data/photos/20261249/art_179626256076_56de5c.jpg",
+              "source": "og:image",
+              "priority": 1
+            }
+          ],
+          "assigned": true,
+          "publisherArticleUrl": "https://sisa-news.com/news/article.html?no=280525",
           "sourceUrl": "",
-          "resolvedArticleUrl": "https://www.msn.com/ko-kr/gaming/mmo/%EB%84%A5%EC%8A%A8-%EC%84%9C%EB%93%A0%EC%96%B4%ED%83%9D%EC%97%90-%EC%97%94%EB%AF%B9%EC%8A%A4-%EC%BA%90%EB%A6%AD%ED%84%B0-%EC%B6%9C%EC%8B%9C-300%EC%9D%BC-%EB%88%84%EC%A0%81%EC%9C%BC%EB%A1%9C-%ED%98%9C%ED%83%9D-%EC%91%A5/ar-AA2iOAvO",
-          "resolvedArticleHost": "www.msn.com"
+          "resolvedArticleUrl": "https://sisa-news.com/news/article.html?no=280525",
+          "resolvedArticleHost": "sisa-news.com"
         },
         {
-          "id": "a717bbfbeaed09608ae0",
-          "status": "missing",
-          "candidate": null,
-          "candidates": [],
-          "publisherArticleUrl": "https://www.osen.co.kr/article/G1112917593",
+          "id": "9b0a98d058594d2c8786",
+          "status": "assigned",
+          "candidate": {
+            "url": "https://cdn.ittimes.com/news/photo/202612/88299_27439_357.jpg",
+            "source": "og:image",
+            "priority": 1
+          },
+          "candidates": [
+            {
+              "url": "https://cdn.ittimes.com/news/photo/202612/88299_27439_357.jpg",
+              "source": "og:image",
+              "priority": 1
+            }
+          ],
+          "assigned": true,
+          "publisherArticleUrl": "https://www.ittimes.com/news/articleView.html?idxno=88299",
           "sourceUrl": "",
-          "resolvedArticleUrl": "https://www.osen.co.kr/article/G1112917593",
-          "resolvedArticleHost": "www.osen.co.kr"
-        },
-        {
-          "id": "7958fb1f057a41806e6b",
-          "status": "failed",
-          "publisherArticleUrl": "https://www.bntnews.co.kr/article/view/bnt202610230014",
-          "sourceUrl": "",
-          "resolvedArticleUrl": "https://www.bntnews.co.kr/article/view/bnt202610230014",
-          "resolvedArticleHost": "www.bntnews.co.kr"
+          "resolvedArticleUrl": "https://www.ittimes.com/news/articleView.html?idxno=88299",
+          "resolvedArticleHost": "www.ittimes.com"
         }
       ]
     }
@@ -2330,6 +2372,18 @@
       "dateCoverage": 100
     },
     {
+      "source": "시사뉴스",
+      "items": 1,
+      "withUrl": 1,
+      "withPublisherArticleUrl": 1,
+      "withThumbnail": 1,
+      "withDate": 1,
+      "urlCoverage": 100,
+      "publisherArticleUrlCoverage": 100,
+      "thumbnailCoverage": 100,
+      "dateCoverage": 100
+    },
+    {
       "source": "ilovepcbang",
       "items": 1,
       "withUrl": 1,
@@ -2463,6 +2517,18 @@
     },
     {
       "source": "시선뉴스",
+      "items": 1,
+      "withUrl": 1,
+      "withPublisherArticleUrl": 1,
+      "withThumbnail": 1,
+      "withDate": 1,
+      "urlCoverage": 100,
+      "publisherArticleUrlCoverage": 100,
+      "thumbnailCoverage": 100,
+      "dateCoverage": 100
+    },
+    {
+      "source": "아이티타임스",
       "items": 1,
       "withUrl": 1,
       "withPublisherArticleUrl": 1,
@@ -2694,11 +2760,11 @@
     }
   ],
   "classification": {
-    "items": 1314,
+    "items": 1316,
     "categoryCounts": {
       "video": 402,
       "interview": 78,
-      "news": 667,
+      "news": 669,
       "brand": 66,
       "event": 23,
       "performance": 67,
@@ -2711,14 +2777,14 @@
     "accuracyLabel": "not measured (no category review labels)"
   },
   "thumbnailReviewMetrics": {
-    "eligible": 573,
+    "eligible": 575,
     "reviewed": 0,
     "reviewCoverage": 0,
     "relevant": 0,
     "unsuitable": 0,
     "excluded": 0,
     "precision": null,
-    "selectedEligible": 404,
+    "selectedEligible": 406,
     "selectedReviewed": 0,
     "selectedPrecision": null,
     "counts": {
@@ -3338,6 +3404,23 @@
       "assignmentRate": null
     },
     {
+      "host": "sisa-news.com",
+      "attempted": 1,
+      "assigned": 1,
+      "found": 1,
+      "missing": 0,
+      "failed": 0,
+      "wrapperOnly": 0,
+      "duplicateRejected": 0,
+      "errorCodes": {},
+      "finalHosts": {
+        "sisa-news.com": 1
+      },
+      "successRate": 100,
+      "candidateRate": 100,
+      "assignmentRate": 100
+    },
+    {
       "host": "sports.hankooki.com",
       "attempted": 1,
       "assigned": 1,
@@ -3625,6 +3708,23 @@
       "errorCodes": {},
       "finalHosts": {
         "www.ilovepcbang.com": 1
+      },
+      "successRate": 100,
+      "candidateRate": 100,
+      "assignmentRate": 100
+    },
+    {
+      "host": "www.ittimes.com",
+      "attempted": 1,
+      "assigned": 1,
+      "found": 1,
+      "missing": 0,
+      "failed": 0,
+      "wrapperOnly": 0,
+      "duplicateRejected": 0,
+      "errorCodes": {},
+      "finalHosts": {
+        "www.ittimes.com": 1
       },
       "successRate": 100,
       "candidateRate": 100,
@@ -3997,7 +4097,7 @@
     "sampledItems": 40,
     "checked": 41,
     "broken": [],
-    "rateLimited": 2,
+    "rateLimited": 1,
     "unreachable": 1,
     "thumbnailMissing": 910,
     "results": [
@@ -4142,8 +4242,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNWE9iN1Y2QkRPZlhINy1aaGZUOHZUaHNLTkVTSjRON2JWdUo1bTVlQnlNQzl5Qzg3ejRkWG01eWxpYUNIQXprZlJheDR0cG9Fc084Q0N2Q3BlT2FNcjFGdEpiY0xLRWl2S2h1TGZ5emk3UnJzbjVWVG5nOWlFMExTU2hmQ3ktcjMtZHBmalRR?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -4178,8 +4278,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQYlJDUEFFZHlzbFZCc3NkaTV4alI1QnhnQi1IUW5ISFlGYzNaMEd4WUczR2dWWkNkWHRLbXhDRkxqTmt0SUdJblZLQmJPT0RaWWNXaDRDS2haeG1nREZCNl8tYVV3d3dRcTBMbVhkMm80bXk2SzFrMU1aOWRVUmhNQ3hLTXJEV1YwQUpZaUZ3?oc=5",
-        "status": 429,
-        "ok": false
+        "status": 200,
+        "ok": true
       },
       {
         "kind": "article",
@@ -4244,32 +4344,32 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE15RHFobzdEazU1bUpUbXRFUjFDU3VZNk9NVFhKNXl4QjlDNzlrRkFscDJZYXNfTDJLYXJPcVlLQ0pXVmRBSm1qTlZxYjRmTzlESFNNYWIxdVYxQ0JmVk8wZUVTZE1INW5yVC1mT2xuU3dDdw?oc=5",
-        "status": 429,
-        "ok": false
+        "status": 200,
+        "ok": true
       }
     ]
   },
   "thumbnailCandidateComparison": {
-    "articlesCompared": 127,
+    "articlesCompared": 129,
     "rssOnly": 0,
-    "metaOnly": 127,
+    "metaOnly": 129,
     "bothSources": 0,
     "articlesWithSharedUrl": 0,
-    "metaFound": 127,
-    "metaAssigned": 0,
-    "assignmentRate": null,
-    "latestRunAttempted": 3,
-    "latestRunFound": 0,
-    "latestRunAssigned": 0,
-    "latestRunAssignmentRate": null,
-    "persistedMetaCandidateRecords": 127,
-    "persistedThumbnailRecords": 126,
-    "persistedThumbnailRecordsTotal": 404,
-    "persistedThumbnailMatchesMetaCandidate": 126,
+    "metaFound": 129,
+    "metaAssigned": 2,
+    "assignmentRate": 100,
+    "latestRunAttempted": 2,
+    "latestRunFound": 2,
+    "latestRunAssigned": 2,
+    "latestRunAssignmentRate": 100,
+    "persistedMetaCandidateRecords": 129,
+    "persistedThumbnailRecords": 128,
+    "persistedThumbnailRecordsTotal": 406,
+    "persistedThumbnailMatchesMetaCandidate": 128,
     "persistedThumbnailDoesNotMatchMetaCandidate": 0,
     "sourceCounts": {
       "link:image_src": 3,
-      "og:image": 119,
+      "og:image": 121,
       "jsonld:image": 107,
       "twitter:image": 22,
       "jsonld:thumbnailUrl": 21,
@@ -4475,6 +4575,10 @@
         "count": 1
       },
       {
+        "host": "www.sisa-news.com",
+        "count": 1
+      },
+      {
         "host": "cdn.ilovepcbang.com",
         "count": 1
       },
@@ -4504,6 +4608,10 @@
       },
       {
         "host": "cdn.sisunnews.co.kr",
+        "count": 1
+      },
+      {
+        "host": "cdn.ittimes.com",
         "count": 1
       },
       {
@@ -6324,6 +6432,24 @@
         "persistedThumbnailMatchesMetaCandidate": true
       },
       {
+        "id": "827b8a9d3776bc4939db",
+        "title": "넥슨, ‘서든어택’에 걸그룹 ‘엔믹스(NMIXX)’ 신규 캐릭터 출시넥슨, ‘서든어택’에 걸그룹 ‘엔믹스(NMIXX)’ 신규 캐릭터 출시",
+        "articleUrl": "https://sisa-news.com/news/article.html?no=280525",
+        "rssCandidates": [],
+        "metaCandidates": [
+          {
+            "url": "https://www.sisa-news.com/data/photos/20261249/art_179626256076_56de5c.jpg",
+            "source": "og:image",
+            "priority": 1
+          }
+        ],
+        "sharedUrls": [],
+        "assigned": true,
+        "metaStatus": "assigned",
+        "persistedThumbnailUrl": "https://www.sisa-news.com/data/photos/20261249/art_179626256076_56de5c.jpg",
+        "persistedThumbnailMatchesMetaCandidate": true
+      },
+      {
         "id": "f41f8855dcc2ec2da081",
         "title": "‘서든어택’에 걸그룹 ‘엔믹스’ 신규 캐릭터 출시",
         "articleUrl": "https://www.ilovepcbang.com/news/articleView.html?idxno=203990",
@@ -6849,34 +6975,11 @@
         "metaStatus": "not-attempted",
         "persistedThumbnailUrl": "https://cloudimages2.broadwayworld.com/columnpiccloud/Interview-NMIXX-1792599723.jpg?format=jpeg&quality=80&width=1200",
         "persistedThumbnailMatchesMetaCandidate": true
-      },
-      {
-        "id": "e4792ab67a17a13d631b",
-        "title": "Third is snowflake fairy, Sudden Attack x NMIXX characters 6 types released",
-        "articleUrl": "https://www.gamemeca.com/en/view.php?gid=1784732",
-        "rssCandidates": [],
-        "metaCandidates": [
-          {
-            "url": "https://cdn.gamemeca.com/gmdata/0001/784/732/gm217505_thumb___.webp",
-            "source": "og:image",
-            "priority": 1
-          },
-          {
-            "url": "https://cdn.gamemeca.com/gmdb/g000/18/23/223303.jpg",
-            "source": "jsonld:image",
-            "priority": 5
-          }
-        ],
-        "sharedUrls": [],
-        "assigned": false,
-        "metaStatus": "not-attempted",
-        "persistedThumbnailUrl": "https://cdn.gamemeca.com/gmdata/0001/784/732/gm217505_thumb___.webp",
-        "persistedThumbnailMatchesMetaCandidate": true
       }
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-04T01:09:07.798Z",
+    "generatedAt": "2026-12-04T02:21:02.811Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -9170,30 +9273,28 @@
     "checked": 12,
     "total": 110,
     "counts": {
-      "http-responded": 7,
+      "http-responded": 9,
       "blocked": 2,
       "paywall": 0,
       "not-found": 0,
-      "uncertain": 3
+      "uncertain": 1
     },
     "results": [
       {
         "articleId": "9c336218ce8f6660018a",
         "url": "https://www.mk.co.kr/en/hot-issues/11438629",
-        "status": null,
-        "state": "uncertain",
-        "finalHost": "",
-        "method": "HEAD",
-        "error": "TimeoutError"
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.mk.co.kr",
+        "method": "HEAD"
       },
       {
         "articleId": "9ad6c5ab4ec97b9ab9e2",
         "url": "https://www.mk.co.kr/en/entertain/11438157",
-        "status": null,
-        "state": "uncertain",
-        "finalHost": "",
-        "method": "HEAD",
-        "error": "TimeoutError"
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.mk.co.kr",
+        "method": "HEAD"
       },
       {
         "articleId": "8e4d1cb157cc747352ee",
