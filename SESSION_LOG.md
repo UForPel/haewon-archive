@@ -4080,3 +4080,36 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - No candidate is automatically promoted; any new Newsis candidates remain subject to the existing pending-review flow.
 - PR #182/#92/#93/#94 remain untouched. The 273 legacy thumbnail assignments and all prior review states remain protected.
 - The initial failed CI and its correction are recorded rather than omitted.
+
+
+
+## 2026-12-04 15:37 KST — PR #195 merged and post-merge Production verification
+
+### Merge and exact-head CI
+- PR #195 merged successfully; merge commit `8730c48e733f6dcc90fdf90574406f5fcc463153`.
+- Exact-head CI #47282464799 for `5b0d3fbcfa1f1cc3cacca989757fb32c34db5147`: 346/346 tests passed, 0 failed; archive validation passed.
+- The earlier failed attempt #47282234579 (25/346) and the corrective action are documented above. No failed head was merged.
+
+### Post-merge Production push run (not schedule evidence)
+- Production run #47282530346 completed successfully with `event=push`, `trigger=github_push`; do not count it as a scheduled execution.
+- Production tests: 346/346; validation passed. Pages artifact `github-pages` ID `15815358603`, 1,377,980 bytes; Deploy to GitHub Pages succeeded; final run log schema 1.2.0 reports status success, duration 37,875 ms, queue delay 6,000 ms and deployment success.
+- Data commit: `43d75e921c9f2a54da6af95599437a7887dc98d6`; finalized run-log commit / main HEAD: `66fed8d08dd53aa6b95fdd8431804cb5fa2fcb26`.
+- Run URL: https://github.com/UForPel/haewon-archive/actions/runs/47282530346
+
+### Newsis result after the parser improvement
+- The next actual Production collection still returned 100 direct HTTPS Newsis articles; 99 had image candidates with 138 image URLs.
+- New `contentEncodedKeywordMatches=0`; title/description matches remained 0; combined title/description/content:encoded matches remained 0. Thus the parser change is now active and instrumented, but it did not reveal any Haewon-relevant Newsis article in this run. Do not claim a content-growth result or relax relevance based on image presence.
+- `data/news-collection-status.json` records zero Newsis candidates; no Newsis item was added or promoted.
+
+### Preservation comparison against pre-run data commit #692
+- Discovery remains 1,321 records; all 1,321 prior IDs match. `thumbnailUrl` changes: 0; `thumbnailMetaFetch` changes: 0; largest repeated legacy thumbnail URL group remains exactly 273.
+- Photo candidates remain 34 records: 33 `pending-review`, 1 `published`; zero prior review-status changes.
+- Curated photos remain 8 records.
+- `data/thumbnail-reviews.json`, `data/category-reviews.json`, and `data/relevance-reviews.json` blob SHAs are unchanged from the pre-run baseline.
+- Protected PRs #182/#92/#93/#94 remain open and untouched. PR #180 also remains untouched.
+
+### Monitor and full Actions recheck
+- Full Actions inventory: 1,070 runs across 12 pages; 693 push, 343 pull_request, 31 schedule, 3 workflow_dispatch.
+- Monitor workflow `440380276`: still zero runs; no runtime output exists. Cause remains UNCONFIRMED.
+- Production workflow `422009245`: 693 runs. Latest run #47282530346 is push; latest genuine schedule remains #47277893279. Keep the two event types separate.
+- No new paid dependency, RSS source, or quota bypass introduced. Free-core remains mandatory.

@@ -2548,3 +2548,15 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - Corrected exact-head CI #47282357419: 346/346 passed; archive validation passed (1,321 discovery candidates; 254 schema-valid run logs).
 - PR #195 is still open; final CI must be rerun for the final head after this status/documentation update.
 - No source-policy change, auto-promotion, paid dependency, data-file mutation, thumbnail assignment, or review-state mutation. Protected PRs #182/#92/#93/#94 and the 273-record legacy thumbnail group remain unchanged.
+
+
+
+## 2026-12-04 15:37 KST — Post-merge status
+
+- PR #195 merged at `8730c48e733f6dcc90fdf90574406f5fcc463153`; exact-head CI #47282464799 passed 346/346 with validation.
+- Production run #47282530346 succeeded on `event=push` (not schedule): 346/346 tests, validation, Pages artifact `15815358603`, Deploy success, schema 1.2.0 run-log finalized. Data commit `43d75e921c9f2a54da6af95599437a7887dc98d6`; final main `66fed8d08dd53aa6b95fdd8431804cb5fa2fcb26`.
+- Newsis after parser change: 100 direct articles / 99 image-bearing / 138 image candidates / 0 title matches / 0 description matches / 0 content:encoded matches / 0 candidates. Parser enhancement is active but yielded no new relevant items in this run.
+- Preservation: discovery 1,321; all 1,321 existing IDs retained; zero `thumbnailUrl` changes; zero `thumbnailMetaFetch` changes; repeated legacy thumbnail group 273. Photo candidates 34 (33 pending-review, 1 published), zero existing review-status changes; curated photos 8. Review JSON blob SHAs unchanged.
+- Full Actions: 1,070 runs / 12 pages. Monitor `440380276`: zero runs and no output; cause UNCONFIRMED. Production `422009245`: 693 runs; latest is push, latest schedule remains #692.
+- PR #182/#92/#93/#94 and #180 remain untouched. Free-core mandatory; no paid API/hosting/subscription added.
+- Next: continue monitor schedule observation; inspect new Newsis content matches only as evidence, never infer relevance from image presence; focus next cycle on real photo/video content gains without changing source permissions or review policy.
