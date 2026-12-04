@@ -5,52 +5,52 @@
   "day": "2026-12-04",
   "timeZone": "Asia/Seoul",
   "cycle": {
-    "packIndex": 4,
+    "packIndex": 3,
     "packCount": 7,
     "activeQueries": [
-      "오해원 팬미팅 기사",
-      "NMIXX Haewon festival",
-      "Haewon stage appearance news",
-      "해원 공연 행사",
-      "NMIXX Haewon showcase",
-      "Haewon public schedule"
+      "오해원 사진",
+      "NMIXX Haewon photos",
+      "해원 팬사이트 프리뷰",
+      "Haewon fansite preview",
+      "site:newsis.com 오해원",
+      "site:newsis.com 엔믹스 해원"
     ],
-    "nextDayPackIndex": 5
+    "nextDayPackIndex": 4
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 1321,
-    "currentRunCandidates": 20,
+    "cumulativeDiscoveryCandidates": 1443,
+    "currentRunCandidates": 140,
     "uniqueVideoRecords": 35,
     "queryYield": [
       {
-        "query": "오해원 팬미팅 기사",
-        "candidates": 1
+        "query": "오해원 사진",
+        "candidates": 24
       },
       {
-        "query": "NMIXX Haewon festival",
-        "candidates": 7
+        "query": "NMIXX Haewon photos",
+        "candidates": 12
       },
       {
-        "query": "Haewon stage appearance news",
-        "candidates": 1
-      },
-      {
-        "query": "해원 공연 행사",
-        "candidates": 1
-      },
-      {
-        "query": "NMIXX Haewon showcase",
-        "candidates": 10
-      },
-      {
-        "query": "Haewon public schedule",
+        "query": "해원 팬사이트 프리뷰",
         "candidates": 0
+      },
+      {
+        "query": "Haewon fansite preview",
+        "candidates": 0
+      },
+      {
+        "query": "site:newsis.com 오해원",
+        "candidates": 100
+      },
+      {
+        "query": "site:newsis.com 엔믹스 해원",
+        "candidates": 4
       }
     ],
     "highestYieldQueries": [
-      "NMIXX Haewon showcase",
-      "NMIXX Haewon festival",
-      "Haewon stage appearance news"
+      "site:newsis.com 오해원",
+      "오해원 사진",
+      "NMIXX Haewon photos"
     ]
   },
   "evaluation": {
