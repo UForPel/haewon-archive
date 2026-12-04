@@ -3636,3 +3636,9 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - No merge or Production run for the new telemetry code has occurred yet. PR exact-head CI must validate YAML, tests and schema before merge. Then verify merge SHA, exact-head CI, Production, run-log telemetry, Pages artifact and Deploy step.
 - README Shields image SVGs were not visually confirmed in a browser. Homepage counter markup and responsive CSS are present, but a real mobile browser render remains unverified.
 - Continue investigating the schedule actor/timestamp anomaly using the newly logged event expression and creation time. If subsequent scheduled Production events remain absent while workflow state stays active, collect evidence for GitHub Support rather than asserting an unproven root cause.
+
+
+### CI correction during this cycle
+- Initial exact-head PR CI #47237110067 ran 335 tests and failed 1 workflow-contract assertion because an intermediate edit left a duplicate Production collection block in the workflow file (the static contract counted npm test twice).
+- Rebuilt .github/workflows/collect-and-deploy.yml from the clean main version, then re-applied the single telemetry step. The corrected branch workflow is 218 lines, contains exactly one normal-pass npm test command and one previous-schedule lookup.
+- Corrected workflow commit: dae825991a87adcfdd84f9725562dab79622ad78. The earlier failed CI remains recorded as a real failure; it is not being represented as a pass. A new exact-head PR CI run is still required before merge.
