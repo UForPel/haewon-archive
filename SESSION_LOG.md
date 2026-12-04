@@ -3889,7 +3889,7 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Rechecked default branch `main` at `9587ed0b02c988702702d6aa05b049c59b79ba37`; repository is public and active. The seven operating documents were fetched from the live default branch before this checkpoint.
 - Retrieved all 1,060 Actions runs across 11 pages (100 runs on pages 1–10; 60 on page 11). Production workflow ID `422009245` accounts for 691 runs: 659 `push`, 29 `schedule`, and 3 `workflow_dispatch`. Monitor workflow ID `440380276` has zero runs of any event in the complete inventory.
 - Production latest schedule remains #47040053563, created `2026-12-03T05:05:47Z` (14:05:47 KST on Dec 3), before PR #188 merged at `2026-12-04T00:55:20Z`. No Production `event=schedule` run exists after the PR #188 merge. The newest Production run #47251806871 was created `2026-12-04T02:28:13Z` (11:28:13 KST) with `event=push`; it is not schedule evidence.
-- Monitor #440380276 has no `event=schedule` run and therefore no actual monitor job output. Its first two expected post-creation hourly slots at 12:47 and 13:47 KST have passed by this 14:03 KST check without a run appearing in the full Actions inventory.
+- Monitor #440380276 has no `event=schedule` run and therefore no actual monitor job output. Its three expected post-creation hourly slots at 11:47, 12:47 and 13:47 KST have passed by this 14:03 KST check without a run appearing in the full Actions inventory.
 
 ### Cross-check of workflow configuration and activity
 - GitHub workflow metadata reports both workflows `state=active`. Monitor metadata: created/updated `2026-12-04T11:28:11+09:00`; Production metadata: created/updated `2026-11-18T08:55:25+09:00`.
