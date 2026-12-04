@@ -2307,3 +2307,15 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - Time check was `2026-12-04T10:01:40+09:00`; next expected hourly slot 10:17 KST had not happened at audit time. No post-merge Production data commit, finalized run-log, Pages artifact, or Deploy is claimed.
 - Protected PR #182/#92/#93/#94 remain Open/unmerged with no review submissions or inline threads changed. No data files were modified; discovery 1,307, candidates 31 (30 pending-review / 1 published), curated photos 8. Preserve all 273 legacy shared-image records, IDs and URLs; no auto-promotion.
 - Next: inspect the first genuine Production schedule after the merge, validate `previousScheduledProductionRunId`, `previousScheduledProductionCreatedAt`, and `elapsedSincePreviousScheduledProductionMs`, then verify data commit, run-log finalization, Pages artifact and Deploy. Do not force a dummy source commit.
+
+
+## 2026-12-04 10:45 KST — PR #188 telemetry verification status
+
+- **PR #188:** merged, merge SHA `fa4af70e75002b833534ef1881b9abc56a06318c`; exact-head CI #47238101863 passed (335/335 + validation).
+- **Current main at audit:** `e352eae90ffb6c9adcb5c92c53e7dbfbe61ca257` (after data commit `f8a9a945358edbb5bc90ee6b76393f186aa8df9f` and run-log finalization).
+- **Requested first post-merge Production schedule:** NOT OBSERVED. Latest Production `event=schedule` remains #47040053563 at `2026-12-03T05:05:47Z`. Production #47240776938 is `event=push`; do not count it as schedule proof.
+- **Telemetry fields:** all three are present in push run-log #47240776938 (schema 1.2.0): ID `47040053563`, timestamp `2026-12-03T05:05:47.000Z`, elapsed `72170000` ms. This validates serialization and schema handling but does not close the scheduled-runtime gate.
+- **Push-run Production closeout:** job #144731551818 success; tests/validation, data commit, run-log finalization, Pages artifact #15790063538 (1,338,056 bytes), and Deploy to GitHub Pages succeeded.
+- **Data baseline:** discovery 1,314 (unique URLs 1,314); photo candidates 32 (31 pending-review / 1 published); curated photos 8; legacy shared-thumbnail URL group 273. No candidate promotion or protected record mutation.
+- **Protected PRs:** #182 and #92/#93/#94 remain Open / Unmerged and untouched.
+- **Next gate:** wait for actual Production `event=schedule` and repeat end-to-end telemetry/data/artifact/deploy verification. Do not force a manual run or relabel push as schedule. Cron remains `17 * * * *` UTC.
