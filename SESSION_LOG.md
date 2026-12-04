@@ -3642,3 +3642,8 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Initial exact-head PR CI #47237110067 ran 335 tests and failed 1 workflow-contract assertion because an intermediate edit left a duplicate Production collection block in the workflow file (the static contract counted npm test twice).
 - Rebuilt .github/workflows/collect-and-deploy.yml from the clean main version, then re-applied the single telemetry step. The corrected branch workflow is 218 lines, contains exactly one normal-pass npm test command and one previous-schedule lookup.
 - Corrected workflow commit: dae825991a87adcfdd84f9725562dab79622ad78. The earlier failed CI remains recorded as a real failure; it is not being represented as a pass. A new exact-head PR CI run is still required before merge.
+
+
+### Exact-head CI re-trigger
+- PR #186 was closed unmerged after its only pull_request CI had tested the earlier, defective head. The corrected branch head was reopened as PR #187, but GitHub reused the prior check-suite association for the same head SHA.
+- Added this audit note as a new branch commit to produce a fresh exact-head SHA and a distinct pull_request check suite. PR #187 remains open and unmerged pending that CI.
