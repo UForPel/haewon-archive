@@ -2092,3 +2092,12 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Protected PRs #182/#180/#92/#93/#94 remain open and unmerged. No protected PR or data review state was changed.
 - Monitor workflow 440380276 remains active/read-only but had no observed runs in the complete 1,078-run inventory at this checkpoint, so no output was available. Its next cron minute is 16:47 KST. Missing-run cause remains **UNCONFIRMED**.
 - The 17:17 KST Photo schedule remains future at this checkpoint. Do not use the 15:50 early run as its substitute. After the slot, verify event, run-head cron, timestamp, bot downstream dispatch, `search_pack=photo`, run-log, pack index 3, exact Production checks, data commit, artifact and Pages independently.
+
+
+## 2026-12-04 16:44 KST — Verified video registration and photo license-review candidate
+
+- Added one historical broadcaster-official fancam to `data/videos.json`: `jqWrtXAmJaM`, KBS Kpop `[K-Fancam] ... KNOW ABOUT ME ... 250321`, published 2025-03-21. YouTube search metadata identifies KBS Kpop as the verified uploader; the direct watch URL and thumbnail preview were confirmed. No video or image file was copied. Video count increases 35 → 36.
+- Added one 2026-09-11 Haewon airport image from Wikimedia Commons to `data/photo-candidates.json` only. Its file page states CC BY 4.0 but is explicitly marked `License review needed`; therefore it remains `pending-review` and is **not** in `data/photos.json`. Candidate count increases 38 → 39; pending-review 38, published 1; historical candidates increase 20 → 21 while recent candidates remain 18.
+- Additional recent fan-cam leads were found on public pages: solo `rKLuDKoVe68` (261128 HEAVY SERENADE) and duo `yEvJc_b0wQM` (261127 Sing to the Moon). Both remain unverified uploader candidates and are not promoted into `data/videos.json`. A separate 261201 fan-edit lead was excluded because the source describes it as an edit and cites a third-party source, not an original fancam.
+- Added data-contract coverage to ensure the new KBS video is classified as broadcaster-official and the Commons image stays pending review until its license status is resolved.
+- No photo is formally registered from the Commons candidate, no review state is auto-promoted, and the 273 legacy shared-image records remain protected.
