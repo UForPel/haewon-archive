@@ -23,7 +23,11 @@ jobs:
       - name: Dispatch bounded photo search pack
         env:
           GH_TOKEN: ${{ github.token }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule || '' }}
         run: |
           set -euo pipefail
+          created_at="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" --jq .created_at)"
+          echo "::notice::dispatcherEvent=${GITHUB_EVENT_NAME} scheduleExpression=${GITHUB_EVENT_SCHEDULE:-none} createdAt=${created_at} actor=${GITHUB_ACTOR}"
           gh workflow run collect-and-deploy.yml --repo "$GITHUB_REPOSITORY" --ref main -f search_pack=photo
           echo "Dispatched Collect and deploy archive with search_pack=photo."
