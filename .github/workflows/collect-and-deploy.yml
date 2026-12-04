@@ -51,6 +51,170 @@ jobs:
           echo "RUN_STARTED_AT=$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" >> "$GITHUB_ENV"
           created_at="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" --jq .created_at 2>/dev/null || true)"
           if [[ -n "$created_at" ]]; then echo "RUN_CREATED_AT=$created_at" >> "$GITHUB_ENV"; else echo "::notice::Workflow creation timestamp unavailable; queue delay will be omitted."; fi
+          previous_schedule="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/collect-and-deploy.yml/runs?event=schedule&per_page=100" --jq "[.workflow_runs[] | select(.id != ${GITHUB_RUN_ID})] | sort_by(.created_at) | last // {} | [.id // \"\", .created_at // \"\"] | @tsv" 2>/dev/null || true)"
+          if [[ -n "$previous_schedule" ]]; then
+            IFS=
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Test, collect once, validate and commit refreshed data
+        id: collect
+        env:
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule || '' }}
+          GITHUB_EVENT_INPUTS_SEARCH_PACK: ${{ github.event.inputs.search_pack || '' }}
+          RUN_STARTED_AT: ${{ env.RUN_STARTED_AT }}
+          RUN_CREATED_AT: ${{ env.RUN_CREATED_AT }}
+          PREVIOUS_SCHEDULE_RUN_ID: ${{ env.PREVIOUS_SCHEDULE_RUN_ID }}
+          PREVIOUS_SCHEDULE_CREATED_AT: ${{ env.PREVIOUS_SCHEDULE_CREATED_AT }}
+        run: |
+          set -euo pipefail
+          # Normally one pass. Re-run only if main advances while this job is pushing.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            echo "Production cycle attempt $attempt"
+            npm test
+            npm run collect
+            npm run collect-youtube-search
+            npm run collect-news
+            npm run collect-photo-candidates
+            npm run sync-discovery-videos
+            npm run audit-video-thumbnails
+            npm run improve
+            npm run quality
+            npm run validate
+            npm run log
+            npm run validate
+            if [[ -z "$(git status --porcelain data/)" ]]; then
+              echo "No data changes to commit."
+              exit 0
+            fi
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/
+            git commit -m "data: refresh archive discovery and improvement cycle"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push race on attempt $attempt; refreshing from latest main and repeating the cycle."
+            sleep 2
+          done
+          echo "::error::Push failed after 3 complete test-and-collection attempts."
+          exit 1
+      - name: Check whether GitHub Pages is configured
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${GITHUB_REPOSITORY}/pages" >/dev/null 2>&1; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Pages is not configured yet. Set Settings > Pages > Source to GitHub Actions, then rerun this workflow."
+          fi
+      - name: Configure Pages
+        if: steps.pages.outputs.enabled == 'true'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Upload Pages artifact
+        if: steps.pages.outputs.enabled == 'true'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          name: github-pages
+          path: .
+      - name: Wait for Pages artifact metadata
+        if: steps.pages.outputs.enabled == 'true'
+        run: sleep 10
+      - name: Deploy to GitHub Pages
+        if: steps.pages.outputs.enabled == 'true'
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: github-pages
+
+      - name: Finalize run log after Pages deployment
+        id: finalize_log
+        if: always()
+        env:
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          DEPLOYMENT_OUTCOME: ${{ steps.deployment.outcome || 'skipped' }}
+        run: |
+          set -euo pipefail
+          npm run log:finalize
+          log_file="data/run-logs/${GITHUB_RUN_ID}.json"
+          if [[ ! -f "$log_file" ]]; then
+            echo "No successful collection run log to commit."
+            exit 0
+          fi
+          git add "$log_file"
+          if git diff --cached --quiet; then
+            echo "Run log already finalized."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "ops: finalize production run timing ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git fetch origin main
+            git rebase origin/main
+          done
+          echo "::error::Could not persist the finalized run log after three push attempts."
+          exit 1
+
+      - name: Write sanitized failure run log
+        if: failure() && (steps.collect.outcome == 'failure' || steps.finalize_log.outcome == 'failure')
+        continue-on-error: true
+        env:
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule || '' }}
+          RUN_STARTED_AT: ${{ env.RUN_STARTED_AT }}
+          RUN_CREATED_AT: ${{ env.RUN_CREATED_AT }}
+        run: |
+          set -euo pipefail
+          npm run log:failure
+          log_file="data/run-logs/${GITHUB_RUN_ID}-attempt-${GITHUB_RUN_ATTEMPT}-failure.json"
+          temp_root="$(mktemp -d)"
+          git fetch origin main
+          git worktree add --detach "$temp_root/repo" origin/main
+          mkdir -p "$temp_root/repo/data/run-logs"
+          cp "$log_file" "$temp_root/repo/$log_file"
+          git -C "$temp_root/repo" config user.name "github-actions[bot]"
+          git -C "$temp_root/repo" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$temp_root/repo" add "$log_file"
+          git -C "$temp_root/repo" commit -m "ops: record failed production run ${GITHUB_RUN_ID} attempt ${GITHUB_RUN_ATTEMPT}"
+          for attempt in 1 2 3; do
+            if git -C "$temp_root/repo" push origin HEAD:main; then
+              exit 0
+            fi
+            git -C "$temp_root/repo" fetch origin main
+            git -C "$temp_root/repo" rebase origin/main
+          done
+          echo "::error::Could not persist the failure log after three push attempts."
+          exit 1
+      - name: Preserve failure run log artifact
+        if: always() && hashFiles(format('data/run-logs/{0}-attempt-{1}-failure.json', github.run_id, github.run_attempt)) != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: failure-run-log-${{ github.run_id }}-${{ github.run_attempt }}
+          path: data/run-logs/${{ github.run_id }}-attempt-${{ github.run_attempt }}-failure.json
+          if-no-files-found: ignore
+\t' read -r previous_id previous_created_at <<< "$previous_schedule"
+            [[ -n "$previous_id" ]] && echo "PREVIOUS_SCHEDULE_RUN_ID=$previous_id" >> "$GITHUB_ENV"
+            [[ -n "$previous_created_at" ]] && echo "PREVIOUS_SCHEDULE_CREATED_AT=$previous_created_at" >> "$GITHUB_ENV"
+            echo "::notice::Previous scheduled Production run: ${previous_id:-unknown} at ${previous_created_at:-unknown}"
+          else
+            echo "::notice::No previous scheduled Production run could be read; interval telemetry will be omitted."
+          fi
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Node
