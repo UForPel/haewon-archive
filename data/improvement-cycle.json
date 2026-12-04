@@ -5,52 +5,52 @@
   "day": "2026-12-04",
   "timeZone": "Asia/Seoul",
   "cycle": {
-    "packIndex": 2,
+    "packIndex": 4,
     "packCount": 7,
     "activeQueries": [
-      "오해원 방송",
-      "해원 엔믹스 기사",
-      "NMIXX Haewon appearance",
-      "Haewon NMIXX event",
-      "오해원 예능 출연",
-      "Haewon broadcast appearance"
+      "오해원 팬미팅 기사",
+      "NMIXX Haewon festival",
+      "Haewon stage appearance news",
+      "해원 공연 행사",
+      "NMIXX Haewon showcase",
+      "Haewon public schedule"
     ],
-    "nextDayPackIndex": 3
+    "nextDayPackIndex": 5
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 1318,
-    "currentRunCandidates": 55,
+    "cumulativeDiscoveryCandidates": 1321,
+    "currentRunCandidates": 20,
     "uniqueVideoRecords": 35,
     "queryYield": [
       {
-        "query": "오해원 방송",
-        "candidates": 9
+        "query": "오해원 팬미팅 기사",
+        "candidates": 1
       },
       {
-        "query": "해원 엔믹스 기사",
-        "candidates": 24
-      },
-      {
-        "query": "NMIXX Haewon appearance",
-        "candidates": 8
-      },
-      {
-        "query": "Haewon NMIXX event",
-        "candidates": 4
-      },
-      {
-        "query": "오해원 예능 출연",
+        "query": "NMIXX Haewon festival",
         "candidates": 7
       },
       {
-        "query": "Haewon broadcast appearance",
-        "candidates": 3
+        "query": "Haewon stage appearance news",
+        "candidates": 1
+      },
+      {
+        "query": "해원 공연 행사",
+        "candidates": 1
+      },
+      {
+        "query": "NMIXX Haewon showcase",
+        "candidates": 10
+      },
+      {
+        "query": "Haewon public schedule",
+        "candidates": 0
       }
     ],
     "highestYieldQueries": [
-      "해원 엔믹스 기사",
-      "오해원 방송",
-      "NMIXX Haewon appearance"
+      "NMIXX Haewon showcase",
+      "NMIXX Haewon festival",
+      "Haewon stage appearance news"
     ]
   },
   "evaluation": {
