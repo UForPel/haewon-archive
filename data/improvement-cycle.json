@@ -18,8 +18,8 @@
     "nextDayPackIndex": 3
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 1316,
-    "currentRunCandidates": 58,
+    "cumulativeDiscoveryCandidates": 1318,
+    "currentRunCandidates": 69,
     "uniqueVideoRecords": 35,
     "queryYield": [
       {
@@ -28,7 +28,7 @@
       },
       {
         "query": "해원 엔믹스 기사",
-        "candidates": 24
+        "candidates": 38
       },
       {
         "query": "NMIXX Haewon appearance",
@@ -36,21 +36,21 @@
       },
       {
         "query": "Haewon NMIXX event",
-        "candidates": 11
+        "candidates": 3
       },
       {
         "query": "오해원 예능 출연",
-        "candidates": 4
+        "candidates": 7
       },
       {
         "query": "Haewon broadcast appearance",
-        "candidates": 2
+        "candidates": 4
       }
     ],
     "highestYieldQueries": [
       "해원 엔믹스 기사",
-      "Haewon NMIXX event",
-      "오해원 방송"
+      "오해원 방송",
+      "NMIXX Haewon appearance"
     ]
   },
   "evaluation": {

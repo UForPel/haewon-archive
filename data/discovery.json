@@ -12598,7 +12598,12 @@
     "query": "해원 엔믹스 기사",
     "discoveredAt": "2026-12-03T21:10:01.899Z",
     "status": "candidate",
-    "relevanceScore": 4
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "00e2e9ccb5c46a685f80",
@@ -12768,7 +12773,65 @@
     "query": "해원 엔믹스 기사",
     "discoveredAt": "2026-12-03T21:10:01.899Z",
     "status": "candidate",
-    "relevanceScore": 4
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
+  },
+  {
+    "id": "dd1446026815b5620b7b",
+    "title": "[포토] 엔믹스 '닥터마틴과 함께 완성한 6인 6색 공항패션'",
+    "url": "https://www.slist.kr/news/articleView.html?idxno=786327",
+    "publisherArticleUrl": "https://www.slist.kr/news/articleView.html?idxno=786327",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1224718f034f5a8b557b17df92af5a&url=https%3a%2f%2fwww.slist.kr%2fnews%2farticleView.html%3fidxno%3d786327&c=11746692243643956168&mkt=ko-kr",
+    "publisherHost": "www.slist.kr",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%ED%95%B4%EC%9B%90%20%EC%97%94%EB%AF%B9%EC%8A%A4%20%EA%B8%B0%EC%82%AC&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1224718f034f5a8b557b17df92af5a&url=https%3a%2f%2fwww.slist.kr%2fnews%2farticleView.html%3fidxno%3d786327&c=11746692243643956168&mkt=ko-kr",
+        "articleUrl": "https://www.slist.kr/news/articleView.html?idxno=786327",
+        "host": "www.slist.kr"
+      }
+    ],
+    "publishedAt": "2026-12-01T23:15:00.000Z",
+    "description": "엔믹스(NMIXX/릴리, 해원, 설윤, 배이, 지우, 규진)가 2일 오전 해외 일정차 서울 강서구 김포국제공항을 통해 일본으로 출국하고 있다.",
+    "thumbnailUrl": "https://cdn.slist.kr/news/thumbnail/202612/786327_1200169_1423_v150.jpg",
+    "thumbnailSource": "og:image",
+    "thumbnailCandidates": [],
+    "sourceName": "싱글리스트",
+    "discoverySource": "bing-news-rss",
+    "query": "해원 엔믹스 기사",
+    "discoveredAt": "2026-12-04T02:24:47.785Z",
+    "status": "candidate",
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://cdn.slist.kr/news/thumbnail/202612/786327_1200169_1423_v150.jpg",
+        "source": "og:image",
+        "priority": 1
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://www.slist.kr/news/articleView.html?idxno=786327",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.slist.kr/news/articleView.html?idxno=786327",
+      "resolvedArticleHost": "www.slist.kr",
+      "fetchedAt": "2026-12-04T02:24:47.785Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "og:image",
+      "url": "https://cdn.slist.kr/news/thumbnail/202612/786327_1200169_1423_v150.jpg",
+      "articleUrl": "https://www.slist.kr/news/articleView.html?idxno=786327",
+      "observedAt": "2026-12-04T02:24:47.785Z"
+    }
   },
   {
     "id": "dcdc377a14e2714c13d1",
@@ -12786,7 +12849,12 @@
     "query": "해원 엔믹스 기사",
     "discoveredAt": "2026-12-03T21:10:01.899Z",
     "status": "candidate",
-    "relevanceScore": 4
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "f2f6fa868e91b8f7654d",
@@ -14387,7 +14455,12 @@
     "query": "해원 엔믹스 기사",
     "discoveredAt": "2026-12-03T21:10:01.899Z",
     "status": "candidate",
-    "relevanceScore": 4
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "1410c1c68a3a1cfaa0f2",
@@ -24925,6 +24998,24 @@
     "relevanceScore": 2
   },
   {
+    "id": "adaa4e6235694c0a2a8f",
+    "title": "세번째는 눈꽃 요정, 서든어택×엔믹스 캐릭터 6종 출시 - 게임메카",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1uTm43T3g5cVd0cE4xOHNyejBIQms3eVdjWS05UXNtbU9HOE83TWl2eHR0RTRZYTRnNDBQU0NLUjI1SExuUXhDTVNFeXR5UWFZZ3RTaXRR0gFbQVVfeXFMUGhoSGM1dGstbW9qOU8tVVhIZDgwLVMxdXBjWVVDcDNnSDBseDI0dGw0MV84OVhLTVZwbXduQUpfbzdhX0pJay00RExWU0UtZmxpb2RKMjZ0dnNMTQ?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.gamemeca.com",
+    "publishedAt": "2026-12-03T07:31:21.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE1uTm43T3g5cVd0cE4xOHNyejBIQms3eVdjWS05UXNtbU9HOE83TWl2eHR0RTRZYTRnNDBQU0NLUjI1SExuUXhDTVNFeXR5UWFZZ3RTaXRR0gFbQVVfeXFMUGhoSGM1dGstbW9qOU8tVVhIZDgwLVMxdXBjWVVDcDNnSDBseDI0dGw0MV84OVhLTVZwbXduQUpfbzdhX0pJay00RExWU0UtZmxpb2RKMjZ0dnNMTQ?oc=5\" target=\"_blank\">세번째는 눈꽃 요정, 서든어택×엔믹스 캐릭터 6종 출시</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">게임메카</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스 기사",
+    "discoveredAt": "2026-12-04T02:24:47.785Z",
+    "status": "candidate",
+    "relevanceScore": 2
+  },
+  {
     "id": "9d77a20a3dbf85e8392a",
     "title": "엔믹스, 닥터마틴 포인트 룩으로 시선 집중 출국길",
     "url": "https://www.sisunnews.co.kr/news/articleView.html?idxno=251001",
@@ -25034,7 +25125,7 @@
     "id": "8df37a3e5c26d5e6e4ae",
     "title": "Nexon releases 6 new NMIXX characters in Sudden Attack",
     "url": "https://www.msn.com/en-us/entertainment/general/nexon-releases-6-new-nmixx-characters-in-sudden-attack/ar-AA2iKv5T",
-    "publisherArticleUrl": "https://www.msn.com/en-us/news/other/nexon-releases-6-new-nmixx-characters-in-sudden-attack/ar-AA2iKv5T",
+    "publisherArticleUrl": "https://www.msn.com/en-us/entertainment/general/nexon-releases-6-new-nmixx-characters-in-sudden-attack/ar-AA2iKv5T",
     "sourceUrl": "",
     "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11daac59fb4cf6a8b0c7abbd1a7835&url=https%3a%2f%2fwww.msn.com%2fen-us%2fentertainment%2fgeneral%2fnexon-releases-6-new-nmixx-characters-in-sudden-attack%2far-AA2iKv5T&c=6287050064101383737&mkt=ko-kr",
     "publisherHost": "www.msn.com",
@@ -25249,7 +25340,12 @@
     "query": "해원 엔믹스 기사",
     "discoveredAt": "2026-12-03T21:10:01.899Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "6762963b92b428bd806a",
@@ -25267,7 +25363,12 @@
     "query": "해원 엔믹스 기사",
     "discoveredAt": "2026-12-03T21:10:01.899Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "909198bd8b957633be00",
@@ -25549,7 +25650,12 @@
     "query": "해원 엔믹스 기사",
     "discoveredAt": "2026-12-03T21:10:01.899Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "4a509983e4f7084a47d3",
@@ -26717,7 +26823,12 @@
     "query": "해원 엔믹스 기사",
     "discoveredAt": "2026-12-03T21:10:01.899Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "fec8acc79cc39c865131",
@@ -32185,7 +32296,12 @@
     "query": "오해원 예능 출연",
     "discoveredAt": "2026-12-04T01:09:01.355Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "cba12e6c047d4934de1b",
@@ -32604,7 +32720,12 @@
     "query": "오해원 예능 출연",
     "discoveredAt": "2026-12-04T01:09:01.355Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "310bdb8a1460132978ca",
@@ -32622,7 +32743,12 @@
     "query": "오해원 예능 출연",
     "discoveredAt": "2026-12-04T01:09:01.355Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "231184452d7ef6b1b841",
@@ -32724,7 +32850,12 @@
     "query": "오해원 예능 출연",
     "discoveredAt": "2026-12-04T01:09:01.355Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "9c52f5738408c12a4e8a",

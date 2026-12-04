@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.2.0",
+  "runId": "47251350736",
+  "startedAt": "2026-12-04T02:24:41.000Z",
+  "finishedAt": "2026-12-04T02:25:06.383Z",
+  "trigger": "github_push",
+  "queuedAt": "2026-12-04T02:24:36.000Z",
+  "queueDelayMs": 5000,
+  "previousScheduledProductionRunId": "47040053563",
+  "previousScheduledProductionCreatedAt": "2026-12-03T05:05:47.000Z",
+  "elapsedSincePreviousScheduledProductionMs": 76729000,
+  "mode": "production",
+  "status": "success",
+  "countsScope": "nmixx-youtube",
+  "news": {
+    "fetched": 69,
+    "uniqueIncoming": 66,
+    "newUrlCandidates": 4,
+    "added": 2,
+    "deduplicationComparison": {
+      "before": 69,
+      "after": 64,
+      "collapsed": 5,
+      "method": "normalized exact headline first; canonical URL fallback"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "nmixx-youtube",
+      "outcome": "skipped",
+      "itemsSeen": 0
+    },
+    {
+      "sourceId": "google-news-rss",
+      "outcome": "success",
+      "itemsSeen": 38
+    },
+    {
+      "sourceId": "bing-news-rss",
+      "outcome": "success",
+      "itemsSeen": 31
+    },
+    {
+      "sourceId": "newsis-rss",
+      "outcome": "success",
+      "itemsSeen": 0
+    }
+  ],
+  "queryFailures": [],
+  "counts": {
+    "discovered": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "uncertain": 0
+  },
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "changedPaths": [
+    "data/collection-status.json",
+    "data/discovery.json",
+    "data/improvement-cycle.json",
+    "data/news-collection-status.json",
+    "data/photo-candidates.json",
+    "data/quality-metrics.json",
+    "data/video-thumbnail-health.json",
+    "data/run-logs"
+  ],
+  "durationMs": 25383,
+  "deployment": {
+    "outcome": "pending"
+  }
+}
