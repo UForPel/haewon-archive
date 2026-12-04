@@ -174,3 +174,19 @@ test('queue delay is omitted when creation timestamp is unavailable',()=>{
  const log=buildRunLog({...base,queuedAt:''});
  assert.equal(Object.hasOwn(log,'queueDelayMs'),false);
 });
+
+
+test('run log records elapsed time since the previous scheduled Production run',()=>{
+ const log=buildRunLog({...base,queuedAt:'2026-11-20T08:00:00.000Z',previousScheduleRunId:'987654',previousScheduleCreatedAt:'2026-11-20T07:00:00.000Z'});
+ assert.equal(log.previousScheduledProductionRunId,'987654');
+ assert.equal(log.previousScheduledProductionCreatedAt,'2026-11-20T07:00:00.000Z');
+ assert.equal(log.elapsedSincePreviousScheduledProductionMs,3600000);
+ assert.equal(log.schemaVersion,'1.2.0');
+});
+
+test('run log omits previous schedule interval when its timestamp is invalid or later than the current run',()=>{
+ const invalid=buildRunLog({...base,queuedAt:'2026-11-20T08:00:00.000Z',previousScheduleRunId:'987654',previousScheduleCreatedAt:'not-a-date'});
+ assert.equal(Object.hasOwn(invalid,'elapsedSincePreviousScheduledProductionMs'),false);
+ const future=buildRunLog({...base,queuedAt:'2026-11-20T08:00:00.000Z',previousScheduleRunId:'987654',previousScheduleCreatedAt:'2026-11-20T09:00:00.000Z'});
+ assert.equal(Object.hasOwn(future,'elapsedSincePreviousScheduledProductionMs'),false);
+});
