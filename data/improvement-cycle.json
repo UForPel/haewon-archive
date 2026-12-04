@@ -5,52 +5,52 @@
   "day": "2026-12-04",
   "timeZone": "Asia/Seoul",
   "cycle": {
-    "packIndex": 4,
+    "packIndex": 6,
     "packCount": 7,
     "activeQueries": [
-      "오해원 팬미팅 기사",
-      "NMIXX Haewon festival",
-      "Haewon stage appearance news",
-      "해원 공연 행사",
-      "NMIXX Haewon showcase",
-      "Haewon public schedule"
+      "site:youtube.com/watch NMIXX HAEWON fancam",
+      "site:youtube.com/watch 엔믹스 해원 직캠",
+      "site:youtube.com/watch 오해원 직캠",
+      "NMIXX HAEWON concert fancam",
+      "엔믹스 해원 콘서트 직캠",
+      "Haewon NMIXX focus cam fancam"
     ],
-    "nextDayPackIndex": 5
+    "nextDayPackIndex": 0
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 1443,
-    "currentRunCandidates": 20,
+    "cumulativeDiscoveryCandidates": 1495,
+    "currentRunCandidates": 242,
     "uniqueVideoRecords": 36,
     "queryYield": [
       {
-        "query": "오해원 팬미팅 기사",
-        "candidates": 0
+        "query": "site:youtube.com/watch NMIXX HAEWON fancam",
+        "candidates": 61
       },
       {
-        "query": "NMIXX Haewon festival",
-        "candidates": 8
+        "query": "site:youtube.com/watch 엔믹스 해원 직캠",
+        "candidates": 100
       },
       {
-        "query": "Haewon stage appearance news",
-        "candidates": 1
+        "query": "site:youtube.com/watch 오해원 직캠",
+        "candidates": 59
       },
       {
-        "query": "해원 공연 행사",
-        "candidates": 1
+        "query": "NMIXX HAEWON concert fancam",
+        "candidates": 11
       },
       {
-        "query": "NMIXX Haewon showcase",
+        "query": "엔믹스 해원 콘서트 직캠",
         "candidates": 10
       },
       {
-        "query": "Haewon public schedule",
-        "candidates": 0
+        "query": "Haewon NMIXX focus cam fancam",
+        "candidates": 1
       }
     ],
     "highestYieldQueries": [
-      "NMIXX Haewon showcase",
-      "NMIXX Haewon festival",
-      "Haewon stage appearance news"
+      "site:youtube.com/watch 엔믹스 해원 직캠",
+      "site:youtube.com/watch NMIXX HAEWON fancam",
+      "site:youtube.com/watch 오해원 직캠"
     ]
   },
   "evaluation": {
