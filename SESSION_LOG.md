@@ -4058,3 +4058,25 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Keep Production schedule event evidence separate from push and workflow_dispatch. Inspect each new schedule run's exact run-log, tests, validation, data commit, finalization, artifact and Deploy.
 - For any future collector change, require exact-head CI and compare discovery/candidate/photo records, existing review statuses, `thumbnailUrl` / `thumbnailMetaFetch`, and the 273-record protected group before merge.
 - Browser visual QA remains unverified unless actually performed.
+
+
+
+## 2026-12-04 15:34 KST — Newsis content:encoded relevance improvement
+
+### Implementation
+- PR #195 adds a bounded, ephemeral relevance check for the existing Newsis RSS `content:encoded` field when the title and description do not contain the Haewon/NMIXX terms.
+- The article body is used only in-memory during parsing and is not copied into archive candidate records. Existing direct HTTPS Newsis article URL validation, image provenance rules, deduplication and pending-review workflow remain unchanged.
+- Diagnostics now distinguish title matches, description matches, content:encoded matches, title/description matches and combined metadata matches.
+- A fixture verifies a body-only match, confirms no article-body field is persisted, and keeps existing parser behavior covered.
+
+### Verification and correction record
+- First exact-head CI attempt #47282234579 on earlier head `725dded96ee3aebf52ac4bef9b3401d82b2acdab` failed: 321/346 tests passed, 25 failed. The patching pass had unintentionally changed escaped regexes outside the intended parser block. This was identified from the Actions job log; no merge occurred.
+- Corrected by rebuilding `scripts/collect-news.mjs` from the current main version and applying the change only to the Newsis parser block. This restored the original string-built RSS parser expressions.
+- Corrected exact-head CI #47282357419 on `7c3dbe1c32560b8311e8b279c48ac3f984735a97` completed successfully: 346/346 tests passed and archive validation passed. Validation confirmed 1,321 discovery candidates, 254 schema-valid run logs, and existing review datasets unchanged in the checked-out baseline.
+- PR #195 remains open pending the final exact-head CI after this documentation update; do not merge against an earlier head.
+
+### Safety and preservation
+- No paid service, new RSS source, external API, scraping endpoint, or quota bypass introduced.
+- No candidate is automatically promoted; any new Newsis candidates remain subject to the existing pending-review flow.
+- PR #182/#92/#93/#94 remain untouched. The 273 legacy thumbnail assignments and all prior review states remain protected.
+- The initial failed CI and its correction are recorded rather than omitted.

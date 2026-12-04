@@ -2538,3 +2538,13 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - Newsis telemetry: 100 direct publisher articles / 99 with image signals / 136 image candidates / 0 relevance matches. Image signals do not establish Haewon relevance. Preserve strict keyword/provenance gate pending fixture-based investigation; do not add sources or auto-promote.
 - No code, workflow, cron, archive data, thumbnail, or review state changed in this documentation cycle. 273 legacy thumbnail records and existing review states remain protected.
 - Next: inspect Newsis metadata false-negative hypotheses using existing fixtures and fields only; continue genuine Monitor/Production schedule verification; require exact-head CI and preservation comparison for future code changes.
+
+
+
+## 2026-12-04 15:34 KST — Newsis relevance improvement under PR #195
+
+- PR #195 adds ephemeral matching against the already-present Newsis RSS `content:encoded` field, without persisting article body text. Existing title/description diagnostics remain separate; combined diagnostics make the new signal measurable.
+- First CI attempt #47282234579 failed 25/346 due to an overbroad regex-escape edit. It was not merged. The source file was restored from main and the intended parser-only patch reapplied.
+- Corrected exact-head CI #47282357419: 346/346 passed; archive validation passed (1,321 discovery candidates; 254 schema-valid run logs).
+- PR #195 is still open; final CI must be rerun for the final head after this status/documentation update.
+- No source-policy change, auto-promotion, paid dependency, data-file mutation, thumbnail assignment, or review-state mutation. Protected PRs #182/#92/#93/#94 and the 273-record legacy thumbnail group remain unchanged.

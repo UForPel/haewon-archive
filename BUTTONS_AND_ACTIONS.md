@@ -2514,3 +2514,27 @@ Haewon Archive 다음 개발 주기를 진행해. 최신 main과 전체 Actions�
 - [Monitor workflow](https://github.com/UForPel/haewon-archive/actions/workflows/schedule-gap-monitor.yml)
 - [Production workflow](https://github.com/UForPel/haewon-archive/actions/workflows/collect-and-deploy.yml)
 - [Latest scheduled Production run #692](https://github.com/UForPel/haewon-archive/actions/runs/47277893279)
+
+
+
+## 2026-12-04 15:34 KST — Next development buttons
+
+### Latest implementation checkpoint
+- PR #195: [Newsis content:encoded relevance improvement](https://github.com/UForPel/haewon-archive/pull/195).
+- The parser now checks title, description and ephemeral `content:encoded` metadata; body text is not persisted. New candidates remain pending-review.
+- Initial CI #47282234579 failed 25/346 because a broad regex edit affected unrelated parser expressions. It was corrected by restoring the main file and applying a narrowly scoped patch.
+- Corrected exact-head CI #47282357419 passed 346/346 and archive validation. A final CI is required after this documentation update.
+- Free-core remains mandatory; no paid core APIs, hosting or subscriptions. PR #182/#92/#93/#94 and 273 protected thumbnail records/review states remain untouched.
+
+### Copy-ready next development prompt
+```text
+Haewon Archive 다음 개발 주기를 진행해. PR #195의 최종 HEAD에 대한 exact-head CI와 archive validation을 확인하고, 성공한 경우에만 변경 범위와 보존 조건을 재확인해. Newsis content:encoded relevance signal이 실제 기존 허용 RSS에서 얼마나 매칭되는지는 다음 Production 데이터로 확인하되 본문을 저장하거나 자동 승격하지 마. 100 direct HTTPS / 99 image-bearing / 136 image candidates / 0 기존 relevance match 수치와 비교해 신규 매칭 근거를 기록해. Monitor workflow 440380276의 실제 schedule 실행 여부와 output을 계속 확인하고 원인을 추측하지 마. 무료 운영 원칙을 유지하고 유료 의존성을 추가하지 마. PR #182/#92/#93/#94, 273개 보호 thumbnail 기록과 기존 review 상태를 보존해. SESSION_LOG, PROJECT_STATUS, BUTTONS_AND_ACTIONS를 갱신해.
+
+```
+
+### Quick links
+- [Haewon Archive site](https://uforpel.github.io/haewon-archive/)
+- [PR #195](https://github.com/UForPel/haewon-archive/pull/195)
+- [All Actions](https://github.com/UForPel/haewon-archive/actions)
+- [Monitor workflow](https://github.com/UForPel/haewon-archive/actions/workflows/schedule-gap-monitor.yml)
+- [Production workflow](https://github.com/UForPel/haewon-archive/actions/workflows/collect-and-deploy.yml)
