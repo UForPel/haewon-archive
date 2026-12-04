@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
-  "collectedAt": "2026-12-03T22:08:23.717Z",
-  "searchPack": 6,
+  "collectedAt": "2026-12-04T01:09:01.355Z",
+  "searchPack": 2,
   "googleNewsRssFreshnessFilter": "when:30d",
-  "googleCandidates": 246,
+  "googleCandidates": 23,
   "publisherCandidates": 0,
   "publisherRss": {
     "sourceId": "newsis-rss",
@@ -26,98 +26,70 @@
       "titleOrDescriptionMatches": 0,
       "excludedWithoutKeyword": 100,
       "directItemsWithImageCandidates": 99,
-      "directImageCandidates": 136
+      "directImageCandidates": 138
     },
     "errorCode": ""
   },
   "sourceQueries": {
     "googleNewsRss": [
       {
-        "query": "site:youtube.com/watch NMIXX HAEWON fancam",
-        "candidates": 100,
+        "query": "오해원 방송",
+        "candidates": 4,
         "publicationFreshness": {
-          "within7Days": 76,
-          "within30Days": 24,
+          "within7Days": 0,
+          "within30Days": 4,
           "within90Days": 0,
           "olderThan90Days": 0,
           "unknown": 0,
           "future": 0,
-          "within7DaysRate": 76,
+          "within7DaysRate": 0,
           "within30DaysRate": 100
         },
-        "uniqueCandidates": 100,
+        "uniqueCandidates": 4,
         "duplicateUrlOccurrences": 0,
         "duplicateTitleGroups": 0,
         "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 16,
-        "titleKeywordMatchRate": 16,
+        "titleKeywordMatches": 4,
+        "titleKeywordMatchRate": 100,
         "explicitPublisherUrls": 0,
         "explicitPublisherUrlRate": 0,
-        "crossQueryDuplicateUrls": 30,
-        "datedCandidates": 100,
+        "crossQueryDuplicateUrls": 3,
+        "datedCandidates": 4,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 139.5,
-        "p90PublicationLagHours": 428.2
+        "medianPublicationLagHours": 641.2,
+        "p90PublicationLagHours": 674.8
       },
       {
-        "query": "site:youtube.com/watch 엔믹스 해원 직캠",
-        "candidates": 74,
+        "query": "해원 엔믹스 기사",
+        "candidates": 12,
         "publicationFreshness": {
-          "within7Days": 57,
-          "within30Days": 17,
+          "within7Days": 6,
+          "within30Days": 6,
           "within90Days": 0,
           "olderThan90Days": 0,
           "unknown": 0,
           "future": 0,
-          "within7DaysRate": 77,
+          "within7DaysRate": 50,
           "within30DaysRate": 100
         },
-        "uniqueCandidates": 74,
+        "uniqueCandidates": 12,
         "duplicateUrlOccurrences": 0,
         "duplicateTitleGroups": 0,
         "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 38,
-        "titleKeywordMatchRate": 51,
+        "titleKeywordMatches": 10,
+        "titleKeywordMatchRate": 83,
         "explicitPublisherUrls": 0,
         "explicitPublisherUrlRate": 0,
-        "crossQueryDuplicateUrls": 25,
-        "datedCandidates": 74,
+        "crossQueryDuplicateUrls": 0,
+        "datedCandidates": 12,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 137.7,
-        "p90PublicationLagHours": 512.2
+        "medianPublicationLagHours": 236.6,
+        "p90PublicationLagHours": 713.2
       },
       {
-        "query": "site:youtube.com/watch 오해원 직캠",
-        "candidates": 72,
-        "publicationFreshness": {
-          "within7Days": 50,
-          "within30Days": 22,
-          "within90Days": 0,
-          "olderThan90Days": 0,
-          "unknown": 0,
-          "future": 0,
-          "within7DaysRate": 69,
-          "within30DaysRate": 100
-        },
-        "uniqueCandidates": 72,
-        "duplicateUrlOccurrences": 0,
-        "duplicateTitleGroups": 0,
-        "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 23,
-        "titleKeywordMatchRate": 32,
-        "explicitPublisherUrls": 0,
-        "explicitPublisherUrlRate": 0,
-        "crossQueryDuplicateUrls": 17,
-        "datedCandidates": 72,
-        "unknownDates": 0,
-        "futureDated": 0,
-        "medianPublicationLagHours": 128.4,
-        "p90PublicationLagHours": 467.6
-      },
-      {
-        "query": "NMIXX HAEWON concert fancam",
+        "query": "NMIXX Haewon appearance",
         "candidates": 0,
         "publicationFreshness": {
           "within7Days": 0,
@@ -145,7 +117,7 @@
         "p90PublicationLagHours": null
       },
       {
-        "query": "엔믹스 해원 콘서트 직캠",
+        "query": "Haewon NMIXX event",
         "candidates": 0,
         "publicationFreshness": {
           "within7Days": 0,
@@ -173,7 +145,35 @@
         "p90PublicationLagHours": null
       },
       {
-        "query": "Haewon NMIXX focus cam fancam",
+        "query": "오해원 예능 출연",
+        "candidates": 7,
+        "publicationFreshness": {
+          "within7Days": 1,
+          "within30Days": 6,
+          "within90Days": 0,
+          "olderThan90Days": 0,
+          "unknown": 0,
+          "future": 0,
+          "within7DaysRate": 14,
+          "within30DaysRate": 100
+        },
+        "uniqueCandidates": 7,
+        "duplicateUrlOccurrences": 0,
+        "duplicateTitleGroups": 0,
+        "duplicateTitleOccurrences": 0,
+        "titleKeywordMatches": 3,
+        "titleKeywordMatchRate": 43,
+        "explicitPublisherUrls": 0,
+        "explicitPublisherUrlRate": 0,
+        "crossQueryDuplicateUrls": 3,
+        "datedCandidates": 7,
+        "unknownDates": 0,
+        "futureDated": 0,
+        "medianPublicationLagHours": 641.2,
+        "p90PublicationLagHours": 698.8
+      },
+      {
+        "query": "Haewon broadcast appearance",
         "candidates": 0,
         "publicationFreshness": {
           "within7Days": 0,
@@ -203,147 +203,119 @@
     ],
     "bingNewsRss": [
       {
-        "query": "site:youtube.com/watch NMIXX HAEWON fancam",
-        "candidates": 0,
+        "query": "오해원 방송",
+        "candidates": 4,
         "publicationFreshness": {
           "within7Days": 0,
           "within30Days": 0,
-          "within90Days": 0,
-          "olderThan90Days": 0,
-          "unknown": 0,
-          "future": 0,
-          "within7DaysRate": null,
-          "within30DaysRate": null
-        },
-        "uniqueCandidates": 0,
-        "duplicateUrlOccurrences": 0,
-        "duplicateTitleGroups": 0,
-        "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 0,
-        "titleKeywordMatchRate": null,
-        "explicitPublisherUrls": 0,
-        "explicitPublisherUrlRate": null,
-        "crossQueryDuplicateUrls": 0,
-        "datedCandidates": 0,
-        "unknownDates": 0,
-        "futureDated": 0,
-        "medianPublicationLagHours": null,
-        "p90PublicationLagHours": null
-      },
-      {
-        "query": "site:youtube.com/watch 엔믹스 해원 직캠",
-        "candidates": 0,
-        "publicationFreshness": {
-          "within7Days": 0,
-          "within30Days": 0,
-          "within90Days": 0,
-          "olderThan90Days": 0,
-          "unknown": 0,
-          "future": 0,
-          "within7DaysRate": null,
-          "within30DaysRate": null
-        },
-        "uniqueCandidates": 0,
-        "duplicateUrlOccurrences": 0,
-        "duplicateTitleGroups": 0,
-        "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 0,
-        "titleKeywordMatchRate": null,
-        "explicitPublisherUrls": 0,
-        "explicitPublisherUrlRate": null,
-        "crossQueryDuplicateUrls": 0,
-        "datedCandidates": 0,
-        "unknownDates": 0,
-        "futureDated": 0,
-        "medianPublicationLagHours": null,
-        "p90PublicationLagHours": null
-      },
-      {
-        "query": "site:youtube.com/watch 오해원 직캠",
-        "candidates": 0,
-        "publicationFreshness": {
-          "within7Days": 0,
-          "within30Days": 0,
-          "within90Days": 0,
-          "olderThan90Days": 0,
-          "unknown": 0,
-          "future": 0,
-          "within7DaysRate": null,
-          "within30DaysRate": null
-        },
-        "uniqueCandidates": 0,
-        "duplicateUrlOccurrences": 0,
-        "duplicateTitleGroups": 0,
-        "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 0,
-        "titleKeywordMatchRate": null,
-        "explicitPublisherUrls": 0,
-        "explicitPublisherUrlRate": null,
-        "crossQueryDuplicateUrls": 0,
-        "datedCandidates": 0,
-        "unknownDates": 0,
-        "futureDated": 0,
-        "medianPublicationLagHours": null,
-        "p90PublicationLagHours": null
-      },
-      {
-        "query": "NMIXX HAEWON concert fancam",
-        "candidates": 11,
-        "publicationFreshness": {
-          "within7Days": 0,
-          "within30Days": 0,
-          "within90Days": 2,
-          "olderThan90Days": 9,
+          "within90Days": 3,
+          "olderThan90Days": 1,
           "unknown": 0,
           "future": 0,
           "within7DaysRate": 0,
           "within30DaysRate": 0
         },
-        "uniqueCandidates": 11,
+        "uniqueCandidates": 4,
         "duplicateUrlOccurrences": 0,
         "duplicateTitleGroups": 0,
         "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 3,
-        "titleKeywordMatchRate": 27,
-        "explicitPublisherUrls": 10,
-        "explicitPublisherUrlRate": 91,
-        "crossQueryDuplicateUrls": 0,
-        "datedCandidates": 11,
-        "unknownDates": 0,
-        "futureDated": 0,
-        "medianPublicationLagHours": 8818.7,
-        "p90PublicationLagHours": 21329.1
-      },
-      {
-        "query": "엔믹스 해원 콘서트 직캠",
-        "candidates": 5,
-        "publicationFreshness": {
-          "within7Days": 0,
-          "within30Days": 0,
-          "within90Days": 2,
-          "olderThan90Days": 3,
-          "unknown": 0,
-          "future": 0,
-          "within7DaysRate": 0,
-          "within30DaysRate": 0
-        },
-        "uniqueCandidates": 5,
-        "duplicateUrlOccurrences": 0,
-        "duplicateTitleGroups": 0,
-        "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 3,
-        "titleKeywordMatchRate": 60,
-        "explicitPublisherUrls": 5,
+        "titleKeywordMatches": 4,
+        "titleKeywordMatchRate": 100,
+        "explicitPublisherUrls": 4,
         "explicitPublisherUrlRate": 100,
         "crossQueryDuplicateUrls": 0,
-        "datedCandidates": 5,
+        "datedCandidates": 4,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 7540.1,
-        "p90PublicationLagHours": 15570.6
+        "medianPublicationLagHours": 1007.8,
+        "p90PublicationLagHours": 14201
       },
       {
-        "query": "Haewon NMIXX focus cam fancam",
+        "query": "해원 엔믹스 기사",
+        "candidates": 12,
+        "publicationFreshness": {
+          "within7Days": 12,
+          "within30Days": 0,
+          "within90Days": 0,
+          "olderThan90Days": 0,
+          "unknown": 0,
+          "future": 0,
+          "within7DaysRate": 100,
+          "within30DaysRate": 100
+        },
+        "uniqueCandidates": 12,
+        "duplicateUrlOccurrences": 0,
+        "duplicateTitleGroups": 0,
+        "duplicateTitleOccurrences": 0,
+        "titleKeywordMatches": 4,
+        "titleKeywordMatchRate": 33,
+        "explicitPublisherUrls": 12,
+        "explicitPublisherUrlRate": 100,
+        "crossQueryDuplicateUrls": 0,
+        "datedCandidates": 12,
+        "unknownDates": 0,
+        "futureDated": 0,
+        "medianPublicationLagHours": 21.4,
+        "p90PublicationLagHours": 56.4
+      },
+      {
+        "query": "NMIXX Haewon appearance",
+        "candidates": 8,
+        "publicationFreshness": {
+          "within7Days": 0,
+          "within30Days": 1,
+          "within90Days": 2,
+          "olderThan90Days": 5,
+          "unknown": 0,
+          "future": 0,
+          "within7DaysRate": 0,
+          "within30DaysRate": 13
+        },
+        "uniqueCandidates": 8,
+        "duplicateUrlOccurrences": 0,
+        "duplicateTitleGroups": 1,
+        "duplicateTitleOccurrences": 1,
+        "titleKeywordMatches": 8,
+        "titleKeywordMatchRate": 100,
+        "explicitPublisherUrls": 8,
+        "explicitPublisherUrlRate": 100,
+        "crossQueryDuplicateUrls": 0,
+        "datedCandidates": 8,
+        "unknownDates": 0,
+        "futureDated": 0,
+        "medianPublicationLagHours": 10074,
+        "p90PublicationLagHours": 20158.6
+      },
+      {
+        "query": "Haewon NMIXX event",
+        "candidates": 3,
+        "publicationFreshness": {
+          "within7Days": 2,
+          "within30Days": 0,
+          "within90Days": 0,
+          "olderThan90Days": 1,
+          "unknown": 0,
+          "future": 0,
+          "within7DaysRate": 67,
+          "within30DaysRate": 67
+        },
+        "uniqueCandidates": 3,
+        "duplicateUrlOccurrences": 0,
+        "duplicateTitleGroups": 0,
+        "duplicateTitleOccurrences": 0,
+        "titleKeywordMatches": 1,
+        "titleKeywordMatchRate": 33,
+        "explicitPublisherUrls": 3,
+        "explicitPublisherUrlRate": 100,
+        "crossQueryDuplicateUrls": 0,
+        "datedCandidates": 3,
+        "unknownDates": 0,
+        "futureDated": 0,
+        "medianPublicationLagHours": 31.5,
+        "p90PublicationLagHours": 18338.3
+      },
+      {
+        "query": "오해원 예능 출연",
         "candidates": 0,
         "publicationFreshness": {
           "within7Days": 0,
@@ -369,6 +341,34 @@
         "futureDated": 0,
         "medianPublicationLagHours": null,
         "p90PublicationLagHours": null
+      },
+      {
+        "query": "Haewon broadcast appearance",
+        "candidates": 4,
+        "publicationFreshness": {
+          "within7Days": 0,
+          "within30Days": 0,
+          "within90Days": 2,
+          "olderThan90Days": 2,
+          "unknown": 0,
+          "future": 0,
+          "within7DaysRate": 0,
+          "within30DaysRate": 0
+        },
+        "uniqueCandidates": 4,
+        "duplicateUrlOccurrences": 0,
+        "duplicateTitleGroups": 0,
+        "duplicateTitleOccurrences": 0,
+        "titleKeywordMatches": 4,
+        "titleKeywordMatchRate": 100,
+        "explicitPublisherUrls": 4,
+        "explicitPublisherUrlRate": 100,
+        "crossQueryDuplicateUrls": 0,
+        "datedCandidates": 4,
+        "unknownDates": 0,
+        "futureDated": 0,
+        "medianPublicationLagHours": 3874.2,
+        "p90PublicationLagHours": 7370.9
       }
     ],
     "newsisRss": [
@@ -404,187 +404,187 @@
   },
   "queries": [
     {
-      "query": "site:youtube.com/watch NMIXX HAEWON fancam",
-      "candidates": 100,
-      "publicationFreshness": {
-        "within7Days": 76,
-        "within30Days": 24,
-        "within90Days": 0,
-        "olderThan90Days": 0,
-        "unknown": 0,
-        "future": 0,
-        "within7DaysRate": 76,
-        "within30DaysRate": 100
-      },
-      "uniqueCandidates": 100,
-      "duplicateUrlOccurrences": 0,
-      "duplicateTitleGroups": 0,
-      "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 16,
-      "titleKeywordMatchRate": 16,
-      "explicitPublisherUrls": 0,
-      "explicitPublisherUrlRate": 0,
-      "crossQueryDuplicateUrls": 30,
-      "datedCandidates": 100,
-      "unknownDates": 0,
-      "futureDated": 0,
-      "medianPublicationLagHours": 139.5,
-      "p90PublicationLagHours": 428.2
-    },
-    {
-      "query": "site:youtube.com/watch 엔믹스 해원 직캠",
-      "candidates": 74,
-      "publicationFreshness": {
-        "within7Days": 57,
-        "within30Days": 17,
-        "within90Days": 0,
-        "olderThan90Days": 0,
-        "unknown": 0,
-        "future": 0,
-        "within7DaysRate": 77,
-        "within30DaysRate": 100
-      },
-      "uniqueCandidates": 74,
-      "duplicateUrlOccurrences": 0,
-      "duplicateTitleGroups": 0,
-      "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 38,
-      "titleKeywordMatchRate": 51,
-      "explicitPublisherUrls": 0,
-      "explicitPublisherUrlRate": 0,
-      "crossQueryDuplicateUrls": 25,
-      "datedCandidates": 74,
-      "unknownDates": 0,
-      "futureDated": 0,
-      "medianPublicationLagHours": 137.7,
-      "p90PublicationLagHours": 512.2
-    },
-    {
-      "query": "site:youtube.com/watch 오해원 직캠",
-      "candidates": 72,
-      "publicationFreshness": {
-        "within7Days": 50,
-        "within30Days": 22,
-        "within90Days": 0,
-        "olderThan90Days": 0,
-        "unknown": 0,
-        "future": 0,
-        "within7DaysRate": 69,
-        "within30DaysRate": 100
-      },
-      "uniqueCandidates": 72,
-      "duplicateUrlOccurrences": 0,
-      "duplicateTitleGroups": 0,
-      "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 23,
-      "titleKeywordMatchRate": 32,
-      "explicitPublisherUrls": 0,
-      "explicitPublisherUrlRate": 0,
-      "crossQueryDuplicateUrls": 17,
-      "datedCandidates": 72,
-      "unknownDates": 0,
-      "futureDated": 0,
-      "medianPublicationLagHours": 128.4,
-      "p90PublicationLagHours": 467.6
-    },
-    {
-      "query": "NMIXX HAEWON concert fancam",
-      "candidates": 11,
+      "query": "오해원 방송",
+      "candidates": 8,
       "publicationFreshness": {
         "within7Days": 0,
-        "within30Days": 0,
-        "within90Days": 2,
-        "olderThan90Days": 9,
+        "within30Days": 4,
+        "within90Days": 3,
+        "olderThan90Days": 1,
         "unknown": 0,
         "future": 0,
         "within7DaysRate": 0,
-        "within30DaysRate": 0
+        "within30DaysRate": 50
       },
-      "uniqueCandidates": 11,
+      "uniqueCandidates": 8,
       "duplicateUrlOccurrences": 0,
       "duplicateTitleGroups": 0,
       "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 3,
-      "titleKeywordMatchRate": 27,
-      "explicitPublisherUrls": 10,
-      "explicitPublisherUrlRate": 91,
+      "titleKeywordMatches": 8,
+      "titleKeywordMatchRate": 100,
+      "explicitPublisherUrls": 4,
+      "explicitPublisherUrlRate": 50,
+      "crossQueryDuplicateUrls": 3,
+      "datedCandidates": 8,
+      "unknownDates": 0,
+      "futureDated": 0,
+      "medianPublicationLagHours": 780.4,
+      "p90PublicationLagHours": 6662.7
+    },
+    {
+      "query": "해원 엔믹스 기사",
+      "candidates": 24,
+      "publicationFreshness": {
+        "within7Days": 18,
+        "within30Days": 6,
+        "within90Days": 0,
+        "olderThan90Days": 0,
+        "unknown": 0,
+        "future": 0,
+        "within7DaysRate": 75,
+        "within30DaysRate": 100
+      },
+      "uniqueCandidates": 24,
+      "duplicateUrlOccurrences": 0,
+      "duplicateTitleGroups": 0,
+      "duplicateTitleOccurrences": 0,
+      "titleKeywordMatches": 14,
+      "titleKeywordMatchRate": 58,
+      "explicitPublisherUrls": 12,
+      "explicitPublisherUrlRate": 50,
       "crossQueryDuplicateUrls": 0,
-      "datedCandidates": 11,
+      "datedCandidates": 24,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 8818.7,
-      "p90PublicationLagHours": 21329.1
+      "medianPublicationLagHours": 49.7,
+      "p90PublicationLagHours": 713.2
     },
     {
-      "query": "엔믹스 해원 콘서트 직캠",
-      "candidates": 5,
+      "query": "NMIXX Haewon appearance",
+      "candidates": 8,
       "publicationFreshness": {
         "within7Days": 0,
-        "within30Days": 0,
+        "within30Days": 1,
         "within90Days": 2,
-        "olderThan90Days": 3,
+        "olderThan90Days": 5,
         "unknown": 0,
         "future": 0,
         "within7DaysRate": 0,
-        "within30DaysRate": 0
+        "within30DaysRate": 13
       },
-      "uniqueCandidates": 5,
+      "uniqueCandidates": 8,
       "duplicateUrlOccurrences": 0,
-      "duplicateTitleGroups": 0,
-      "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 3,
-      "titleKeywordMatchRate": 60,
-      "explicitPublisherUrls": 5,
+      "duplicateTitleGroups": 1,
+      "duplicateTitleOccurrences": 1,
+      "titleKeywordMatches": 8,
+      "titleKeywordMatchRate": 100,
+      "explicitPublisherUrls": 8,
       "explicitPublisherUrlRate": 100,
       "crossQueryDuplicateUrls": 0,
-      "datedCandidates": 5,
+      "datedCandidates": 8,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 7540.1,
-      "p90PublicationLagHours": 15570.6
+      "medianPublicationLagHours": 10074,
+      "p90PublicationLagHours": 20158.6
     },
     {
-      "query": "Haewon NMIXX focus cam fancam",
-      "candidates": 0,
+      "query": "Haewon NMIXX event",
+      "candidates": 3,
       "publicationFreshness": {
-        "within7Days": 0,
+        "within7Days": 2,
         "within30Days": 0,
+        "within90Days": 0,
+        "olderThan90Days": 1,
+        "unknown": 0,
+        "future": 0,
+        "within7DaysRate": 67,
+        "within30DaysRate": 67
+      },
+      "uniqueCandidates": 3,
+      "duplicateUrlOccurrences": 0,
+      "duplicateTitleGroups": 0,
+      "duplicateTitleOccurrences": 0,
+      "titleKeywordMatches": 1,
+      "titleKeywordMatchRate": 33,
+      "explicitPublisherUrls": 3,
+      "explicitPublisherUrlRate": 100,
+      "crossQueryDuplicateUrls": 0,
+      "datedCandidates": 3,
+      "unknownDates": 0,
+      "futureDated": 0,
+      "medianPublicationLagHours": 31.5,
+      "p90PublicationLagHours": 18338.3
+    },
+    {
+      "query": "오해원 예능 출연",
+      "candidates": 7,
+      "publicationFreshness": {
+        "within7Days": 1,
+        "within30Days": 6,
         "within90Days": 0,
         "olderThan90Days": 0,
         "unknown": 0,
         "future": 0,
-        "within7DaysRate": null,
-        "within30DaysRate": null
+        "within7DaysRate": 14,
+        "within30DaysRate": 100
       },
-      "uniqueCandidates": 0,
+      "uniqueCandidates": 7,
       "duplicateUrlOccurrences": 0,
       "duplicateTitleGroups": 0,
       "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 0,
-      "titleKeywordMatchRate": null,
+      "titleKeywordMatches": 3,
+      "titleKeywordMatchRate": 43,
       "explicitPublisherUrls": 0,
-      "explicitPublisherUrlRate": null,
-      "crossQueryDuplicateUrls": 0,
-      "datedCandidates": 0,
+      "explicitPublisherUrlRate": 0,
+      "crossQueryDuplicateUrls": 3,
+      "datedCandidates": 7,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": null,
-      "p90PublicationLagHours": null
+      "medianPublicationLagHours": 641.2,
+      "p90PublicationLagHours": 698.8
+    },
+    {
+      "query": "Haewon broadcast appearance",
+      "candidates": 4,
+      "publicationFreshness": {
+        "within7Days": 0,
+        "within30Days": 0,
+        "within90Days": 2,
+        "olderThan90Days": 2,
+        "unknown": 0,
+        "future": 0,
+        "within7DaysRate": 0,
+        "within30DaysRate": 0
+      },
+      "uniqueCandidates": 4,
+      "duplicateUrlOccurrences": 0,
+      "duplicateTitleGroups": 0,
+      "duplicateTitleOccurrences": 0,
+      "titleKeywordMatches": 4,
+      "titleKeywordMatchRate": 100,
+      "explicitPublisherUrls": 4,
+      "explicitPublisherUrlRate": 100,
+      "crossQueryDuplicateUrls": 0,
+      "datedCandidates": 4,
+      "unknownDates": 0,
+      "futureDated": 0,
+      "medianPublicationLagHours": 3874.2,
+      "p90PublicationLagHours": 7370.9
     }
   ],
   "requestedQueries": 6,
   "successfulQueries": 6,
   "bingSuccessfulQueries": 6,
-  "bingCandidates": 16,
+  "bingCandidates": 31,
   "bingFailedQueries": [],
   "failedQueries": [],
-  "fetched": 262,
-  "uniqueIncoming": 224,
-  "newUrlCandidates": 221,
-  "added": 220,
+  "fetched": 54,
+  "uniqueIncoming": 51,
+  "newUrlCandidates": 9,
+  "added": 7,
   "rssImageSignals": {
-    "items": 246,
-    "sourceUrlItems": 246,
+    "items": 23,
+    "sourceUrlItems": 23,
     "publisherArticleUrlItems": 0,
     "mediaThumbnailTags": 0,
     "mediaContentTags": 0,
@@ -597,9 +597,9 @@
     "itemsWithImageSignals": 0
   },
   "bingRssImageSignals": {
-    "items": 16,
+    "items": 31,
     "sourceUrlItems": 0,
-    "publisherArticleUrlItems": 15,
+    "publisherArticleUrlItems": 31,
     "mediaThumbnailTags": 0,
     "mediaContentTags": 0,
     "enclosureTags": 0,
@@ -624,301 +624,58 @@
     "results": []
   },
   "thumbnailEnrichment": {
-    "attempted": 12,
-    "found": 10,
-    "assigned": 10,
+    "attempted": 3,
+    "found": 0,
+    "assigned": 0,
     "duplicateRejected": 0,
     "wrapperOnly": 0,
-    "missing": 0,
-    "failed": 2,
+    "missing": 2,
+    "failed": 1,
     "results": [
       {
-        "id": "b02808924846ca95e15b",
-        "status": "assigned",
-        "candidate": {
-          "url": "https://cdn.hankooki.com/news/thumbnail/202410/196362_272210_1728264881_v150.jpg",
-          "source": "og:image",
-          "priority": 1
-        },
-        "candidates": [
-          {
-            "url": "https://cdn.hankooki.com/news/thumbnail/202410/196362_272210_1728264881_v150.jpg",
-            "source": "og:image",
-            "priority": 1
-          },
-          {
-            "url": "https://cdn.hankooki.com/news/photo/202410/196362_272210_1728264881.jpg",
-            "source": "jsonld:image",
-            "priority": 5
-          }
-        ],
-        "assigned": true,
-        "publisherArticleUrl": "https://www.hankooki.com/news/articleView.html?idxno=196362",
+        "id": "66bbdcc1dc73cd003b14",
+        "status": "missing",
+        "candidate": null,
+        "candidates": [],
+        "publisherArticleUrl": "https://www.msn.com/ko-kr/gaming/mmo/%EB%84%A5%EC%8A%A8-%EC%84%9C%EB%93%A0%EC%96%B4%ED%83%9D%EC%97%90-%EC%97%94%EB%AF%B9%EC%8A%A4-%EC%BA%90%EB%A6%AD%ED%84%B0-%EC%B6%9C%EC%8B%9C-300%EC%9D%BC-%EB%88%84%EC%A0%81%EC%9C%BC%EB%A1%9C-%ED%98%9C%ED%83%9D-%EC%91%A5/ar-AA2iOAvO",
         "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.hankooki.com/news/articleView.html?idxno=196362",
-        "resolvedArticleHost": "www.hankooki.com"
+        "resolvedArticleUrl": "https://www.msn.com/ko-kr/gaming/mmo/%EB%84%A5%EC%8A%A8-%EC%84%9C%EB%93%A0%EC%96%B4%ED%83%9D%EC%97%90-%EC%97%94%EB%AF%B9%EC%8A%A4-%EC%BA%90%EB%A6%AD%ED%84%B0-%EC%B6%9C%EC%8B%9C-300%EC%9D%BC-%EB%88%84%EC%A0%81%EC%9C%BC%EB%A1%9C-%ED%98%9C%ED%83%9D-%EC%91%A5/ar-AA2iOAvO",
+        "resolvedArticleHost": "www.msn.com"
       },
       {
-        "id": "cf8db11dde9e99fed384",
-        "status": "assigned",
-        "candidate": {
-          "url": "https://file.sportsseoul.com/news/cms/2026/10/22/news-p.v1.20251106.89af836d3f524bc5b09809103cf66d91_T1.jpeg",
-          "source": "og:image",
-          "priority": 1
-        },
-        "candidates": [
-          {
-            "url": "https://file.sportsseoul.com/news/cms/2026/10/22/news-p.v1.20251106.89af836d3f524bc5b09809103cf66d91_T1.jpeg",
-            "source": "og:image",
-            "priority": 1
-          }
-        ],
-        "assigned": true,
-        "publisherArticleUrl": "https://www.sportsseoul.com/news/read/1643329",
+        "id": "a717bbfbeaed09608ae0",
+        "status": "missing",
+        "candidate": null,
+        "candidates": [],
+        "publisherArticleUrl": "https://www.osen.co.kr/article/G1112917593",
         "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.sportsseoul.com/news/read/1643329",
-        "resolvedArticleHost": "www.sportsseoul.com"
+        "resolvedArticleUrl": "https://www.osen.co.kr/article/G1112917593",
+        "resolvedArticleHost": "www.osen.co.kr"
       },
       {
-        "id": "7287d3cd0d813c564e84",
-        "status": "assigned",
-        "candidate": {
-          "url": "https://img1.newsis.com/2026/01/20/NISI20260120_0002044717_web.jpg",
-          "source": "og:image",
-          "priority": 1
-        },
-        "candidates": [
-          {
-            "url": "https://img1.newsis.com/2026/01/20/NISI20260120_0002044717_web.jpg",
-            "source": "og:image",
-            "priority": 1
-          }
-        ],
-        "assigned": true,
-        "publisherArticleUrl": "https://www.newsis.com/view/NISX20260120_0003483565",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.newsis.com/view/NISX20260120_0003483565",
-        "resolvedArticleHost": "www.newsis.com"
-      },
-      {
-        "id": "d1b3063bfdfdf0990cb4",
+        "id": "7958fb1f057a41806e6b",
         "status": "failed",
-        "publisherArticleUrl": "https://www.bilibili.com/video/BV1yW5G6LEZh/",
+        "publisherArticleUrl": "https://www.bntnews.co.kr/article/view/bnt202610230014",
         "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.bilibili.com/video/BV1yW5G6LEZh/",
-        "resolvedArticleHost": "www.bilibili.com"
-      },
-      {
-        "id": "05d7638dda45ac28f657",
-        "status": "failed",
-        "publisherArticleUrl": "https://www.bilibili.com/video/BV1m15S6dEh3/",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.bilibili.com/video/BV1m15S6dEh3/",
-        "resolvedArticleHost": "www.bilibili.com"
-      },
-      {
-        "id": "68a98af39d9d5de0c9ec",
-        "status": "assigned",
-        "candidate": {
-          "url": "https://www.chosun.com/resizer/v2/MZRDIOBTGZTDSY3BMU2DKMRXMM.jpg?auth=1e91bf592acc6c9d16f8c97c94237c0a9abc587d85ae46610a43e163fe30429a&width=530&height=278&smart=true",
-          "source": "og:image",
-          "priority": 1
-        },
-        "candidates": [
-          {
-            "url": "https://www.chosun.com/resizer/v2/MZRDIOBTGZTDSY3BMU2DKMRXMM.jpg?auth=1e91bf592acc6c9d16f8c97c94237c0a9abc587d85ae46610a43e163fe30429a&width=530&height=278&smart=true",
-            "source": "og:image",
-            "priority": 1
-          }
-        ],
-        "assigned": true,
-        "publisherArticleUrl": "https://www.chosun.com/english/kpop-culture-en/2026/01/17/5W7ES4Y6D5E6VAPC2JAGWR65LU/",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.chosun.com/english/kpop-culture-en/2026/01/17/5W7ES4Y6D5E6VAPC2JAGWR65LU/",
-        "resolvedArticleHost": "www.chosun.com"
-      },
-      {
-        "id": "4863ebf742b81c2095b9",
-        "status": "assigned",
-        "candidate": {
-          "url": "https://images.khan.co.kr/article/2025/12/01/news-p.v1.20251201.d9e353ccdd6f46b186aa3b91bdd4fbff_P1.jpg",
-          "source": "og:image",
-          "priority": 1
-        },
-        "candidates": [
-          {
-            "url": "https://images.khan.co.kr/article/2025/12/01/news-p.v1.20251201.d9e353ccdd6f46b186aa3b91bdd4fbff_P1.jpg",
-            "source": "og:image",
-            "priority": 1
-          },
-          {
-            "url": "https://images.khan.co.kr/article/2025/12/01/news-p.v1.20251201.f6641457b4be45479142953b7f598adb_P1.jpg",
-            "source": "jsonld:image",
-            "priority": 5
-          },
-          {
-            "url": "https://images.khan.co.kr/article/2025/12/01/news-p.v1.20251201.fdb8bc96a1244f0b86ca6f706dcbd98c_P1.jpg",
-            "source": "jsonld:image",
-            "priority": 5
-          },
-          {
-            "url": "https://images.khan.co.kr/article/2025/12/01/news-p.v1.20251201.5b190ce820904f0da262e2b3899b240d_P1.jpg",
-            "source": "jsonld:image",
-            "priority": 5
-          },
-          {
-            "url": "https://images.khan.co.kr/article/2025/12/01/news-p.v1.20251201.4a0ef501c3584e008a0626ca817c7e98_P1.jpg",
-            "source": "jsonld:image",
-            "priority": 5
-          },
-          {
-            "url": "https://images.khan.co.kr/article/2025/12/01/news-p.v1.20251201.22fda43916d74653975efcf702cfb1d6_P1.jpg",
-            "source": "jsonld:image",
-            "priority": 5
-          }
-        ],
-        "assigned": true,
-        "publisherArticleUrl": "https://sports.khan.co.kr/en/article/202512011928437",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://sports.khan.co.kr/en/article/202512011928437",
-        "resolvedArticleHost": "sports.khan.co.kr"
-      },
-      {
-        "id": "79766dd5ce94c2854e02",
-        "status": "assigned",
-        "candidate": {
-          "url": "https://dimg.donga.com/wps/SPORTS/IMAGE/2024/07/17/125980533.1.jpg",
-          "source": "og:image",
-          "priority": 1
-        },
-        "candidates": [
-          {
-            "url": "https://dimg.donga.com/wps/SPORTS/IMAGE/2024/07/17/125980533.1.jpg",
-            "source": "og:image",
-            "priority": 1
-          }
-        ],
-        "assigned": true,
-        "publisherArticleUrl": "https://sports.donga.com/ent/article/all/20240717/125980537/1",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://sports.donga.com/ent/article/all/20240717/125980537/1",
-        "resolvedArticleHost": "sports.donga.com"
-      },
-      {
-        "id": "8f50dc6d53223ed4d24f",
-        "status": "assigned",
-        "candidate": {
-          "url": "https://cdn.hankooki.com/news/thumbnail/202406/169979_233784_1719543629_v150.jpg",
-          "source": "og:image",
-          "priority": 1
-        },
-        "candidates": [
-          {
-            "url": "https://cdn.hankooki.com/news/thumbnail/202406/169979_233784_1719543629_v150.jpg",
-            "source": "og:image",
-            "priority": 1
-          },
-          {
-            "url": "https://cdn.hankooki.com/news/photo/202406/169979_233784_1719543629.jpg",
-            "source": "jsonld:image",
-            "priority": 5
-          }
-        ],
-        "assigned": true,
-        "publisherArticleUrl": "https://www.hankooki.com/news/articleView.html?idxno=169979",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.hankooki.com/news/articleView.html?idxno=169979",
-        "resolvedArticleHost": "www.hankooki.com"
-      },
-      {
-        "id": "52959f96a2ea8066a8e0",
-        "status": "assigned",
-        "candidate": {
-          "url": "https://upload3.inven.co.kr/upload/2026/01/24/bbs/thumb/n9581315476.jpg",
-          "source": "link:image_src",
-          "priority": 3
-        },
-        "candidates": [
-          {
-            "url": "https://upload3.inven.co.kr/upload/2026/01/24/bbs/thumb/n9581315476.jpg",
-            "source": "link:image_src",
-            "priority": 3
-          }
-        ],
-        "assigned": true,
-        "publisherArticleUrl": "https://www.inven.co.kr/board/webzine/2097/2603829",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.inven.co.kr/board/webzine/2097/2603829",
-        "resolvedArticleHost": "www.inven.co.kr"
-      },
-      {
-        "id": "a39fd1e7ce7bccb2c9fb",
-        "status": "assigned",
-        "candidate": {
-          "url": "https://pimg.mk.co.kr/news/cms/202511/30/news-p.v1.20251130.46442d87182f44e1804a0ab2cf627bd2_R.jpg",
-          "source": "og:image",
-          "priority": 1
-        },
-        "candidates": [
-          {
-            "url": "https://pimg.mk.co.kr/news/cms/202511/30/news-p.v1.20251130.46442d87182f44e1804a0ab2cf627bd2_R.jpg",
-            "source": "og:image",
-            "priority": 1
-          },
-          {
-            "url": "https://pimg.mk.co.kr/news/cms/202511/30/news-p.v1.20251130.dd8f6baf26c84f15a82c81b2631924e6_R.jpg",
-            "source": "jsonld:image",
-            "priority": 5
-          },
-          {
-            "url": "https://pimg.mk.co.kr/news/cms/202511/30/news-p.v1.20251130.4394078ccc0742e0a54a1e84c792db5d_R.jpg",
-            "source": "jsonld:image",
-            "priority": 5
-          }
-        ],
-        "assigned": true,
-        "publisherArticleUrl": "https://www.mk.co.kr/en/musics/11480767",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.mk.co.kr/en/musics/11480767",
-        "resolvedArticleHost": "www.mk.co.kr"
-      },
-      {
-        "id": "2b490c27e2cfc959a39f",
-        "status": "assigned",
-        "candidate": {
-          "url": "https://pimg.mk.co.kr/news/cms/202511/30/news-p.v1.20251130.cb576af6bee64920a3e50c4d5787c5c7_R.jpg",
-          "source": "og:image",
-          "priority": 1
-        },
-        "candidates": [
-          {
-            "url": "https://pimg.mk.co.kr/news/cms/202511/30/news-p.v1.20251130.cb576af6bee64920a3e50c4d5787c5c7_R.jpg",
-            "source": "og:image",
-            "priority": 1
-          }
-        ],
-        "assigned": true,
-        "publisherArticleUrl": "https://www.mk.co.kr/en/musics/11480584",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.mk.co.kr/en/musics/11480584",
-        "resolvedArticleHost": "www.mk.co.kr"
+        "resolvedArticleUrl": "https://www.bntnews.co.kr/article/view/bnt202610230014",
+        "resolvedArticleHost": "www.bntnews.co.kr"
       }
     ]
   },
   "deduplicationComparison": {
-    "before": 262,
-    "after": 224,
-    "collapsed": 38,
+    "before": 54,
+    "after": 49,
+    "collapsed": 5,
     "method": "normalized exact headline first; canonical URL fallback"
   },
   "thumbnailPreservation": {
-    "checkedRecords": 1087,
+    "checkedRecords": 1307,
     "changedRecords": 0,
-    "protectedExistingIds": 1087,
+    "protectedExistingIds": 1307,
     "fields": [
       "thumbnailUrl",
       "thumbnailMetaFetch"
     ]
   },
-  "totalCandidates": 1307
+  "totalCandidates": 1314
 }
