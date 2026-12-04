@@ -3780,3 +3780,32 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - `data/photo-candidates.json` blob `8db3d56eedd74812555563d045d79c57dac36bec`: 32 records; 31 pending-review, 1 published.
 - `data/photos.json` blob `5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`: 8 curated records.
 - These three blob SHAs match the prior audit snapshot. No candidate promotion or review-state change occurred.
+
+
+
+## 2026-12-04 11:16 KST — Read-only schedule-gap monitor implementation
+
+### Live gate before implementation
+- Main: `0fd3fb742615e02e75240c107b75475aec4ca50d`. All 11 populated Actions pages were re-read: 1,053 runs (689 push, 331 pull_request, 3 workflow_dispatch, 30 schedule).
+- PR #188 remains merged at `fa4af70e75002b833534ef1881b9abc56a06318c`. Its first post-merge Production `event=schedule` is still not observed. Latest Production schedule remains #47040053563; newer schedule event #47214131672 belongs to Video dispatcher. Production #47240776938 is `event=push`, not schedule.
+- At 11:16:43 KST the 11:17 KST cron slot had not yet elapsed; no claim is made about that future slot.
+- PR #182/#92/#93/#94 remain Open / Unmerged. Data snapshot: discovery 1,314 with 273 protected shared-thumbnail records; photo candidates 32 (31 pending-review, 1 published); curated photos 8. No data or review-state mutation.
+
+### Implementation on `feat/read-only-schedule-gap-monitor`
+- Added `scripts/schedule-gap-monitor.mjs` and `npm run monitor:schedule`. It issues only a GitHub Actions GET against `actions/workflows/collect-and-deploy.yml/runs?event=schedule`; it does not dispatch, rerun, write repository content, or count other event types.
+- Reports actual Production execution `created_at` separately from `latestExpectedCronAt` and `firstUnobservedExpectedCronAt`. It parses the hourly UTC cron minute; default tolerance is 30 minutes and can be overridden with `SCHEDULE_GAP_TOLERANCE_MINUTES`.
+- Gap status is based on age of the first expected cron slot after the last actual execution creation time, not on assuming that `created_at` equals the nominal cron minute. This is an operational alert, not a diagnosis of GitHub's internal scheduler.
+- Added unit coverage for timestamp separation, delayed/fresh executions, push/manual exclusion, empty history, scoped GET behavior, cron validation and tolerance validation. Added workflow-contract regression to prevent broad repository-wide schedule lookup.
+
+### Verification state and next gate
+- Exact-head CI, merge, Production, Pages artifact and Deploy remain pending until GitHub executes the PR and merged workflow.
+- The monitor is intentionally not wired to auto-dispatch or mutate archive data; the hourly Production cron remains unchanged.
+- After exact-head CI passes, merge only this independent PR within the user's approval. Then verify Production tests/validation/data commit/run-log finalization/Pages artifact/Deploy and keep tracking the first genuine post-PR #188 Production `event=schedule`.
+- Preserve PR #182/#92/#93/#94, all 273 protected thumbnail assignments and all existing review states; never promote pending-review candidates.
+
+
+
+## 2026-12-04 11:19 KST — First exact-head CI feedback and test corrections
+- PR #189 first CI run #47250588232 exposed three test expectation issues (340 passed / 3 failed; no production code failure was indicated by these assertions).
+- Corrected the empty/non-schedule test's evaluation time so the latest due cron slot is within the configured 30-minute grace period; changed the invalid-cron fixture to an actually unsupported expression; updated the workflow-contract test to assert the interpolated Production workflow path constant rather than a fully expanded URL literal.
+- The CI failure is retained in history; rerun exact-head CI is required before merge. No protected PR or archive data was touched.

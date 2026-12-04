@@ -18,7 +18,8 @@
     "log:failure": "node scripts/failure-run-log.mjs",
     "log:finalize": "node scripts/finalize-run-log.mjs",
     "collect-photo-candidates": "node scripts/collect-photo-candidates.mjs",
-    "audit-video-thumbnails": "node scripts/audit-video-thumbnails.mjs"
+    "audit-video-thumbnails": "node scripts/audit-video-thumbnails.mjs",
+    "monitor:schedule": "node scripts/schedule-gap-monitor.mjs"
   },
   "engines": {
     "node": ">=20"

@@ -95,3 +95,13 @@ test('video dispatcher logs its actual scheduled event expression and creation t
   assert.ok(dispatcher.includes('createdAt=${created_at}'));
   assert.ok(dispatcher.includes('actor=${GITHUB_ACTOR}'));
 });
+
+
+test('schedule-gap monitor queries only the Production workflow schedule history', async () => {
+  const monitor = await readFile(new URL('../scripts/schedule-gap-monitor.mjs', import.meta.url), 'utf8');
+  assert.ok(monitor.includes("export const PRODUCTION_WORKFLOW_PATH = 'collect-and-deploy.yml'"));
+  assert.ok(monitor.includes('/actions/workflows/${PRODUCTION_WORKFLOW_PATH}/runs?event=schedule&per_page=100'));
+  assert.doesNotMatch(monitor, /\/actions\/runs\?event=schedule/);
+  assert.ok(monitor.includes("method: 'GET'"));
+  assert.ok(monitor.includes('automaticDispatch: false'));
+});
