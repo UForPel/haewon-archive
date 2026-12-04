@@ -3598,3 +3598,41 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Audited all 1,035 Actions runs across 11 pages: 678 push, 326 pull_request, 29 schedule, 2 workflow_dispatch. The latest observed scheduled Production is still #47040053563 (2026-12-03T05:05:47Z, event=schedule); no later schedule event appears in the full retrieved history despite the hourly cron. Cause is not established; do not call it a confirmed GitHub scheduler failure.
 - Latest Production for this change is #47203676267 (push) and Pages deploy succeeded. The Pages workflow step is verified; independent visual inspection of the public site and Shields SVGs remains unverified because the web verifier could not open those external/public pages.
 - Protected PR review lists #92/#93/#94 were empty at this audit and remain unmodified; all 273 legacy assignments and pre-existing candidate review states are preserved.
+
+
+## 2026-12-04 09:27 KST — Hourly Production schedule-gap investigation and telemetry improvement
+
+### Live baseline and protected scope
+- User-specified starting main 3973368dc8b3e68860489d34cbe8a5b1f374e212 was confirmed on GitHub. The scheduled Video downstream Production subsequently committed data and finalized its run log; current main at the end of this investigation is 59aa0a783203d20534932605a624e462fe27d490.
+- PR #182 remains Open / Unmerged at exact head 029be4278f41320c1e161ae12c8cf06426535081. PR #92/#93/#94 remain Open / Unmerged; no changes were made to them.
+- Live Production workflow state is active and its default-branch YAML still contains cron: "17 * * * *". Video dispatcher workflow state is also active; its default-branch cron is "17 23 * * *". No cron setting was changed in this cycle.
+
+### Full Actions history and schedule diagnosis
+- Retrieved all 1,037 workflow runs across 12 pages. Event totals: push=678, pull_request=326, schedule=30, workflow_dispatch=3.
+- Latest ordinary Production event=schedule is #47040053563, created 2026-12-03T05:05:47Z. No later ordinary Production schedule event is present in the complete retrieved history. At 2026-12-04 09:27 KST, that is a gap of approximately 19h21m. The next Production run #47214150199 was workflow_dispatch, not schedule.
+- A Video dispatcher run #47214131672 exists with event=schedule at 2026-12-03T22:08:06Z; it successfully dispatched Production. However, its configured cron is 17 23 * * * UTC, while the recorded run creation time is 22:08:06Z (about 69 minutes earlier). The dispatcher did not previously log github.event.schedule, so this run cannot be certified as the expected 23:17 UTC slot. This is a timestamp/trigger anomaly, not a verified cron match.
+- GitHub reports both workflows active and the Production cron syntax is valid. Official GitHub documentation states scheduled events can be delayed or dropped during high load; it also documents a separate stop condition if the workflow's associated actor account is suspended, deleted or deprovisioned. The available repository evidence does not establish which condition caused the missing hourly events. No specific scheduler-side root cause is claimed.
+- Existing 17-minute offset already avoids the top-of-hour minute. Repeatedly changing the cron without stronger evidence is not justified. A real event's absence leaves no run log to inspect; only the next observed run can measure the elapsed interval retrospectively.
+
+### Video dispatcher → Production evidence
+- Dispatcher #47214131672 completed successfully. Its job log shows the gh workflow run command with search_pack=video and the downstream run URL.
+- Production #47214150199 completed with event=workflow_dispatch, actor github-actions[bot], and run-log searchPackInput=video.
+- Production job succeeded: npm test 332/332, collection and validation passed, Pages artifact 15778596842 (github-pages, 1,330,242 bytes) uploaded, Deploy to GitHub Pages succeeded, and run-log finalization succeeded. Data commit 724b779 was followed by finalization commit/current main 59aa0a783203d20534932605a624e462fe27d490.
+- Run log data/run-logs/47214150199.json records trigger=workflow_dispatch, searchPackInput=video, queueDelayMs=6000, durationMs=55928, status=success, and deployment success. data/news-collection-status.json records searchPack=6, 6/6 successful requested queries, and 220 added discovery records.
+
+### Current data and preservation audit
+- data/discovery.json: 1,307 records. The legacy shared-image URL still occurs on exactly 273 records.
+- data/photo-candidates.json: 31 records; 30 pending-review, 1 published. No automatic promotion was performed.
+- data/photos.json: 8 curated records. No new curated photo link was added by this Production.
+- PR #182 remains unmerged; its proposed 49 provenance-backed rows and SBSKPOP video remain PR-only.
+
+### Implemented on branch ops/schedule-gap-telemetry
+- scripts/run-log.mjs and schemas/run-log.schema.json: schema v1.2.0 adds previousScheduledProductionRunId, previousScheduledProductionCreatedAt and elapsedSincePreviousScheduledProductionMs. The interval is calculated from the previous actual scheduled Production run to the current run's creation timestamp, including workflow_dispatch runs; invalid/future timestamps are omitted.
+- .github/workflows/collect-and-deploy.yml: reads the most recent Production event=schedule from the workflow-specific Actions endpoint and passes its ID/time to the logger. This is retrospective telemetry; it does not create a second scheduler or guarantee missing events will be delivered.
+- .github/workflows/video-dispatch.yml: emits the actual event name, github.event.schedule, run creation timestamp and actor in the dispatcher job log, to diagnose the observed timestamp mismatch on the next genuine scheduled execution.
+- tests/run-log.test.mjs and tests/workflow-contract.test.mjs add interval calculation, invalid timestamp and workflow contract coverage. Local execution has not yet been claimed; exact-head PR CI is the next verification gate.
+
+### Verification boundary / next actions
+- No merge or Production run for the new telemetry code has occurred yet. PR exact-head CI must validate YAML, tests and schema before merge. Then verify merge SHA, exact-head CI, Production, run-log telemetry, Pages artifact and Deploy step.
+- README Shields image SVGs were not visually confirmed in a browser. Homepage counter markup and responsive CSS are present, but a real mobile browser render remains unverified.
+- Continue investigating the schedule actor/timestamp anomaly using the newly logged event expression and creation time. If subsequent scheduled Production events remain absent while workflow state stays active, collect evidence for GitHub Support rather than asserting an unproven root cause.
