@@ -3952,3 +3952,30 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Rechecked current KST at 14:17:59. The full 11-page Actions inventory was refreshed after the 14:17 KST Production cron minute: still 1,060 runs total, Monitor `440380276` remains at zero runs, and Production `422009245` still has no `event=schedule` later than PR #188 merge (`2026-12-04T00:55:20Z`). Latest Production schedule remains `#47040053563` from Dec 3. The 14:17 slot has no visible run yet at 14:17:59; because GitHub can delay schedule event creation, do not label it conclusively dropped at this immediate check.
 - No qualifying Production schedule exists, so the conditional schema 1.2.0 / tests / validation / data commit / run-log / Pages artifact / Deploy audit remains gated and was not performed.
 - Next nominal checks: Monitor 14:47 KST; Production 15:17 KST. Root cause remains **UNCONFIRMED**. No manual dispatch or configuration change.
+
+
+## 2026-12-04 14:48:10 KST — Post-slot schedule evidence audit
+
+### Live revision and Actions inventory
+- Re-read main: exact HEAD is 63283157ae1b5a94fabc78f8457ee3a8634f7091, matching the requested starting revision.
+- Queried the complete Actions run inventory: 1,060 runs across 11 pages. Production workflow 422009245 has 691 runs: 659 push, 29 schedule, 3 workflow_dispatch. Monitor workflow 440380276 has zero runs across all events.
+- Monitor workflow metadata is active; its default-branch YAML has cron 47 * * * * UTC and read-only permissions actions: read, contents: read. The 14:47 KST slot has no matching run as of 14:48:10 KST. With no run, there is no actual event=schedule evidence and no job output to inspect.
+- Production workflow metadata is active; its default-branch YAML has cron 17 * * * * UTC. Latest observed Production schedule remains run 47040053563, created 2026-12-03 05:05:47Z (14:05:47 KST Dec 3). PR #188 merged at 2026-12-04 00:55:20Z (09:55:20 KST); no Production event=schedule exists after that merge.
+- The 14:17 KST Production slot was rechecked at 14:48:10 KST; no matching post-merge scheduled run is present. Latest overall Production run 47251806871 is push, not schedule evidence. The 15:17 KST slot is still in the future and remains pending.
+- No manual dispatch, workflow rerun, cron change, or workflow configuration change was made.
+
+### Root-cause disposition
+- Confirmed: Monitor has no recorded runs; Production has no recorded event=schedule after PR #188 merge; no Monitor output exists.
+- The reason these scheduled runs have not appeared remains UNCONFIRMED. Do not infer scheduler delay, permission failure, branch policy, account status, or GitHub incident without direct evidence.
+- The absence of a run in the inventory at this timestamp is a point-in-time observation, not proof that GitHub permanently dropped a slot.
+
+### Data and review preservation
+- data/discovery.json: 1,318 records; blob d66553ee66188224d0c7331b52d6aed327a0bc40. The repeated legacy thumbnailUrl group remains exactly 273 records. Current data telemetry reports thumbnailPreservation.checkedRecords=1318, changedRecords=0, protectedExistingIds=1318.
+- data/photo-candidates.json: 33 records; blob a9e33e85b3ec1295f3b295aac0fa817363d751f6; statuses remain 32 pending-review, 1 published.
+- data/photos.json: 8 records; blob 5c0e01c3e7c78e39e3ad372bdfaf0228197d501f.
+- data/news-collection-status.json: blob 4b8c11646eb955028c8ceaa296b958a615b1123f, searchPack=2, added=0; this is not proof of a scheduled Production execution.
+- PR #182 and protected PR #92/#93/#94 remain open and unmerged. Their review-submission and inline-review-comment collections each returned zero entries in this read-only check. No PR, review, candidate status, archive data, or thumbnail assignment was modified. No pending-review record was promoted.
+
+### Next verification gate
+- After 15:17 KST, refresh the full Actions inventory and verify Production workflow 422009245 only by actual event=schedule. If a qualifying run appears, inspect that exact run's jobs/logs, schema 1.2.0 telemetry, tests, validation, data commit, final run-log, Pages artifact, and Deploy step. If it does not appear, record only the observed absence at the new check time; keep the cause UNCONFIRMED.
+- Keep Monitor output marked unavailable until an actual Monitor run exists. Do not treat push or workflow_dispatch as schedule evidence.
