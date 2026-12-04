@@ -12,7 +12,7 @@ function readJson(path) {
   return readFile(resolve(ROOT, path), 'utf8').then(JSON.parse);
 }
 
-export function buildRunLog({ runId, startedAt, finishedAt, queuedAt = '', trigger, scheduleExpression = '', searchPackInput = '', status, newsStatus = {}, videoCount, photoCount, changedPaths = [] }) {
+export function buildRunLog({ runId, startedAt, finishedAt, queuedAt = '', trigger, scheduleExpression = '', searchPackInput = '', previousScheduleRunId = '', previousScheduleCreatedAt = '', status, newsStatus = {}, videoCount, photoCount, changedPaths = [] }) {
   const itemsFetched = Number(status.itemsFetched) || 0;
   const itemsAdded = Number(status.itemsAdded) || 0;
   const itemsDuplicate = Number(status.itemsDuplicate) || 0;
@@ -83,7 +83,7 @@ export function buildRunLog({ runId, startedAt, finishedAt, queuedAt = '', trigg
       : {})
   };
   const record = {
-    schemaVersion: '1.1.0',
+    schemaVersion: '1.2.0',
     runId: String(runId),
     startedAt,
     finishedAt,
@@ -91,6 +91,7 @@ export function buildRunLog({ runId, startedAt, finishedAt, queuedAt = '', trigg
     ...(trigger === 'schedule' && typeof scheduleExpression === 'string' && scheduleExpression.trim() ? { scheduleExpression: scheduleExpression.trim() } : {}),
     ...(trigger === 'workflow_dispatch' && ['rotating', 'photo', 'video'].includes(searchPackInput) ? { searchPackInput } : {}),
     ...(queuedAt && !Number.isNaN(Date.parse(queuedAt)) ? { queuedAt: new Date(queuedAt).toISOString(), queueDelayMs: Math.max(0, Date.parse(startedAt) - Date.parse(queuedAt)) } : {}),
+    ...(String(previousScheduleRunId).match(/^\d+$/) && Number.isFinite(Date.parse(previousScheduleCreatedAt)) && Number.isFinite(Date.parse(queuedAt || startedAt)) && Date.parse(queuedAt || startedAt) >= Date.parse(previousScheduleCreatedAt) ? { previousScheduledProductionRunId: String(previousScheduleRunId), previousScheduledProductionCreatedAt: new Date(previousScheduleCreatedAt).toISOString(), elapsedSincePreviousScheduledProductionMs: Date.parse(queuedAt || startedAt) - Date.parse(previousScheduleCreatedAt) } : {}),
     mode: 'production',
     status: overallStatus,
     countsScope: String(status.source || 'nmixx-youtube'),
@@ -130,6 +131,8 @@ async function main() {
     trigger: process.env.GITHUB_EVENT_NAME || 'unknown',
     scheduleExpression: process.env.GITHUB_EVENT_SCHEDULE || '',
     searchPackInput: process.env.GITHUB_EVENT_INPUTS_SEARCH_PACK || '',
+    previousScheduleRunId: process.env.PREVIOUS_SCHEDULE_RUN_ID || '',
+    previousScheduleCreatedAt: process.env.PREVIOUS_SCHEDULE_CREATED_AT || '',
     status, newsStatus, videoCount: videos.length, photoCount: photos.length, changedPaths
   });
   await mkdir(LOG_DIR, { recursive: true });
