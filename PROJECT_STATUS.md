@@ -2289,3 +2289,12 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - Improvement branch ops/schedule-gap-telemetry adds retrospective interval fields to run-log schema v1.2.0, queries the previous scheduled Production run, and logs dispatcher event expression/creation timestamp. Tests were added but are not yet CI-verified. Do not claim deployed until PR exact-head CI, merge and Production are confirmed.
 - PR #182 remains open/unmerged. PR #92/#93/#94 remain open/unmerged and untouched. No candidate review state was promoted.
 - README Shields rendered SVGs and real-browser mobile QA remain unverified; homepage counter markup and responsive CSS exist in main.
+
+
+## 2026-12-04 — PR #188 merged; Production schedule audit
+- Current main: `fa4af70e75002b833534ef1881b9abc56a06318c`. PR #188 merged as squash commit `fa4af70e75002b833534ef1881b9abc56a06318c` after exact-head CI #47237968369 and #47238101863 both succeeded on `f37e88a4883f167a5b04dde296440b81e96eae3a`. CI #47238101863 log confirms 335/335 tests passed and data validation passed (249 schema-valid run logs).
+- Production Actions history: 1,052 total runs across 12 pages at audit snapshot; 29 Production schedule events. Last ten Production schedule created_at intervals: 24h32m45s, 21h36m46s, 15h11m22s, 11h28m24s, 5h06m26s, 6h12m13s, 13h13m04s, 8h45m44s, 14h14m25s. The newest seven logs use `17 * * * *`; three older logs contain prior daily schedule expressions, confirming historical cron drift. Job duration is only ~18–48 seconds and queue delay 4–7 seconds in these samples, so long job execution does not explain the gaps.
+- Ten-run outcomes: 6 success / 4 partial. Partial outcomes primarily record Bing RSS HTML/redirect responses; distinguish this feed issue from missing schedule events.
+- PR #182 remains open/unmerged; PR #92/#93/#94 remain open/unmerged and untouched. Their review lists and inline review threads are empty. PR #188 made no data changes.
+- Data protection: discovery 1,307; most frequent shared thumbnail URL exactly 273 rows; photo candidates 31 (30 pending-review, 1 published); curated photos 8. No review-state promotion.
+- Production cron remains `17 * * * *`; workflow retains `actions: read`. The new telemetry is merged but not yet observed in a Production run. No post-merge run with merge SHA and event=push appeared in immediate Actions check; no post-merge data commit, artifact or Pages deployment is claimed. The connector has no workflow_dispatch action; wait for genuine scheduled execution or use authorized Actions dispatch.
