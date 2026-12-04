@@ -90,7 +90,7 @@ test('failure artifact uploads only the current run attempt failure log', async 
 
 test('video dispatcher logs its actual scheduled event expression and creation timestamp', async () => {
   const dispatcher = await readFile(new URL('../.github/workflows/video-dispatch.yml', import.meta.url), 'utf8');
-  assert.ok(dispatcher.includes("GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule || ''' }}"));
+  assert.ok(dispatcher.includes("GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule || '' }}"));
   assert.ok(dispatcher.includes('scheduleExpression=${GITHUB_EVENT_SCHEDULE:-none}'));
   assert.ok(dispatcher.includes('createdAt=${created_at}'));
   assert.ok(dispatcher.includes('actor=${GITHUB_ACTOR}'));
