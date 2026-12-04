@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.2.0",
+  "runId": "47292054751",
+  "startedAt": "2026-12-04T07:47:32.000Z",
+  "finishedAt": "2026-12-04T07:47:51.358Z",
+  "trigger": "github_push",
+  "queuedAt": "2026-12-04T07:47:27.000Z",
+  "queueDelayMs": 5000,
+  "previousScheduledProductionRunId": "47277893279",
+  "previousScheduledProductionCreatedAt": "2026-12-04T05:59:40.000Z",
+  "elapsedSincePreviousScheduledProductionMs": 6467000,
+  "mode": "production",
+  "status": "partial",
+  "countsScope": "nmixx-youtube",
+  "news": {
+    "fetched": 20,
+    "uniqueIncoming": 18,
+    "newUrlCandidates": 1,
+    "added": 0,
+    "deduplicationComparison": {
+      "before": 20,
+      "after": 18,
+      "collapsed": 2,
+      "method": "normalized exact headline first; canonical URL fallback"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "nmixx-youtube",
+      "outcome": "skipped",
+      "itemsSeen": 0
+    },
+    {
+      "sourceId": "google-news-rss",
+      "outcome": "partial",
+      "itemsSeen": 1,
+      "errorCode": "RSS_QUERY_FAILURES"
+    },
+    {
+      "sourceId": "bing-news-rss",
+      "outcome": "success",
+      "itemsSeen": 19
+    },
+    {
+      "sourceId": "newsis-rss",
+      "outcome": "success",
+      "itemsSeen": 0
+    }
+  ],
+  "queryFailures": [
+    {
+      "sourceId": "google-news-rss",
+      "query": "오해원 팬미팅 기사",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    }
+  ],
+  "counts": {
+    "discovered": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "uncertain": 0
+  },
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "changedPaths": [
+    "data/collection-status.json",
+    "data/improvement-cycle.json",
+    "data/news-collection-status.json",
+    "data/quality-metrics.json",
+    "data/query-failure-history.json",
+    "data/video-thumbnail-health.json",
+    "data/run-logs"
+  ],
+  "durationMs": 19358,
+  "deployment": {
+    "outcome": "pending"
+  }
+}

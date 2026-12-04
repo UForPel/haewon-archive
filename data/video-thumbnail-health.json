@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
-  "checkedAt": "2026-12-04T07:26:57.445Z",
-  "checked": 35,
-  "ok": 35,
+  "checkedAt": "2026-12-04T07:47:39.642Z",
+  "checked": 36,
+  "ok": 36,
   "failed": 0,
   "records": [
     {
@@ -324,6 +324,16 @@
       "errorCode": "",
       "method": "HEAD",
       "checkedAt": "2026-12-02T06:17:15.019Z"
+    },
+    {
+      "videoId": "jqWrtXAmJaM",
+      "thumbnailUrl": "https://i.ytimg.com/vi/jqWrtXAmJaM/hqdefault.jpg",
+      "statusCode": 200,
+      "contentType": "image/jpeg",
+      "ok": true,
+      "errorCode": "",
+      "method": "HEAD",
+      "checkedAt": "2026-12-04T07:47:39.642Z"
     },
     {
       "videoId": "FdKq8mgRwLM",

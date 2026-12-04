@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T07:26:57.840Z",
+  "generatedAt": "2026-12-04T07:47:40.156Z",
   "discoveryRelevance": {
     "totalCandidates": 1443,
     "articleCandidates": 1041,
@@ -24,9 +24,9 @@
     "unresolvedRepeatedUnverifiedThumbnail": 90,
     "unresolvedWithProvenanceImage": 2,
     "unresolvedOtherUnverifiedThumbnail": 0,
-    "archivedVideos": 35,
-    "archivedVideosWithThumbnail": 35,
-    "archivedVideosWithMatchingYoutubeThumbnail": 35,
+    "archivedVideos": 36,
+    "archivedVideosWithThumbnail": 36,
+    "archivedVideosWithMatchingYoutubeThumbnail": 36,
     "archivedVideosMissingThumbnail": 0,
     "interpretation": "Only explicit HTTPS YouTube video URLs found as complete URL values in public discovery metadata can identify a video for thumbnail matching. Repeated unverified wrapper images are counted but never treated as video thumbnails; opaque news-wrapper URLs are not decoded."
   },
@@ -1613,15 +1613,15 @@
   },
   "collection": {
     "newsQueriesRequested": 6,
-    "newsQueriesSuccessful": 6,
+    "newsQueriesSuccessful": 5,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
     "bingNewsCandidates": 19,
-    "newsQuerySuccessRate": 100,
+    "newsQuerySuccessRate": 83,
     "youtubeStatus": "disabled",
-    "videosTotal": 35,
+    "videosTotal": 36,
     "newsCandidatesTotal": 1443,
-    "newsUniqueFetched": 19,
+    "newsUniqueFetched": 18,
     "newsAddedLastRun": 0,
     "duplicateBeforeMergeLastRun": 2,
     "duplicateGroupsCurrent": 1443,
@@ -1629,8 +1629,8 @@
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 21,
-      "after": 19,
+      "before": 20,
+      "after": 18,
       "collapsed": 2,
       "method": "normalized exact headline first; canonical URL fallback"
     },
@@ -2766,8 +2766,8 @@
     {
       "source": "Google News RSS",
       "requested": 6,
-      "successful": 6,
-      "successRate": 100
+      "successful": 5,
+      "successRate": 83
     },
     {
       "source": "NMIXX YouTube Atom",
@@ -4180,7 +4180,7 @@
     "sampledItems": 40,
     "checked": 41,
     "broken": [],
-    "rateLimited": 0,
+    "rateLimited": 2,
     "unreachable": 1,
     "thumbnailMissing": 1031,
     "results": [
@@ -4379,8 +4379,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNVC15UTRUazF6T3hsSV91Mjhxc2FvZV95UmJfaVBpcnFsVDVrTFMzYVpNcUYzQWp1ck9zNkhVNDlLX1d4R2E0a19ZR3VFc0N2QlhvZnNfZ0ltSGNTQ2ltSlc3dGJDdE9HSThhTFdITGJxOUI5dEllUU1KQnRZemNzZnh6Y3RmOUotMS1jdW1R?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -4397,8 +4397,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5JNnJER1VBa3IxVzEtQXNGbWhRQk1acDhnSEtVYnNrV3Z5d3ZrMlBtSkVOa0lpMy1TdUxlRjJnTkg2YTQ2cGxFc1hVWTdrQWdnTVJnM2gybDdFcTVB?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "thumbnail",
@@ -7111,7 +7111,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-04T07:26:57.894Z",
+    "generatedAt": "2026-12-04T07:47:40.215Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -9141,8 +9141,8 @@
     ]
   },
   "videoThumbnailResponseAudit": {
-    "sampledUniqueUrls": 35,
-    "checked": 35,
+    "sampledUniqueUrls": 36,
+    "checked": 36,
     "nonImage": [],
     "broken": [],
     "unreachable": [],
@@ -9373,6 +9373,13 @@
         "isImage": true
       },
       {
+        "url": "https://i.ytimg.com/vi/jqWrtXAmJaM/hqdefault.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "ok": true,
+        "isImage": true
+      },
+      {
         "url": "https://i.ytimg.com/vi/FdKq8mgRwLM/hqdefault.jpg",
         "status": 200,
         "contentType": "image/jpeg",
@@ -9394,7 +9401,7 @@
         "isImage": true
       }
     ],
-    "imageSuccessCount": 35,
+    "imageSuccessCount": 36,
     "imageSuccessRate": 100
   },
   "articleAccessibilityAudit": {
@@ -9407,8 +9414,8 @@
     "checked": 12,
     "total": 116,
     "counts": {
-      "http-responded": 7,
-      "blocked": 2,
+      "http-responded": 6,
+      "blocked": 3,
       "paywall": 0,
       "not-found": 3,
       "uncertain": 0
@@ -9497,8 +9504,8 @@
       {
         "articleId": "8483bee976c1fb0427a8",
         "url": "https://sports.khan.co.kr/en/article/202609201357007",
-        "status": 200,
-        "state": "http-responded",
+        "status": 403,
+        "state": "blocked",
         "finalHost": "sports.khan.co.kr",
         "method": "HEAD"
       },
