@@ -2319,3 +2319,19 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - **Data baseline:** discovery 1,314 (unique URLs 1,314); photo candidates 32 (31 pending-review / 1 published); curated photos 8; legacy shared-thumbnail URL group 273. No candidate promotion or protected record mutation.
 - **Protected PRs:** #182 and #92/#93/#94 remain Open / Unmerged and untouched.
 - **Next gate:** wait for actual Production `event=schedule` and repeat end-to-end telemetry/data/artifact/deploy verification. Do not force a manual run or relabel push as schedule. Cron remains `17 * * * *` UTC.
+
+
+## 2026-12-04 10:49 KST — PR #188 first scheduled runtime gate
+
+- Main at audit: `cdd17ccecb205e93a01bb4c411bc309255d14ea0`; all 11 Actions pages / 1,053 runs inspected (689 push, 331 pull_request, 3 workflow_dispatch, 30 schedule).
+- PR #188 merged at `fa4af70e75002b833534ef1881b9abc56a06318c`; exact-head CI #47238101863: 335/335 tests, validation passed.
+- Production workflow is Active on default branch main; cron is still `17 * * * *`.
+- **First post-merge Production `event=schedule`: NOT OBSERVED.** Latest Production schedule remains #47040053563 at `2026-12-03T05:05:47Z`. No Production schedule run exists after the merge / 10:17 KST slot. Current gap at 10:49:35 KST is 20h43m48s from the latest Production schedule run object.
+- Latest 10 Production scheduled run logs: seven schema 1.1.0 + three schema 1.0.0; all had validation and deployment success. None is schema 1.2.0.
+- Schema 1.2.0 is proven only on push Production #47240776938: previous run ID `47040053563`, created `2026-12-03T05:05:47.000Z`, elapsed `72170000` ms. It is not schedule evidence.
+- Push Production #47240776938 closeout succeeded: 335/335 tests, validation, data commit `f8a9a945358edbb5bc90ee6b76393f186aa8df9f`, finalized run-log commit `e352eae90ffb6c9adcb5c92c53e7dbfbe61ca257`, Pages artifact #15790063538, Deploy to GitHub Pages.
+- Timestamp caveat: latest schedule run `created_at` values do not consistently align with cron minute :17. Current telemetry is based on run creation / queue timestamps, not nominal cron slots.
+- Root cause remains unconfirmed. Workflow is Active, main is default branch, cron is present, repo has recent activity. GitHub documents scheduler delays/drops under high load and schedule stoppage if associated actor is suspended/deleted/deprovisioned; no internal scheduler diagnosis is exposed through repo Actions.
+- Improvement opportunity: read-only schedule-gap monitor with tolerance + explicit regression test for Production-workflow-scoped schedule lookup. It must not auto-dispatch a replacement or mislabel event types.
+- Data protection unchanged: discovery 1,314 and 273 repeated legacy thumbnail records; photo candidates 32 (31 pending-review, 1 published); curated photos 8. Blob SHAs match prior audit.
+- PR #182/#92/#93/#94 remain Open / Unmerged and untouched.
