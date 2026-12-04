@@ -2335,3 +2335,12 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - Improvement opportunity: read-only schedule-gap monitor with tolerance + explicit regression test for Production-workflow-scoped schedule lookup. It must not auto-dispatch a replacement or mislabel event types.
 - Data protection unchanged: discovery 1,314 and 273 repeated legacy thumbnail records; photo candidates 32 (31 pending-review, 1 published); curated photos 8. Blob SHAs match prior audit.
 - PR #182/#92/#93/#94 remain Open / Unmerged and untouched.
+
+
+
+## 2026-12-04 11:16 KST — Schedule-gap monitor implementation status
+- Main baseline: `0fd3fb742615e02e75240c107b75475aec4ca50d`.
+- First genuine Production `event=schedule` after PR #188 remains NOT OBSERVED; latest Production schedule #47040053563. Newer schedule #47214131672 is Video dispatcher; Production #47240776938 is `push`.
+- Read-only monitor is on `feat/read-only-schedule-gap-monitor`: exact Production workflow endpoint, schedule event filter, UTC hourly cron calculations, 30-minute default tolerance, separate actual execution-created and expected-cron timestamps, no dispatch/write behavior.
+- Regression tests cover workflow endpoint scoping and timestamp distinction. Exact-head CI and merge/deploy results are pending.
+- Safeguards: PR #182/#92/#93/#94 remain Open / Unmerged; discovery 1,314 / protected shared-thumbnail group 273; photo candidates 32 (31 pending-review, 1 published); curated photos 8. No archive data or review-state mutation.

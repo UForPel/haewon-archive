@@ -2239,3 +2239,18 @@ Haewon Archive 다음 개발 주기를 진행해. 최신 main과 Actions 전체�
 ```
 
 **바로가기:** [Haewon Archive 사이트](https://uforpel.github.io/haewon-archive/) · [GitHub 저장소](https://github.com/UForPel/haewon-archive) · [Actions 전체](https://github.com/UForPel/haewon-archive/actions) · [PR #188](https://github.com/UForPel/haewon-archive/pull/188) · [PR #182](https://github.com/UForPel/haewon-archive/pull/182)
+
+
+
+## Next development — read-only schedule-gap monitor
+
+**Completed:** Added a read-only monitor and regression tests on `feat/read-only-schedule-gap-monitor`. It queries only the Production workflow's scheduled runs and distinguishes execution `created_at` from nominal cron slots. It never dispatches or writes data.
+
+**Still pending:** Exact-head PR CI, merge, and post-merge Production/Pages verification. The first Production `event=schedule` after PR #188 is still not observed; the 11:17 KST slot was still future at the 11:16 KST checkpoint.
+
+**Copy-ready next prompt:**
+```text
+Haewon Archive 다음 개발 주기를 진행해. feat/read-only-schedule-gap-monitor PR의 exact-head CI 결과를 확인하고, 실패 시 수정해 재검증해. CI 통과 후에만 승인 범위 내 병합하고 Production tests/validation/data commit/run-log finalization/github-pages artifact/Deploy를 각각 확인해. PR #188 이후 첫 실제 Production event=schedule도 계속 추적해. PR #182/#92/#93/#94와 273개 보호 thumbnail 기록, 모든 기존 review 상태는 절대 변경하지 마. SESSION_LOG, PROJECT_STATUS, BUTTONS_AND_ACTIONS를 갱신해.
+```
+
+**바로가기:** [Haewon Archive 사이트](https://uforpel.github.io/haewon-archive/) · [GitHub 저장소](https://github.com/UForPel/haewon-archive) · [Actions](https://github.com/UForPel/haewon-archive/actions)
