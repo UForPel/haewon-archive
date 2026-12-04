@@ -2187,3 +2187,11 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Dispatcher job logs will expose event name, exact github.event.schedule expression, creation timestamp and actor so an event's cron can be distinguished from its wall-clock run time.
 - Regression coverage is added in tests/run-log.test.mjs and tests/workflow-contract.test.mjs. Live telemetry remains pending exact-head CI, merge and a subsequent Production execution.
 - Homepage counters remain data-driven for videos, curated photo links and pending photo review; narrow-screen wrapping is present. Live mobile browser QA and rendered Shields SVG verification remain outstanding.
+
+
+## Schedule gap telemetry — merged 2026-12-04
+- PR #188 merged at `fa4af70e75002b833534ef1881b9abc56a06318c` after exact-head CI #47237968369 and #47238101863 passed; #47238101863 confirms 335/335 tests and validation.
+- Run-log schema v1.2.0 now supports previous scheduled Production run ID/time and elapsed interval. Video dispatcher logs exact event expression, creation time and actor.
+- Last ten Production scheduled run intervals were 24h32m45s, 21h36m46s, 15h11m22s, 11h28m24s, 5h06m26s, 6h12m13s, 13h13m04s, 8h45m44s, 14h14m25s. Newest seven show current hourly cron; three older run logs preserve historical daily cron expressions.
+- No post-merge Production run/data commit/Pages artifact/Deploy was visible in the immediate Actions check. New telemetry remains awaiting its first live Production observation. No manual dispatch capability is exposed by the current GitHub connector.
+- PR #182 and protected PR #92/#93/#94 remain open/unmerged; shared thumbnail URL count 273; candidates 30 pending-review + 1 published; photos 8. No auto-promotion or review-state change.
