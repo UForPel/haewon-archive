@@ -3734,3 +3734,49 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 ### Scope and next gate
 - PR #182/#92/#93/#94 remain untouched; 273 protected thumbnail records and all current review states preserved. No local-device access or external contact.
 - Keep the hourly cron unchanged. Wait for and verify a genuine post-merge Production `event=schedule` run. For that run independently prove all three telemetry fields, test/validation, data commit, final run-log, `github-pages` artifact and Pages Deploy step. If schedule events remain absent, investigate using actual Actions evidence; do not label a push as schedule.
+
+
+## 2026-12-04 10:49 KST — PR #188 first scheduled Production audit (follow-up)
+
+### Live GitHub state and complete Actions inventory
+- Re-read all seven operating documents and rechecked default branch. Main at audit start: `cdd17ccecb205e93a01bb4c411bc309255d14ea0`.
+- Actions API pagination: all 11 pages, 1,053 workflow runs returned. Event totals: push 689, pull_request 331, workflow_dispatch 3, schedule 30.
+- Schedule event collection: 30 total events. The latest Production schedule is still #47040053563 (`2026-12-03T05:05:47Z`, `event=schedule`, conclusion success, head `5cf5ceb19a051cfde0cf50a9e025c81e2f6efa43`). The only newer schedule event is Video dispatcher #47214131672, not Production.
+- PR #188 is merged (merge SHA `fa4af70e75002b833534ef1881b9abc56a06318c`); exact-head CI #47238101863 passed 335/335 tests and validation. Main workflow `.github/workflows/collect-and-deploy.yml` is Active, default branch is main, and its cron remains `17 * * * *`.
+- PR #182/#92/#93/#94 remain Open / Unmerged. No changes were made to these PRs.
+
+### First real post-merge schedule — NOT OBSERVED
+- PR #188 merge time: `2026-12-04T00:55:20Z` (09:55:20 KST). The first subsequent hourly cron slot was 10:17 KST (`2026-12-04T01:17:00Z`).
+- At 10:49:35 KST, Actions contained no Production `event=schedule` run after #47040053563. Latest schedule inventory confirms no matching run for the 10:17 KST slot. No schedule-triggered run ID exists to verify schema 1.2.0 telemetry, data commit, finalized run-log, Pages artifact, or Deploy.
+- The previous Production schedule was created at `2026-12-03T05:05:47Z`; elapsed time to audit time is 20h43m48s. Twenty-one hourly cron opportunities from 14:17 KST Dec 3 through 10:17 KST Dec 4 have no Production schedule event in the current Actions inventory.
+- Do not substitute Video dispatcher #47214131672, push Production #47240776938, or workflow_dispatch for the requested Production schedule evidence.
+
+### Last 10 Production schedule run-log cross-check
+- The latest seven records (#47040053563, #46810659596, #46594327645, #46453864987, #46352203809, #46321800635, #46286905354) use schema 1.1.0; the preceding three (#46221737424, #46178696133, #46108902884) use schema 1.0.0.
+- All 10 have `trigger=github_schedule`, validation passed, and deployment success. The latest seven record `scheduleExpression=17 * * * *`.
+- Audit anomaly: run object `created_at` / run-log `queuedAt` timestamps do not consistently land on cron minute :17 (e.g. #47040053563 at :05, #46810659596 at :33, #46594327645 at :56). The schema currently measures elapsed time between prior run creation and current queue time; it does not receive GitHub's nominal cron-slot timestamp. Do not interpret it as exact time since the planned cron tick.
+
+### Schema 1.2.0 telemetry — push evidence only
+- Production push run #47240776938 (run 688, actor UForPel, created `2026-12-04T01:08:37Z`, HEAD `fa4af70e75002b833534ef1881b9abc56a06318c`) is successful but is explicitly `event=push`, not schedule.
+- Its finalized run-log `data/run-logs/47240776938.json` has schemaVersion `1.2.0`, trigger `github_push`, and all three fields:
+  - `previousScheduledProductionRunId=47040053563`
+  - `previousScheduledProductionCreatedAt=2026-12-03T05:05:47.000Z`
+  - `elapsedSincePreviousScheduledProductionMs=72170000` (20h02m50s from previous run creation to current run queue time).
+- This proves schema 1.2.0 serialization and validation on a push run only. The first genuine scheduled runtime remains pending.
+
+### Push Production closeout (not a substitute for schedule)
+- Production #47240776938: tests 335/335 pass, fail 0; data validation passed (1,314 discovery entries, 35 videos, 8 photos, 250 schema-valid run logs after this run); collection data commit `f8a9a945358edbb5bc90ee6b76393f186aa8df9f`; final run-log commit `e352eae90ffb6c9adcb5c92c53e7dbfbe61ca257`.
+- Job #144731551818 steps all succeeded including data commit, Pages artifact upload, Deploy to GitHub Pages, and post-deploy run-log finalization.
+- Pages artifact #15790063538 (`github-pages`, 1,338,056 bytes) was present and unexpired at audit.
+
+### Root-cause assessment and recursive improvement opportunities
+- Repository-side checks found no obvious trigger misconfiguration: workflow is Active, main is the default branch, cron is present on main, repository has recent commits, and the project is public. Public Actions history does not expose GitHub's internal scheduler queue or the reason a specific schedule event was not created.
+- GitHub's official troubleshooting guidance says schedule events can be delayed or dropped under high Actions load; it also documents that schedules may stop if the workflow-associated actor is suspended, deleted, or deprovisioned. Neither condition is proven here. The cron is offset to minute 17, so the usual top-of-hour peak is less likely but does not rule out platform delivery loss. Root cause remains **unconfirmed; scheduler-side event delivery is the leading hypothesis**.
+- Recursive improvement: add a read-only schedule-gap monitor that reports when the last Production schedule is older than the expected hourly cadence plus a tolerance. It must never dispatch Production as a replacement or relabel a push/manual run as schedule. Add an explicit test that the telemetry lookup stays scoped to `collect-and-deploy.yml` (not all repository schedule events), and document that elapsed time is run-created-to-run-queued time, not nominal cron-slot time.
+- No cron change, manual dispatch, code mutation, protected PR mutation, data/review mutation, local-device access, or external contact was performed in this cycle.
+
+### Protected data snapshot
+- `data/discovery.json` blob `8164469156d3bfb12f85b1a6caed1f1f3d47ea3f`: 1,314 records / 1,314 unique URLs; repeated legacy thumbnail URL group exactly 273.
+- `data/photo-candidates.json` blob `8db3d56eedd74812555563d045d79c57dac36bec`: 32 records; 31 pending-review, 1 published.
+- `data/photos.json` blob `5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`: 8 curated records.
+- These three blob SHAs match the prior audit snapshot. No candidate promotion or review-state change occurred.
