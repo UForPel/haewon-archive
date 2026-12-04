@@ -2498,3 +2498,29 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - Preservation verified: discovery 1,318 records / 273-record legacy thumbnail group unchanged; candidates 33 (32 pending-review, 1 published); curated photos 8. Relevant data blob SHAs are recorded in SESSION_LOG. No review status or protected PR was changed.
 - PR #182/#92/#93/#94 remain open and unmerged. Their review submissions and inline comments were read-only checked; each returned zero entries.
 - Next: after 15:17 KST, recheck actual Production event=schedule and inspect the exact run only if it exists. Continue to mark the reason unconfirmed unless GitHub supplies direct evidence.
+
+
+## 2026-12-04 15:23 KST — Live operational status
+
+### Schedule evidence
+- Current main at audit start: f5273c2286849aa30ac7ccda846d2ce8f8035953, advanced from requested starting SHA f03de3f31b6a3ccb7d816c7f4c0f07e1057a21e0 by Production run #692 data and final-log commits.
+- Complete Actions inventory: 1,062 runs / 11 non-empty pages. Production 422009245: 692 total (30 schedule / 659 push / 3 workflow_dispatch). Monitor 440380276: zero runs.
+- Monitor 14:47 KST schedule not observed; no Monitor output exists. Static YAML still says cron 47 * * * * UTC and read-only permissions.
+- Production first post-PR #188 event=schedule is #692 / 47277893279, created 14:59:40 KST, with run-log trigger github_schedule and scheduleExpression 17 * * * *. Successful run.
+- The #692 timestamp falls between the 14:17 and 15:17 KST nominal slots. GitHub evidence does not assign it to either nominal slot. At 15:23:44 KST there is no Production schedule run at/after 15:17; do not count #692 as proof that the 15:17 slot fired.
+- Root cause / slot attribution: UNCONFIRMED.
+
+### Production run #692
+- Tests 345/345; validation passed with zero errors.
+- Run log schema 1.2.0; queueDelayMs 5,000; durationMs 41,692; deployment success; queryFailures empty.
+- Data commit 46583e49dfa4a4799444327a1f649912aea032c3; finalized run-log commit/current main f5273c2286849aa30ac7ccda846d2ce8f8035953.
+- Pages artifact github-pages ID 15814510564, 1,370,972 bytes; Deploy to GitHub Pages step success.
+
+### Preservation
+- Discovery 1,318 -> 1,321. Run telemetry says 1,318 checked / 0 changed / 1,318 protected IDs; direct diff confirms all 407 pre-existing thumbnailUrl records unchanged, including the 273-record legacy shared-thumbnail group.
+- Photo candidates 33 -> 34; all 33 prior records retained with unchanged statuses; final 33 pending-review and 1 published. The new record remains pending-review.
+- Curated photos remain 8. thumbnail-reviews, category-reviews, relevance-reviews blobs unchanged. PR #182/#92/#93/#94 remain open and unmodified.
+
+### Follow-up opportunity
+- Newsis feed returned 100 items; 99 had direct image candidates but zero matched relevance keywords. Investigate relevance diagnostics using the already permitted feed only; do not add sources or auto-promote candidates.
+- User delegated normal GitHub development operations without repeated approval, within the explicit no-local-access/no-external-contact/no-destructive-deletion/no-paid-core-API/protected-data boundaries.
