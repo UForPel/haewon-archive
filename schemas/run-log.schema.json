@@ -22,7 +22,8 @@
     "schemaVersion": {
       "enum": [
         "1.0.0",
-        "1.1.0"
+        "1.1.0",
+        "1.2.0"
       ]
     },
     "runId": {
@@ -360,6 +361,9 @@
       "type": "integer",
       "minimum": 0
     },
+    "previousScheduledProductionRunId": { "type": "string", "pattern": "^[0-9]+$", "maxLength": 128 },
+    "previousScheduledProductionCreatedAt": { "type": "string", "format": "date-time" },
+    "elapsedSincePreviousScheduledProductionMs": { "type": "integer", "minimum": 0 },
     "deployment": {
       "type": "object",
       "additionalProperties": false,
