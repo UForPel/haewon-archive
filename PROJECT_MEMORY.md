@@ -1192,3 +1192,28 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - 49 article-bound photo provenance candidates qualify but are not materialized. Existing photo-candidate file remains 29 (28 pending-review, 1 published). 273 repeated legacy thumbnail records remain unchanged.
 - All 1,031 Actions runs (11 pages) checked. No dedicated Video or Photo dispatcher workflow run found. Video slot 08:17 KST has no observed run; Photo 17:17 KST was still pending at audit time. Do not call a normal hourly Production schedule a dispatcher execution.
 - Latest hourly Production #47040053563 succeeded; data commit `6a59fd1`; finalized run-log commit `8a1db7f`; Pages artifact `15688118246`; Deploy to GitHub Pages succeeded. Browser visual QA remains unverified.
+
+
+## 2026-12-04 16:04 KST — Live Photo dispatcher and Production audit
+
+### Repository and Actions snapshot
+- Live main at audit start: `b31cd66ecec26253d88fd32ed7e3ce9e58e0fdef`. The complete Actions inventory returned 1,073 runs across 11 pages. Production workflow `422009245` is active with 694 runs; read-only Monitor workflow `440380276` is active but has zero runs and no output. Monitor root cause remains **UNCONFIRMED**.
+- Open PRs: #182, #180, #94, #93, #92. PR #182 remains open/unmerged and explicitly says not to merge automatically; #180 remains draft. PR #92/#93/#94 remain untouched. No protected PR or review state was changed.
+- Free-core policy remains mandatory. No paid API, hosting, subscription, new RSS source, manual dispatch or access-limit bypass was introduced.
+
+### Photo dispatcher and Production evidence
+- Photo dispatcher run #47284428630 is a completed `event=schedule` run. Its workflow at the exact run head `f4d86b9a6a1825ae85ed789e9bb385946c75ad9a` specifies cron `17 8 * * *` UTC (17:17 KST), but the run's `created_at` is `2026-12-04T06:50:13Z` (15:50:13 KST), which does not match that cron slot. Preserve it as a schedule event with a **cron/time mismatch**; do not attribute it to the 17:17 KST slot. At the 16:04 KST audit, the expected 17:17 KST slot is still in the future. Why this event occurred at 15:50 KST is **UNCONFIRMED**. Do not edit cron or manually dispatch to substitute for the expected slot.
+- Dispatcher job `dispatch-photo-collection` succeeded and logs show `gh workflow run ... -f search_pack=photo`. Downstream Production #47284439574 is `event=workflow_dispatch`, actor `github-actions[bot]`, run #694, success. Run-log schema 1.2.0 confirms `searchPackInput=photo`, queue delay 9,000 ms, duration 51,103 ms, validation passed and deployment success.
+- Exact Production run passed 346/346 tests, archive validation, data commit `f3113dd7e2a479b233e1e68eca541ce46540e25d`, final run-log commit `b31cd66ecec26253d88fd32ed7e3ce9e58e0fdef`, Pages artifact `15817670622` (1,420,393 bytes; SHA-256 `a327f1963391a6cafaa1a6c73efa3aaed08709e38e1897af782228edac7ec23c`) and Deploy to GitHub Pages. The site deployment job succeeded; direct browser visual QA remains unverified.
+- The latest genuine hourly Production schedule in the audited list is #47277893279 (`event=schedule`, 14:59:40 KST); do not conflate it with downstream Photo `workflow_dispatch` #47284439574.
+
+### Data delta and safeguards
+- Compared with pre-run data commit `43d75e921c9f2a54da6af95599437a7887dc98d6`: discovery 1,321 → 1,443 (+122); one existing discovery row changed only `candidateSources` and `thumbnailMetaCandidates`; existing `thumbnailUrl` changes 0 and `thumbnailMetaFetch` changes 0. The exact 273-record legacy shared-thumbnail ID set is unchanged.
+- Photo candidates 34 → 38 (+4); all four new rows are `pending-review`; no existing candidate row/status changed. Current queue: 37 pending-review, 1 published. Curated photos remain 8 (no change); videos remain 35 (no additions or removals).
+- New photo candidates include three historical articles from 2022/2023. Do not interpret raw candidate count as four newly curated/current photos. Current run did not add a curated photo or a video. Thumbnail enrichment: 7 attempts, 4 found, 3 assigned, 1 duplicate-rejected, 3 failed.
+- Newsis feed remains 100 direct HTTPS items, 99 with image candidates and 137 image URLs, but 0 relevance matches / 0 candidates; 100 excluded without a keyword match. Image presence is not relevance evidence. Keep existing strict relevance and source policy.
+
+### Next gate
+- After 17:17 KST, recheck the exact Photo dispatcher workflow for a run whose event/time aligns with cron `17 8 * * *`, then verify its downstream input, pack index 3, run-log, data delta, validation, artifact and Deploy. Keep the 15:50 KST run as a separate anomaly unless GitHub evidence explains it.
+- Continue monitoring workflow `440380276`; if no run exists, there is no output to report and the root cause remains **UNCONFIRMED**.
+- Next content-development opportunity: improve photo/video candidate yield and candidate-quality reporting using existing permitted sources only. Do not invent a freshness cutoff, auto-promote review candidates, add RSS sources, or introduce paid core dependencies without evidence and policy authorization.
