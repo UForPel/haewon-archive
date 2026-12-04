@@ -2361,3 +2361,13 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - First post-PR #188 Production `event=schedule` still NOT OBSERVED. Latest Production schedule #47040053563. Push run #47250847544 is not schedule evidence.
 - PR #190 fixes the monitor's time basis: execution `created_at` is independent from computed cron slot; stale execution threshold = hourly cadence + 30-minute tolerance. No run history uses cron-slot age + tolerance. This avoids assuming `created_at` equals the planned :17 slot.
 - PR #182/#92/#93/#94 remain open/unmerged and untouched; no data/review changes.
+
+
+
+## 2026-12-04 11:25 KST — Production schedule monitor status
+- PR #189 merged; exact-head CI 343/343. Production #47250847544 push succeeded with data commit `8c5a0f2975834aee7b94e8eeb2a6e8ea77be06f3`, run-log finalization `77268b7eb4ed42ba0620dbef978dfb5e8f36260b`, artifact #15801860177 and Pages Deploy success.
+- PR #190 merged; exact-head CI 344/344. Corrected monitor separates actual execution creation time from computed cron slot. Production #47251350736 push succeeded with data commit `04856ef23f8bdd7cc38998d6e22ded171eb8f460`, finalization `1e438e6d5adf4b23beaecc22b20c4bbdff17ce9a`, artifact #15803505095 and Pages Deploy success.
+- First post-PR #188 Production `event=schedule` remains NOT OBSERVED; latest Production schedule #47040053563. Current monitor report is `gap` with actual execution age 76,796,000 ms versus 90-minute threshold; latest expected cron slot is tracked separately.
+- Data: discovery 1,318 (+2), videos 35, curated photos 8, candidates 33 (32 pending-review / 1 published). Existing candidate IDs/statuses unchanged; one new candidate was appended as pending-review. Protected thumbnail group 273.
+- PR #191 adds an independent hourly read-only monitor workflow at :47 UTC with read-only Actions/contents permissions. Its exact-head CI and first monitor schedule execution remain pending.
+- PR #182/#92/#93/#94 remain open/unmerged and untouched.
