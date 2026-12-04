@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T02:24:54.405Z",
+  "generatedAt": "2026-12-04T02:28:34.780Z",
   "discoveryRelevance": {
     "totalCandidates": 1318,
     "articleCandidates": 916,
@@ -1584,16 +1584,16 @@
     "youtubeStatus": "disabled",
     "videosTotal": 35,
     "newsCandidatesTotal": 1318,
-    "newsUniqueFetched": 66,
-    "newsAddedLastRun": 2,
+    "newsUniqueFetched": 52,
+    "newsAddedLastRun": 0,
     "duplicateBeforeMergeLastRun": 3,
     "duplicateGroupsCurrent": 1318,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 69,
-      "after": 64,
+      "before": 55,
+      "after": 50,
       "collapsed": 5,
       "method": "normalized exact headline first; canonical URL fallback"
     },
@@ -1609,36 +1609,14 @@
       "failed": 0
     },
     "thumbnailEnrichment": {
-      "attempted": 1,
-      "found": 1,
-      "assigned": 1,
+      "attempted": 0,
+      "found": 0,
+      "assigned": 0,
       "duplicateRejected": 0,
       "wrapperOnly": 0,
       "missing": 0,
       "failed": 0,
-      "results": [
-        {
-          "id": "dd1446026815b5620b7b",
-          "status": "assigned",
-          "candidate": {
-            "url": "https://cdn.slist.kr/news/thumbnail/202612/786327_1200169_1423_v150.jpg",
-            "source": "og:image",
-            "priority": 1
-          },
-          "candidates": [
-            {
-              "url": "https://cdn.slist.kr/news/thumbnail/202612/786327_1200169_1423_v150.jpg",
-              "source": "og:image",
-              "priority": 1
-            }
-          ],
-          "assigned": true,
-          "publisherArticleUrl": "https://www.slist.kr/news/articleView.html?idxno=786327",
-          "sourceUrl": "",
-          "resolvedArticleUrl": "https://www.slist.kr/news/articleView.html?idxno=786327",
-          "resolvedArticleHost": "www.slist.kr"
-        }
-      ]
+      "results": []
     }
   },
   "sources": [
@@ -4335,12 +4313,12 @@
     "bothSources": 0,
     "articlesWithSharedUrl": 0,
     "metaFound": 130,
-    "metaAssigned": 1,
-    "assignmentRate": 100,
-    "latestRunAttempted": 1,
-    "latestRunFound": 1,
-    "latestRunAssigned": 1,
-    "latestRunAssignmentRate": 100,
+    "metaAssigned": 0,
+    "assignmentRate": null,
+    "latestRunAttempted": 0,
+    "latestRunFound": 0,
+    "latestRunAssigned": 0,
+    "latestRunAssignmentRate": null,
     "persistedMetaCandidateRecords": 130,
     "persistedThumbnailRecords": 129,
     "persistedThumbnailRecordsTotal": 407,
@@ -6495,8 +6473,8 @@
           }
         ],
         "sharedUrls": [],
-        "assigned": true,
-        "metaStatus": "assigned",
+        "assigned": false,
+        "metaStatus": "not-attempted",
         "persistedThumbnailUrl": "https://cdn.slist.kr/news/thumbnail/202612/786327_1200169_1423_v150.jpg",
         "persistedThumbnailMatchesMetaCandidate": true
       },
@@ -6953,7 +6931,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-04T02:24:54.454Z",
+    "generatedAt": "2026-12-04T02:28:34.823Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -8882,17 +8860,16 @@
     "sampledUniqueUrls": 12,
     "checked": 12,
     "nonImage": [],
-    "broken": [],
-    "unreachable": [
+    "broken": [
       {
         "url": "https://cdn.sportalkorea.com/news/photo/202610/2025052909553648816_2725470_1793077511.jpg",
-        "status": null,
-        "contentType": "",
+        "status": 404,
+        "contentType": "text/html; charset=utf-8",
         "ok": false,
-        "isImage": false,
-        "error": "The operation was aborted due to timeout"
+        "isImage": false
       }
     ],
+    "unreachable": [],
     "rateLimited": [],
     "results": [
       {
@@ -8918,11 +8895,10 @@
       },
       {
         "url": "https://cdn.sportalkorea.com/news/photo/202610/2025052909553648816_2725470_1793077511.jpg",
-        "status": null,
-        "contentType": "",
+        "status": 404,
+        "contentType": "text/html; charset=utf-8",
         "ok": false,
-        "isImage": false,
-        "error": "The operation was aborted due to timeout"
+        "isImage": false
       },
       {
         "url": "https://images.khan.co.kr/article/2026/10/24/news-p.v1.20261024.4c2cacfa8d724a39b1d2a98752fb99bb_P1.jpg",
@@ -9249,11 +9225,11 @@
     "checked": 12,
     "total": 110,
     "counts": {
-      "http-responded": 8,
+      "http-responded": 10,
       "blocked": 2,
       "paywall": 0,
       "not-found": 0,
-      "uncertain": 2
+      "uncertain": 0
     },
     "results": [
       {
@@ -9267,20 +9243,18 @@
       {
         "articleId": "9ad6c5ab4ec97b9ab9e2",
         "url": "https://www.mk.co.kr/en/entertain/11438157",
-        "status": null,
-        "state": "uncertain",
-        "finalHost": "",
-        "method": "HEAD",
-        "error": "TimeoutError"
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.mk.co.kr",
+        "method": "HEAD"
       },
       {
         "articleId": "8e4d1cb157cc747352ee",
         "url": "https://www.chosun.com/english/kpop-culture-en/2025/10/10/TGPOAQOGVFAR7LUBGJTLMQ2Y4E/",
-        "status": null,
-        "state": "uncertain",
-        "finalHost": "",
-        "method": "HEAD",
-        "error": "TimeoutError"
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.chosun.com",
+        "method": "HEAD"
       },
       {
         "articleId": "aa1d73461e1a8ba8156f",
