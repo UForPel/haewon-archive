@@ -2351,3 +2351,13 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - First exact-head CI #47250588232: 340 passed / 3 failed. Failures were test-fixture/contract-string expectations: grace-period boundary, invalid cron fixture, and checking a dynamic URL template as a literal expanded URL.
 - Test expectations corrected on PR branch. Awaiting a new exact-head CI run; do not merge until it passes.
 - No production code or archive data changes were made to address these test failures. PR #182/#92/#93/#94 and 273 protected thumbnail records/review states remain untouched.
+
+
+
+## 2026-12-04 11:22 KST — PR #189 Production closeout and schedule monitor correction
+- PR #189 merged: `94465e35c8e82c32d23be7b67328de24f66aa8f6`; exact-head CI #47250761441 passed 343/343 + validation.
+- Production #47250847544 succeeded on push: 343/343 tests, validation, data commit `8c5a0f2975834aee7b94e8eeb2a6e8ea77be06f3`, finalized run-log commit `77268b7eb4ed42ba0620dbef978dfb5e8f36260b`, Pages artifact #15801860177 and Deploy success.
+- Latest data: discovery 1,316 (+2), videos 35, curated photos 8; candidates 32 (31 pending-review / 1 published). Protected shared-thumbnail group 273; candidate/photos blob SHAs unchanged.
+- First post-PR #188 Production `event=schedule` still NOT OBSERVED. Latest Production schedule #47040053563. Push run #47250847544 is not schedule evidence.
+- PR #190 fixes the monitor's time basis: execution `created_at` is independent from computed cron slot; stale execution threshold = hourly cadence + 30-minute tolerance. No run history uses cron-slot age + tolerance. This avoids assuming `created_at` equals the planned :17 slot.
+- PR #182/#92/#93/#94 remain open/unmerged and untouched; no data/review changes.

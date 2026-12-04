@@ -6,30 +6,42 @@ import {
   fetchProductionScheduleRuns
 } from '../scripts/schedule-gap-monitor.mjs';
 
-test('monitor separates actual execution creation from the expected cron slot', () => {
+test('monitor reports actual execution creation and expected cron slot independently', () => {
   const report = buildScheduleGapReport({
     workflowRuns: [{ id: 41, event: 'schedule', created_at: '2026-12-04T10:20:00.000Z' }],
-    now: '2026-12-04T11:50:00.000Z',
+    now: '2026-12-04T11:51:00.000Z',
     toleranceMs: 30 * 60 * 1000
   });
   assert.equal(report.latestScheduledExecution.createdAt, '2026-12-04T10:20:00.000Z');
-  assert.equal(report.executionAgeMs, 90 * 60 * 1000);
+  assert.equal(report.executionAgeMs, 91 * 60 * 1000);
   assert.equal(report.latestExpectedCronAt, '2026-12-04T11:17:00.000Z');
-  assert.equal(report.firstUnobservedExpectedCronAt, '2026-12-04T11:17:00.000Z');
-  assert.equal(report.unobservedSlotAgeMs, 33 * 60 * 1000);
-  assert.equal(report.gapMs, 3 * 60 * 1000);
+  assert.equal(report.expectedCronSlotAgeMs, 34 * 60 * 1000);
+  assert.equal(report.executionStalenessThresholdMs, 90 * 60 * 1000);
+  assert.equal(report.gapMs, 60 * 1000);
   assert.equal(report.status, 'gap');
+});
+
+test('creation before the nominal cron minute does not create a false missed-slot alert', () => {
+  const report = buildScheduleGapReport({
+    workflowRuns: [{ id: 42, event: 'schedule', created_at: '2026-12-04T10:05:00.000Z' }],
+    now: '2026-12-04T11:30:00.000Z',
+    toleranceMs: 30 * 60 * 1000
+  });
+  assert.equal(report.latestScheduledExecution.createdAt, '2026-12-04T10:05:00.000Z');
+  assert.equal(report.executionAgeMs, 85 * 60 * 1000);
+  assert.equal(report.latestExpectedCronAt, '2026-12-04T11:17:00.000Z');
+  assert.equal(report.expectedCronSlotAgeMs, 13 * 60 * 1000);
+  assert.equal(report.status, 'within-tolerance');
 });
 
 test('a recent execution is not late merely because created_at differs from the cron minute', () => {
   const report = buildScheduleGapReport({
-    workflowRuns: [{ id: 42, event: 'schedule', created_at: '2026-12-04T11:20:00.000Z' }],
+    workflowRuns: [{ id: 43, event: 'schedule', created_at: '2026-12-04T11:20:00.000Z' }],
     now: '2026-12-04T11:50:00.000Z',
     toleranceMs: 30 * 60 * 1000
   });
   assert.equal(report.latestScheduledExecution.createdAt, '2026-12-04T11:20:00.000Z');
   assert.equal(report.latestExpectedCronAt, '2026-12-04T11:17:00.000Z');
-  assert.equal(report.firstUnobservedExpectedCronAt, '2026-12-04T12:17:00.000Z');
   assert.equal(report.executionAgeMs, 30 * 60 * 1000);
   assert.equal(report.status, 'within-tolerance');
 });
@@ -51,14 +63,17 @@ test('only valid non-future schedule events are considered', () => {
   assert.equal(report.automaticDispatch, false);
 });
 
-test('empty history reports the latest due cron slot without inventing an execution', () => {
+test('empty history reports cron-slot age separately and waits for tolerance', () => {
   const report = buildScheduleGapReport({
     workflowRuns: [],
     now: '2026-12-04T11:50:00.000Z',
     toleranceMs: 30 * 60 * 1000
   });
   assert.equal(report.latestScheduledExecution, null);
-  assert.equal(report.firstUnobservedExpectedCronAt, '2026-12-04T11:17:00.000Z');
+  assert.equal(report.latestExpectedCronAt, '2026-12-04T11:17:00.000Z');
+  assert.equal(report.expectedCronSlotAgeMs, 33 * 60 * 1000);
+  assert.equal(report.executionAgeMs, null);
+  assert.equal(report.gapMs, 3 * 60 * 1000);
   assert.equal(report.status, 'gap');
 });
 

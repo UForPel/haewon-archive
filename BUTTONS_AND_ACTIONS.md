@@ -2260,3 +2260,18 @@ Haewon Archive 다음 개발 주기를 진행해. feat/read-only-schedule-gap-mo
 ## PR #189 exact-head CI correction checkpoint
 - First CI #47250588232 reported 340 passed / 3 failed. Corrected the three test assertions and rerun is required.
 - Do not merge PR #189 until exact-head CI passes. Keep Production schedule event proof separate from push/manual events.
+
+
+
+## Next development — PR #190 monitor time-basis correction
+
+**Completed:** PR #189 merged and its Production push run #47250847544 passed tests, validation, data commit, run-log finalization, Pages artifact and Deploy. The monitor time-basis correction is now proposed separately as PR #190.
+
+**Still pending:** PR #190 exact-head CI and merge. The first real Production `event=schedule` after PR #188 remains unobserved; do not count push or dispatcher events.
+
+**Copy-ready next prompt:**
+```text
+Haewon Archive 다음 개발 주기를 진행해. PR #190의 exact-head CI를 확인하고 실패하면 수정 후 다시 검증해. 통과하면 승인 범위 내 병합하고 Production 및 Pages까지 확인해. 실제 Production event=schedule은 계속 별도로 추적하고, run created_at과 cron 예정 시각을 혼동하지 마. PR #182/#92/#93/#94, 273개 보호 thumbnail 기록과 모든 기존 review 상태는 절대 변경하지 마. SESSION_LOG, PROJECT_STATUS, BUTTONS_AND_ACTIONS를 갱신해.
+```
+
+**바로가기:** [Haewon Archive 사이트](https://uforpel.github.io/haewon-archive/) · [GitHub 저장소](https://github.com/UForPel/haewon-archive) · [Actions](https://github.com/UForPel/haewon-archive/actions)
