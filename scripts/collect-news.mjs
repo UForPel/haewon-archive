@@ -398,16 +398,25 @@ export function parseNewsisRss(xml,now=new Date().toISOString()){
  const parsed=parseRss(xml,'newsis-entertainment',now);
  const direct=parsed.filter(item=>isNewsisHttpsArticleUrl(item.publisherArticleUrl||item.url));
  const relevancePattern=/(오해원|해원|haewon|nmixx|엔믹스)/i;
-  const titleMatches=direct.filter(item=>relevancePattern.test(cleanDiscoveryText(String(item.title||'')))).length;
-  const descriptionMatches=direct.filter(item=>relevancePattern.test(cleanDiscoveryText(String(item.description||'')))).length;
-  const withImages=direct.map(item=>({item,thumbnailCandidates:(Array.isArray(item.thumbnailCandidates)?item.thumbnailCandidates:[]).filter(candidate=>isNewsisHttpsArticleUrl(candidate.url)).map(candidate=>({...candidate,source:'newsis-rss:'+String(candidate.source||'rss-image')}))}));
-  const items=withImages.filter(row=>relevancePattern.test(cleanDiscoveryText(String(row.item.title||'')+' '+String(row.item.description||'')))).map(({item,thumbnailCandidates})=>{
-   const articleUrl=item.publisherArticleUrl||item.url,host=new URL(articleUrl).hostname.toLowerCase();
-   return {...item,url:articleUrl,publisherArticleUrl:articleUrl,publisherHost:host,sourceUrl:'https://www.newsis.com/',sourceName:'뉴시스',discoveryUrl:articleUrl,candidateSource:'newsis-rss-explicit-https-link',candidateSources:[{source:'newsis-rss-explicit-https-link',feedUrl:NEWSIS_ENTERTAINMENT_RSS_URL,articleUrl,host}],discoverySource:'newsis-rss',query:'newsis-entertainment',thumbnailUrl:'',thumbnailSource:'',thumbnailCandidates};
-  });
-  const directItemsWithImageCandidates=withImages.filter(row=>row.thumbnailCandidates.length>0).length;
-  const directImageCandidates=withImages.reduce((sum,row)=>sum+row.thumbnailCandidates.length,0);
-  return {items,feedItems:[...String(xml).matchAll(/<item(?:\s|>)/gi)].length,directHttpsPublisherArticleUrls:direct.length,relevantCandidates:items.length,itemsWithImageCandidates:items.filter(item=>item.thumbnailCandidates.length>0).length,imageCandidates:items.reduce((sum,item)=>sum+item.thumbnailCandidates.length,0),relevanceDiagnostics:{titleKeywordMatches:titleMatches,descriptionKeywordMatches:descriptionMatches,titleOrDescriptionMatches:items.length,excludedWithoutKeyword:Math.max(0,direct.length-items.length),directItemsWithImageCandidates,directImageCandidates}};
+ const titleMatches=direct.filter(item=>relevancePattern.test(cleanDiscoveryText(String(item.title||'')))).length;
+ const descriptionMatches=direct.filter(item=>relevancePattern.test(cleanDiscoveryText(String(item.description||'')))).length;
+ // Some publisher feeds place article text in content:encoded rather than description.
+ // Use it only as an ephemeral relevance signal; never persist or display the article body.
+ const contentEncodedByUrl=new Map([...String(xml).matchAll(/<item\\b[^>]*>(.*?)<\\/item>/gis)].map(([,raw])=>{
+  const link=tag(raw,'link'),guid=tag(raw,'guid');
+  const articleUrl=isNewsisHttpsArticleUrl(link)?link:isNewsisHttpsArticleUrl(guid)?guid:'';
+  return [articleUrl,tag(raw,'content:encoded')];
+ }).filter(([url])=>Boolean(url)));
+ const withImages=direct.map(item=>({item,contentEncoded:contentEncodedByUrl.get(item.publisherArticleUrl||item.url)||'',thumbnailCandidates:(Array.isArray(item.thumbnailCandidates)?item.thumbnailCandidates:[]).filter(candidate=>isNewsisHttpsArticleUrl(candidate.url)).map(candidate=>({...candidate,source:'newsis-rss:'+String(candidate.source||'rss-image')}))}));
+ const contentEncodedMatches=withImages.filter(row=>relevancePattern.test(cleanDiscoveryText(String(row.contentEncoded||'')))).length;
+ const titleDescriptionMatches=direct.filter(item=>relevancePattern.test(cleanDiscoveryText(String(item.title||'')+' '+String(item.description||'')))).length;
+ const items=withImages.filter(row=>relevancePattern.test(cleanDiscoveryText(String(row.item.title||'')+' '+String(row.item.description||'')+' '+String(row.contentEncoded||'')))).map(({item,thumbnailCandidates})=>{
+  const articleUrl=item.publisherArticleUrl||item.url,host=new URL(articleUrl).hostname.toLowerCase();
+  return {...item,url:articleUrl,publisherArticleUrl:articleUrl,publisherHost:host,sourceUrl:'https://www.newsis.com/',sourceName:'뉴시스',discoveryUrl:articleUrl,candidateSource:'newsis-rss-explicit-https-link',candidateSources:[{source:'newsis-rss-explicit-https-link',feedUrl:NEWSIS_ENTERTAINMENT_RSS_URL,articleUrl,host}],discoverySource:'newsis-rss',query:'newsis-entertainment',thumbnailUrl:'',thumbnailSource:'',thumbnailCandidates};
+ });
+ const directItemsWithImageCandidates=withImages.filter(row=>row.thumbnailCandidates.length>0).length;
+ const directImageCandidates=withImages.reduce((sum,row)=>sum+row.thumbnailCandidates.length,0);
+ return {items,feedItems:[...String(xml).matchAll(/<item(?:\\s|>)/gi)].length,directHttpsPublisherArticleUrls:direct.length,relevantCandidates:items.length,itemsWithImageCandidates:items.filter(item=>item.thumbnailCandidates.length>0).length,imageCandidates:items.reduce((sum,item)=>sum+item.thumbnailCandidates.length,0),relevanceDiagnostics:{titleKeywordMatches:titleMatches,descriptionKeywordMatches:descriptionMatches,titleOrDescriptionMatches:titleDescriptionMatches,contentEncodedKeywordMatches:contentEncodedMatches,titleDescriptionOrContentEncodedMatches:items.length,excludedWithoutKeyword:Math.max(0,direct.length-items.length),directItemsWithImageCandidates,directImageCandidates}};
 }
 export function summarizeThumbnailEnrichment(report={}){return {attempted:Number(report.attempted||0),found:Number(report.found||0),assigned:Number(report.assigned||0),duplicateRejected:Number(report.duplicateRejected||0),wrapperOnly:Number(report.wrapperOnly||0),missing:Number(report.missing||0),failed:Number(report.failed||0)};}
 
