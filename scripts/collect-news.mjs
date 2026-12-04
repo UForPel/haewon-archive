@@ -35,7 +35,7 @@ function decode(value=''){
  return value.replace(/<!\[CDATA\[(.*?)\]\]>/gs,'$1').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").trim();
 }
 function tag(raw,tagName){
- const m=raw.match(new RegExp('<'+tagName+'>([\s\\S]*?)</'+tagName+'>','i'));
+ const m=raw.match(new RegExp('<'+tagName+'>([\\s\\S]*?)</'+tagName+'>','i'));
  return m?decode(m[1]):'';
 }
 function attr(tag,name){
