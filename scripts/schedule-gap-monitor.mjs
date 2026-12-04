@@ -34,16 +34,12 @@ function latestCronSlotAtOrBefore(now, minute) {
   return new Date(slot).toISOString();
 }
 
-function nextCronSlotAfter(timestamp, minute) {
-  const date = new Date(timestamp);
-  let slot = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), date.getUTCHours(), minute);
-  if (slot <= date.getTime()) slot += HOUR_MS;
-  return new Date(slot).toISOString();
-}
-
 /**
- * Run created_at is an execution timestamp, never a nominal cron-slot timestamp.
- * workflowRuns must come from the Production-workflow-scoped Actions endpoint.
+ * Compare two independent clocks:
+ * - run.created_at is when GitHub created the execution;
+ * - latestExpectedCronAt is calculated from the configured UTC cron.
+ * Never infer a cron slot from run.created_at because scheduler creation times
+ * can be offset from the nominal cron minute.
  */
 export function buildScheduleGapReport({
   workflowRuns,
@@ -61,12 +57,16 @@ export function buildScheduleGapReport({
     .sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
   const latest = eligibleRuns.at(-1) || null;
   const latestExpectedCronAt = latestCronSlotAtOrBefore(checkedAt, minute);
-  const firstUnobservedExpectedCronAt = latest
-    ? nextCronSlotAfter(latest.created_at, minute)
-    : latestExpectedCronAt;
-  const unobservedSlotAgeMs = Math.max(0, checkedAt.getTime() - Date.parse(firstUnobservedExpectedCronAt));
-  const gapMs = Math.max(0, unobservedSlotAgeMs - toleranceMs);
+  const expectedCronSlotAgeMs = Math.max(0, checkedAt.getTime() - Date.parse(latestExpectedCronAt));
   const executionCreatedAt = latest ? new Date(latest.created_at).toISOString() : null;
+  const executionAgeMs = latest ? Math.max(0, checkedAt.getTime() - Date.parse(executionCreatedAt)) : null;
+  const executionStalenessThresholdMs = HOUR_MS + toleranceMs;
+  const gapMs = latest
+    ? Math.max(0, executionAgeMs - executionStalenessThresholdMs)
+    : Math.max(0, expectedCronSlotAgeMs - toleranceMs);
+  const isGap = latest
+    ? executionAgeMs > executionStalenessThresholdMs
+    : expectedCronSlotAgeMs > toleranceMs;
 
   return {
     checkedAt: checkedAt.toISOString(),
@@ -74,12 +74,12 @@ export function buildScheduleGapReport({
     cronExpression,
     toleranceMs,
     latestExpectedCronAt,
+    expectedCronSlotAgeMs,
     latestScheduledExecution: latest ? { runId: String(latest.id), createdAt: executionCreatedAt } : null,
-    executionAgeMs: latest ? Math.max(0, checkedAt.getTime() - Date.parse(executionCreatedAt)) : null,
-    firstUnobservedExpectedCronAt,
-    unobservedSlotAgeMs,
+    executionAgeMs,
+    executionStalenessThresholdMs: latest ? executionStalenessThresholdMs : null,
     gapMs,
-    status: unobservedSlotAgeMs > toleranceMs ? 'gap' : 'within-tolerance',
+    status: isGap ? 'gap' : 'within-tolerance',
     readOnly: true,
     automaticDispatch: false
   };
