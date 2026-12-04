@@ -2381,3 +2381,11 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - Latest data unchanged by #472518: discovery 1,318, videos 35, curated photos 8, candidates 33 (32 pending-review / 1 published); protected thumbnail group 273.
 - First post-PR #188 Production `event=schedule` remains NOT OBSERVED. Latest Production schedule #47040053563; newer Video dispatcher schedule is not Production evidence. Monitor report: execution age 77,080,000 ms vs 90-minute threshold; expected cron slot tracked separately.
 - PR #182/#92/#93/#94 remain Open / Unmerged and untouched. No review-state or protected data mutation.
+
+
+## 2026-12-04 11:36 KST — pre-12:47 monitor verification
+- Main a20b6b5857e041075dde99ad5c2893dfe233c950; 1,060 Actions runs checked across 11 pages. Monitor workflow ID 440380276 has no run yet because its first expected :47 UTC slot (12:47 KST) is still future.
+- Monitor workflow configuration verified: cron 47 * * * * UTC; actions: read and contents: read only; npm run monitor:schedule. Read-only by workflow permissions and command scope. No monitor output exists to validate until a genuine scheduled run.
+- Production workflow ID 422009245 is tracked separately. Latest Production schedule #47040053563 (2026-12-03T05:05:47Z); first post-PR #188 Production event=schedule remains NOT OBSERVED. #47251806871 is a successful push run, not schedule; it passed 345/345 tests, validation, schema 1.2.0 telemetry, data commit, run-log finalization, Pages artifact #15802250938 and Deploy.
+- PR #182/#92/#93/#94 remain Open / Unmerged; 273 protected shared-thumbnail assignments and existing review states remain unchanged. No data mutation in this checkpoint.
+- Next: after 12:47 KST verify the monitor schedule event/output independently; continue tracking the first genuine post-PR #188 Production schedule and its full pipeline.
