@@ -41,6 +41,9 @@ test('production performs one normal collection pass and retries only on a main 
 test('production workflow passes GitHub schedule expression to the run logger', async () => {
   const workflow = await readFile(new URL('../.github/workflows/collect-and-deploy.yml', import.meta.url), 'utf8');
   assert.ok(workflow.includes("GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule || '' }}"));
+  assert.ok(workflow.includes('PREVIOUS_SCHEDULE_RUN_ID: ${{ env.PREVIOUS_SCHEDULE_RUN_ID }}'));
+  assert.ok(workflow.includes('PREVIOUS_SCHEDULE_CREATED_AT: ${{ env.PREVIOUS_SCHEDULE_CREATED_AT }}'));
+  assert.ok(workflow.includes('actions/workflows/collect-and-deploy.yml/runs?event=schedule&per_page=100'));
 });
 
 test('production workflow supports an explicit bounded video-search dispatch without changing the hourly schedule', async () => {
@@ -82,4 +85,13 @@ test('failure artifact uploads only the current run attempt failure log', async 
   assert.ok(workflow.includes("hashFiles(format('data/run-logs/{0}-attempt-{1}-failure.json', github.run_id, github.run_attempt)) != ''"));
   assert.ok(workflow.includes('path: data/run-logs/${{ github.run_id }}-attempt-${{ github.run_attempt }}-failure.json'));
   assert.doesNotMatch(workflow, /path: data\/run-logs\/\*-failure\.json/);
+});
+
+
+test('video dispatcher logs its actual scheduled event expression and creation timestamp', async () => {
+  const dispatcher = await readFile(new URL('../.github/workflows/video-dispatch.yml', import.meta.url), 'utf8');
+  assert.ok(dispatcher.includes("GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule || '' }}"));
+  assert.ok(dispatcher.includes('scheduleExpression=${GITHUB_EVENT_SCHEDULE:-none}'));
+  assert.ok(dispatcher.includes('createdAt=${created_at}'));
+  assert.ok(dispatcher.includes('actor=${GITHUB_ACTOR}'));
 });

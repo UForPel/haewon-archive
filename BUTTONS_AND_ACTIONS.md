@@ -2180,3 +2180,10 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Dashboard verification boundary: URL structure and underlying GitHub JSON values were checked; actual Shields SVG rendering and live browser appearance remain unverified.
 - Exact-head test/validation: PR #185 run #47203591829 passed. Merge: `878b676e3366cef95ab2d428660a9799465fcc12`. Production/Pages run #47203676267 succeeded; Pages artifact #15773253452; Deploy to GitHub Pages step success.
 - Safeguards: PR #182 remains unmerged; PR #92/#93/#94 unchanged; no candidate auto-promotion; all previous candidate rows preserved; legacy shared-thumbnail group remains 273.
+
+
+## Schedule reliability telemetry — 2026-12-04
+- No new user-facing site control was added. Operationally, run logs now plan to expose the previous scheduled Production run ID/time and elapsed interval; this is read-only diagnostic metadata.
+- Dispatcher job logs will expose event name, exact github.event.schedule expression, creation timestamp and actor so an event's cron can be distinguished from its wall-clock run time.
+- Regression coverage is added in tests/run-log.test.mjs and tests/workflow-contract.test.mjs. Live telemetry remains pending exact-head CI, merge and a subsequent Production execution.
+- Homepage counters remain data-driven for videos, curated photo links and pending photo review; narrow-screen wrapping is present. Live mobile browser QA and rendered Shields SVG verification remain outstanding.
