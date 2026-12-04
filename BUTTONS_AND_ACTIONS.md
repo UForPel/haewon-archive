@@ -2490,3 +2490,27 @@ Haewon Archive 다음 개발 주기를 진행해. 최신 main과 현재 KST를 �
     Haewon Archive 다음 개발 주기를 진행해. 최신 main f5273c2286849aa30ac7ccda846d2ce8f8035953부터 실시간 재확인해. 현재 KST와 Actions 전체 페이지를 다시 확인하고 Monitor workflow 440380276의 실제 event=schedule 및 output을 확인해. Production workflow 422009245의 다음 hourly event=schedule만 실제 예약 증거로 인정해. run #692 (47277893279)는 14:59:40 KST에 실행된 실제 schedule이지만 14:17 또는 15:17 중 어느 슬롯인지 증거가 없으므로 임의로 귀속하지 마. 15:17 KST schedule은 15:23:44 시점에 미확인/미관측으로 기록해. 다음 실행이 있으면 해당 run의 schema 1.2.0 telemetry, tests, validation, data commit, run-log, Pages artifact와 Deploy를 검증해. Newsis 기존 허용 RSS의 100개 항목 중 99개 이미지 신호와 0개 relevance 매칭 문제를 분석하되 새 RSS source를 추가하거나 자동 승격하지 마. PR #182/#92/#93/#94, 273개 legacy thumbnail과 모든 review 상태를 보존해. 정상적인 GitHub 개발 작업은 별도 승인 없이 진행하되 로컬 접근, 외부 연락, 삭제, 유료 core API 도입은 하지 마. SESSION_LOG, PROJECT_STATUS, BUTTONS_AND_ACTIONS를 갱신해.
 
 **바로가기:** https://uforpel.github.io/haewon-archive/ · https://github.com/UForPel/haewon-archive · https://github.com/UForPel/haewon-archive/actions · https://github.com/UForPel/haewon-archive/actions/workflows/schedule-gap-monitor.yml · https://github.com/UForPel/haewon-archive/actions/workflows/collect-and-deploy.yml · https://github.com/UForPel/haewon-archive/actions/runs/47277893279
+
+
+
+## 2026-12-04 15:29 KST — Next development buttons
+
+### Current checkpoint
+- Live main at cycle start: `b4c38c63e7bccccf74c1b865c0a62f1b0b33025f`.
+- Full Actions: 1,063 runs / 11 pages. Production #692 / `47277893279` is genuine scheduled success; Monitor `440380276` has zero runs and no output. Root cause remains UNCONFIRMED.
+- Free-core requirement reaffirmed: no paid API/hosting/subscription as a core dependency. GitHub Actions free quota and GitHub Pages/static hosting remain preferred.
+- Newsis: 100 direct HTTPS articles, 99 image-bearing, 136 image candidates, zero relevance matches. Image presence is not relevance evidence; preserve strict acceptance until fixture-backed diagnosis.
+- Protected PRs #182/#92/#93/#94 and 273 legacy thumbnail records / existing review states must remain unchanged.
+
+### Copy-ready next development prompt
+```text
+Haewon Archive 다음 개발 주기를 진행해. 최신 main과 전체 Actions를 다시 실시간 확인하고 일곱 운영 문서를 읽어. Monitor workflow 440380276의 실제 event=schedule과 output을 계속 확인하되 run이 없으면 원인을 추측하지 마. Production 422009245는 실제 event=schedule만 예약 증거로 인정하고 각 run의 schema 1.2.0 telemetry, tests, validation, data commit, run-log finalization, Pages artifact와 Deploy를 검증해. Newsis 기존 허용 RSS의 100개 direct HTTPS article / 99 image-bearing / 136 image candidates / 0 relevance matches 현상을 조사해. title, description, content:encoded, source metadata 등 이미 수집하는 필드와 테스트 fixture만 사용해 재현 가능한 false-negative인지 확인하고, 근거 없는 relevance 완화나 자동 승격은 하지 마. 새 RSS source를 추가하지 마. 무료 운영을 고정 조건으로 유지하고 유료 core API/서버/구독을 도입하지 마. PR #182/#92/#93/#94 및 기존 review 상태, 273개 보호 thumbnail 기록을 변경하지 마. 코드 변경은 테스트와 exact-head CI를 확보하고 데이터 보존 비교 후 진행해. SESSION_LOG, PROJECT_STATUS, BUTTONS_AND_ACTIONS를 갱신해.
+```
+
+### Quick links
+- [Haewon Archive site](https://uforpel.github.io/haewon-archive/)
+- [GitHub repository](https://github.com/UForPel/haewon-archive)
+- [All Actions](https://github.com/UForPel/haewon-archive/actions)
+- [Monitor workflow](https://github.com/UForPel/haewon-archive/actions/workflows/schedule-gap-monitor.yml)
+- [Production workflow](https://github.com/UForPel/haewon-archive/actions/workflows/collect-and-deploy.yml)
+- [Latest scheduled Production run #692](https://github.com/UForPel/haewon-archive/actions/runs/47277893279)
