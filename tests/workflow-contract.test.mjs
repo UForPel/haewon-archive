@@ -97,6 +97,16 @@ test('video dispatcher logs its actual scheduled event expression and creation t
 });
 
 
+test('photo dispatcher logs its actual scheduled event expression and creation timestamp', async () => {
+  const dispatcher = await readFile(new URL('../.github/workflows/photo-dispatch.yml', import.meta.url), 'utf8');
+  assert.ok(dispatcher.includes("GITHUB_EVENT_NAME: ${{ github.event_name }}"));
+  assert.ok(dispatcher.includes("GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule || '' }}"));
+  assert.ok(dispatcher.includes('scheduleExpression=${GITHUB_EVENT_SCHEDULE:-none}'));
+  assert.ok(dispatcher.includes('createdAt=${created_at}'));
+  assert.ok(dispatcher.includes('actor=${GITHUB_ACTOR}'));
+});
+
+
 test('schedule-gap monitor queries only the Production workflow schedule history', async () => {
   const monitor = await readFile(new URL('../scripts/schedule-gap-monitor.mjs', import.meta.url), 'utf8');
   assert.ok(monitor.includes("export const PRODUCTION_WORKFLOW_PATH = 'collect-and-deploy.yml'"));
