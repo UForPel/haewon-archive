@@ -4233,3 +4233,32 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - The Video and Photo dispatcher workflows were each introduced with their current cron expressions in their first file commits; repository path history shows no prior cron expression to explain the early runs. This narrows repository-side hypotheses but does not prove the scheduler cause. Keep the cause **UNCONFIRMED**; do not alter cron.
 - The 2026-12-04 17:17 KST Photo slot remains future at this checkpoint. The 15:50 early run is not a substitute. Verify the actual post-slot dispatcher event, exact timestamp, downstream `workflow_dispatch`, bot actor, `search_pack=photo`, run-log, `searchPack=3`, tests, data commit, artifact and Pages separately.
 - Protected PRs #182/#180/#92/#93/#94 remain open and unmerged.
+
+## 2026-12-04 17:09 KST — Photo/Monitor post-slot preflight and Google RSS 429 trace
+
+### Live baseline and Actions inventory
+- Re-read main: e18da70421179b3bbbebe9910ab12a393f8140f5 (commit timestamp 2026-12-04T07:50:48Z / 16:50:48 KST). The requested baseline matches live main at the start of this audit.
+- Read the seven operating documents from main: PROJECT_MEMORY.md, CHATGPT_OPERATING_RULES.md, DECISIONS.md, SESSION_LOG.md, PROJECT_STATUS.md, ROADMAP.md, BUTTONS_AND_ACTIONS.md.
+- Enumerated the full Actions inventory: 1,083 runs across 11 pages. Workflow totals: Production 696; PR verification 352; Video dispatcher 1; Photo dispatcher 1; Monitor 440380276 = 0. The inventory includes all populated pages (100 per page except final page).
+- Protected PRs #182, #180, #92, #93, #94 are all still open and unmerged; no protected PR was changed.
+- Current time source at this checkpoint: 2026-12-04T17:09:39+09:00. Therefore 17:17 Photo and 17:47 Monitor slots are both still in the future. They are PENDING, not pass/fail.
+
+### Photo dispatcher and Monitor configuration / prior evidence
+- Photo dispatcher workflow ID 438050386 is active; main workflow file .github/workflows/photo-dispatch.yml has cron 17 8 * * * UTC and dispatches Production with search_pack=photo. The only Photo dispatcher run in the complete inventory is #47284428630: real event=schedule, created 2026-12-04T06:50:13Z (15:50:13 KST), actor UForPel, conclusion success. This is the known early run, not evidence for the 17:17 slot.
+- Monitor workflow ID 440380276 is active; .github/workflows/schedule-gap-monitor.yml has cron 47 * * * * UTC and read-only actions/contents permissions. There are zero Monitor runs in all 1,083 Actions records, so no runtime output exists at this checkpoint.
+- The early Photo timestamp mismatch and absent Monitor executions remain UNCONFIRMED in cause. Do not alter cron, infer a timezone conversion, or substitute a push/manual run for schedule evidence.
+- The latest 17:09 local-time check predates both requested slots. After 17:17, verify a new Photo dispatcher schedule run, exact cron, created_at, actor, downstream Production workflow_dispatch, github-actions[bot], input search_pack=photo, run-log searchPackInput=photo and news-collection-status.searchPack=3. After 17:47, verify the Monitor's actual schedule run and output independently.
+
+### Production #696 and Google RSS HTTP 429
+- Latest Production run at this checkpoint is #696 / run ID 47292054751, event=push, actor UForPel, created 2026-12-04T07:47:27Z (16:47:27 KST), conclusion success. It is not scheduled-run evidence.
+- Job logs confirm tests 348/348 passed, 0 failed; archive validation passed; Pages artifact #15820895001 exists (1,444,082 bytes, SHA-256 e6caf2861bc2e57dd3a35e765cee368d4596c9254a7d8cb880fd378f045b7f2b); Deploy to GitHub Pages succeeded; final run-log finalization succeeded.
+- Run-log data/run-logs/47292054751.json records overall collection status partial: Google News RSS 1 of 6 queries failed, Bing 6 of 6 succeeded (19 items), Newsis RSS succeeded (100 feed items, 0 relevance candidates).
+- Exact Google failure: query 오해원 팬미팅 기사, HTTP 429, content type text/html; charset=UTF-8, responseFormat=html, retryAttempted=false. The failure is recorded in data/query-failure-history.json.
+- Query-failure-history currently contains 34 failures; 7 are Google RSS HTTP 429 entries, all with retryAttempted=false. The current collector performs one fetch per Google query and records failure metadata; no automatic retry path is present in the inspected query loop. This is a source-side rate-limit response, not a test or schema failure. Do not retry aggressively or bypass the limit. Continue retaining successful Bing/Newsis results and explicit failure telemetry.
+- Run #696 data commit: d47a3e2d4bb29e76c14d0bd8d5ce5a540344a4c3; run-log finalization commit: bc666fc3cd1b55544bdb63da81f29af8843930ae; Pages artifact/deployment evidence is linked from run #47292054751.
+
+### Preservation and next gate
+- PR #182/#180/#92/#93/#94 remain untouched. No paid API, paid hosting, manual dispatch, new RSS source, access-limit bypass, or YouTube Atom/Data API use was introduced.
+- Existing 273-record shared-thumbnail group and all review states remain protected; no data or review-state mutation was made by this audit.
+- Browser visual QA remains unverified.
+- Next action: after 17:47 KST, re-enumerate Actions and verify Photo's post-17:17 run plus Monitor's post-17:47 run; inspect downstream run-log/data pack index, Production tests/validation/data commits/artifact/Pages, and compare data/review-state hashes. Keep early-run cause UNCONFIRMED unless new evidence proves it.
