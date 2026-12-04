@@ -105,3 +105,13 @@ test('schedule-gap monitor queries only the Production workflow schedule history
   assert.ok(monitor.includes("method: 'GET'"));
   assert.ok(monitor.includes('automaticDispatch: false'));
 });
+
+
+test('scheduled Production-gap monitor is read-only and runs after the hourly Production slot', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/schedule-gap-monitor.yml', import.meta.url), 'utf8');
+  assert.ok(workflow.includes('cron: "47 * * * *"'));
+  assert.ok(workflow.includes('actions: read'));
+  assert.ok(workflow.includes('contents: read'));
+  assert.ok(workflow.includes('npm run monitor:schedule'));
+  assert.doesNotMatch(workflow, /workflow_dispatch|actions: write|contents: write|gh workflow run/);
+});
