@@ -3672,3 +3672,29 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Main advanced to merge SHA `fa4af70e75002b833534ef1881b9abc56a06318c`. No Actions run with this merge SHA and event `push` was present in the immediate post-merge Actions query; no post-merge Production, data commit, Pages artifact or Deploy step can therefore be claimed yet.
 - The GitHub Actions connector available in this session exposes run/read and merge operations but no workflow_dispatch action. Do not create dummy source changes to force a deploy. Next verification must observe the next genuine scheduled Production event or use an authorized GitHub Actions workflow_dispatch outside this connector, then inspect the new run-log fields and Pages deployment.
 - The merged workflow retains `actions: read`, `contents: write`, `pages: write`, and `id-token: write`; the telemetry query has the required Actions read permission. Production cron remains `17 * * * *`.
+
+
+## 2026-12-04 — PR #188 schema 1.2.0 live telemetry checkpoint (10:01 KST)
+
+### Main and workflow state
+- Reconfirmed main at the start of this cycle: `59aae5967a596346a3ed397eb266690e2e37342d` (matches the requested starting SHA). Production workflow #422009245 is active and main retains cron `17 * * * *`.
+- PR #188 is already merged; telemetry implementation is present on main. The exact-head CI runs #47237968369 and #47238101863 on `f37e88a4883f167a5b04dde296440b81e96eae3a` passed; the latter job log recorded 335/335 tests and validation success.
+
+### Live schedule verification — not yet observable
+- Across the latest 800 Actions runs (8 pages), the latest Production workflow `event=schedule` is still #47040053563 at `2026-12-03T05:05:47Z` (2026-12-03 14:05:47 KST), on pre-merge SHA `5cf5ceb19a051cfde0cf50a9e025c81e2f6efa43`. There are 24 Production schedule events in that fetched window; none after PR #188 merge.
+- The latest Production run #47214150199 is `workflow_dispatch`, created `2026-12-03T22:08:12Z`, on pre-merge SHA `3973368dc8b3e68860489d34cbe8a5b1f374e212`. Its committed run-log is schema `1.1.0`, so it does not test the new telemetry. Its artifact/deployment success is pre-merge and must not be presented as post-merge verification.
+- At the precise time check `2026-12-04T10:01:40+09:00`, the next expected hourly cron minute was 10:17 KST. It had not occurred yet. Therefore no actual post-merge scheduled Production run exists in the observed Actions history, and no values for `previousScheduledProductionRunId`, `previousScheduledProductionCreatedAt`, or `elapsedSincePreviousScheduledProductionMs` have been observed in a live post-merge run-log.
+
+### Static implementation and test audit
+- `.github/workflows/collect-and-deploy.yml` still uses `17 * * * *`, has `actions: read`, queries the latest prior Production schedule via the workflow-specific Actions endpoint, and passes `PREVIOUS_SCHEDULE_RUN_ID` / `PREVIOUS_SCHEDULE_CREATED_AT` to the log step.
+- `scripts/run-log.mjs` reads those environment variables and writes the three requested schema 1.2.0 fields when IDs/timestamps are valid and non-future. `schemas/run-log.schema.json` declares the fields. `tests/run-log.test.mjs` asserts the exact ID, timestamp, elapsed milliseconds, and omission for invalid/future timestamps.
+- `scripts/finalize-run-log.mjs` spreads the existing record before updating finish/deployment fields, so the telemetry fields are preserved during finalization. This is code-path verification only, not a substitute for live scheduled execution.
+
+### Protected PRs, review state and data
+- PR #182 and #92/#93/#94 remain Open and unmerged. Current review submissions and inline review threads for all four PRs are empty; this cycle made no review changes.
+- No archive data file was modified in this cycle. Current main data snapshot: discovery 1,307; photo candidates 31 (30 `pending-review`, 1 `published`); curated photos 8. The 273 protected legacy shared-image records were not touched; no candidate was auto-promoted.
+- The 273-record protection is a preservation constraint, not a count inferred from `data/thumbnail-reviews.json` (whose labels object is empty). Keep the source records and IDs/URLs unchanged.
+
+### Production and Pages boundary
+- No post-merge Production schedule, data commit, run-log finalization, Pages artifact, or Pages Deploy was present at this checkpoint. Do not report any of these as completed.
+- The current GitHub connector has no workflow_dispatch action. Wait for the next genuine scheduled Production event or use an explicitly authorized GitHub Actions dispatch outside this connector. Re-check the run-log and Pages jobs after that event.
