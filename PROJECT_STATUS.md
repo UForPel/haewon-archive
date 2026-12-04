@@ -2278,3 +2278,14 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - PR #182 remains open/unmerged. PR #92/#93/#94 remain open/unmerged and untouched.
 - Actions history audit: 1,035 runs across 11 pages (678 push / 326 pull_request / 29 schedule / 2 workflow_dispatch). Latest scheduled Production remains #47040053563; no later schedule run found, cause unknown. The successful #47203676267 is a push-triggered Production, not schedule proof.
 - Browser visual QA for Pages and Shields badges remains unverified; Pages deploy step itself is verified successful.
+
+
+## 2026-12-04 — Hourly Production schedule reliability investigation
+- Main baseline supplied by the user was confirmed as 3973368dc8b3e68860489d34cbe8a5b1f374e212; latest main after the verified Video Production data and run-log finalization is 59aa0a783203d20534932605a624e462fe27d490.
+- Full Actions history: 1,037 runs (678 push / 326 pull_request / 30 schedule / 3 workflow_dispatch). Latest ordinary Production schedule is #47040053563 at 2026-12-03T05:05:47Z; no later ordinary Production schedule run appears. At 09:27 KST on Dec 4 this represents approximately 19h21m without a Production schedule event. The next Production #47214150199 was workflow_dispatch, not schedule.
+- Both Production and Video dispatcher workflows report state active. Production YAML still specifies 17 * * * * UTC. GitHub documents scheduled events may be delayed or dropped under high load and may stop if the associated actor is deprovisioned; exact cause remains unconfirmed.
+- Video dispatcher #47214131672 has event=schedule and succeeded, but created_at 2026-12-03T22:08:06Z does not match configured 17 23 * * * UTC. Since the old dispatcher did not log github.event.schedule, exact cron event match remains unverified.
+- Downstream Production #47214150199 succeeded: bot actor, workflow_dispatch, searchPackInput=video, 332/332 tests, validation, 220 new discovery records, data commit, artifact #15778596842, Pages Deploy and final run-log all successful. Current discovery count 1,307; photo candidates 31 (30 pending-review, 1 published); curated photos 8; protected shared-image group exactly 273.
+- Improvement branch ops/schedule-gap-telemetry adds retrospective interval fields to run-log schema v1.2.0, queries the previous scheduled Production run, and logs dispatcher event expression/creation timestamp. Tests were added but are not yet CI-verified. Do not claim deployed until PR exact-head CI, merge and Production are confirmed.
+- PR #182 remains open/unmerged. PR #92/#93/#94 remain open/unmerged and untouched. No candidate review state was promoted.
+- README Shields rendered SVGs and real-browser mobile QA remain unverified; homepage counter markup and responsive CSS exist in main.
