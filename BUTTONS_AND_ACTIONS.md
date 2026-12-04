@@ -2538,3 +2538,29 @@ Haewon Archive 다음 개발 주기를 진행해. PR #195의 최종 HEAD에 대�
 - [All Actions](https://github.com/UForPel/haewon-archive/actions)
 - [Monitor workflow](https://github.com/UForPel/haewon-archive/actions/workflows/schedule-gap-monitor.yml)
 - [Production workflow](https://github.com/UForPel/haewon-archive/actions/workflows/collect-and-deploy.yml)
+
+
+
+## 2026-12-04 15:37 KST — Next development buttons
+
+### Completed this cycle
+- [PR #194](https://github.com/UForPel/haewon-archive/pull/194) and [PR #195](https://github.com/UForPel/haewon-archive/pull/195) merged.
+- PR #195 exact-head CI #47282464799: 346/346 tests; validation passed.
+- Post-merge Production #47282530346: event=push (not schedule), 346 tests, validation, Pages artifact #15815358603, Deploy and final run-log succeeded. Main: `66fed8d08dd53aa6b95fdd8431804cb5fa2fcb26`.
+- Newsis parser now checks ephemeral `content:encoded`, but actual run returned 0 relevance matches and 0 candidates (100 direct HTTPS articles, 99 image-bearing, 138 image URLs). No content-growth claim.
+- Preservation verified: discovery 1,321; 0 thumbnailUrl changes; 0 thumbnailMetaFetch changes; 273 legacy repeated group; photo candidates 34 (33 pending-review, 1 published); curated photos 8; review datasets unchanged.
+- Monitor `440380276`: 0 runs / no output / cause UNCONFIRMED. Full Actions: 1,070 runs.
+- Free-core rule remains mandatory. Protected PRs #182/#92/#93/#94 and #180 untouched.
+
+### Copy-ready next development prompt
+```text
+Haewon Archive 다음 개발 주기를 진행해. 최신 main과 전체 Actions를 실시간 재확인하고 일곱 운영 문서를 먼저 읽어. Monitor workflow 440380276의 실제 event=schedule과 output을 확인하되 run이 없으면 원인을 추측하지 마. Production 422009245는 실제 event=schedule과 push를 분리해서 기록하고, 새 run마다 schema 1.2.0 telemetry, tests, validation, data commit, run-log finalization, Pages artifact와 Deploy를 확인해. PR #195에서 도입한 Newsis content:encoded 진단의 실제 효과는 0 match / 0 candidate였으므로, 이미지 신호만으로 relevance를 추정하지 말고 기존 허용 RSS의 metadata에서 근거가 확인될 때만 후보를 만든다. 새 RSS source나 자동 승격을 도입하지 마. 다음 개발은 실제 Haewon 사진·영상 콘텐츠 증가에 초점을 맞추되 무료 운영을 유지해. 유료 core API/서버/구독을 도입하지 마. PR #182/#92/#93/#94, 273개 보호 thumbnail 기록과 기존 review 상태를 보존해. 모든 코드 변경은 테스트, exact-head CI, 데이터 보존 비교 후 진행해. SESSION_LOG, PROJECT_STATUS, BUTTONS_AND_ACTIONS를 갱신해.
+```
+
+### Quick links
+- [Haewon Archive site](https://uforpel.github.io/haewon-archive/)
+- [GitHub repository](https://github.com/UForPel/haewon-archive)
+- [All Actions](https://github.com/UForPel/haewon-archive/actions)
+- [Monitor workflow](https://github.com/UForPel/haewon-archive/actions/workflows/schedule-gap-monitor.yml)
+- [Production workflow](https://github.com/UForPel/haewon-archive/actions/workflows/collect-and-deploy.yml)
+- [Production run #47282530346](https://github.com/UForPel/haewon-archive/actions/runs/47282530346)
