@@ -2389,3 +2389,12 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - Production workflow ID 422009245 is tracked separately. Latest Production schedule #47040053563 (2026-12-03T05:05:47Z); first post-PR #188 Production event=schedule remains NOT OBSERVED. #47251806871 is a successful push run, not schedule; it passed 345/345 tests, validation, schema 1.2.0 telemetry, data commit, run-log finalization, Pages artifact #15802250938 and Deploy.
 - PR #182/#92/#93/#94 remain Open / Unmerged; 273 protected shared-thumbnail assignments and existing review states remain unchanged. No data mutation in this checkpoint.
 - Next: after 12:47 KST verify the monitor schedule event/output independently; continue tracking the first genuine post-PR #188 Production schedule and its full pipeline.
+
+
+## 2026-12-04 11:56 KST — schedule events still pending
+- Current main: `5c183af29f657b392d61de2e86a11c08866c0b44`; all Actions: 1,060 runs / 11 pages checked.
+- Monitor #440380276 is active and configured for hourly `47 * * * *` UTC with only `actions: read` and `contents: read`; no run/output exists yet. The 12:47 KST execution window had not arrived at the time of this audit.
+- Production #422009245 is a separate active workflow on `17 * * * *` UTC. PR #188 merged at `2026-12-04T00:55:20Z`; latest Production schedule #47040053563 is from `2026-12-03T05:05:47Z`, before the merge. First post-PR #188 Production `event=schedule`: NOT OBSERVED.
+- Post-merge Production #47251806871 is `event=push`; its 345/345 tests, validation, schema 1.2.0 telemetry, data commit, run-log finalization, Pages artifact #15802250938 and Deploy success are push-run evidence only.
+- PR #182/#92/#93/#94 remain Open / Unmerged with unchanged heads. No archive-data or review-state changes were made; 273 protected thumbnail assignments remain protected.
+- Next: after 12:47 KST verify the monitor's real scheduled run and output; continue separate Production schedule tracking and verify its complete run pipeline only if a genuine post-PR #188 scheduled execution appears.
