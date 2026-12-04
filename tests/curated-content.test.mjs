@@ -16,13 +16,14 @@ const curatedVideoIds = [
   'FdKq8mgRwLM',
   'ZG8jzVnZHxc',
   'jH5GA6eH0Ok',
+  'jqWrtXAmJaM',
   'tQMmV0IWUI4',
   'eCBEeZ0RrVA',
   'dl3vi3V4abE',
   'IcfIkhbbtjg'
 ];
 
-test('eleven manually verified broadcaster fancams are present with source-provided YouTube preview URL pattern', () => {
+test('twelve manually verified broadcaster fancams are present with source-provided YouTube preview URL pattern', () => {
   for (const id of curatedVideoIds) {
     const item = videos.find(video => video.id === id);
     assert.ok(item, 'missing curated video ' + id);
@@ -35,8 +36,8 @@ test('eleven manually verified broadcaster fancams are present with source-provi
   }
   assert.equal(new Set(videos.map(video => video.id)).size, videos.length);
   const curated = videos.filter(video => curatedVideoIds.includes(video.id));
-  assert.equal(curated.length, 11);
-  assert.equal(curated.filter(video => video.channelName === 'KBS Kpop').length, 6);
+  assert.equal(curated.length, 12);
+  assert.equal(curated.filter(video => video.channelName === 'KBS Kpop').length, 7);
   assert.equal(curated.filter(video => video.channelName === 'M2').length, 5);
 });
 
@@ -51,6 +52,15 @@ test('verified Haewon photo articles are linked without copying image files', ()
   assert.ok(photos.some(photo => photo.sourceName === '조선비즈' && photo.url.includes('MFRTCYJUGQYDGNBRMRRTKZJUGM')));
   for (const photo of photos) assert.match(photo.notes, /원문|복제하지 않고/);
 });
+test('Wikimedia Commons image with unresolved license review remains a pending candidate, not a curated photo', () => {
+  const candidate = photoCandidates.find(item => item.url === 'https://commons.wikimedia.org/wiki/File:11092026_Haewon_NMIXX_Airport_Departure_1.jpg');
+  assert.ok(candidate);
+  assert.equal(candidate.status, 'pending-review');
+  assert.equal(candidate.publishedAt, '2026-09-11T00:00:00.000Z');
+  assert.match(candidate.notes, /License review needed/);
+  assert.equal(photos.some(photo => photo.url === candidate.url), false);
+});
+
 test('verified Newsen candidate uses publisher timestamp instead of stale RSS date', () => {
   const candidate = photoCandidates.find(item => item.url === 'https://www.newsen.com/news_view.php?uid=202612020719453510');
   assert.ok(candidate);
