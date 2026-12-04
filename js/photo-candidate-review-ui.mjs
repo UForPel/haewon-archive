@@ -1,4 +1,4 @@
-import { filterPhotoCandidates, getPhotoCandidateStatus, normalizePhotoCandidateReviews, summarizePhotoCandidates } from './photo-candidate-review.mjs';
+import { filterPhotoCandidates, getPhotoCandidateStatus, isHistoricalPhotoCandidate, isRecentPhotoCandidate, normalizePhotoCandidateReviews, summarizePhotoCandidates } from './photo-candidate-review.mjs';
 
 const host = document.querySelector('#photo-candidate-review');
 if (host) {
@@ -16,7 +16,7 @@ if (host) {
   const labels = { pending: '검토 대기', reviewed: '브라우저 검토 완료', published: '정식 등록됨' };
   const filterLabels = { pending: '미검토', reviewed: '검토 완료', published: '정식 등록', recent: '최근 30일', 'with-preview': '미리보기 있음', all: '전체 후보' };
   const buttons = {};
-  for (const key of ['pending', 'recent', 'with-preview', 'reviewed', 'published', 'all']) {
+  for (const key of ['pending', 'recent', 'historical', 'with-preview', 'reviewed', 'published', 'all']) {
     const button = document.createElement('button'); button.type = 'button'; button.className = 'filter'; button.textContent = filterLabels[key]; button.setAttribute('aria-pressed', String(key === filter));
     button.addEventListener('click', () => { filter = key; render(); }); buttons[key] = button; filters.append(button);
   }
@@ -30,7 +30,7 @@ if (host) {
 
   function render() {
     const counts = summarizePhotoCandidates(candidates, photos, reviews);
-    summary.textContent = '전체 ' + counts.all + '개 · 미검토 ' + counts.pending + '개 · 검토 완료 ' + counts.reviewed + '개 · 정식 등록 ' + counts.published + '개';
+    summary.textContent = '전체 ' + counts.all + '개 · 최근 30일 ' + counts.recent + '개 · 30일 이전 ' + counts.historical + '개 · 미검토 ' + counts.pending + '개 · 검토 완료 ' + counts.reviewed + '개 · 정식 등록 ' + counts.published + '개';
     const candidateSummary = document.querySelector('#candidate-summary-count');
     const photoSummary = document.querySelector('#photo-summary-count');
     if (candidateSummary) candidateSummary.textContent = String(counts.pending);
@@ -59,6 +59,7 @@ if (host) {
       const body = document.createElement('div'); body.className = 'photo-candidate-body';
       const title = document.createElement('h3'); title.textContent = candidate.title || '제목 미상 후보';
       const meta = document.createElement('p'); meta.className = 'photo-meta'; meta.textContent = [candidate.sourceName || '출처 미상', candidate.publishedAt ? String(candidate.publishedAt).slice(0, 10) : '게시일 미상', candidate.candidateSource || '수집 출처 미상'].join(' · ');
+      const freshness = document.createElement('p'); freshness.className = 'photo-meta'; freshness.textContent = isRecentPhotoCandidate(candidate) ? '최근 30일 게시' : isHistoricalPhotoCandidate(candidate) ? '30일 이전 게시 · 과거 자료' : '게시일 확인 필요';
       const status = document.createElement('span'); status.className = 'photo-candidate-status'; status.textContent = labels[getPhotoCandidateStatus(candidate, photos, reviews)];
       const actions = document.createElement('div'); actions.className = 'photo-candidate-actions';
       const open = document.createElement('a'); open.href = candidate.url; open.target = '_blank'; open.rel = 'noopener noreferrer'; open.textContent = '출처 원문 열기 ↗'; actions.append(open);
@@ -70,7 +71,7 @@ if (host) {
         });
         actions.append(review);
       }
-      body.append(title, meta, status, actions); card.append(media, body); list.append(card);
+      body.append(title, meta, freshness, status, actions); card.append(media, body); list.append(card);
     }
   }
 
