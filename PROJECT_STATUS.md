@@ -2344,3 +2344,10 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - Read-only monitor is on `feat/read-only-schedule-gap-monitor`: exact Production workflow endpoint, schedule event filter, UTC hourly cron calculations, 30-minute default tolerance, separate actual execution-created and expected-cron timestamps, no dispatch/write behavior.
 - Regression tests cover workflow endpoint scoping and timestamp distinction. Exact-head CI and merge/deploy results are pending.
 - Safeguards: PR #182/#92/#93/#94 remain Open / Unmerged; discovery 1,314 / protected shared-thumbnail group 273; photo candidates 32 (31 pending-review, 1 published); curated photos 8. No archive data or review-state mutation.
+
+
+
+## 2026-12-04 11:19 KST — PR #189 CI correction
+- First exact-head CI #47250588232: 340 passed / 3 failed. Failures were test-fixture/contract-string expectations: grace-period boundary, invalid cron fixture, and checking a dynamic URL template as a literal expanded URL.
+- Test expectations corrected on PR branch. Awaiting a new exact-head CI run; do not merge until it passes.
+- No production code or archive data changes were made to address these test failures. PR #182/#92/#93/#94 and 273 protected thumbnail records/review states remain untouched.

@@ -42,7 +42,7 @@ test('only valid non-future schedule events are considered', () => {
       { id: 3, event: 'schedule', created_at: 'invalid' },
       { id: 4, event: 'schedule', created_at: '2026-12-04T12:00:00.000Z' }
     ],
-    now: '2026-12-04T11:50:00.000Z',
+    now: '2026-12-04T11:30:00.000Z',
     toleranceMs: 30 * 60 * 1000
   });
   assert.equal(report.latestScheduledExecution, null);
@@ -88,6 +88,6 @@ test('GitHub query uses a read-only GET on the scoped Production endpoint', asyn
 });
 
 test('unsupported cron formats and negative tolerances are rejected', () => {
-  assert.throws(() => buildScheduleGapReport({ workflowRuns: [], cronExpression: '0 * * * *' }), /Unsupported cron expression/);
+  assert.throws(() => buildScheduleGapReport({ workflowRuns: [], cronExpression: '17 */1 * * *' }), /Unsupported cron expression/);
   assert.throws(() => buildScheduleGapReport({ workflowRuns: [], toleranceMs: -1 }), /non-negative/);
 });

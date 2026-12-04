@@ -3802,3 +3802,10 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - The monitor is intentionally not wired to auto-dispatch or mutate archive data; the hourly Production cron remains unchanged.
 - After exact-head CI passes, merge only this independent PR within the user's approval. Then verify Production tests/validation/data commit/run-log finalization/Pages artifact/Deploy and keep tracking the first genuine post-PR #188 Production `event=schedule`.
 - Preserve PR #182/#92/#93/#94, all 273 protected thumbnail assignments and all existing review states; never promote pending-review candidates.
+
+
+
+## 2026-12-04 11:19 KST — First exact-head CI feedback and test corrections
+- PR #189 first CI run #47250588232 exposed three test expectation issues (340 passed / 3 failed; no production code failure was indicated by these assertions).
+- Corrected the empty/non-schedule test's evaluation time so the latest due cron slot is within the configured 30-minute grace period; changed the invalid-cron fixture to an actually unsupported expression; updated the workflow-contract test to assert the interpolated Production workflow path constant rather than a fully expanded URL literal.
+- The CI failure is retained in history; rerun exact-head CI is required before merge. No protected PR or archive data was touched.
