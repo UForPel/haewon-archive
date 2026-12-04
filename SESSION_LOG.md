@@ -3647,3 +3647,28 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 ### Exact-head CI re-trigger
 - PR #186 was closed unmerged after its only pull_request CI had tested the earlier, defective head. The corrected branch head was reopened as PR #187, but GitHub reused the prior check-suite association for the same head SHA.
 - Added this audit note as a new branch commit to produce a fresh exact-head SHA and a distinct pull_request check suite. PR #187 remains open and unmerged pending that CI.
+
+
+## 2026-12-04 — PR #188 merged; exact-head CI and ten-run schedule audit
+
+### Merge and exact-head verification
+- PR #188 was merged by squash only after exact-head CI succeeded twice on `f37e88a4883f167a5b04dde296440b81e96eae3a`: #47237968369 and #47238101863. The latter run log confirms 335/335 tests passed and `npm run validate` passed, including 249 schema-valid run-log entries.
+- Merge commit and current main at the end of this update: `fa4af70e75002b833534ef1881b9abc56a06318c`.
+- PR #182 remains Open / Unmerged at `029be4278f41320c1e161ae12c8cf06426535081`. PR #92/#93/#94 remain Open / Unmerged and untouched. Current reviews and inline review threads for all four protected PRs are empty; no review state was changed.
+
+### Last ten Production scheduled runs — run-log timestamp audit
+- Actions history was paged through all 12 pages (1,052 runs total at this snapshot; the final page contained 52 runs). Production workflow `workflow_id=422009245` has 29 schedule events in the returned history; the other schedule event is the dedicated Video dispatcher.
+- Ten latest Production schedule IDs and created_at UTC timestamps: #47040053563 (2026-12-03T05:05:47Z), #46810659596 (2026-12-02T04:33:02Z), #46594327645 (2026-12-01T06:56:16Z), #46453864987 (2026-11-30T15:44:54Z), #46352203809 (2026-11-30T04:16:30Z), #46321800635 (2026-11-29T23:10:04Z), #46286905354 (2026-11-29T16:57:51Z), #46221737424 (2026-11-29T03:44:47Z), #46178696133 (2026-11-28T18:58:31Z), #46108902884 (2026-11-28T04:44:06Z).
+- Intervals between adjacent run creation timestamps, newest to oldest: 24h32m45s, 21h36m46s, 15h11m22s, 11h28m24s, 5h06m26s, 6h12m13s, 13h13m04s, 8h45m44s, 14h14m25s. These are observed event gaps, not job duration or queue delay.
+- Newest seven run logs record `scheduleExpression=17 * * * *`; three older logs still record legacy schedules `17 23 * * *`, `17 11 * * *`, `17 23 * * *`. This confirms historical schedule configuration drift. Do not conflate old cron settings with the current hourly schedule.
+- Queue delay on the latest seven was 4–7 seconds and job duration 37–48 seconds. The long gaps are not explained by long-running Production jobs. Recent run outcomes: success, success, partial, partial, success, partial, partial, success, success, success. Partial records include Bing RSS HTML/redirect responses; this is separate from scheduler event gaps.
+- The previous ten run logs use schema 1.0.0/1.1.0 and therefore do not contain the new previous-run interval fields.
+
+### Protected data and review preservation
+- Main data audit after merge: `data/discovery.json` 1,307 rows; the most frequent shared `thumbnailUrl` remains exactly 273 rows; `data/photo-candidates.json` 31 rows (30 `pending-review`, 1 `published`); `data/photos.json` 8 curated rows.
+- PR #188 changes no archive data files. No candidate promotion or review-state mutation occurred. PR #182, #92/#93/#94 and their review threads remain unchanged.
+
+### Production / Pages post-merge boundary
+- Main advanced to merge SHA `fa4af70e75002b833534ef1881b9abc56a06318c`. No Actions run with this merge SHA and event `push` was present in the immediate post-merge Actions query; no post-merge Production, data commit, Pages artifact or Deploy step can therefore be claimed yet.
+- The GitHub Actions connector available in this session exposes run/read and merge operations but no workflow_dispatch action. Do not create dummy source changes to force a deploy. Next verification must observe the next genuine scheduled Production event or use an authorized GitHub Actions workflow_dispatch outside this connector, then inspect the new run-log fields and Pages deployment.
+- The merged workflow retains `actions: read`, `contents: write`, `pages: write`, and `id-token: write`; the telemetry query has the required Actions read permission. Production cron remains `17 * * * *`.
