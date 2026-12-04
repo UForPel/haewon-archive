@@ -3910,3 +3910,39 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 
 ### Next gate
 - Recheck all Actions pages after the next monitor and Production slots. Require `event=schedule` on the corresponding workflow ID; inspect the monitor's actual output only if a monitor run exists. Run the full Production telemetry/pipeline audit only after the first genuine post-PR #188 Production schedule appears. Keep the cause unconfirmed until GitHub exposes direct diagnostic evidence.
+
+
+## 2026-12-04 14:15 KST — Scheduled workflow follow-up (main 6604ce42f7ddb5a230cb8bab6d28d6adeba7e434)
+
+### Current clock and full Actions history
+- Current local time checked from the runtime clock: 2026-12-04 14:15:20 KST.
+- Confirmed `main` still equals `6604ce42f7ddb5a230cb8bab6d28d6adeba7e434` before this documentation update.
+- Re-read all seven operating documents from the live default branch: `PROJECT_MEMORY.md`, `CHATGPT_OPERATING_RULES.md`, `DECISIONS.md`, `SESSION_LOG.md`, `PROJECT_STATUS.md`, `ROADMAP.md`, `BUTTONS_AND_ACTIONS.md`.
+- Re-paginated the complete Actions run collection: 1,060 runs across 11 pages (100 × 10 pages plus 60 on page 11). Production workflow `422009245`: 691 runs (659 `push`, 29 `schedule`, 3 `workflow_dispatch`). Monitor workflow `440380276`: zero runs across all events.
+
+### Monitor evidence
+- Workflow metadata: `state=active`, created `2026-12-04T11:28:11+09:00`; YAML exists on default branch `main` with cron `47 * * * *` UTC and read-only permissions `actions: read`, `contents: read`.
+- No Monitor run exists; therefore there is no actual `event=schedule` and no job output to inspect. Do not infer an output from the script or workflow YAML.
+- After creation, the 11:47, 12:47 and 13:47 KST slots are past and have no run evidence in the complete inventory. The next nominal slot at 14:47 KST is still in the future at the check time.
+- The source script uses a GET-only Actions query for Production `event=schedule` and explicitly disables automatic dispatch. This is source-level design evidence only, not proof that the Monitor ran.
+
+### Production evidence after PR #188
+- PR #188 is merged at `2026-12-04T00:55:20Z` (09:55:20 KST). The first Production cron slot after merge was 10:17 KST; subsequent 11:17, 12:17 and 13:17 KST slots are also past at the 14:15 check. The 14:17 KST slot is still upcoming.
+- Latest observed Production schedule remains run `#47040053563`, created `2026-12-03T05:05:47Z` (14:05:47 KST on Dec 3), which predates PR #188 merge. There is no Production `event=schedule` after the merge.
+- Latest overall Production run remains `#47251806871` at `2026-12-04T02:28:13Z` (11:28:13 KST), `event=push`, success. Other latest runs are also push-triggered. Push is not schedule evidence.
+- Workflow metadata remains `state=active`; YAML on `main` retains `17 * * * *` UTC. The repository is public, default branch `main`, with recent pushes/commits, so the 60-day inactivity auto-disable explanation is inconsistent with observed activity. Repository Actions policy/settings could not be inspected through the available read interface.
+
+### Root-cause disposition
+- Confirmed facts: Monitor active + correct default branch + hourly cron + zero executions; Production active + hourly cron + existing historical schedules + no post-PR #188 schedule. No Monitor output exists. No post-merge Production schedule exists.
+- The specific reason GitHub did not create these scheduled runs remains **UNCONFIRMED**. Do not attribute this to scheduler load, permissions, branch policy, actor-account status or a GitHub incident without direct GitHub evidence. No cron changes and no manual dispatches were made.
+- Since no qualifying post-PR #188 Production schedule is present, the conditional run-specific audit was not started: schema 1.2.0 telemetry, tests, validation, data commit, run-log finalization, Pages artifact and Deploy remain **not verified for a post-PR schedule**. Do not substitute successful push runs.
+
+### Preservation snapshot
+- `data/discovery.json`: 1,318 records; legacy repeated `thumbnailUrl` group remains exactly 273; blob SHA `d66553ee66188224d0c7331b52d6aed327a0bc40`.
+- `data/photo-candidates.json`: 33 records (32 `pending-review`, 1 `published`); blob SHA `a9e33e85b3ec1295f3b295aac0fa817363d751f6`.
+- `data/photos.json`: 8 records; blob SHA `5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`.
+- PR #182/#92/#93/#94 remain Open / Unmerged. Current review submissions and inline review threads returned empty for each; none was changed. No PR, workflow, code, data, thumbnail assignment or review state was modified. No `pending-review` candidate was promoted.
+
+### Next gate
+- Recheck Monitor after 14:47 KST and Production after 14:17 KST. Continue to require actual `event=schedule` for the matching workflow ID. Inspect Monitor output only if a real Monitor run appears. Only after the first Production schedule after PR #188, inspect that exact run's jobs/logs, schema 1.2.0 telemetry, tests, validation, data commit, final run-log commit, Pages artifact and deployment.
+- This update changes only operating documentation. Production schedule evidence is unaffected.
