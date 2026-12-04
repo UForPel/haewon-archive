@@ -3698,3 +3698,39 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 ### Production and Pages boundary
 - No post-merge Production schedule, data commit, run-log finalization, Pages artifact, or Pages Deploy was present at this checkpoint. Do not report any of these as completed.
 - The current GitHub connector has no workflow_dispatch action. Wait for the next genuine scheduled Production event or use an explicitly authorized GitHub Actions dispatch outside this connector. Re-check the run-log and Pages jobs after that event.
+
+
+## 2026-12-04 10:45 KST — PR #188 schema 1.2.0 first scheduled Production verification
+
+### Live repository and PR state
+- User-provided starting main `372d2b9580cb502d8fd5fea00f2e7d9c8accecc6` was found in the Production job checkout; live main advanced through data commit `f8a9a945358edbb5bc90ee6b76393f186aa8df9f` and run-log finalization commit `e352eae90ffb6c9adcb5c92c53e7dbfbe61ca257`.
+- PR #188 is merged at `fa4af70e75002b833534ef1881b9abc56a06318c`. Exact-head verification #47238101863 passed; CI history records 335/335 tests and validation.
+- PR #182 remains Open / Unmerged at HEAD `029be4278f41320c1e161ae12c8cf06426535081`. PR #92/#93/#94 remain Open / Unmerged. No changes were made to any of these PRs.
+
+### Critical schedule finding — requested gate still pending
+- Queried the complete Actions schedule event collection: 30 total schedule events. The newest Production workflow schedule is still #47040053563 at `2026-12-03T05:05:47Z`; the only newer schedule event is Video dispatcher #47214131672, not Production.
+- Production workflow #47240776938 (run 688) was created `2026-12-04T01:08:37Z`, but its actual event is `push`, actor `UForPel`, HEAD `fa4af70e75002b833534ef1881b9abc56a06318c`. It is not the first post-merge `event=schedule` run. The expected 10:17 KST hourly slot (`2026-12-04T01:17Z`) has no Production schedule record in the current Actions inventory.
+- At 10:45 KST the last Production schedule was approximately 20h39m earlier. Do not substitute push/workflow_dispatch as schedule evidence. Exact reason for the missing schedule remains unconfirmed.
+
+### Schema 1.2.0 telemetry — observed on push, not yet on schedule
+- Run-log `data/run-logs/47240776938.json` is schemaVersion `1.2.0`, status `success`, trigger `github_push`.
+- `previousScheduledProductionRunId=47040053563`.
+- `previousScheduledProductionCreatedAt=2026-12-03T05:05:47.000Z`.
+- `elapsedSincePreviousScheduledProductionMs=72170000` (20h 02m 50s, measured to the run's queuedAt).
+- This confirms the three fields are serialized and schema-valid on a non-scheduled Production execution. The requested first real schedule execution remains **not observed / pending**.
+
+### Data, run-log finalization, artifact and Pages evidence for the push run
+- Production job #144731551818 succeeded. `npm test`, collection/validation, data commit, Pages artifact upload, `Deploy to GitHub Pages`, and post-deploy run-log finalization steps all completed successfully.
+- Data refresh commit: `f8a9a945358edbb5bc90ee6b76393f186aa8df9f`. Run-log finalization commit/current main at audit: `e352eae90ffb6c9adcb5c92c53e7dbfbe61ca257`.
+- Pages artifact: `github-pages` ID `15790063538`, size 1,338,056 bytes, not expired at audit. Deploy step conclusion: success.
+- The push run log records `queueDelayMs=19000`, `durationMs=45051`, validation passed, and deployment outcome success.
+
+### Data preservation audit
+- `data/discovery.json`: 1,314 records / 1,314 unique URLs. The protected legacy shared-thumbnail URL group is exactly 273 records.
+- `data/photo-candidates.json`: 32 records / 32 unique URLs; 31 `pending-review`, 1 `published`. No review state was promoted.
+- `data/photos.json`: 8 curated records. Existing review state remains unchanged by this audit.
+- Current blob SHAs: discovery `8164469156d3bfb12f85b1a6caed1f1f3d47ea3f`; photo candidates `8db3d56eedd74812555563d045d79c57dac36bec`; photos `5c0e01c3e7c78e39e3ad372bdfaf0228197d501f`.
+
+### Scope and next gate
+- PR #182/#92/#93/#94 remain untouched; 273 protected thumbnail records and all current review states preserved. No local-device access or external contact.
+- Keep the hourly cron unchanged. Wait for and verify a genuine post-merge Production `event=schedule` run. For that run independently prove all three telemetry fields, test/validation, data commit, final run-log, `github-pages` artifact and Pages Deploy step. If schedule events remain absent, investigate using actual Actions evidence; do not label a push as schedule.
