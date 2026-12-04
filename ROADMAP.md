@@ -2020,3 +2020,43 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - [ ] Keep PR #182 open and unmerged pending explicit user approval.
 - [ ] After approved merge and subsequent Production, verify 49 exact-provenance photo records are newly materialized only as `pending-review`; preserve all prior statuses and the 273-record legacy thumbnail group.
 - [ ] Continue official broadcaster verification by channel ID; main currently has 11 official videos, PR #182 has 12.
+
+
+## 2026-12-04 16:28 KST — Photo schedule pre-check, freshness filter, Production #695
+
+### Repository and protected scope
+- Audit began from requested main `4a34aeb8a7cc22ff38f9af6b89cac3f6f534f3d5`; after the independent UI PR and Production finalization, current main is `b424829e27749e1851ca3254d9999ab87e9061d7`.
+- Full Actions inventory: 1,076 runs across 11 pages (100 × 10 + 76). Production workflow `422009245`: 695 runs; Monitor `440380276`: 0 runs; Photo dispatcher `438050386`: 1 run; Video dispatcher `437883834`: 1 run.
+- Open PRs remain #182, #180 (draft), #94, #93, #92. None was edited, rebased, closed, or merged. PR #198 is the only PR merged in this cycle.
+- No paid API, paid hosting, subscription, new RSS source, access-limit bypass, manual dispatch, or YouTube automated collection was introduced. YouTube Data API and Atom remain disabled by source policy.
+
+### Photo dispatcher: schedule event confirmed, cron alignment not confirmed
+- Dispatcher #47284428630 is a completed `event=schedule` run, created `2026-12-04T06:50:13Z` (15:50:13 KST), at head `f4d86b9a6a1825ae85ed789e9bb385946c75ad9a`.
+- The workflow file at that exact run head contains cron `17 8 * * *` UTC (17:17 KST). The run was created 86 minutes 47 seconds before that nominal slot. Its job log confirms successful execution of `gh workflow run collect-and-deploy.yml ... -f search_pack=photo`, but does not expose the schedule string that caused the event. The early timestamp is a real mismatch; its cause is **UNCONFIRMED**. Do not attribute it to ordinary GitHub schedule delay or infer an alternate cron without evidence.
+- Downstream Production #47284439574 is `event=workflow_dispatch`, actor `github-actions[bot]`, run #694, successful. Its run-log has `searchPackInput=photo`; at the exact data commit `f3113dd7e2a479b233e1e68eca541ce46540e25d`, `news-collection-status.searchPack=3` and `improvement-cycle.cycle.packIndex=3`, with the six photo queries. This proves the selected photo pack, but does not fix the dispatcher's early schedule timestamp.
+- At 16:28:46 KST, the expected 17:17 KST slot was still in the future. It remains **PENDING**, not pass or fail. Do not substitute manual dispatch.
+
+### Monitor workflow
+- Monitor `440380276` is active, created `2026-12-04T11:28:11+09:00`, and its current workflow file schedules `47 * * * *` UTC with read-only `actions: read` / `contents: read` permissions.
+- No run with workflow ID `440380276` appears in the complete 1,076-run Actions inventory. There is no monitor output. The reason it has not run is **UNCONFIRMED**; do not infer a cause from its active state alone.
+
+### Photo candidate freshness UI improvement
+- PR #198 adds a `30일 이전` filter and per-card freshness label alongside the existing `최근 30일` filter. It reuses the existing 30-day boundary; it adds no new age policy, removes no candidates, and does not alter review state or curated data. Invalid/future dates are labeled as requiring date verification rather than historical.
+- Exact-head CI run #47289052072 for `bed1054799acc8065ca548116f02a1520aa24e91`: 346/346 tests passed, 0 failed; committed archive-data validation passed. PR #198 merged as `0ce88f869e5ed110e19c4726f7de044e0219f8e5`.
+
+### Production #695 and Pages
+- Production run #47289243142 is a successful `event=push` run on merge head `0ce88f869e5ed110e19c4726f7de044e0219f8e5`; tests 346/346, validation passed, queue delay 4,000 ms, duration 43,034 ms.
+- Data commit: `33858b4047bc32cbf947ec75fe409eed1805e890`. Pages artifact #15819151553, 1,423,424 bytes, SHA-256 `e4d68915f791d6341d94c5ccabb42dd0e17b97929f100146754ee6a06edf0c8c`. Deploy to GitHub Pages succeeded. Final run-log #47289243142 is schema 1.2.0, status success; finalization commit/current main `b424829e27749e1851ca3254d9999ab87e9061d7`.
+- This later push-triggered Production run selected editorial pack index 4 (`news-collection-status.searchPack=4`); do not confuse it with Photo run #694, whose historical data commit proves pack index 3.
+
+### Content and preservation audit
+- Compared with pre-Photo data commit `43d75e921c9f2a54da6af95599437a7887dc98d6`: discovery 1,321 → 1,443 (+122); existing `thumbnailUrl` changes 0; `thumbnailMetaFetch` changes 0; exact 273-record legacy shared-thumbnail ID set unchanged. One pre-existing discovery row changed only `candidateSources` and `thumbnailMetaCandidates`.
+- Photo candidates 34 → 38 (+4): one new record dated 2026-12-02 and three historical records dated 2023/2022; all four remain `pending-review`. Existing candidate statuses changed 0. Current candidate set: 18 within the existing 30-day window, 20 older than 30 days.
+- Curated photos remain 8; videos remain 35. Four explicit YouTube URLs found in discovery metadata already exist in `data/videos.json`; no new video record was added. Production #695 added 0 new discovery records.
+- Current Newsis RSS diagnostic: 100 feed items, 0 relevance matches, 0 candidates. Image metadata alone is not relevance evidence; keep the current source and relevance rules.
+- Current data blobs for `photos.json`, `photo-candidates.json`, `videos.json`, and `discovery.json` are unchanged between Photo data commit `f3113dd...` and current main after Production #695.
+
+### Next gate
+- After 17:17 KST, recheck the Photo dispatcher for an actual schedule event aligned to cron `17 8 * * *`; verify timestamp, downstream `workflow_dispatch`, bot actor, `search_pack=photo`, run-log, pack index 3, tests, validation, data commit, artifact and Pages deployment independently.
+- Keep the 15:50 KST run as a separate unexplained mismatch unless GitHub evidence identifies its cause. Continue investigating the Monitor's missing executions without changing permissions or adding write actions.
+- Preserve #182/#180/#92/#93/#94, 273 legacy records, existing candidate review states, and all source restrictions.
