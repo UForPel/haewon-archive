@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterPhotoCandidates, getPhotoCandidateStatus, hasPhotoCandidatePreview, isRecentPhotoCandidate, normalizePhotoCandidateReviews, summarizePhotoCandidates } from '../js/photo-candidate-review.mjs';
+import { filterPhotoCandidates, getPhotoCandidateStatus, hasPhotoCandidatePreview, isHistoricalPhotoCandidate, isRecentPhotoCandidate, normalizePhotoCandidateReviews, summarizePhotoCandidates } from '../js/photo-candidate-review.mjs';
 
 const candidates = [
   { id: 'a', url: 'https://news.example/a' },
@@ -21,7 +21,7 @@ test('local review labels are restricted to known candidate IDs and supported st
 });
 
 test('candidate summary separates pending, reviewed and published counts', () => {
-  assert.deepEqual(summarizePhotoCandidates(candidates, photos, { b: 'reviewed' }), { all: 3, pending: 1, reviewed: 1, published: 1, recent: 0, 'with-preview': 0 });
+  assert.deepEqual(summarizePhotoCandidates(candidates, photos, { b: 'reviewed' }), { all: 3, pending: 1, reviewed: 1, published: 1, recent: 0, historical: 0, 'with-preview': 0 });
 });
 
 
@@ -36,9 +36,13 @@ test('recent and preview filters prioritize actionable photo candidates without 
   ];
   assert.equal(isRecentPhotoCandidate(rows[1], now), true);
   assert.equal(isRecentPhotoCandidate(rows[2], now), false);
+  assert.equal(isHistoricalPhotoCandidate(rows[2], now), true);
+  assert.equal(isHistoricalPhotoCandidate(rows[3], now), false);
+  assert.equal(isHistoricalPhotoCandidate(rows[4], now), false);
   assert.equal(isRecentPhotoCandidate(rows[3], now), false);
   assert.equal(hasPhotoCandidatePreview(rows[3]), false);
   assert.deepEqual(filterPhotoCandidates(rows, [], {}, 'recent', now).map(x => x.id), ['today', 'boundary']);
+  assert.deepEqual(filterPhotoCandidates(rows, [], {}, 'historical', now).map(x => x.id), ['stale']);
   assert.deepEqual(filterPhotoCandidates(rows, [], {}, 'with-preview', now).map(x => x.id), ['today', 'stale']);
-  assert.deepEqual(summarizePhotoCandidates(rows, [], {}, now), { all: 5, pending: 5, reviewed: 0, published: 0, recent: 2, 'with-preview': 2 });
+  assert.deepEqual(summarizePhotoCandidates(rows, [], {}, now), { all: 5, pending: 5, reviewed: 0, published: 0, recent: 2, historical: 1, 'with-preview': 2 });
 });
