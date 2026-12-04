@@ -5,52 +5,52 @@
   "day": "2026-12-04",
   "timeZone": "Asia/Seoul",
   "cycle": {
-    "packIndex": 6,
+    "packIndex": 4,
     "packCount": 7,
     "activeQueries": [
-      "site:youtube.com/watch NMIXX HAEWON fancam",
-      "site:youtube.com/watch 엔믹스 해원 직캠",
-      "site:youtube.com/watch 오해원 직캠",
-      "NMIXX HAEWON concert fancam",
-      "엔믹스 해원 콘서트 직캠",
-      "Haewon NMIXX focus cam fancam"
+      "오해원 팬미팅 기사",
+      "NMIXX Haewon festival",
+      "Haewon stage appearance news",
+      "해원 공연 행사",
+      "NMIXX Haewon showcase",
+      "Haewon public schedule"
     ],
-    "nextDayPackIndex": 0
+    "nextDayPackIndex": 5
   },
   "evidence": {
     "cumulativeDiscoveryCandidates": 1495,
-    "currentRunCandidates": 242,
+    "currentRunCandidates": 21,
     "uniqueVideoRecords": 36,
     "queryYield": [
       {
-        "query": "site:youtube.com/watch NMIXX HAEWON fancam",
-        "candidates": 61
+        "query": "오해원 팬미팅 기사",
+        "candidates": 1
       },
       {
-        "query": "site:youtube.com/watch 엔믹스 해원 직캠",
-        "candidates": 100
+        "query": "NMIXX Haewon festival",
+        "candidates": 8
       },
       {
-        "query": "site:youtube.com/watch 오해원 직캠",
-        "candidates": 59
+        "query": "Haewon stage appearance news",
+        "candidates": 1
       },
       {
-        "query": "NMIXX HAEWON concert fancam",
-        "candidates": 11
+        "query": "해원 공연 행사",
+        "candidates": 1
       },
       {
-        "query": "엔믹스 해원 콘서트 직캠",
+        "query": "NMIXX Haewon showcase",
         "candidates": 10
       },
       {
-        "query": "Haewon NMIXX focus cam fancam",
-        "candidates": 1
+        "query": "Haewon public schedule",
+        "candidates": 0
       }
     ],
     "highestYieldQueries": [
-      "site:youtube.com/watch 엔믹스 해원 직캠",
-      "site:youtube.com/watch NMIXX HAEWON fancam",
-      "site:youtube.com/watch 오해원 직캠"
+      "NMIXX Haewon showcase",
+      "NMIXX Haewon festival",
+      "Haewon stage appearance news"
     ]
   },
   "evaluation": {
