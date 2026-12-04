@@ -2195,3 +2195,11 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Last ten Production scheduled run intervals were 24h32m45s, 21h36m46s, 15h11m22s, 11h28m24s, 5h06m26s, 6h12m13s, 13h13m04s, 8h45m44s, 14h14m25s. Newest seven show current hourly cron; three older run logs preserve historical daily cron expressions.
 - No post-merge Production run/data commit/Pages artifact/Deploy was visible in the immediate Actions check. New telemetry remains awaiting its first live Production observation. No manual dispatch capability is exposed by the current GitHub connector.
 - PR #182 and protected PR #92/#93/#94 remain open/unmerged; shared thumbnail URL count 273; candidates 30 pending-review + 1 published; photos 8. No auto-promotion or review-state change.
+
+
+## Next action — verify PR #188 telemetry on the first post-merge hourly schedule
+- Current code: PR #188 merged; main at cycle start `59aae5967a596346a3ed397eb266690e2e37342d`; cron `17 * * * *`.
+- Runtime state at 2026-12-04 10:01 KST: latest Production schedule #47040053563 (pre-merge); latest Production #47214150199 is pre-merge workflow_dispatch with schema 1.1.0. The next 10:17 KST slot had not yet occurred. New schema 1.2.0 telemetry remains unobserved.
+- On first real scheduled Production after merge, check the three fields `previousScheduledProductionRunId`, `previousScheduledProductionCreatedAt`, `elapsedSincePreviousScheduledProductionMs`; then confirm data commit, finalization, `github-pages` artifact and Pages Deploy.
+- Preserve PR #182/#92/#93/#94, existing review states, all 273 legacy shared-image IDs/URLs, and all pending-review states. No auto-promotion. Do not force dummy data changes.
+- Connector has no workflow_dispatch action; wait for genuine schedule or use an authorized external GitHub Actions dispatch.
