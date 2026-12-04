@@ -35,7 +35,7 @@ function decode(value=''){
  return value.replace(/<!\[CDATA\[(.*?)\]\]>/gs,'$1').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").trim();
 }
 function tag(raw,tagName){
- const m=raw.match(new RegExp('<'+tagName+'>([\\s\\S]*?)</'+tagName+'>','i'));
+ const m=raw.match(new RegExp('<'+tagName+'>([\s\\S]*?)</'+tagName+'>','i'));
  return m?decode(m[1]):'';
 }
 function attr(tag,name){
@@ -402,7 +402,7 @@ export function parseNewsisRss(xml,now=new Date().toISOString()){
  const descriptionMatches=direct.filter(item=>relevancePattern.test(cleanDiscoveryText(String(item.description||'')))).length;
  // Some publisher feeds place article text in content:encoded rather than description.
  // Use it only as an ephemeral relevance signal; never persist or display the article body.
- const contentEncodedByUrl=new Map([...String(xml).matchAll(/<item\\b[^>]*>(.*?)<\\/item>/gis)].map(([,raw])=>{
+ const contentEncodedByUrl=new Map([...String(xml).matchAll(/<item\b[^>]*>(.*?)<\/item>/gis)].map(([,raw])=>{
   const link=tag(raw,'link'),guid=tag(raw,'guid');
   const articleUrl=isNewsisHttpsArticleUrl(link)?link:isNewsisHttpsArticleUrl(guid)?guid:'';
   return [articleUrl,tag(raw,'content:encoded')];
@@ -416,7 +416,7 @@ export function parseNewsisRss(xml,now=new Date().toISOString()){
  });
  const directItemsWithImageCandidates=withImages.filter(row=>row.thumbnailCandidates.length>0).length;
  const directImageCandidates=withImages.reduce((sum,row)=>sum+row.thumbnailCandidates.length,0);
- return {items,feedItems:[...String(xml).matchAll(/<item(?:\\s|>)/gi)].length,directHttpsPublisherArticleUrls:direct.length,relevantCandidates:items.length,itemsWithImageCandidates:items.filter(item=>item.thumbnailCandidates.length>0).length,imageCandidates:items.reduce((sum,item)=>sum+item.thumbnailCandidates.length,0),relevanceDiagnostics:{titleKeywordMatches:titleMatches,descriptionKeywordMatches:descriptionMatches,titleOrDescriptionMatches:titleDescriptionMatches,contentEncodedKeywordMatches:contentEncodedMatches,titleDescriptionOrContentEncodedMatches:items.length,excludedWithoutKeyword:Math.max(0,direct.length-items.length),directItemsWithImageCandidates,directImageCandidates}};
+ return {items,feedItems:[...String(xml).matchAll(/<item(?:\s|>)/gi)].length,directHttpsPublisherArticleUrls:direct.length,relevantCandidates:items.length,itemsWithImageCandidates:items.filter(item=>item.thumbnailCandidates.length>0).length,imageCandidates:items.reduce((sum,item)=>sum+item.thumbnailCandidates.length,0),relevanceDiagnostics:{titleKeywordMatches:titleMatches,descriptionKeywordMatches:descriptionMatches,titleOrDescriptionMatches:titleDescriptionMatches,contentEncodedKeywordMatches:contentEncodedMatches,titleDescriptionOrContentEncodedMatches:items.length,excludedWithoutKeyword:Math.max(0,direct.length-items.length),directItemsWithImageCandidates,directImageCandidates}};
 }
 export function summarizeThumbnailEnrichment(report={}){return {attempted:Number(report.attempted||0),found:Number(report.found||0),assigned:Number(report.assigned||0),duplicateRejected:Number(report.duplicateRejected||0),wrapperOnly:Number(report.wrapperOnly||0),missing:Number(report.missing||0),failed:Number(report.failed||0)};}
 
