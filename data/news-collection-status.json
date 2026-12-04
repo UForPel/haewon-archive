@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "collectedAt": "2026-12-04T05:59:51.255Z",
+  "collectedAt": "2026-12-04T06:35:47.500Z",
   "searchPack": 4,
   "googleNewsRssFreshnessFilter": "when:30d",
   "googleCandidates": 2,
@@ -24,9 +24,11 @@
       "titleKeywordMatches": 0,
       "descriptionKeywordMatches": 0,
       "titleOrDescriptionMatches": 0,
+      "contentEncodedKeywordMatches": 0,
+      "titleDescriptionOrContentEncodedMatches": 0,
       "excludedWithoutKeyword": 100,
       "directItemsWithImageCandidates": 99,
-      "directImageCandidates": 136
+      "directImageCandidates": 138
     },
     "errorCode": ""
   },
@@ -57,8 +59,8 @@
         "datedCandidates": 1,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 694,
-        "p90PublicationLagHours": 694
+        "medianPublicationLagHours": 694.6,
+        "p90PublicationLagHours": 694.6
       },
       {
         "query": "NMIXX Haewon festival",
@@ -141,8 +143,8 @@
         "datedCandidates": 1,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 358,
-        "p90PublicationLagHours": 358
+        "medianPublicationLagHours": 358.6,
+        "p90PublicationLagHours": 358.6
       },
       {
         "query": "NMIXX Haewon showcase",
@@ -255,8 +257,8 @@
         "datedCandidates": 7,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 6805.5,
-        "p90PublicationLagHours": 18832.3
+        "medianPublicationLagHours": 6806.1,
+        "p90PublicationLagHours": 18832.9
       },
       {
         "query": "Haewon stage appearance news",
@@ -283,8 +285,8 @@
         "datedCandidates": 1,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 1005.5,
-        "p90PublicationLagHours": 1005.5
+        "medianPublicationLagHours": 1006.1,
+        "p90PublicationLagHours": 1006.1
       },
       {
         "query": "해원 공연 행사",
@@ -339,8 +341,8 @@
         "datedCandidates": 10,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 24106.4,
-        "p90PublicationLagHours": 30513.4
+        "medianPublicationLagHours": 24107,
+        "p90PublicationLagHours": 30514
       },
       {
         "query": "Haewon public schedule",
@@ -428,8 +430,8 @@
       "datedCandidates": 1,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 694,
-      "p90PublicationLagHours": 694
+      "medianPublicationLagHours": 694.6,
+      "p90PublicationLagHours": 694.6
     },
     {
       "query": "NMIXX Haewon festival",
@@ -456,8 +458,8 @@
       "datedCandidates": 7,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 6805.5,
-      "p90PublicationLagHours": 18832.3
+      "medianPublicationLagHours": 6806.1,
+      "p90PublicationLagHours": 18832.9
     },
     {
       "query": "Haewon stage appearance news",
@@ -484,8 +486,8 @@
       "datedCandidates": 1,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 1005.5,
-      "p90PublicationLagHours": 1005.5
+      "medianPublicationLagHours": 1006.1,
+      "p90PublicationLagHours": 1006.1
     },
     {
       "query": "해원 공연 행사",
@@ -512,8 +514,8 @@
       "datedCandidates": 1,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 358,
-      "p90PublicationLagHours": 358
+      "medianPublicationLagHours": 358.6,
+      "p90PublicationLagHours": 358.6
     },
     {
       "query": "NMIXX Haewon showcase",
@@ -540,8 +542,8 @@
       "datedCandidates": 10,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 24106.4,
-      "p90PublicationLagHours": 30513.4
+      "medianPublicationLagHours": 24107,
+      "p90PublicationLagHours": 30514
     },
     {
       "query": "Haewon public schedule",
@@ -580,8 +582,8 @@
   "failedQueries": [],
   "fetched": 20,
   "uniqueIncoming": 18,
-  "newUrlCandidates": 4,
-  "added": 3,
+  "newUrlCandidates": 1,
+  "added": 0,
   "rssImageSignals": {
     "items": 2,
     "sourceUrlItems": 2,
@@ -624,67 +626,14 @@
     "results": []
   },
   "thumbnailEnrichment": {
-    "attempted": 2,
-    "found": 2,
-    "assigned": 2,
+    "attempted": 0,
+    "found": 0,
+    "assigned": 0,
     "duplicateRejected": 0,
     "wrapperOnly": 0,
     "missing": 0,
     "failed": 0,
-    "results": [
-      {
-        "id": "bf6aa7191e5bc78350b4",
-        "status": "assigned",
-        "candidate": {
-          "url": "https://kagit-media.atreez.cc/uploads/2026-10-07/o28yc0wvbhdnzgv5rsxopr3i.png",
-          "source": "og:image",
-          "priority": 1
-        },
-        "candidates": [
-          {
-            "url": "https://kagit-media.atreez.cc/uploads/2026-10-07/o28yc0wvbhdnzgv5rsxopr3i.png",
-            "source": "og:image",
-            "priority": 1
-          },
-          {
-            "url": "https://kagit-media.atreez.cc/uploads/2026-10-07/ph9qo96mt7nxgs7udjumjf03.png",
-            "source": "jsonld:image",
-            "priority": 5
-          }
-        ],
-        "assigned": true,
-        "publisherArticleUrl": "https://www.kagit.kr/en/posts/nmixx-haewon-hanbok",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://kagit.kr/en/posts/nmixx-haewon-hanbok",
-        "resolvedArticleHost": "kagit.kr"
-      },
-      {
-        "id": "243920ccc9e081ec4759",
-        "status": "assigned",
-        "candidate": {
-          "url": "https://images.khan.co.kr/article/2026/02/24/news-p.v1.20260224.9f0bc553f22847849a853d42c26ab00d_P1.jpg",
-          "source": "og:image",
-          "priority": 1
-        },
-        "candidates": [
-          {
-            "url": "https://images.khan.co.kr/article/2026/02/24/news-p.v1.20260224.9f0bc553f22847849a853d42c26ab00d_P1.jpg",
-            "source": "og:image",
-            "priority": 1
-          },
-          {
-            "url": "https://images.khan.co.kr/article/2026/02/24/news-p.v1.20260224.0fb6da78d63042079c5765aa6d10d204_P1.jpg",
-            "source": "jsonld:image",
-            "priority": 5
-          }
-        ],
-        "assigned": true,
-        "publisherArticleUrl": "https://sports.khan.co.kr/en/article/202602240030007",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://sports.khan.co.kr/en/article/202602240030007",
-        "resolvedArticleHost": "sports.khan.co.kr"
-      }
-    ]
+    "results": []
   },
   "deduplicationComparison": {
     "before": 20,
@@ -693,9 +642,9 @@
     "method": "normalized exact headline first; canonical URL fallback"
   },
   "thumbnailPreservation": {
-    "checkedRecords": 1318,
+    "checkedRecords": 1321,
     "changedRecords": 0,
-    "protectedExistingIds": 1318,
+    "protectedExistingIds": 1321,
     "fields": [
       "thumbnailUrl",
       "thumbnailMetaFetch"

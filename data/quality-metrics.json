@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T05:59:57.548Z",
+  "generatedAt": "2026-12-04T06:35:51.032Z",
   "discoveryRelevance": {
     "totalCandidates": 1321,
     "articleCandidates": 919,
@@ -1599,7 +1599,7 @@
     "videosTotal": 35,
     "newsCandidatesTotal": 1321,
     "newsUniqueFetched": 18,
-    "newsAddedLastRun": 3,
+    "newsAddedLastRun": 0,
     "duplicateBeforeMergeLastRun": 2,
     "duplicateGroupsCurrent": 1321,
     "duplicateItemsCollapsedCurrent": 0,
@@ -1623,67 +1623,14 @@
       "failed": 0
     },
     "thumbnailEnrichment": {
-      "attempted": 2,
-      "found": 2,
-      "assigned": 2,
+      "attempted": 0,
+      "found": 0,
+      "assigned": 0,
       "duplicateRejected": 0,
       "wrapperOnly": 0,
       "missing": 0,
       "failed": 0,
-      "results": [
-        {
-          "id": "bf6aa7191e5bc78350b4",
-          "status": "assigned",
-          "candidate": {
-            "url": "https://kagit-media.atreez.cc/uploads/2026-10-07/o28yc0wvbhdnzgv5rsxopr3i.png",
-            "source": "og:image",
-            "priority": 1
-          },
-          "candidates": [
-            {
-              "url": "https://kagit-media.atreez.cc/uploads/2026-10-07/o28yc0wvbhdnzgv5rsxopr3i.png",
-              "source": "og:image",
-              "priority": 1
-            },
-            {
-              "url": "https://kagit-media.atreez.cc/uploads/2026-10-07/ph9qo96mt7nxgs7udjumjf03.png",
-              "source": "jsonld:image",
-              "priority": 5
-            }
-          ],
-          "assigned": true,
-          "publisherArticleUrl": "https://www.kagit.kr/en/posts/nmixx-haewon-hanbok",
-          "sourceUrl": "",
-          "resolvedArticleUrl": "https://kagit.kr/en/posts/nmixx-haewon-hanbok",
-          "resolvedArticleHost": "kagit.kr"
-        },
-        {
-          "id": "243920ccc9e081ec4759",
-          "status": "assigned",
-          "candidate": {
-            "url": "https://images.khan.co.kr/article/2026/02/24/news-p.v1.20260224.9f0bc553f22847849a853d42c26ab00d_P1.jpg",
-            "source": "og:image",
-            "priority": 1
-          },
-          "candidates": [
-            {
-              "url": "https://images.khan.co.kr/article/2026/02/24/news-p.v1.20260224.9f0bc553f22847849a853d42c26ab00d_P1.jpg",
-              "source": "og:image",
-              "priority": 1
-            },
-            {
-              "url": "https://images.khan.co.kr/article/2026/02/24/news-p.v1.20260224.0fb6da78d63042079c5765aa6d10d204_P1.jpg",
-              "source": "jsonld:image",
-              "priority": 5
-            }
-          ],
-          "assigned": true,
-          "publisherArticleUrl": "https://sports.khan.co.kr/en/article/202602240030007",
-          "sourceUrl": "",
-          "resolvedArticleUrl": "https://sports.khan.co.kr/en/article/202602240030007",
-          "resolvedArticleHost": "sports.khan.co.kr"
-        }
-      ]
+      "results": []
     }
   },
   "sources": [
@@ -4150,7 +4097,7 @@
     "sampledItems": 40,
     "checked": 41,
     "broken": [],
-    "rateLimited": 0,
+    "rateLimited": 2,
     "unreachable": 1,
     "thumbnailMissing": 912,
     "results": [
@@ -4181,8 +4128,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA0aXJUM0gtYlpfYmowV2V0TW5TWUpib0JtS05sS1g2amJYQ1hjVHQ5d0lDa1Q4cXpXa085LU9WOERHdmJNVWdPWlJNQlRGOWdoU2llcm13?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -4397,8 +4344,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE15RHFobzdEazU1bUpUbXRFUjFDU3VZNk9NVFhKNXl4QjlDNzlrRkFscDJZYXNfTDJLYXJPcVlLQ0pXVmRBSm1qTlZxYjRmTzlESFNNYWIxdVYxQ0JmVk8wZUVTZE1INW5yVC1mT2xuU3dDdw?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       }
     ]
   },
@@ -4409,12 +4356,12 @@
     "bothSources": 0,
     "articlesWithSharedUrl": 0,
     "metaFound": 132,
-    "metaAssigned": 2,
-    "assignmentRate": 100,
-    "latestRunAttempted": 2,
-    "latestRunFound": 2,
-    "latestRunAssigned": 2,
-    "latestRunAssignmentRate": 100,
+    "metaAssigned": 0,
+    "assignmentRate": null,
+    "latestRunAttempted": 0,
+    "latestRunFound": 0,
+    "latestRunAssigned": 0,
+    "latestRunAssignmentRate": null,
     "persistedMetaCandidateRecords": 132,
     "persistedThumbnailRecords": 131,
     "persistedThumbnailRecordsTotal": 409,
@@ -4852,8 +4799,8 @@
           }
         ],
         "sharedUrls": [],
-        "assigned": true,
-        "metaStatus": "assigned",
+        "assigned": false,
+        "metaStatus": "not-attempted",
         "persistedThumbnailUrl": "https://kagit-media.atreez.cc/uploads/2026-10-07/o28yc0wvbhdnzgv5rsxopr3i.png",
         "persistedThumbnailMatchesMetaCandidate": true
       },
@@ -7036,7 +6983,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-04T05:59:57.613Z",
+    "generatedAt": "2026-12-04T06:35:51.078Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
