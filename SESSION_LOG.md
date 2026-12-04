@@ -3653,7 +3653,7 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 
 ### Merge and exact-head verification
 - PR #188 was merged by squash only after exact-head CI succeeded twice on `f37e88a4883f167a5b04dde296440b81e96eae3a`: #47237968369 and #47238101863. The latter run log confirms 335/335 tests passed and `npm run validate` passed, including 249 schema-valid run-log entries.
-- Merge commit and current main at the end of this update: `fa4af70e75002b833534ef1881b9abc56a06318c`.
+- Squash merge commit: `fa4af70e75002b833534ef1881b9abc56a06318c`. Follow-up operating-document commits were made separately on main.
 - PR #182 remains Open / Unmerged at `029be4278f41320c1e161ae12c8cf06426535081`. PR #92/#93/#94 remain Open / Unmerged and untouched. Current reviews and inline review threads for all four protected PRs are empty; no review state was changed.
 
 ### Last ten Production scheduled runs — run-log timestamp audit
