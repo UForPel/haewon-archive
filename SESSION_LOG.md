@@ -4032,3 +4032,29 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Do not change cron or dispatch manually to force evidence. Keep root cause unconfirmed absent direct GitHub proof.
 - Investigate Newsis relevance diagnostics (100 items / 99 image-bearing / 0 matched) using the existing permitted feed and test fixtures; do not add RSS sources or relax candidate acceptance automatically.
 - Continue comparing review states and protected thumbnail URLs before/after any collection run.
+
+
+
+## 2026-12-04 15:29 KST — Free-core guardrail and live Actions recheck
+
+### Cost and authority boundary
+- Reaffirmed the user's fixed requirement: Haewon Archive core operation must remain free. Do not introduce paid APIs, paid hosting, subscriptions, or any metered service as a required dependency. Prefer GitHub Actions within its available free quota and GitHub Pages/static hosting. Optional external AI integrations must remain optional and must never be required for core operation. Do not bypass provider quotas; reduce workload/frequency rather than incur charges.
+- Normal safe GitHub development and documentation work remains delegated. Do not access local devices/files, contact external parties, perform destructive deletion, alter protected PRs, or weaken existing data/review safeguards.
+
+### Live GitHub snapshot
+- Repository: public `UForPel/haewon-archive`; default branch `main`; live HEAD at audit start: `b4c38c63e7bccccf74c1b865c0a62f1b0b33025f`.
+- Full Actions inventory was paged: 1,063 runs across 11 pages. Event totals: 337 `pull_request`, 692 `push`, 31 `schedule`, 3 `workflow_dispatch`.
+- Production workflow `422009245`: 692 runs (659 push, 30 schedule, 3 workflow_dispatch). Latest run #692 / `47277893279` is a genuine `event=schedule`, completed successfully at `2026-12-04T05:59:40Z`; its run-log records `trigger=github_schedule` and `scheduleExpression=17 * * * *`. The prior 15:23 audit records 345/345 tests, validation, schema 1.2.0 telemetry, data commit, final run-log commit, Pages artifact and Deploy success. Its 14:59:40 KST timestamp is not evidence for either the 14:17 or 15:17 nominal minute; do not assign it to either slot.
+- Monitor workflow `440380276` is active but has zero runs in the complete 1,063-run inventory; therefore no actual monitor schedule output exists. Its runtime behavior and root cause for the missing runs remain unverified / UNCONFIRMED.
+- Open PRs: #182, #180, #94, #93, #92. Do not merge or modify #182, #92, #93, or #94. PR #180 also remains untouched in this cycle.
+- No data, code, workflow, cron, review state, or thumbnail assignment was changed in this cycle. The 273 legacy thumbnail protection and all existing review states remain mandatory safeguards.
+
+### Improvement decision
+- Rechecked the latest Newsis telemetry: 100 direct HTTPS publisher articles, 99 image-bearing articles and 136 image candidates, but zero title/description relevance matches. Existing parser deliberately requires member/topic keywords in title or description; image presence alone is not proof of relevance. Do not weaken acceptance, infer identity from images, add an unapproved RSS source, or auto-promote candidates. Next safe investigation is a fixture-driven audit of RSS metadata fields already present (title, description, content:encoded, source metadata) to determine whether a deterministic, explainable false-negative exists. Any new candidates must remain pending-review.
+- Current Newsis evidence is telemetry from the latest completed Production run, not proof that the 99 image-bearing articles concern Haewon.
+
+### Next verification gates
+- Continue checking the complete Actions inventory for a genuine Monitor `event=schedule` and inspect output only if a run exists.
+- Keep Production schedule event evidence separate from push and workflow_dispatch. Inspect each new schedule run's exact run-log, tests, validation, data commit, finalization, artifact and Deploy.
+- For any future collector change, require exact-head CI and compare discovery/candidate/photo records, existing review statuses, `thumbnailUrl` / `thumbnailMetaFetch`, and the 273-record protected group before merge.
+- Browser visual QA remains unverified unless actually performed.

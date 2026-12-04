@@ -2524,3 +2524,17 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 ### Follow-up opportunity
 - Newsis feed returned 100 items; 99 had direct image candidates but zero matched relevance keywords. Investigate relevance diagnostics using the already permitted feed only; do not add sources or auto-promote candidates.
 - User delegated normal GitHub development operations without repeated approval, within the explicit no-local-access/no-external-contact/no-destructive-deletion/no-paid-core-API/protected-data boundaries.
+
+
+
+## 2026-12-04 15:29 KST — Live status and free-core rule
+
+- Live main at audit start: `b4c38c63e7bccccf74c1b865c0a62f1b0b33025f`.
+- Complete Actions inventory: 1,063 runs / 11 pages; 337 pull_request, 692 push, 31 schedule, 3 workflow_dispatch.
+- Production `422009245`: 692 runs (659 push / 30 schedule / 3 workflow_dispatch). Latest genuine scheduled Production #692 / `47277893279` succeeded; prior exact-run audit verified 345/345 tests, validation, schema 1.2.0 run-log, data commit, finalization, Pages artifact and Deploy. Do not infer its intended nominal minute from its 14:59:40 KST start.
+- Monitor `440380276`: active but zero runs in the complete inventory; no runtime output exists. Root cause remains UNCONFIRMED.
+- Free-core is mandatory: GitHub Actions within free quota + GitHub Pages/static hosting preferred; no paid API, paid server, or subscription as a required core dependency. Never bypass quotas; reduce workload/frequency if needed.
+- Open PRs #182/#180/#94/#93/#92. Keep #182/#92/#93/#94 protected and unmodified; #180 also untouched this cycle.
+- Newsis telemetry: 100 direct publisher articles / 99 with image signals / 136 image candidates / 0 relevance matches. Image signals do not establish Haewon relevance. Preserve strict keyword/provenance gate pending fixture-based investigation; do not add sources or auto-promote.
+- No code, workflow, cron, archive data, thumbnail, or review state changed in this documentation cycle. 273 legacy thumbnail records and existing review states remain protected.
+- Next: inspect Newsis metadata false-negative hypotheses using existing fixtures and fields only; continue genuine Monitor/Production schedule verification; require exact-head CI and preservation comparison for future code changes.
