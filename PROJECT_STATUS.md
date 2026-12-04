@@ -2298,3 +2298,12 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - PR #182 remains open/unmerged; PR #92/#93/#94 remain open/unmerged and untouched. Their review lists and inline review threads are empty. PR #188 made no data changes.
 - Data protection: discovery 1,307; most frequent shared thumbnail URL exactly 273 rows; photo candidates 31 (30 pending-review, 1 published); curated photos 8. No review-state promotion.
 - Production cron remains `17 * * * *`; workflow retains `actions: read`. The new telemetry is merged but not yet observed in a Production run. No post-merge run with merge SHA and event=push appeared in immediate Actions check; no post-merge data commit, artifact or Pages deployment is claimed. The connector has no workflow_dispatch action; wait for genuine scheduled execution or use authorized Actions dispatch.
+
+
+## 2026-12-04 10:01 KST — PR #188 telemetry live-check status
+- Main at cycle start was exactly `59aae5967a596346a3ed397eb266690e2e37342d`. Production workflow #422009245 is active; cron remains `17 * * * *`; `actions: read` and telemetry code are present.
+- PR #188 exact-head CI passed twice (#47237968369, #47238101863; HEAD `f37e88a4883f167a5b04dde296440b81e96eae3a`). Tests include positive/invalid/future interval telemetry cases; finalizer preserves existing fields.
+- Latest Production `event=schedule` remains #47040053563 at `2026-12-03T05:05:47Z`, pre-merge. Latest Production #47214150199 is pre-merge `workflow_dispatch` and has schema 1.1.0. No post-merge scheduled run has yet emitted schema 1.2.0; the three requested telemetry fields remain runtime-unverified.
+- Time check was `2026-12-04T10:01:40+09:00`; next expected hourly slot 10:17 KST had not happened at audit time. No post-merge Production data commit, finalized run-log, Pages artifact, or Deploy is claimed.
+- Protected PR #182/#92/#93/#94 remain Open/unmerged with no review submissions or inline threads changed. No data files were modified; discovery 1,307, candidates 31 (30 pending-review / 1 published), curated photos 8. Preserve all 273 legacy shared-image records, IDs and URLs; no auto-promotion.
+- Next: inspect the first genuine Production schedule after the merge, validate `previousScheduledProductionRunId`, `previousScheduledProductionCreatedAt`, and `elapsedSincePreviousScheduledProductionMs`, then verify data commit, run-log finalization, Pages artifact and Deploy. Do not force a dummy source commit.
