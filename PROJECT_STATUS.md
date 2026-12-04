@@ -2371,3 +2371,13 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - Data: discovery 1,318 (+2), videos 35, curated photos 8, candidates 33 (32 pending-review / 1 published). Existing candidate IDs/statuses unchanged; one new candidate was appended as pending-review. Protected thumbnail group 273.
 - PR #191 adds an independent hourly read-only monitor workflow at :47 UTC with read-only Actions/contents permissions. Its exact-head CI and first monitor schedule execution remain pending.
 - PR #182/#92/#93/#94 remain open/unmerged and untouched.
+
+
+
+## 2026-12-04 11:30 KST — Read-only monitor and Production/Pages final status
+- Main after Production run-log finalization: `ec4d924fe2ffefeb18a10052ffddada926bade7c`.
+- PR #191 merged `b662e09423c7f3e2a1d87197efa8cfde7f47013f`; exact-head CI #47251743676 passed 345/345 + validation. Active monitor workflow ID 440380276 runs hourly at :47 UTC with `actions: read` / `contents: read` only; first scheduled monitor event pending.
+- Production #47251806871 push succeeded: 345/345 tests, validation, data commit `924e5ce04cdc238fed25413d3ae3bda107042006`, run-log finalization `ec4d924fe2ffefeb18a10052ffddada926bade7c`, Pages artifact #15802250938, Deploy success.
+- Latest data unchanged by #472518: discovery 1,318, videos 35, curated photos 8, candidates 33 (32 pending-review / 1 published); protected thumbnail group 273.
+- First post-PR #188 Production `event=schedule` remains NOT OBSERVED. Latest Production schedule #47040053563; newer Video dispatcher schedule is not Production evidence. Monitor report: execution age 77,080,000 ms vs 90-minute threshold; expected cron slot tracked separately.
+- PR #182/#92/#93/#94 remain Open / Unmerged and untouched. No review-state or protected data mutation.
