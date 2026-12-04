@@ -25,9 +25,17 @@ export function isRecentPhotoCandidate(candidate = {}, now = new Date().toISOStr
   return current - published <= maxAgeDays * 24 * 60 * 60 * 1000;
 }
 
+export function isHistoricalPhotoCandidate(candidate = {}, now = new Date().toISOString(), maxAgeDays = 30) {
+  const published = Date.parse(candidate.publishedAt || candidate.discoveredAt || '');
+  const current = Date.parse(now);
+  if (!Number.isFinite(published) || !Number.isFinite(current) || published > current) return false;
+  return current - published > maxAgeDays * 24 * 60 * 60 * 1000;
+}
+
 export function filterPhotoCandidates(candidates = [], photos = [], reviews = {}, filter = 'pending', now = new Date().toISOString()) {
   return candidates.filter(candidate => {
     if (filter === 'recent') return isRecentPhotoCandidate(candidate, now);
+    if (filter === 'historical') return isHistoricalPhotoCandidate(candidate, now);
     if (filter === 'with-preview') return hasPhotoCandidatePreview(candidate);
     const status = getPhotoCandidateStatus(candidate, photos, reviews);
     return filter === 'all' || status === filter;
@@ -35,10 +43,11 @@ export function filterPhotoCandidates(candidates = [], photos = [], reviews = {}
 }
 
 export function summarizePhotoCandidates(candidates = [], photos = [], reviews = {}, now = new Date().toISOString()) {
-  const counts = { all: candidates.length, pending: 0, reviewed: 0, published: 0, recent: 0, 'with-preview': 0 };
+  const counts = { all: candidates.length, pending: 0, reviewed: 0, published: 0, recent: 0, historical: 0, 'with-preview': 0 };
   for (const candidate of candidates) {
     counts[getPhotoCandidateStatus(candidate, photos, reviews)] += 1;
     if (isRecentPhotoCandidate(candidate, now)) counts.recent += 1;
+    if (isHistoricalPhotoCandidate(candidate, now)) counts.historical += 1;
     if (hasPhotoCandidatePreview(candidate)) counts['with-preview'] += 1;
   }
   return counts;
