@@ -3979,3 +3979,56 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 ### Next verification gate
 - After 15:17 KST, refresh the full Actions inventory and verify Production workflow 422009245 only by actual event=schedule. If a qualifying run appears, inspect that exact run's jobs/logs, schema 1.2.0 telemetry, tests, validation, data commit, final run-log, Pages artifact, and Deploy step. If it does not appear, record only the observed absence at the new check time; keep the cause UNCONFIRMED.
 - Keep Monitor output marked unavailable until an actual Monitor run exists. Do not treat push or workflow_dispatch as schedule evidence.
+
+
+## 2026-12-04 15:23:44 KST — Production schedule event and post-run audit
+
+### Starting revision, current main, and complete Actions inventory
+- User requested starting point f03de3f31b6a3ccb7d816c7f4c0f07e1057a21e0. Production schedule run #692 now exists; its data and final-log commits advanced main to f5273c2286849aa30ac7ccda846d2ce8f8035953. The requested starting revision is an ancestor of the current verified main.
+- Current main at audit start: f5273c2286849aa30ac7ccda846d2ce8f8035953.
+- Read all seven operating documents from live main before this checkpoint.
+- Queried the full Actions inventory: 1,062 runs across 11 non-empty pages (pages 12–15 empty). Production workflow 422009245: 692 runs (30 schedule, 659 push, 3 workflow_dispatch). Monitor workflow 440380276: zero runs across all events.
+- Open PRs include #182, #180, #94, #93, #92. Protected PRs #182/#92/#93/#94 remain open and unmerged; none was modified.
+
+### Monitor 14:47 KST
+- Monitor workflow 440380276 has zero runs in the complete inventory, including no event=schedule at 14:47 KST.
+- Default-branch workflow metadata remains active; YAML cron is 47 * * * * UTC and permissions are actions: read, contents: read.
+- No Monitor job exists, therefore no Monitor output exists to inspect. Do not infer why the workflow has no run.
+
+### Production 14:17 delayed slot and 15:17 slot
+- First Production event=schedule after PR #188 merge (merge time 2026-12-04T00:55:20Z) is run #692 / 47277893279.
+- Run metadata: event=schedule; actor UForPel; workflow path .github/workflows/collect-and-deploy.yml; created_at and run_started_at 2026-12-04T05:59:40Z = 14:59:40 KST; head SHA f03de3f31b6a3ccb7d816c7f4c0f07e1057a21e0; conclusion success.
+- Exact run log confirms trigger=github_schedule and scheduleExpression=17 * * * *. This is genuine schedule evidence, not push or workflow_dispatch.
+- The run was created at 14:59:40 KST: after the 14:17 slot and before the 15:17 slot. Its event payload does not identify which nominal minute it was intended to satisfy. Therefore do not attribute it to either slot. At 15:23:44 KST, the 15:17 KST slot (06:17Z) has no matching run; latest Production schedule remains #692 at 05:59:40Z. The 14:17 delayed-slot attribution also remains unconfirmed.
+- Run-log queueDelayMs is 5,000 ms; this measures queue-to-start delay only and does not establish the cause or intended cron-minute attribution.
+- Root cause for the Monitor absence and Production schedule timing remains UNCONFIRMED. No dispatch, rerun, cron edit, or workflow configuration change was performed.
+
+### Exact run #692 verification
+- Workflow run: https://github.com/UForPel/haewon-archive/actions/runs/47277893279
+- Job 144856038229, verify-collect-deploy: completed / success. All collection, validation, Pages artifact upload, Deploy to GitHub Pages, and run-log finalization steps succeeded.
+- Tests: 345 passed, 0 failed.
+- Archive validation: passed; zero validation errors. Schema checks include 35 video entries, 8 curated photo entries, 1,321 discovery candidates, and 254 schema-valid run-log entries after finalization.
+- Run log data/run-logs/47277893279.json: schemaVersion 1.2.0; status success; trigger github_schedule; scheduleExpression 17 * * * *; queuedAt 05:59:40Z; startedAt 05:59:45Z; finishedAt 06:00:26.692Z; queueDelayMs 5,000; durationMs 41,692; deployment.outcome success; queryFailures empty.
+- Previous scheduled Production run was #47040053563 at 2026-12-03T05:05:47Z; run log records elapsedSincePreviousScheduledProductionMs=89,633,000.
+- Data commit: 46583e49dfa4a4799444327a1f649912aea032c3 at 06:00:05Z.
+- Final run-log commit: f5273c2286849aa30ac7ccda846d2ce8f8035953 at 06:00:26Z; this is current main at audit start.
+- Pages artifact: github-pages, artifact ID 15814510564, 1,370,972 bytes, not expired. Deploy to GitHub Pages step completed successfully.
+
+### Data, thumbnail, and review preservation
+- data/discovery.json: 1,318 -> 1,321 records. Run telemetry: thumbnailPreservation.checkedRecords=1,318, changedRecords=0, protectedExistingIds=1,318. Direct before/after comparison found all 407 pre-existing records with thumbnailUrl retained the exact same URL. The legacy shared-thumbnail URL group is exactly 273 records and remains intact.
+- data/photo-candidates.json: 33 -> 34 records. All 33 prior records remain present; zero existing status/review-field changes. Final statuses: 33 pending-review, 1 published. One new candidate was added as pending-review; no auto-promotion occurred.
+- data/photos.json remains 8 records; all prior curated photo IDs remain.
+- data/thumbnail-reviews.json blob SHA unchanged: c38496cef3f56ca90a9fb4ff11f1faba1e93a60f; labels count 0.
+- data/category-reviews.json and data/relevance-reviews.json blobs unchanged (both SHA fe51488c7066f6687ef680d6bfaa4f7768ef205c; both empty).
+- PR #182/#92/#93/#94 remain open and unmerged. PR #182 review submissions and inline review comments remain empty in the read-only API check. No PR review state was changed.
+- Newsis RSS telemetry: 100 feed items, 99 with direct image candidates, 0 relevance matches / 0 candidates; all 100 excluded without title/description keyword matches. Record as a follow-up relevance-diagnostics opportunity only; do not broaden source permissions or auto-accept candidates.
+
+### Delegated development scope clarified by user
+- User explicitly delegates normal Haewon Archive development and GitHub operations without repeated approval: inspect, implement, test, branch, commit, PR, exact-head CI, and merge independent safe changes.
+- Boundaries remain: no local-device or personal-file access; no external contact/account actions; no destructive deletion; no paid core APIs; preserve protected PRs, 273 legacy records, and all existing review states; never regress existing behavior. If a capability is unavailable, report it rather than claiming success.
+
+### Next verification / improvement gate
+- After the next hourly Production cron, query the full Actions inventory and distinguish exact event=schedule from push/workflow_dispatch. Inspect Monitor only if an actual run appears.
+- Do not change cron or dispatch manually to force evidence. Keep root cause unconfirmed absent direct GitHub proof.
+- Investigate Newsis relevance diagnostics (100 items / 99 image-bearing / 0 matched) using the existing permitted feed and test fixtures; do not add RSS sources or relax candidate acceptance automatically.
+- Continue comparing review states and protected thumbnail URLs before/after any collection run.
