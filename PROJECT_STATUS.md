@@ -2486,3 +2486,15 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - Rechecked current KST at 14:17:59. The full 11-page Actions inventory was refreshed after the 14:17 KST Production cron minute: still 1,060 runs total, Monitor `440380276` remains at zero runs, and Production `422009245` still has no `event=schedule` later than PR #188 merge (`2026-12-04T00:55:20Z`). Latest Production schedule remains `#47040053563` from Dec 3. The 14:17 slot has no visible run yet at 14:17:59; because GitHub can delay schedule event creation, do not label it conclusively dropped at this immediate check.
 - No qualifying Production schedule exists, so the conditional schema 1.2.0 / tests / validation / data commit / run-log / Pages artifact / Deploy audit remains gated and was not performed.
 - Next nominal checks: Monitor 14:47 KST; Production 15:17 KST. Root cause remains **UNCONFIRMED**. No manual dispatch or configuration change.
+
+
+## 2026-12-04 14:48 KST — Operational status update
+
+- Live main verified at 63283157ae1b5a94fabc78f8457ee3a8634f7091.
+- Actions inventory: 1,060 runs / 11 pages. Monitor 440380276: zero runs; 14:47 KST schedule not observed; read-only permissions and 47 * * * * UTC confirmed from YAML. No Monitor output exists.
+- Production 422009245: 691 runs (659 push / 29 schedule / 3 workflow_dispatch). Latest schedule 47040053563 predates PR #188 merge. No post-merge Production schedule at 14:48 KST; 14:17 slot remains unobserved on this follow-up check. 15:17 KST is still pending.
+- Workflow metadata is active and both cron expressions match the documented configuration. These are static configuration facts, not runtime evidence.
+- Root cause for the missing scheduled events: UNCONFIRMED. No dispatch, rerun, cron edit, or speculative remediation was attempted.
+- Preservation verified: discovery 1,318 records / 273-record legacy thumbnail group unchanged; candidates 33 (32 pending-review, 1 published); curated photos 8. Relevant data blob SHAs are recorded in SESSION_LOG. No review status or protected PR was changed.
+- PR #182/#92/#93/#94 remain open and unmerged. Their review submissions and inline comments were read-only checked; each returned zero entries.
+- Next: after 15:17 KST, recheck actual Production event=schedule and inspect the exact run only if it exists. Continue to mark the reason unconfirmed unless GitHub supplies direct evidence.
