@@ -3693,6 +3693,64 @@
     "publisherArticleUrl": ""
   },
   {
+    "id": "3a279e52e989a124226f",
+    "title": "엔믹스 오해원 연습실 의상",
+    "url": "https://www.inven.co.kr/board/webzine/2097/2645481",
+    "publisherArticleUrl": "https://www.inven.co.kr/board/webzine/2097/2645481",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b141ee87ec84bd485b6fa3be5049187&url=https%3a%2f%2fwww.inven.co.kr%2fboard%2fwebzine%2f2097%2f2645481&c=3474795229107315560&mkt=ko-kr",
+    "publisherHost": "www.inven.co.kr",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%EC%98%A4%ED%95%B4%EC%9B%90%20%EA%B7%BC%ED%99%A9&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b141ee87ec84bd485b6fa3be5049187&url=https%3a%2f%2fwww.inven.co.kr%2fboard%2fwebzine%2f2097%2f2645481&c=3474795229107315560&mkt=ko-kr",
+        "articleUrl": "https://www.inven.co.kr/board/webzine/2097/2645481",
+        "host": "www.inven.co.kr"
+      }
+    ],
+    "publishedAt": "2026-04-11T06:32:00.000Z",
+    "description": "메이플 12월 6일 썬데이 메이플 리니지M 신화룬 쩌네... 디아4 이번 시즌 어렵네요 메이플 썬데이 메이플 모델좀 바꾸자 검은사막 에이전트 각성 첫번째 떡밥 추측 디아4 시즌16 전쟁계획 도움되는거 [7] 디아4 3일차에 시즌 마무리.. [7] 디아4 현재까지 16시즌 알려진 버그 (출처 포럼 등) [17] 검은사막 8 ...",
+    "thumbnailUrl": "https://upload3.inven.co.kr/upload/2026/04/11/bbs/i1259845238.jpg?MW=800",
+    "thumbnailSource": "og:image",
+    "thumbnailCandidates": [],
+    "sourceName": "인벤",
+    "discoverySource": "bing-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-05T14:25:42.262Z",
+    "status": "candidate",
+    "relevanceScore": 8,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://upload3.inven.co.kr/upload/2026/04/11/bbs/i1259845238.jpg?MW=800",
+        "source": "og:image",
+        "priority": 1
+      },
+      {
+        "url": "https://upload3.inven.co.kr/upload/2026/04/11/bbs/thumb/n1259845238.jpg",
+        "source": "link:image_src",
+        "priority": 3
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://www.inven.co.kr/board/webzine/2097/2645481",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.inven.co.kr/board/webzine/2097/2645481",
+      "resolvedArticleHost": "www.inven.co.kr",
+      "fetchedAt": "2026-12-05T14:25:42.262Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "og:image",
+      "url": "https://upload3.inven.co.kr/upload/2026/04/11/bbs/i1259845238.jpg?MW=800",
+      "articleUrl": "https://www.inven.co.kr/board/webzine/2097/2645481",
+      "observedAt": "2026-12-05T14:25:42.262Z"
+    }
+  },
+  {
     "id": "9931ffd8030cee38d6e9",
     "title": "【4K】251129·251130NMIXX 1ST WORLD TOUR[EPISODE 1: ZERO FRONTIER]INCHEON HAEWON엔믹스해원 – BOOM 2Days Mix - YouTube",
     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0xQU1SVkh0em1fWko2ZlNObV9hSDN3bTBJVnByeVZ5Snc2Z1hCTnhtanplNGRuMzNBRHJVQzdGcy1GVjFOcV9QcTBIeENPZWliazZFSTlIVDc2b1BW?oc=5",
@@ -13489,7 +13547,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 4
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "8b6ca82fac6785333a39",
@@ -13548,7 +13611,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 4
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "f9d8ca87ccc1de7a79e9",
@@ -13589,7 +13657,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 4
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "73fe5871adbd3cc2caf8",
@@ -13625,7 +13698,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 4
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "00e2e9ccb5c46a685f80",
@@ -13818,7 +13896,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 4
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "dd1446026815b5620b7b",
@@ -13915,6 +13998,24 @@
     "relevanceScore": 4
   },
   {
+    "id": "fd6850337ae63c751d3c",
+    "title": "[사진]엔믹스 해원, 물오른 미모 - OSEN",
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5rdGVhbDgyQkVFUTFIc25lZmNIZjVlbGFFNms4WXAxX1N4enVJS3NTVWhraTY0VTVZcHV2MnJrb3BFeGNGRW4tZzluS0hLNWFoaElVcg?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.osen.co.kr",
+    "publishedAt": "2026-12-01T23:05:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVEFVX3lxTE5rdGVhbDgyQkVFUTFIc25lZmNIZjVlbGFFNms4WXAxX1N4enVJS3NTVWhraTY0VTVZcHV2MnJrb3BFeGNGRW4tZzluS0hLNWFoaElVcg?oc=5\" target=\"_blank\">[사진]엔믹스 해원, 물오른 미모</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">OSEN</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-05T14:25:42.262Z",
+    "status": "candidate",
+    "relevanceScore": 4
+  },
+  {
     "id": "ac187289698dccef2df1",
     "title": "[MD포토] 엔믹스 해원 `상큼 볼콕` - 마이데일리",
     "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBxZ2tuY0Z0RllyNDlvVkpmWW0yVzZuZjltcVA5S0wxM2xvMC1uU00ybXNfSlBCN1doNmNEczY1amJndGw4bUxqM3YybHR6MmF6RUV3Ulo1M3g3NEhPNXRBbjNPUHVxQQ?oc=5",
@@ -13930,7 +14031,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 4
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "6e2c952b7c91dc1272fa",
@@ -13948,7 +14054,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 4
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "c3ddc1e2cda15ed647ba",
@@ -14151,6 +14262,47 @@
       "resolvedArticleUrl": "https://www.osen.co.kr/article/G1112917593",
       "resolvedArticleHost": "www.osen.co.kr",
       "fetchedAt": "2026-12-04T01:09:01.355Z",
+      "statusCode": 200,
+      "errorCode": ""
+    }
+  },
+  {
+    "id": "00c85ccfdb6d3b73d4ec",
+    "title": "엔믹스 릴리-규진-설윤, 청순하게",
+    "url": "https://www.osen.co.kr/article/G1112917587",
+    "publisherArticleUrl": "https://www.osen.co.kr/article/G1112917587",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b141ee71cd84aad849d4c8771964db8&url=https%3a%2f%2fwww.osen.co.kr%2farticle%2fG1112917587&c=6691317419416087673&mkt=ko-kr",
+    "publisherHost": "www.osen.co.kr",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%ED%95%B4%EC%9B%90%20%EC%97%94%EB%AF%B9%EC%8A%A4&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b141ee71cd84aad849d4c8771964db8&url=https%3a%2f%2fwww.osen.co.kr%2farticle%2fG1112917587&c=6691317419416087673&mkt=ko-kr",
+        "articleUrl": "https://www.osen.co.kr/article/G1112917587",
+        "host": "www.osen.co.kr"
+      }
+    ],
+    "publishedAt": "2026-12-01T16:00:00.000Z",
+    "description": "그룹 엔믹스(NMIXX, 릴리&#183;해원&#183;설윤&#183;배이&#183;지우&#183;규진)가 2일 김포국제공항을 통해 해외 일정 참석 차 일본으로 출국했다. 엔믹스는 오는 9일 일본 데뷔 베스트 앨범 ‘엔이퀄믹스’를 발매하고 현지 정식 데뷔를 치른다.",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "OSEN",
+    "discoverySource": "bing-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-05T14:25:42.262Z",
+    "status": "candidate",
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "thumbnailMetaFetch": {
+      "status": "missing",
+      "publisherArticleUrl": "https://www.osen.co.kr/article/G1112917587",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.osen.co.kr/article/G1112917587",
+      "resolvedArticleHost": "www.osen.co.kr",
+      "fetchedAt": "2026-12-05T14:25:42.262Z",
       "statusCode": 200,
       "errorCode": ""
     }
@@ -14721,7 +14873,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 4
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "a30dcace3e5e043e88f9",
@@ -27478,7 +27635,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "e4792ab67a17a13d631b",
@@ -27807,7 +27969,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "fedd7385588d051993d6",
@@ -27824,6 +27991,29 @@
     "discoverySource": "google-news-rss",
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
+    "status": "candidate",
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
+  },
+  {
+    "id": "dfaea5fb79b9466043ec",
+    "title": "서든어택, 걸그룹 엔믹스 신규 캐릭터 출시 - 베타뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9OZEFtSW9kSGc1MWlwZkZnTkJycl9Ra3YzUV85WGRnYThEa2pnY3RHRHNucEhycHlMa01vamlxM2tUczBPbFBYNFV4YXlnZktGWUt4UnFIZVlPUEZjUmtkeTVveWo?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.betanews.net",
+    "publishedAt": "2026-12-03T02:40:33.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE9OZEFtSW9kSGc1MWlwZkZnTkJycl9Ra3YzUV85WGRnYThEa2pnY3RHRHNucEhycHlMa01vamlxM2tUczBPbFBYNFV4YXlnZktGWUt4UnFIZVlPUEZjUmtkeTVveWo?oc=5\" target=\"_blank\">서든어택, 걸그룹 엔믹스 신규 캐릭터 출시</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">베타뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-05T14:25:42.262Z",
     "status": "candidate",
     "relevanceScore": 2
   },
@@ -27879,7 +28069,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "ec234153ab9e1d8725bc",
@@ -27897,7 +28092,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "2fa2a16adf693291e7d0",
@@ -28104,7 +28304,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "3ee7bd5b1ae8e0243e8d",
@@ -28163,7 +28368,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "1abeef5ef21944521f99",
@@ -28181,7 +28391,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "1eb84df62776e3f9cc95",
@@ -28199,7 +28414,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "2706edab77b2d0ba4e63",
@@ -28253,7 +28473,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "d3e00120c48237c0f309",
@@ -28372,7 +28597,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "dc36bf027e0849e25b6b",
@@ -28444,7 +28674,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "b0691bd1b08248b482ce",
@@ -28483,6 +28718,24 @@
     "relevanceScore": 2
   },
   {
+    "id": "030d4413a4489f1ebe7b",
+    "title": "[사진]엔믹스 지우, 아찔하게 - OSEN",
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBMMTBidTlCVDhkZVNxbzN1UTZ5d1IzUW52bmVIeGZlWXJ6b1RLWVdNV1E3Z3J2SVRMTHhpSlpKTG5HcEtYNEQtUXo4VmZ0bDFyRjJaUg?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.osen.co.kr",
+    "publishedAt": "2026-12-01T23:29:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVEFVX3lxTFBMMTBidTlCVDhkZVNxbzN1UTZ5d1IzUW52bmVIeGZlWXJ6b1RLWVdNV1E3Z3J2SVRMTHhpSlpKTG5HcEtYNEQtUXo4VmZ0bDFyRjJaUg?oc=5\" target=\"_blank\">[사진]엔믹스 지우, 아찔하게</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">OSEN</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-05T14:25:42.262Z",
+    "status": "candidate",
+    "relevanceScore": 2
+  },
+  {
     "id": "0b38548290112d866695",
     "title": "[사진]엔믹스 지우, 아름다운 오렌지걸~ - OSEN",
     "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAydTJXLUpLUXFpRUlwdnN0cmVzSEFGZDF2bXRXZlZUTUQ5b252ckNOZlNib0J3OEtPRmVpVV8yaFF6NTJzUU5sM3BEM0tGTkxUNHY2SA?oc=5",
@@ -28498,7 +28751,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "6962c29ecc04185609d5",
@@ -28516,7 +28774,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "ec6c632268f4cfaf64c6",
@@ -28537,6 +28800,24 @@
     "relevanceScore": 2
   },
   {
+    "id": "ef84e8a5952197abf721",
+    "title": "[사진]엔믹스 릴리-규진-설윤, 청순하게 - OSEN",
+    "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5BVkVaYlY5MTFmZXFKZWpSZUNxVXhnY1dIQmxDQXJDUHFwS21UZUF5Z0stZ2VJd2RYdnJaVlVPSjU3TGRIMkluT2p1Z1NxNmZ0YVNj?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "",
+    "publishedAt": "2026-12-01T23:12:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiU0FVX3lxTE5BVkVaYlY5MTFmZXFKZWpSZUNxVXhnY1dIQmxDQXJDUHFwS21UZUF5Z0stZ2VJd2RYdnJaVlVPSjU3TGRIMkluT2p1Z1NxNmZ0YVNj?oc=5\" target=\"_blank\">[사진]엔믹스 릴리-규진-설윤, 청순하게</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">OSEN</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-05T14:25:42.262Z",
+    "status": "candidate",
+    "relevanceScore": 2
+  },
+  {
     "id": "e4adb1c55e258c662297",
     "title": "[사진]엔믹스 지우, 사랑스럽게 - OSEN",
     "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5QdHIzR0NzX1UwUHBGcmpDcEtxN0NlV3pidzZOUnNwcXhjYU1Mbm5IS1VsRXR2bWUza3BRUWhqbWVTR2owem56UVJwUG85MmR0aEJTcw?oc=5",
@@ -28552,7 +28833,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "d026560a9586c2e9f52e",
@@ -28573,6 +28859,24 @@
     "relevanceScore": 2
   },
   {
+    "id": "f61c3c5143c760f7982a",
+    "title": "[사진]엔믹스 릴리, 수줍은 손하트 - OSEN",
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE91T2p5a01zOXZKV2xHWnBiVnc2ZlJPYTR1Sy1RVHktdmtnUW96Q1lMSUFTYmhVNFZjU0I2YnRsVnpGdy1vbmlVNlhRSmlMVHVZNnF5eA?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.osen.co.kr",
+    "publishedAt": "2026-12-01T23:08:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVEFVX3lxTE91T2p5a01zOXZKV2xHWnBiVnc2ZlJPYTR1Sy1RVHktdmtnUW96Q1lMSUFTYmhVNFZjU0I2YnRsVnpGdy1vbmlVNlhRSmlMVHVZNnF5eA?oc=5\" target=\"_blank\">[사진]엔믹스 릴리, 수줍은 손하트</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">OSEN</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-05T14:25:42.262Z",
+    "status": "candidate",
+    "relevanceScore": 2
+  },
+  {
     "id": "675687c80e6198f91af2",
     "title": "[사진]엔믹스 설윤, 이른 아침에도 완벽한 미모 - Chosunbiz",
     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNTFpLSEpYei16WWE5V1gtNmR1RGhEYl9BUWUyWHFBZEdEZUNseWJibUZQdTI5YUZhUGd0anJvTnlhWnBndWp1bldEd080RXFRbE5MVmlVOGpQZk50ZmFiVVFmSUc0a3BEM01BWVNKUi1hN3hMSHhwb3RzckIyei1RMW12aktiUXJZYTBONTJ0V1FoMGlUMnNva0FhNzNLN2hiVkpjMkM5ZWpYY3J5RFRr0gGvAUFVX3lxTE1MWktISlh6LXpZYTlXWC02ZHVEaERiX0FRZTJYcUFkR0RlQ2x5YmJtRlB1MjlhRmFQZ3Rqcm9OeWFacGd1anVuV0R3TzRFcVFsTkxWaVU4alBmTnRmYWJVUWZJRzRrcEQzTUFZU0pSLWE3eExIeHBvdHNyQjJ6LVExbXZqS2JRcllhME41MnRXUWgwaVQyc29rQWE3M0s3aGJWSmMyQzllalhjcnlEVGs?oc=5",
@@ -28588,7 +28892,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "6a876a719056cc88c3a4",
@@ -28652,7 +28961,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "d556f73261d1aae0fc37",
@@ -28670,7 +28984,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "909198bd8b957633be00",
@@ -29196,7 +29515,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "4a509983e4f7084a47d3",
@@ -29267,7 +29591,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "8f2aa359d9fd1a4b992e",
@@ -29357,6 +29686,24 @@
     "candidateSource": ""
   },
   {
+    "id": "e87c5d03869c9b5de2b9",
+    "title": "엔믹스, 첫 월드투어 대장정 마무리…“실력도 마음도 성장” - 스포츠월드",
+    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE93dmR4U0dMNkFIcWc4VmpqMHdiTFNKSEt4U21ZQVozN1ludFhnQ0tnSlhlZERMNWJOWkswdFN0Q19mandnTDZoMmVaZFZyX1RpWVJFdDlzazRISmoxRGJFbml3?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.sportsworldi.com",
+    "publishedAt": "2026-11-30T01:01:50.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiYkFVX3lxTE93dmR4U0dMNkFIcWc4VmpqMHdiTFNKSEt4U21ZQVozN1ludFhnQ0tnSlhlZERMNWJOWkswdFN0Q19mandnTDZoMmVaZFZyX1RpWVJFdDlzazRISmoxRGJFbml3?oc=5\" target=\"_blank\">엔믹스, 첫 월드투어 대장정 마무리…“실력도 마음도 성장”</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">스포츠월드</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-05T14:25:42.262Z",
+    "status": "candidate",
+    "relevanceScore": 2
+  },
+  {
     "id": "361d3dfeb566a0206940",
     "title": "NMIXX(엔믹스), 데뷔 첫 월드투어 앙코르 공연 성료…1년 대장정 마침표 - CBC뉴스",
     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBXbnZDaGhzMzBlSzhNMmFiVWtQZ3EtbVFadUhCbzY3Q3Z1dlF5QUo5WVlCNGtmZi1sbzdnRkhTdldaTldHQ2lsNDVDNHFWLVViLXVBSE4xamo0SjMxQzlaN1RBZ2tzQVUw?oc=5",
@@ -29371,6 +29718,24 @@
     "discoverySource": "google-news-rss",
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
+    "status": "candidate",
+    "relevanceScore": 2
+  },
+  {
+    "id": "3d793bb6f8c90a69fd3d",
+    "title": "첫 월드투어 마친 엔믹스, 인천서 앙코르 콘서트 성황 - 한국사회복지저널",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBEdEpUNUZTY3BkVmtTWE5IYzF1UVVsYXlVVW5wNkJsVk5YcEJlSTUtT09WRjdUQkd6MlVMaEFaRFVsSmRXZDVtUmFOMHZJZmdQSXRCNnlXek8wV0ZEcWhWcUNXdExNbUgwcGE0?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "",
+    "publishedAt": "2026-11-30T00:26:27.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMia0FVX3lxTFBEdEpUNUZTY3BkVmtTWE5IYzF1UVVsYXlVVW5wNkJsVk5YcEJlSTUtT09WRjdUQkd6MlVMaEFaRFVsSmRXZDVtUmFOMHZJZmdQSXRCNnlXek8wV0ZEcWhWcUNXdExNbUgwcGE0?oc=5\" target=\"_blank\">첫 월드투어 마친 엔믹스, 인천서 앙코르 콘서트 성황</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">한국사회복지저널</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-05T14:25:42.262Z",
     "status": "candidate",
     "relevanceScore": 2
   },
@@ -29637,6 +30002,24 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "b02bc6fe24b0428ba81c",
+    "title": "엔믹스, 월드투어 피날레 '라이브 뷰잉' CGV 11개관서 생중계 - 싱글리스트",
+    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4yX0E4RFBTeU5GUmJna3Nvc25yS0gzYWE3WnJNZm5oNE1DS1Fka0JjZFFFcW9wcUJUVHNGemdGN0h3WGpPTXBCZ2Rqc0dUWmo3c3VrVXlHTndqMzl6a1gwTkNZOWR5QQ?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.slist.kr",
+    "publishedAt": "2026-11-28T23:10:17.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZkFVX3lxTE4yX0E4RFBTeU5GUmJna3Nvc25yS0gzYWE3WnJNZm5oNE1DS1Fka0JjZFFFcW9wcUJUVHNGemdGN0h3WGpPTXBCZ2Rqc0dUWmo3c3VrVXlHTndqMzl6a1gwTkNZOWR5QQ?oc=5\" target=\"_blank\">엔믹스, 월드투어 피날레 '라이브 뷰잉' CGV 11개관서 생중계</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">싱글리스트</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-05T14:25:42.262Z",
+    "status": "candidate",
+    "relevanceScore": 2
   },
   {
     "id": "e80df7f25cc08f07d3b7",
@@ -37680,6 +38063,24 @@
     "candidateSource": ""
   },
   {
+    "id": "79ea8a0b69449e5945e5",
+    "title": "판 여돌들 글 톡선 비율 순위래 - 네이트 판",
+    "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5IVC1VUU96LUQ3LTAxa1UyWWswbVBFQVcxb2lGOTEzT21oQ0lPaFl4M1JSMWF2ckk3YmdHUVJjXzBqUkhHTjFiUFNCVEc?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://pann.nate.com",
+    "publishedAt": "2026-12-01T05:25:27.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiTEFVX3lxTE5IVC1VUU96LUQ3LTAxa1UyWWswbVBFQVcxb2lGOTEzT21oQ0lPaFl4M1JSMWF2ckk3YmdHUVJjXzBqUkhHTjFiUFNCVEc?oc=5\" target=\"_blank\">판 여돌들 글 톡선 비율 순위래</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">네이트 판</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-05T14:25:42.262Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
     "id": "8e75804a215b723db3ca",
     "title": "IOI (아이오아이) 'Suddenly' | Color Coded Lyrics - YouTube",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5fYTBYUXVobFFycTRuS0ctbU93Qi05RzRvRy1KZmFXaVRGUmJNOUhWaEJ4UzkyU21PLTZDTWRMRXl6NXNjM05fdFBkS21fVHJNb2t2eGtB?oc=5",
@@ -39124,7 +39525,12 @@
     "query": "오해원 근황",
     "discoveredAt": "2026-12-05T04:25:37.597Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "412bf41742d4fa16f367",

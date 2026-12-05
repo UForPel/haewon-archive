@@ -18,8 +18,8 @@
     "nextDayPackIndex": 1
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 1616,
-    "currentRunCandidates": 127,
+    "cumulativeDiscoveryCandidates": 1627,
+    "currentRunCandidates": 123,
     "uniqueVideoRecords": 36,
     "queryYield": [
       {
@@ -28,7 +28,7 @@
       },
       {
         "query": "해원 엔믹스",
-        "candidates": 86
+        "candidates": 73
       },
       {
         "query": "NMIXX Haewon news",
@@ -40,7 +40,7 @@
       },
       {
         "query": "오해원 근황",
-        "candidates": 6
+        "candidates": 15
       },
       {
         "query": "Haewon latest news",
@@ -49,8 +49,8 @@
     ],
     "highestYieldQueries": [
       "해원 엔믹스",
-      "오해원 NMIXX",
-      "Haewon NMIXX news"
+      "오해원 근황",
+      "오해원 NMIXX"
     ]
   },
   "evaluation": {
