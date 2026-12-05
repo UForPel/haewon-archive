@@ -5,52 +5,52 @@
   "day": "2026-12-05",
   "timeZone": "Asia/Seoul",
   "cycle": {
-    "packIndex": 6,
+    "packIndex": 0,
     "packCount": 7,
     "activeQueries": [
-      "site:youtube.com/watch NMIXX HAEWON fancam",
-      "site:youtube.com/watch 엔믹스 해원 직캠",
-      "site:youtube.com/watch 오해원 직캠",
-      "NMIXX HAEWON concert fancam",
-      "엔믹스 해원 콘서트 직캠",
-      "Haewon NMIXX focus cam fancam"
+      "오해원 NMIXX",
+      "해원 엔믹스",
+      "NMIXX Haewon news",
+      "Haewon NMIXX news",
+      "오해원 근황",
+      "Haewon latest news"
     ],
-    "nextDayPackIndex": 0
+    "nextDayPackIndex": 1
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 1557,
-    "currentRunCandidates": 268,
+    "cumulativeDiscoveryCandidates": 1616,
+    "currentRunCandidates": 127,
     "uniqueVideoRecords": 36,
     "queryYield": [
       {
-        "query": "site:youtube.com/watch NMIXX HAEWON fancam",
-        "candidates": 100
+        "query": "오해원 NMIXX",
+        "candidates": 12
       },
       {
-        "query": "site:youtube.com/watch 엔믹스 해원 직캠",
-        "candidates": 100
+        "query": "해원 엔믹스",
+        "candidates": 86
       },
       {
-        "query": "site:youtube.com/watch 오해원 직캠",
-        "candidates": 67
+        "query": "NMIXX Haewon news",
+        "candidates": 11
       },
       {
-        "query": "NMIXX HAEWON concert fancam",
-        "candidates": 0
+        "query": "Haewon NMIXX news",
+        "candidates": 11
       },
       {
-        "query": "엔믹스 해원 콘서트 직캠",
-        "candidates": 0
+        "query": "오해원 근황",
+        "candidates": 6
       },
       {
-        "query": "Haewon NMIXX focus cam fancam",
+        "query": "Haewon latest news",
         "candidates": 0
       }
     ],
     "highestYieldQueries": [
-      "site:youtube.com/watch NMIXX HAEWON fancam",
-      "site:youtube.com/watch 엔믹스 해원 직캠",
-      "site:youtube.com/watch 오해원 직캠"
+      "해원 엔믹스",
+      "오해원 NMIXX",
+      "Haewon NMIXX news"
     ]
   },
   "evaluation": {
