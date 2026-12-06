@@ -79,7 +79,7 @@ test('HTTP 429 honors Retry-After and does not retry before the supplied time', 
   const state = await storage.get('source:google-news-rss');
   assert.equal(state.nextPollAt, retryAt);
   assert.equal(state.lastError, 'rate-limited');
-  assert.ok(await storage.get("failure:" + feed.sourceId + ":" + T0 + ":1"));
+  assert.equal((await storage.get('failure-audit:v1')).retainedEvents[0].sourceId, feed.sourceId);
   let called = false;
   await instance.runTick({ feeds: [feed], nowMs: retryAt - 1, fetchImpl: async () => { called = true; return rssResponse(xml()); } });
   assert.equal(called, false);
@@ -90,7 +90,7 @@ test('HTTP 5xx applies bounded exponential cooldown', async () => {
   const state = await storage.get('source:google-news-rss');
   assert.equal(state.failureCount, 1);
   assert.equal(state.lastError, 'upstream-server-error');
-  assert.ok(await storage.get("failure:" + feed.sourceId + ":" + T0 + ":1"));
+  assert.equal((await storage.get('failure-audit:v1')).retainedEvents[0].sourceId, feed.sourceId);
   assert.ok(state.nextPollAt >= T0 + 15 * 60_000);
   assert.ok(state.nextPollAt < T0 + 16 * 60_000);
 });
@@ -100,7 +100,7 @@ test('HTTP 401 disables the source for review instead of retrying authorization 
   const state = await storage.get('source:google-news-rss');
   assert.equal(state.disabled, true);
   assert.equal(state.lastError, 'source-disabled-for-review');
-  assert.ok(await storage.get("failure:" + feed.sourceId + ":" + T0 + ":1"));
+  assert.equal((await storage.get('failure-audit:v1')).retainedEvents[0].sourceId, feed.sourceId);
   let called = false;
   await instance.runTick({ feeds: [feed], nowMs: T0 + 24 * 60 * 60_000, fetchImpl: async () => { called = true; return rssResponse(xml()); } });
   assert.equal(called, false);
@@ -113,7 +113,7 @@ test('network timeout records a retryable failure without losing ETag or item le
   const state = await storage.get('source:google-news-rss');
   assert.equal(result.status, 'idle');
   assert.equal(state.lastError, 'timeout');
-  assert.ok(await storage.get("failure:" + feed.sourceId + ":" + T0 + ":1"));
+  assert.equal((await storage.get('failure-audit:v1')).retainedEvents[0].sourceId, feed.sourceId);
   assert.equal(state.etag, '"keep"');
   assert.deepEqual(state.recentItemIds, ['old-item']);
   assert.ok(state.nextPollAt > T0);
