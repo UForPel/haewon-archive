@@ -2139,3 +2139,12 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - [ ] Define bounded failure-event retention/compaction and verify account-level Free quota/Cron headroom.
 - [ ] Only after separate approval, configure SQLite DO binding/migration and one 15-minute Cron; run 7-day dry-run without archive writes.
 - [ ] Only after dry-run acceptance, build the separate ingestion workflow and one-batch canary; preserve all photo/video review states and 273 legacy records.
+
+
+## 2026-12-06 — PR #208 merge closure
+- [x] SQLite-backed Durable Object storage transaction API correction merged as `8af684097b5269bdddc515f66d5600e13ac0dc13`.
+- [x] Exact-head CI #47624016056 passed on `cc01bf6102e2f7381283983b760e74e1d16888de`; tests and archive validation passed.
+- [x] Post-merge main and changed-path comparison confirmed no data, workflow, Wrangler or deployment changes; protected PRs and review states remain untouched.
+- [ ] Define bounded failure-event retention/compaction and verify account-level Free quota/Cron headroom.
+- [ ] Only after separate approval, configure SQLite DO binding/migration and one 15-minute Cron; run 7-day dry-run without archive writes.
+- [ ] Only after dry-run acceptance, build the separate ingestion workflow and one-batch canary.
