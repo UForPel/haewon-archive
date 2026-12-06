@@ -4355,3 +4355,8 @@ Mocked tests → least-privilege App/quota review → 7-day 15-minute dry-run �
 
 ### Next
 Open a PR, verify exact-head full CI, review code diffs for Cloudflare compatibility, then record merge/CI. Keep runtime disabled; a separate approved phase is required for binding, live dry-run and any workflow dispatch.
+
+
+### Additional queue-safety test
+- Added a bounded-backlog guard: when an outbox or queued remainder exists, the coordinator pauses further RSS polling until the existing batch queue drains. This prevents a pending Action run from accumulating an unbounded RSS queue.
+- Added the regression test; focused local suite now passes 18/18. Exact-head GitHub CI remains the authoritative repository-wide check.
