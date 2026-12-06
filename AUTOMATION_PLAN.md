@@ -131,3 +131,12 @@ Status: GEMINI-FREE CORE. Production collection, validation, run logging and Pag
 - Future `rss-signal-ingest.yml` is workflow_dispatch-only, shares `haewon-archive-pages` concurrency, accepts bounded metadata only, revalidates allowlist/schema, uses deterministic idempotency and a narrow GITHUB_TOKEN, writes discovery metadata/ledger/run log only, then deploys Pages. It never calls full Production or mutates photo/video review states.
 - New blocker: failure telemetry is currently unbounded; retention/compaction with verifiable digest is required before live activation.
 - No Wrangler binding/migration/Cron, deployment, account/secret/App change, live poll, dispatch, new workflow or data write occurred. Runtime remains disabled.
+
+
+## 2026-12-06 — PR #208 merge closure
+
+- PR #208 merged by squash as `8af684097b5269bdddc515f66d5600e13ac0dc13`; exact PR head `cc01bf6102e2f7381283983b760e74e1d16888de` passed CI #47624016056 (Unit tests and archive validation).
+- Current main is `8af684097b5269bdddc515f66d5600e13ac0dc13`. The merge changed only the documented code/test and operating/design documents; no data, Wrangler, Production workflow, binding, migration, Cron or deployment workflow changed.
+- Latest Production remains #707 / #47605873436; Actions job, tests, validation, data commit and Pages deploy succeeded. Run-log status is `partial` because two Bing responses were redirected HTML. Pages artifact #15969531441 (1,512,506 bytes) remains present and unexpired.
+- Protected PRs #182/#180/#94/#93/#92 and all photo/video review states remain untouched; no data files changed.
+- RSS Worker/DO remains mock-only. No account, secret, App, deployment, live poll, dispatch, ingestion workflow or archive write occurred. Before activation, bound failure-event retention/compaction and verify actual Free quota/Cron headroom; then require separate approval and a 7-day no-write dry-run.
