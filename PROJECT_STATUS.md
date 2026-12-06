@@ -1,6 +1,20 @@
+# Live operational status — 2026-12-06
+
+- Live main at audit: `e9e40d99c78d6d8c95b9b948c297e609ec3f5510` (updated by `github-actions[bot]` after Production run #47576276713).
+- Production #47576276713 was a real `event=schedule` run and completed tests (348/348), collection, validation, data commit, Pages artifact and deployment successfully. Its run-log is `data/run-logs/47576276713.json`; it records `scheduleExpression=17 * * * *`, queue delay 4 seconds, no Google/Bing query failures, and Newsis RSS success.
+- This success does not establish schedule stability: the previous scheduled Production run was #47530438081 at 2026-12-05T14:25:19Z; the next was #47576276713 at 2026-12-05T22:20:04Z, a 7h54m45s interval despite the hourly cron.
+- Monitor #47599870875 (real `event=schedule`, 2026-12-06T02:45:51Z) executed its read-only check and deliberately exited 2 because the latest Production schedule was 4h25m old, beyond the 90-minute threshold. This is a detected schedule gap, not a Monitor runtime crash. Earlier Monitor runs #47568177144 and #47520744008 also detected gaps.
+- Latest inspected Photo dispatcher #47546177190 was a real `event=schedule` with `scheduleExpression=17 8 * * *`, but its `created_at=2026-12-05T17:09:32Z` was 8h52m32s after that day's nominal 08:17Z slot. It dispatched Production #47546185465 as `workflow_dispatch` by `github-actions[bot]`; the run-log confirms `searchPackInput=photo`, 19 newly added discovery candidates, 42 photo candidates and 41 pending review. The dispatcher worked, but its timing was delayed.
+- Current main Production workflow has hourly schedule, push and explicit workflow_dispatch inputs. The active plan in `AUTOMATION_PLAN.md` remains Gemini-free core and excludes external schedulers; external polling is only a proposal, not implemented or approved.
+- `scripts/gemini-review.mjs` exists as an optional bounded analysis client (up to 40 existing discovery candidates). The current `.github/workflows/collect-and-deploy.yml` contains no Gemini step or `GEMINI_API_KEY` reference; `data/gemini-review.json` is absent on main. Therefore Gemini is not active in Production and the existing script is not an external discovery crawler.
+- Google Gemini API Additional Terms effective 2026-03-23 require API users to be 18+ and prohibit using the API as part of a website/application/service directed to or likely accessed by under-18s. Given this public fan archive's likely audience, do not integrate Gemini API into this service or propose an age/account workaround. Use a Gemini-free deterministic collector instead.
+- Cloudflare Workers Free plan currently documents up to 5 Cron Triggers per account, 100,000 requests/day and 10 ms CPU per Cron Trigger. A tiny trigger gateway could technically support a 5-minute signal, but would still dispatch into GitHub Actions queue/concurrency and would not guarantee a completed 5-minute collection. This is a proposal only; no Cloudflare account or Worker has been created.
+- PR #182, #180, #92, #93 and #94 remain open and unmerged. No protected PR or archive review state was changed by this audit.
+- This live section supersedes earlier historical statements in this file that describe the initial twice-daily/limited-source baseline. Preserve those earlier entries as history.
+
 # Project status
 
-Last updated: 2026-11-27
+Last updated: 2026-12-06
 
 ## Governance documentation update (2026-11-19)
 - Added protected `SECURITY_POLICY.md` and `COLLECTION_RULES.md`.
