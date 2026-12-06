@@ -1076,3 +1076,14 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - A separate `rss-signal-ingest.yml` is designed as workflow_dispatch-only, bounded metadata input, shared Production concurrency, deterministic dedupe, discovery-only data write, Pages deploy and success-only outbox acknowledgement. It must never dispatch the full Production collector or alter photo/video review states.
 - Identified unbounded Durable Object failure-event retention as a pre-activation blocker; define bounded retention/compaction and integrity digest before live polling.
 - No runtime, binding, migration, cron, account, secret, App, live request, dispatch, workflow or data change is authorized/performed by this decision.
+
+
+## 2026-12-06 — PR #208 merge and post-merge verification
+
+- PR #208 (`fix: align RSS coordinator with SQLite-backed Durable Objects`) merged by squash as `8af684097b5269bdddc515f66d5600e13ac0dc13`; final PR head was `cc01bf6102e2f7381283983b760e74e1d16888de`.
+- Exact-head CI run #47624016056 completed successfully on that exact SHA. The `test-and-validate` job, Unit tests step and committed archive-data validation all passed.
+- Current main was re-fetched as `8af684097b5269bdddc515f66d5600e13ac0dc13`. Post-merge compare from the previous main contains only the 11 expected documentation/code/test paths; no data files, Production workflow, Wrangler config, binding, migration, Cron or deployment workflow changed.
+- The new PR's merge did not trigger Production: latest Actions inventory still shows exact-head PR verification #47624016056 as the newest run, while latest Production remains #707 / #47605873436. That scheduled run's Actions job, tests, validation, data commit and Pages deploy succeeded; run-log status remains `partial` due two Bing redirected-HTML responses. Pages artifact #15969531441 (1,512,506 bytes) remains present and unexpired.
+- Open PRs #182/#180/#94/#93/#92 remain open and untouched. The 273 legacy shared-image records, thumbnail metadata and photo/video review states were not modified; no data paths were part of PR #208.
+- The new RSS Worker/DO remains mock-only and disabled: no Cloudflare account access, Wrangler binding/migration/Cron, Worker deployment, GitHub App installation, secret, real RSS poll, dispatch, ingestion workflow or archive data write occurred. The existing Worker config and hourly Production cron `17 * * * *` are unchanged.
+- Remaining pre-activation blockers: define bounded failure-event retention/compaction with integrity digest; verify actual Cloudflare Free account usage and remaining Cron Trigger capacity; then obtain separate approval for any binding/secret/deployment and run a 7-day 15-minute no-write dry-run. Do not activate the incremental ingestion workflow before those gates.
