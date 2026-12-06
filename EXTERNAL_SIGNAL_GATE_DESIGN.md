@@ -260,3 +260,19 @@ Official Cloudflare pages checked 2026-12-06:
 - Run exact-head CI and preserve the runtime-disabled boundary. No Worker binding, namespace migration, Cron, deployment, account access, secret, GitHub App, live RSS request, dispatch or archive data write is part of this change.
 - After a separate activation approval, measure 7 consecutive days of 15-minute dry-run, with archive writes disabled. Require Worker CPU p95 <7 ms and below the hard 10 ms limit; DO duration <=7 GB-s/day target (well below Free quota), <=40 reads and <=20 writes/tick, zero lost/duplicate signal IDs, no Production overlap, correct 429 Retry-After, successful outbox recovery, <=12 dispatches/day and stable bounded storage.
 - Stop if account-level Free quota/Cron headroom is unknown, any metered limit is approached, or the dry-run produces an archive write.
+
+
+## 2026-12-06 — PR #210 bounded failure audit merge closure
+
+- PR #210 merged by squash as `0439bdaf77a9338f89fe1587805b2970d5309c6c`; exact final PR HEAD `a1e354a5a6964a5f90c6b8156bcf271b8ff3f214`.
+- Exact-head CI #47624715485 succeeded: Unit tests and committed archive-data validation both passed. The first attempt #47624672307 exposed four legacy assertions expecting individual failure keys; those tests were corrected to assert the v1 summary, then final exact-head CI passed.
+- Current main was re-fetched at `0439bdaf77a9338f89fe1587805b2970d5309c6c`. The merge changed only the coordinator, its tests and operating/design documentation. No data files, Production workflow, Wrangler config, binding, migration, Cron or deployment workflow changed.
+- Latest Production remains #707 / run `47605873436`, event=schedule, success. Latest Pages artifact remains #15969531441, 1,512,506 bytes, not expired. No Production rerun or Pages deployment was triggered by this PR.
+- Protected PRs #182/#180/#94/#93/#92 remain open and untouched. No photo/video review state, 273 legacy shared-image record, thumbnail metadata or archive data file changed.
+- `failure-audit:v1` retains at most 128 recent detail events and cumulative SHA-256 chain metadata. Existing legacy `failure:` keys remain unchanged. Digest verification detects inconsistent retained records, chain gaps and summary mismatch; it is not an external trust anchor and cannot detect restoration of an entire previously valid storage snapshot. A future adversarial rollback requirement needs an independently stored/anchored checkpoint.
+- Free-plan estimate remains a model, not account telemetry: 96 ticks/day; 96 DO requests/day; up to 288 RSS fetches/day; 2,304 active seconds/day at 3 × 8-second sequential timeouts; approximately 288 GB-s/day at 128 MB; conservative 3,840 reads/day and 1,920 writes/day. Account-level quotas, Cron headroom and actual metrics remain unverified.
+- Runtime boundary unchanged: no Cloudflare account, Secret, GitHub App, binding, migration, Cron, deployment, live RSS polling, dispatch, archive data write or review-state mutation was performed. The Worker/DO remains disabled.
+
+
+### Integrity model limitation
+The SHA-256 chain provides tamper-evident consistency checks over the retained window and cumulative sequence, but the digest is stored in the same Durable Object summary. It is not a cryptographic external anchor: an actor able to replace the entire storage snapshot with an older internally valid snapshot could roll back the summary undetected. If adversarial rollback detection becomes a requirement, add an independently protected checkpoint/anchor in a separate approved system; do not imply the current local digest prevents full-snapshot rollback.
