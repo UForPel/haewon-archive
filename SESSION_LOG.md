@@ -4365,3 +4365,14 @@ Open a PR, verify exact-head full CI, review code diffs for Cloudflare compatibi
 ### Authorization failure guard
 - Added terminal handling for HTTP 401 alongside 403/404: the source is disabled for human review rather than retried. Successful 304/200 responses clear stale lastError; malformed-response failure telemetry now records the observed HTTP status.
 - Added regression tests for 401 stop and stale-error clearing. Focused local suite now passes 19/19.
+
+
+## 2026-12-06 — PR #207 exact-head verification and merge
+
+- PR #207 merged successfully with squash merge commit d5fe67fccc385144c131ae9b60eab08cd1ad0e7d. Final PR head was a22917358d89298165ac70d9e5af67d9c7058cf1.
+- Exact-head Pull request verification run #47615153194 completed successfully. Job test-and-validate passed; repository-wide unit tests: 367/367, 0 failures; committed archive data validation passed.
+- The focused RSS signal suite was 19/19 locally. The prior exact-head run #47614969463 (before final authorization guard) also passed 366/366; final authoritative result is #47615153194 on the final head.
+- Merge commit changed only AUTOMATION_PLAN.md, DECISIONS.md, EXTERNAL_SIGNAL_GATE_DESIGN.md, PROJECT_STATUS.md, ROADMAP.md, SESSION_LOG.md, cloudflare/rss-signal-coordinator.mjs, cloudflare/rss-signal-worker.mjs and tests/cloudflare-rss-signal-coordinator.test.mjs. No data files or workflows changed.
+- Main is now d5fe67fccc385144c131ae9b60eab08cd1ad0e7d. Production #707 / run 47605873436 remains the latest inspected Production; its existing Pages artifact 15969531441 remains current. No new Production run or Pages deploy was expected because the merge touched only paths ignored by the Production push trigger.
+- No Cloudflare binding/migration/Cron, deployment, account access, secrets, GitHub App, live RSS request or dispatch was performed. Worker/DO runtime remains disabled.
+- 273 legacy shared-image records and all photo review states remain unchanged because no data paths were changed. Protected PRs #182/#180/#92/#93/#94 remain untouched.
