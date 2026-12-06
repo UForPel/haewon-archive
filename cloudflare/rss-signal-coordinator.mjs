@@ -149,7 +149,10 @@ export class RssSignalCoordinator {
     const owner = await this.acquireLease(nowMs);
     if (!owner) return { status: "locked", polled: 0, queued: 0, dispatched: false };
     try {
-      const approvedFeeds = feeds.slice(0, SIGNAL_LIMITS.maxFeedsPerTick).map(validateApprovedFeed);
+      const existingOutbox = await this.state.storage.get("outbox");
+      const existingQueue = await this.state.storage.get("queued-items") || [];
+      const mayPollFeeds = !existingOutbox && existingQueue.length === 0;
+      const approvedFeeds = mayPollFeeds ? feeds.slice(0, SIGNAL_LIMITS.maxFeedsPerTick).map(validateApprovedFeed) : [];
       let polled = 0, newItems = [];
       const sourceUpdates = [];
       for (const feed of approvedFeeds) {
