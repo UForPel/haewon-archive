@@ -4325,3 +4325,10 @@ Design a free Cloudflare Workers external signal system, initially every 15 minu
 
 ### Next
 Mocked tests → least-privilege App/quota review → 7-day 15-minute dry-run → separate incremental ingestion workflow → 5-minute expansion only if acceptance gates pass.
+
+
+## 2026-12-06 — GitHub Actions public runner cost confirmation
+
+- After the first design merge, checked GitHub's official current billing documentation against this public repository. Standard GitHub-hosted runners for public repositories are free and unlimited; GitHub Pages runner usage is also free.
+- Added this evidence to `EXTERNAL_SIGNAL_GATE_DESIGN.md`. The <=12 dispatch/day cap remains an operational/provider-load guardrail, not a runner billing limit. Larger runners and paid services remain excluded.
+- No code, workflow, secret, data, Cloudflare account or deployment changes.

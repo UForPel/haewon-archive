@@ -138,9 +138,18 @@ Only consider `*/5 * * * *` after Phase C is stable for at least 7 days, all met
 
 No Cloudflare account was accessed, no secret was read or changed, no RSS source permission was expanded, and no production dispatch was sent.
 
+
+
+### GitHub Actions free-tier confirmation — 2026-12-06
+
+- The repository is public. GitHub's current official billing documentation confirms standard GitHub-hosted runners in public repositories are free and unlimited; GitHub Pages deployment runner usage is also free. This supports the proposed bounded signal workflow without introducing a runner fee.
+- Keep the 12-dispatch/day cap as an operational/provider-load guardrail, not as a GitHub runner billing limit. Retain short artifact expiry (the inspected Production Pages artifact expired after approximately 24 hours) and monitor repository storage limits; do not use larger runners or paid services.
+- Official reference: https://docs.github.com/en/actions/concepts/billing-and-usage and https://docs.github.com/en/actions/reference/runners/github-hosted-runners.
+
 ## 10. Official references
 
 - Cloudflare Workers limits: https://developers.cloudflare.com/workers/platform/limits/
 - Cloudflare Workers KV limits and consistency: https://developers.cloudflare.com/kv/platform/limits/ and https://developers.cloudflare.com/kv/reference/faq/
 - Cloudflare Workers pricing / Durable Objects Free allocations: https://developers.cloudflare.com/workers/platform/pricing/
+- GitHub Actions public-repository runner billing: https://docs.github.com/en/actions/concepts/billing-and-usage and https://docs.github.com/en/actions/reference/runners/github-hosted-runners
 - Existing repository implementation: `cloudflare/dispatch-worker.mjs`, `cloudflare/wrangler.toml`, `.github/workflows/cloudflare-dispatch-dry-run.yml`, `.github/workflows/collect-and-deploy.yml`, `SOURCE_POLICY.md`.
