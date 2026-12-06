@@ -4360,3 +4360,8 @@ Open a PR, verify exact-head full CI, review code diffs for Cloudflare compatibi
 ### Additional queue-safety test
 - Added a bounded-backlog guard: when an outbox or queued remainder exists, the coordinator pauses further RSS polling until the existing batch queue drains. This prevents a pending Action run from accumulating an unbounded RSS queue.
 - Added the regression test; focused local suite now passes 18/18. Exact-head GitHub CI remains the authoritative repository-wide check.
+
+
+### Authorization failure guard
+- Added terminal handling for HTTP 401 alongside 403/404: the source is disabled for human review rather than retried. Successful 304/200 responses clear stale lastError; malformed-response failure telemetry now records the observed HTTP status.
+- Added regression tests for 401 stop and stale-error clearing. Focused local suite now passes 19/19.
