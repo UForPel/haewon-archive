@@ -2653,3 +2653,8 @@ Haewon Archive 다음 개발을 진행해. 최신 main `8af684097b5269bdddc515f6
 ## 2026-12-06 — 다음 개발 프롬프트: bounded audit CI 후 no-write dry-run 준비
 
 Haewon Archive 다음 개발을 진행해. 최신 main을 재확인하고 bounded `failure-audit:v1`의 exact-head CI와 병합 결과를 확인해. 128개 상세 이벤트 ring, 누적 SHA-256 chain, predecessor digest, integrity verifier 및 legacy `failure:` 키 보존 테스트를 유지해. Cloudflare Free는 1GB/DO 및 5GB/account의 보수적 한도, 100k DO requests/day, 13k GB-s/day, SQLite 5m reads/day와 100k writes/day를 기준으로 삼아. 실제 계정 quota와 Cron headroom은 미확인으로 유지해. 별도 승인 전에는 Worker binding, migration, Cron, Secret, GitHub App, 배포, live polling을 하지 마. 승인 이후 7일간 archive write 없는 15분 dry-run으로 CPU/GB-s/rows/429/중복/Production 충돌을 측정해. 보호 PR #182/#180/#92/#93/#94, 273개 레거시 이미지, thumbnail metadata와 모든 review 상태를 보존해.
+
+
+## 2026-12-06 — 다음 개발 프롬프트: 감사 요약 외부 앵커와 dry-run 측정 준비
+
+Haewon Archive 다음 개발을 진행해. 최신 main `0439bdaf77a9338f89fe1587805b2970d5309c6c`부터 재확인하고 PR #210 및 exact-head CI #47624715485를 기준으로 이어가. 현재 `failure-audit:v1`의 128개 상세 보존, SHA-256 누적 체인, predecessor digest와 fail-closed 검증을 유지해. 현재 digest는 DO 내부에 있으므로 전체 snapshot rollback을 탐지하는 외부 앵커는 아니라고 문서화해. 외부 앵커가 필요하면 무료·최소권한 대안을 먼저 설계하되 계정·Secret·App 변경은 하지 마. Cloudflare Free 실제 사용량과 Cron headroom은 미확인으로 유지하고, 별도 승인 전에는 Worker runtime, binding, migration, Cron, 배포, live polling을 하지 마. 보호 PR #182/#180/#92/#93/#94, 273개 레거시 기록, thumbnail metadata 및 모든 review 상태를 보존해.
