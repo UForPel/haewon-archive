@@ -2638,3 +2638,8 @@ Haewon Archive 다음 개발 주기를 진행해. 최신 main과 전체 Actions�
 - Together with Photo dispatcher #47284428630 (15:50:13 KST versus 17:17 KST, 86 minutes 47 seconds early), this establishes that both dedicated dispatchers have observed early schedule-event timestamps. It does **not** establish why. Preserve the cause as **UNCONFIRMED**; do not change cron, infer a timezone transformation, or replace schedule evidence with manual dispatch.
 - GitHub's public Actions documentation notes schedule events may be delayed or dropped during high load; that guidance does not explain these earlier-than-cron timestamps. See https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows.
 - The 2026-12-04 17:17 KST Photo slot remains pending as of 16:31 KST.
+
+
+## 2026-12-06 — 다음 개발 프롬프트: SQLite DO 호환성 및 15분 dry-run
+
+Haewon Archive 다음 개발 주기를 진행해. 최신 main을 재확인하고 SQLite-backed Durable Object 직접 storage transaction 변경의 exact-head CI를 확인해. Cloudflare Free 계정 잔여량과 Cron Trigger 수는 추측하지 말고 미확인으로 유지해. unbounded failure-event retention을 제한하는 설계를 먼저 확정하고, 15분 dry-run은 7일간 archive write 없이 검증해. 별도 `rss-signal-ingest.yml`은 workflow_dispatch-only, 48 KiB metadata payload, shared concurrency, deterministic idempotency, discovery-only writes, scoped GITHUB_TOKEN 및 success-only outbox ack로 설계해. Worker runtime, binding, migration, Cron, 배포, 계정, Secret, GitHub App 변경은 별도 승인 전까지 하지 마. 보호 PR #182/#180/#92/#93/#94, 273개 레거시 기록, 사진/영상 review 상태를 보존해.
