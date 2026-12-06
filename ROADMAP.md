@@ -1713,7 +1713,7 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 
 
 ## 2026-12-02 — Production #666 preservation failure and repair branch
-- PR #161 merged at `86c3d11c92ee84e63d436af769ca86a736ac8d89`; exact-head CI #250 / run `46822848515` passed 317/317 tests and archive validation.
+- PR #161 merged at `86c3d11c92ee84e63d436af769ca86a736ac8d89`; exact-head CI #250 / run `46822848515` passed 317/318 tests and archive validation.
 - Production #666 / run `46822907465` failed during `collect-news` at `assertExistingThumbnailFieldsPreserved`; Pages deployment was not reached. The failure run log `data/run-logs/46822907465-attempt-1-failure.json` was successfully committed to main and artifact `15576625724` uploaded.
 - Root cause: one new direct video candidate was added as a separate Discovery record whose normalized title matched a pre-existing Google News wrapper record. The title-first deduplicator merged the two and removed one existing record ID, triggering the preservation invariant. No evidence indicates any legacy thumbnail URL was rewritten; the run stopped before the Discovery file write.
 - Repair branch `fix/preserve-discovery-thumbnail-baseline-20261202`: remove the duplicate Discovery row while retaining the explicit YouTube URL and candidate provenance as nested `publicVideoCandidates` metadata on the existing wrapper record. Update `resolveYoutubeCandidates` to read nested candidate metadata directly, without inheriting the wrapper's thumbnail or decoding its opaque URL. This preserves the old record and its thumbnail fields while still allowing the direct URL to sync into `videos.json`.
@@ -2121,7 +2121,7 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - [x] Define 15-minute Cloudflare Workers Free signal gate with bounded source allowlist and ETag/digest deduplication.
 - [x] Define cooldown, Retry-After-aware 429 backoff, transactional lease/outbox, idempotent dispatch and failure replay.
 - [x] Define shared Production/signal workflow serialization and hard free-tier cost caps.
-- [x] Implement mockable Worker/Durable Object core and 17 tests for 304, changed ETag, duplicate, 429, 5xx, timeout, malformed/redirect/oversized RSS, Production-active deferral, outbox replay, workflow completion polling and lease recovery (local targeted suite 17/17 passed; exact-head CI pending).
+- [x] Implement mockable Worker/Durable Object core and 17 tests for 304, changed ETag, duplicate, 429, 5xx, timeout, malformed/redirect/oversized RSS, Production-active deferral, outbox backlog poll pause, outbox replay, workflow completion polling and lease recovery (local targeted suite 18/18 passed; exact-head CI pending).
 - [ ] Verify Cloudflare Free account quota and least-privilege GitHub App configuration; no secrets/account access is assumed.
 - [ ] Run 7-day 15-minute dry-run with no archive writes; require p95 CPU <7 ms, <=12 dispatches/day and zero lost/duplicate batches.
 - [ ] Only after dry-run acceptance, implement separate bounded RSS metadata ingestion workflow; never dispatch full Production per signal.
