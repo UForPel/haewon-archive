@@ -19,33 +19,34 @@ function coordinator() {
   const storage = new MockStorage();
   return { storage, instance: new RssSignalCoordinator({ storage }, {}) };
 }
-const feed = { sourceId: 'google-news-haewon', url: 'https://news.google.com/rss/search?q=Haewon&hl=ko&gl=KR&ceid=KR:ko' };
+const feed = { sourceId: 'google-news-rss', url: 'https://news.google.com/rss/search?q=%EC%98%A4%ED%95%B4%EC%9B%90+NMIXX&hl=ko&gl=KR&ceid=KR:ko' };
 const xml = (title = 'Haewon update', link = 'https://news.example.test/story/1') => '<?xml version="1.0"?><rss version="2.0"><channel><item><title>' + title + '</title><link>' + link + '</link><guid>' + link + '</guid><pubDate>Sun, 06 Dec 2026 04:00:00 GMT</pubDate></item></channel></rss>';
 const rssResponse = (body, headers = {}) => new Response(body, { status: 200, headers: { 'content-type': 'application/rss+xml; charset=utf-8', ...headers } });
 const T0 = Date.parse('2026-12-06T00:00:00Z');
 
-test('feed allowlist rejects non-HTTPS, unapproved hosts and arbitrary endpoints', () => {
+test('feed allowlist rejects non-HTTPS, unapproved hosts, paths, sources and query terms', () => {
   assert.equal(validateApprovedFeed(feed).sourceId, feed.sourceId);
-  assert.throws(() => validateApprovedFeed({ sourceId: 'bad-feed', url: 'https://attacker.example/rss' }), /outside the approved/);
-  assert.throws(() => validateApprovedFeed({ sourceId: 'bad-feed', url: 'http://news.google.com/rss/search?q=x' }), /outside the approved/);
-  assert.throws(() => validateApprovedFeed({ sourceId: 'bad-feed', url: 'https://www.bing.com/news/apiclick.aspx?url=https://attacker.example' }), /outside the approved/);
+  assert.throws(() => validateApprovedFeed({ sourceId: 'bad-feed', url: 'https://attacker.example/rss' }), /approved source set/);
+  assert.throws(() => validateApprovedFeed({ sourceId: 'google-news-rss', url: 'https://news.google.com/rss/search?q=not-approved&hl=ko' }), /search-pack allowlist/);
+  assert.throws(() => validateApprovedFeed({ sourceId: 'google-news-rss', url: 'http://news.google.com/rss/search?q=x' }), /outside the approved/);
+  assert.throws(() => validateApprovedFeed({ sourceId: 'bing-news-rss', url: 'https://www.bing.com/news/apiclick.aspx?url=https://attacker.example' }), /outside the approved/);
 });
 
 test('HTTP 304 sends stored ETag and Last-Modified and creates no outbox', async () => {
   const { storage, instance } = coordinator();
-  await storage.put('source:google-news-haewon', { etag: 'W/"v1"', lastModified: 'Sun, 06 Dec 2026 00:00:00 GMT', recentItemIds: [] });
+  await storage.put('source:google-news-rss', { etag: 'W/"v1"', lastModified: 'Sun, 06 Dec 2026 00:00:00 GMT', recentItemIds: [] });
   let request;
   const result = await instance.runTick({ feeds: [feed], nowMs: T0, fetchImpl: async (_url, init) => { request = init; return new Response(null, { status: 304 }); } });
   assert.equal(request.headers['If-None-Match'], 'W/"v1"');
   assert.equal(request.headers['If-Modified-Since'], 'Sun, 06 Dec 2026 00:00:00 GMT');
   assert.equal(result.status, 'idle');
-  assert.equal((await storage.get('source:google-news-haewon')).lastSuccessAt, T0);
+  assert.equal((await storage.get('source:google-news-rss')).lastSuccessAt, T0);
   assert.equal(await storage.get('outbox'), undefined);
 });
 
 test('changed ETag with new RSS metadata creates one bounded outbox batch', async () => {
   const { storage, instance } = coordinator();
-  await storage.put('source:google-news-haewon', { etag: '"v1"', recentItemIds: [] });
+  await storage.put('source:google-news-rss', { etag: '"v1"', recentItemIds: [] });
   let request;
   const result = await instance.runTick({ feeds: [feed], nowMs: T0, fetchImpl: async (_url, init) => { request = init; return rssResponse(xml(), { etag: '"v2"' }); } });
   const outbox = await storage.get('outbox');
@@ -53,7 +54,7 @@ test('changed ETag with new RSS metadata creates one bounded outbox batch', asyn
   assert.equal(result.status, 'queued-dry-run');
   assert.equal(outbox.items.length, 1);
   assert.ok(Buffer.byteLength(JSON.stringify(outbox.items)) <= SIGNAL_LIMITS.payloadBytes);
-  assert.equal((await storage.get('source:google-news-haewon')).etag, '"v2"');
+  assert.equal((await storage.get('source:google-news-rss')).etag, '"v2"');
   assert.equal(outbox.items[0].title, 'Haewon update');
   assert.equal(outbox.items[0].itemUrl, 'https://news.example.test/story/1');
 });
@@ -66,7 +67,7 @@ test('same RSS item is deduplicated even when provider changes ETag', async () =
   const result = await instance.runTick({ feeds: [feed], nowMs: T0 + SIGNAL_LIMITS.pollIntervalMs, fetchImpl: async () => rssResponse(xml(), { etag: '"v2"' }) });
   assert.equal(result.status, 'idle');
   assert.equal(await storage.get('outbox'), undefined);
-  assert.equal((await storage.get('source:google-news-haewon')).etag, '"v2"');
+  assert.equal((await storage.get('source:google-news-rss')).etag, '"v2"');
   assert.ok(first.items[0].itemId);
 });
 
@@ -75,7 +76,7 @@ test('HTTP 429 honors Retry-After and does not retry before the supplied time', 
   const retryAt = T0 + 60 * 60_000;
   const result = await instance.runTick({ feeds: [feed], nowMs: T0, fetchImpl: async () => new Response('rate limited', { status: 429, headers: { 'retry-after': '3600' } }) });
   assert.equal(result.status, 'idle');
-  const state = await storage.get('source:google-news-haewon');
+  const state = await storage.get('source:google-news-rss');
   assert.equal(state.nextPollAt, retryAt);
   assert.equal(state.lastError, 'rate-limited');
   assert.ok(await storage.get("failure:" + feed.sourceId + ":" + T0 + ":1"));
@@ -87,7 +88,7 @@ test('HTTP 429 honors Retry-After and does not retry before the supplied time', 
 test('HTTP 5xx applies bounded exponential cooldown', async () => {
   const { storage, instance } = coordinator();
   await instance.runTick({ feeds: [feed], nowMs: T0, fetchImpl: async () => new Response('upstream unavailable', { status: 503 }) });
-  const state = await storage.get('source:google-news-haewon');
+  const state = await storage.get('source:google-news-rss');
   assert.equal(state.failureCount, 1);
   assert.equal(state.lastError, 'upstream-server-error');
   assert.ok(await storage.get("failure:" + feed.sourceId + ":" + T0 + ":1"));
@@ -97,9 +98,9 @@ test('HTTP 5xx applies bounded exponential cooldown', async () => {
 
 test('network timeout records a retryable failure without losing ETag or item ledger', async () => {
   const { storage, instance } = coordinator();
-  await storage.put('source:google-news-haewon', { etag: '"keep"', recentItemIds: ['old-item'], failureCount: 0 });
+  await storage.put('source:google-news-rss', { etag: '"keep"', recentItemIds: ['old-item'], failureCount: 0 });
   const result = await instance.runTick({ feeds: [feed], nowMs: T0, fetchImpl: async () => { throw new DOMException('timed out', 'TimeoutError'); } });
-  const state = await storage.get('source:google-news-haewon');
+  const state = await storage.get('source:google-news-rss');
   assert.equal(result.status, 'idle');
   assert.equal(state.lastError, 'timeout');
   assert.ok(await storage.get("failure:" + feed.sourceId + ":" + T0 + ":1"));
@@ -112,7 +113,7 @@ test('oversized RSS body is rejected without persisting its ETag', async () => {
   const { storage, instance } = coordinator();
   const huge = '<rss>' + 'x'.repeat(SIGNAL_LIMITS.responseBytes + 1) + '</rss>';
   await instance.runTick({ feeds: [feed], nowMs: T0, fetchImpl: async () => rssResponse(huge, { etag: '"too-big"' }) });
-  const state = await storage.get('source:google-news-haewon');
+  const state = await storage.get('source:google-news-rss');
   assert.equal(state.etag, undefined);
   assert.equal(state.lastError, 'feed-response-too-large');
 });
