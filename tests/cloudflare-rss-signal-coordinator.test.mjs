@@ -134,6 +134,16 @@ test('Production-active window defers dispatch but preserves the outbox for the 
   assert.equal(second.status, 'acknowledged');
   assert.equal(await storage.get('outbox'), undefined);
 });
+test('pending outbox/backlog pauses new RSS polls until the existing batch queue drains', async () => {
+  const { storage, instance } = coordinator();
+  const queued = await instance.runTick({ feeds: [feed], nowMs: T0, fetchImpl: async () => rssResponse(xml()) });
+  const stableId = queued.signalId;
+  let polls = 0;
+  const deferred = await instance.runTick({ feeds: [feed], nowMs: T0 + 1, fetchImpl: async () => { polls++; return rssResponse(xml('second item', 'https://news.example.test/story/2')); } });
+  assert.equal(polls, 0);
+  assert.equal(deferred.signalId, stableId);
+});
+
 test('failed dispatch replays the same signal ID and only success acknowledges the outbox', async () => {
   const { storage, instance } = coordinator();
   const queued = await instance.runTick({ feeds: [feed], nowMs: T0, fetchImpl: async () => rssResponse(xml()) });
