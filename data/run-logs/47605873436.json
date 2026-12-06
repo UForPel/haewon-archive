@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.2.0",
+  "runId": "47605873436",
+  "startedAt": "2026-12-06T03:58:48.000Z",
+  "finishedAt": "2026-12-06T03:59:10.534Z",
+  "trigger": "github_schedule",
+  "scheduleExpression": "17 * * * *",
+  "queuedAt": "2026-12-06T03:58:21.000Z",
+  "queueDelayMs": 27000,
+  "previousScheduledProductionRunId": "47576276713",
+  "previousScheduledProductionCreatedAt": "2026-12-05T22:20:04.000Z",
+  "elapsedSincePreviousScheduledProductionMs": 20297000,
+  "mode": "production",
+  "status": "partial",
+  "countsScope": "nmixx-youtube",
+  "news": {
+    "fetched": 59,
+    "uniqueIncoming": 57,
+    "newUrlCandidates": 5,
+    "added": 4,
+    "deduplicationComparison": {
+      "before": 59,
+      "after": 56,
+      "collapsed": 3,
+      "method": "normalized exact headline first; canonical URL fallback"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "nmixx-youtube",
+      "outcome": "skipped",
+      "itemsSeen": 0
+    },
+    {
+      "sourceId": "google-news-rss",
+      "outcome": "success",
+      "itemsSeen": 23
+    },
+    {
+      "sourceId": "bing-news-rss",
+      "outcome": "partial",
+      "itemsSeen": 35,
+      "errorCode": "BING_RSS_QUERY_FAILURES"
+    },
+    {
+      "sourceId": "newsis-rss",
+      "outcome": "success",
+      "itemsSeen": 1
+    }
+  ],
+  "queryFailures": [
+    {
+      "sourceId": "bing-news-rss",
+      "query": "오해원 예능 출연",
+      "error": "Bing RSS 응답이 아닙니다",
+      "retryAttempted": false,
+      "status": 200,
+      "contentType": "text/html",
+      "responseFormat": "html",
+      "responseHost": "www.bing.com",
+      "responsePath": "/news/search",
+      "responseBodyBytes": 361,
+      "responseBodySha256": "67168c0a5fb64075b2f1922cd5adc20e6ea4f6c83c404707be1807f453f651ec",
+      "responseSignals": [],
+      "redirected": true
+    },
+    {
+      "sourceId": "bing-news-rss",
+      "query": "Haewon broadcast appearance",
+      "error": "Bing RSS 응답이 아닙니다",
+      "retryAttempted": false,
+      "status": 200,
+      "contentType": "text/html",
+      "responseFormat": "html",
+      "responseHost": "www.bing.com",
+      "responsePath": "/news/search",
+      "responseBodyBytes": 361,
+      "responseBodySha256": "67168c0a5fb64075b2f1922cd5adc20e6ea4f6c83c404707be1807f453f651ec",
+      "responseSignals": [],
+      "redirected": true
+    }
+  ],
+  "counts": {
+    "discovered": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "uncertain": 0
+  },
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "changedPaths": [
+    "data/collection-status.json",
+    "data/discovery.json",
+    "data/improvement-cycle.json",
+    "data/news-collection-status.json",
+    "data/quality-metrics.json",
+    "data/query-failure-history.json",
+    "data/video-thumbnail-health.json",
+    "data/run-logs"
+  ],
+  "durationMs": 22534,
+  "deployment": {
+    "outcome": "pending"
+  }
+}

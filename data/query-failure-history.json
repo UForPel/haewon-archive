@@ -616,6 +616,40 @@
       "responseBodyBytes": 361,
       "responseBodySha256": "67168c0a5fb64075b2f1922cd5adc20e6ea4f6c83c404707be1807f453f651ec",
       "responseSignals": []
+    },
+    {
+      "runId": "47605873436",
+      "sourceId": "bing-news-rss",
+      "query": "오해원 예능 출연",
+      "error": "Bing RSS 응답이 아닙니다",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-06T03:58:54.234Z",
+      "status": 200,
+      "contentType": "text/html",
+      "responseFormat": "html",
+      "responseHost": "www.bing.com",
+      "redirected": true,
+      "responsePath": "/news/search",
+      "responseBodyBytes": 361,
+      "responseBodySha256": "67168c0a5fb64075b2f1922cd5adc20e6ea4f6c83c404707be1807f453f651ec",
+      "responseSignals": []
+    },
+    {
+      "runId": "47605873436",
+      "sourceId": "bing-news-rss",
+      "query": "Haewon broadcast appearance",
+      "error": "Bing RSS 응답이 아닙니다",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-06T03:58:54.234Z",
+      "status": 200,
+      "contentType": "text/html",
+      "responseFormat": "html",
+      "responseHost": "www.bing.com",
+      "redirected": true,
+      "responsePath": "/news/search",
+      "responseBodyBytes": 361,
+      "responseBodySha256": "67168c0a5fb64075b2f1922cd5adc20e6ea4f6c83c404707be1807f453f651ec",
+      "responseSignals": []
     }
   ]
 }
