@@ -120,3 +120,14 @@ Status: GEMINI-FREE CORE. Production collection, validation, run logging and Pag
 - Success run logs are finalized after Pages deployment. Failure logs capture sanitized workflow failure status and queue/runtime metadata; they are persisted with bounded retries from a clean worktree and uploaded as artifacts.
 - Gemini scripts and prompt remain optional future tools only. They are not part of core Production availability, cost or reliability.
 - Multiple genuine hourly schedule observations are still required before claiming schedule reliability. Push and manual runs do not count as schedule samples.
+
+
+## 2026-12-06 — SQLite DO Free compatibility and staged ingestion design
+
+- Cloudflare Workers Free is compatible with the planned SQLite-backed Durable Object design. Current public limits: Worker 100,000 requests/day, 10 ms CPU per HTTP/Cron invocation, 128 MB memory, 50 subrequests/request, 5 Cron Triggers/account; SQLite DO 100,000 requests/day, 13,000 GB-s/day, 5m rows read/day, 100k rows written/day, 5 GB total storage. Actual account usage/Cron headroom still requires owner verification.
+- The SQLite-backed DO async KV methods and `storage.transaction()` are supported; its legacy transaction callback object is obsolete. Coordinator code now uses `this.state.storage` methods directly inside transaction callbacks and includes a SQLite-style mock test.
+- GitHub App minimum: repository-only installation, `Actions: write` (covers Actions read and is required for workflow dispatch), implicit Metadata read; no Contents/Administration/Secrets/Pages/Workflows permissions and no PAT. The future ingest workflow's GITHUB_TOKEN separately gets only Contents write, Pages write and id-token write.
+- 15-minute dry-run gate: 96 ticks/day; at most 3 approved RSS fetches/tick, 12 dispatches/day, 30-minute dispatch spacing, one outbox, 20 items/feed, 32 items/batch, 48 KiB payload; 7 consecutive days with Worker and DO p95 CPU <7 ms, no lost/duplicate IDs, no Production overlap, 429 compliance and successful replay. No archive writes.
+- Future `rss-signal-ingest.yml` is workflow_dispatch-only, shares `haewon-archive-pages` concurrency, accepts bounded metadata only, revalidates allowlist/schema, uses deterministic idempotency and a narrow GITHUB_TOKEN, writes discovery metadata/ledger/run log only, then deploys Pages. It never calls full Production or mutates photo/video review states.
+- New blocker: failure telemetry is currently unbounded; retention/compaction with verifiable digest is required before live activation.
+- No Wrangler binding/migration/Cron, deployment, account/secret/App change, live poll, dispatch, new workflow or data write occurred. Runtime remains disabled.

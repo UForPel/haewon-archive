@@ -2127,3 +2127,15 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - [ ] Only after dry-run acceptance, implement separate bounded RSS metadata ingestion workflow; never dispatch full Production per signal.
 - [ ] Consider 5-minute cadence only after at least 7 stable days of 15-minute ingestion and quota/policy review.
 - [ ] Verify 273 legacy shared-image records, thumbnail metadata and all photo-review states remain unchanged before/after any future data-writing phase.
+
+
+## 2026-12-06 — SQLite DO compatibility and staged RSS automation
+- [x] Reconfirm main `1f41fbf5619d799e491543354ac8a0aeda35913f`, seven operating docs, all 1,116 Actions runs (12 pages), five open PRs and Production/Pages evidence.
+- [x] Verify PR #207 exact-head CI #47615153194: 367/367 and archive validation; merge recorded at `d5fe67fccc385144c131ae9b60eab08cd1ad0e7d`.
+- [x] Cross-check Cloudflare Free limits and SQLite-backed Durable Object storage API; update coordinator to use direct storage methods inside SQLite transactions and add SQLite-style mock test.
+- [x] Define GitHub App repository-only `Actions: write` permission and separate ingestion workflow GITHUB_TOKEN permissions.
+- [x] Specify 15-minute no-write dry-run gate and future bounded `rss-signal-ingest.yml` contract.
+- [ ] Run exact-head CI for this compatibility fix and documentation update.
+- [ ] Define bounded failure-event retention/compaction and verify account-level Free quota/Cron headroom.
+- [ ] Only after separate approval, configure SQLite DO binding/migration and one 15-minute Cron; run 7-day dry-run without archive writes.
+- [ ] Only after dry-run acceptance, build the separate ingestion workflow and one-batch canary; preserve all photo/video review states and 273 legacy records.

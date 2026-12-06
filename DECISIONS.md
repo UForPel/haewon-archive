@@ -1066,3 +1066,13 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - The Worker scheduled handler and DO HTTP entrypoint remain disabled. No Wrangler binding/migration/cron, Cloudflare deployment, account or secret change, live RSS poll, GitHub dispatch, or repository data write is authorized by this implementation.
 - Production hourly schedule and haewon-archive-pages concurrency are unchanged. The separate ingestion workflow and real Production-busy GitHub API adapter remain future work after dry-run validation.
 - Targeted local tests passed 19/19; exact-head CI remains pending.
+
+
+## 2026-12-06 — SQLite-backed DO compatibility and least-privilege design
+
+- Confirmed from current Cloudflare documentation that Workers Free supports only SQLite-backed Durable Objects; async KV methods and `storage.transaction()` are supported, but the legacy transaction callback object is obsolete. Coordinator code is updated to use `state.storage` directly inside transactions and has a SQLite-style mock test.
+- Confirmed GitHub App workflow dispatch requires repository `Actions: write`; workflow-run listing requires `Actions: read`. Since write includes read, use one repository-scoped `Actions: write` permission only (plus implicit Metadata read). Do not grant Contents, Workflows, Administration, Secrets or Pages; do not use a PAT. The separate future ingest workflow uses a scoped GITHUB_TOKEN for contents/pages/id-token operations.
+- 15-minute phase remains no-write dry-run only. Require 7 days of measured CPU/dispatch/outbox/429/Production-serialization evidence and account-specific Free quota verification before any activation.
+- A separate `rss-signal-ingest.yml` is designed as workflow_dispatch-only, bounded metadata input, shared Production concurrency, deterministic dedupe, discovery-only data write, Pages deploy and success-only outbox acknowledgement. It must never dispatch the full Production collector or alter photo/video review states.
+- Identified unbounded Durable Object failure-event retention as a pre-activation blocker; define bounded retention/compaction and integrity digest before live polling.
+- No runtime, binding, migration, cron, account, secret, App, live request, dispatch, workflow or data change is authorized/performed by this decision.
