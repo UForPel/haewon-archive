@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { RssSignalCoordinator, SIGNAL_LIMITS, validateApprovedFeed } from '../cloudflare/rss-signal-coordinator.mjs';
+import { APPROVED_QUERY_TERMS, RssSignalCoordinator, SIGNAL_LIMITS, validateApprovedFeed } from '../cloudflare/rss-signal-coordinator.mjs';
+import { SEARCH_PACKS } from '../scripts/collect-news.mjs';
 import worker, { invokeSignalCoordinator } from '../cloudflare/rss-signal-worker.mjs';
 
 class MockStorage {
@@ -14,7 +15,6 @@ class MockStorage {
     try { return await callback(this); } finally { this.locked = false; }
   }
 }
-
 function coordinator() {
   const storage = new MockStorage();
   return { storage, instance: new RssSignalCoordinator({ storage }, {}) };
@@ -24,6 +24,9 @@ const xml = (title = 'Haewon update', link = 'https://news.example.test/story/1'
 const rssResponse = (body, headers = {}) => new Response(body, { status: 200, headers: { 'content-type': 'application/rss+xml; charset=utf-8', ...headers } });
 const T0 = Date.parse('2026-12-06T00:00:00Z');
 
+test('external RSS query allowlist exactly matches the existing collector search packs', () => {
+  assert.deepEqual(APPROVED_QUERY_TERMS, new Set(SEARCH_PACKS.flat()));
+});
 test('feed allowlist rejects non-HTTPS, unapproved hosts, paths, sources and query terms', () => {
   assert.equal(validateApprovedFeed(feed).sourceId, feed.sourceId);
   assert.throws(() => validateApprovedFeed({ sourceId: 'bad-feed', url: 'https://attacker.example/rss' }), /approved source set/);
@@ -31,7 +34,6 @@ test('feed allowlist rejects non-HTTPS, unapproved hosts, paths, sources and que
   assert.throws(() => validateApprovedFeed({ sourceId: 'google-news-rss', url: 'http://news.google.com/rss/search?q=x' }), /outside the approved/);
   assert.throws(() => validateApprovedFeed({ sourceId: 'bing-news-rss', url: 'https://www.bing.com/news/apiclick.aspx?url=https://attacker.example' }), /outside the approved/);
 });
-
 test('HTTP 304 sends stored ETag and Last-Modified and creates no outbox', async () => {
   const { storage, instance } = coordinator();
   await storage.put('source:google-news-rss', { etag: 'W/"v1"', lastModified: 'Sun, 06 Dec 2026 00:00:00 GMT', recentItemIds: [] });
@@ -43,7 +45,6 @@ test('HTTP 304 sends stored ETag and Last-Modified and creates no outbox', async
   assert.equal((await storage.get('source:google-news-rss')).lastSuccessAt, T0);
   assert.equal(await storage.get('outbox'), undefined);
 });
-
 test('changed ETag with new RSS metadata creates one bounded outbox batch', async () => {
   const { storage, instance } = coordinator();
   await storage.put('source:google-news-rss', { etag: '"v1"', recentItemIds: [] });
@@ -58,7 +59,6 @@ test('changed ETag with new RSS metadata creates one bounded outbox batch', asyn
   assert.equal(outbox.items[0].title, 'Haewon update');
   assert.equal(outbox.items[0].itemUrl, 'https://news.example.test/story/1');
 });
-
 test('same RSS item is deduplicated even when provider changes ETag', async () => {
   const { storage, instance } = coordinator();
   await instance.runTick({ feeds: [feed], nowMs: T0, fetchImpl: async () => rssResponse(xml(), { etag: '"v1"' }) });
@@ -70,7 +70,6 @@ test('same RSS item is deduplicated even when provider changes ETag', async () =
   assert.equal((await storage.get('source:google-news-rss')).etag, '"v2"');
   assert.ok(first.items[0].itemId);
 });
-
 test('HTTP 429 honors Retry-After and does not retry before the supplied time', async () => {
   const { storage, instance } = coordinator();
   const retryAt = T0 + 60 * 60_000;
@@ -84,7 +83,6 @@ test('HTTP 429 honors Retry-After and does not retry before the supplied time', 
   await instance.runTick({ feeds: [feed], nowMs: retryAt - 1, fetchImpl: async () => { called = true; return rssResponse(xml()); } });
   assert.equal(called, false);
 });
-
 test('HTTP 5xx applies bounded exponential cooldown', async () => {
   const { storage, instance } = coordinator();
   await instance.runTick({ feeds: [feed], nowMs: T0, fetchImpl: async () => new Response('upstream unavailable', { status: 503 }) });
@@ -95,7 +93,6 @@ test('HTTP 5xx applies bounded exponential cooldown', async () => {
   assert.ok(state.nextPollAt >= T0 + 15 * 60_000);
   assert.ok(state.nextPollAt < T0 + 16 * 60_000);
 });
-
 test('network timeout records a retryable failure without losing ETag or item ledger', async () => {
   const { storage, instance } = coordinator();
   await storage.put('source:google-news-rss', { etag: '"keep"', recentItemIds: ['old-item'], failureCount: 0 });
@@ -108,7 +105,6 @@ test('network timeout records a retryable failure without losing ETag or item le
   assert.deepEqual(state.recentItemIds, ['old-item']);
   assert.ok(state.nextPollAt > T0);
 });
-
 test('oversized RSS body is rejected without persisting its ETag', async () => {
   const { storage, instance } = coordinator();
   const huge = '<rss>' + 'x'.repeat(SIGNAL_LIMITS.responseBytes + 1) + '</rss>';
@@ -117,7 +113,17 @@ test('oversized RSS body is rejected without persisting its ETag', async () => {
   assert.equal(state.etag, undefined);
   assert.equal(state.lastError, 'feed-response-too-large');
 });
-
+test('malformed RSS and redirect responses are recorded without following or persisting ETags', async () => {
+  const malformed = coordinator();
+  await malformed.instance.runTick({ feeds: [feed], nowMs: T0, fetchImpl: async () => rssResponse('<html>not rss</html>', { etag: '"bad"' }) });
+  assert.equal((await malformed.storage.get('source:google-news-rss')).lastError, 'invalid-feed-document');
+  assert.equal((await malformed.storage.get('source:google-news-rss')).etag, undefined);
+  const redirected = coordinator();
+  let calls = 0;
+  await redirected.instance.runTick({ feeds: [feed], nowMs: T0, fetchImpl: async () => { calls++; return new Response(null, { status: 302, headers: { location: 'https://outside.example/rss' } }); } });
+  assert.equal(calls, 1);
+  assert.equal((await redirected.storage.get('source:google-news-rss')).lastError, 'redirect-not-followed');
+});
 test('Production-active window defers dispatch but preserves the outbox for the next tick', async () => {
   const { storage, instance } = coordinator();
   const first = await instance.runTick({ feeds: [feed], nowMs: T0, fetchImpl: async () => rssResponse(xml()), isProductionBusy: async () => true, dispatch: async () => ({ state: 'success' }) });
@@ -128,7 +134,6 @@ test('Production-active window defers dispatch but preserves the outbox for the 
   assert.equal(second.status, 'acknowledged');
   assert.equal(await storage.get('outbox'), undefined);
 });
-
 test('failed dispatch replays the same signal ID and only success acknowledges the outbox', async () => {
   const { storage, instance } = coordinator();
   const queued = await instance.runTick({ feeds: [feed], nowMs: T0, fetchImpl: async () => rssResponse(xml()) });
@@ -141,7 +146,6 @@ test('failed dispatch replays the same signal ID and only success acknowledges t
   assert.equal(retried.status, 'acknowledged');
   assert.equal(await storage.get('outbox'), undefined);
 });
-
 test('accepted workflow is polled rather than dispatched twice while in progress', async () => {
   const { storage, instance } = coordinator();
   await instance.runTick({ feeds: [feed], nowMs: T0, fetchImpl: async () => rssResponse(xml()) });
@@ -156,7 +160,6 @@ test('accepted workflow is polled rather than dispatched twice while in progress
   assert.equal(completed.status, 'acknowledged');
   assert.equal(await storage.get('outbox'), undefined);
 });
-
 test('active lease blocks a second tick and expires for recovery', async () => {
   const { storage, instance } = coordinator();
   await storage.put('lease', { owner: 'other-worker', expiresAt: T0 + SIGNAL_LIMITS.leaseMs });
@@ -165,25 +168,19 @@ test('active lease blocks a second tick and expires for recovery', async () => {
   const recovered = await instance.runTick({ feeds: [feed], nowMs: T0 + SIGNAL_LIMITS.leaseMs + 1, fetchImpl: async () => new Response(null, { status: 304 }) });
   assert.equal(recovered.status, 'idle');
 });
-
 test('Worker scheduled handler remains disabled without an explicit binding and flag', async () => {
   const result = await worker.scheduled({ scheduledTime: T0, cron: '*/15 * * * *' }, {});
   assert.equal(result.status, 'disabled');
   assert.match(result.reason, /no RSS polling or dispatch/);
 });
-
 test('Worker forwards only schedule metadata to the named Durable Object stub', async () => {
   let request;
-  const namespace = {
-    idFromName: name => name,
-    get: id => ({ fetch: async req => { request = req; return new Response('ok', { status: 200 }); } })
-  };
+  const namespace = { idFromName: name => name, get: id => ({ fetch: async req => { request = req; return new Response('ok', { status: 200 }); } }) };
   const response = await invokeSignalCoordinator(namespace, { scheduledTime: T0, cron: '*/15 * * * *' });
   assert.equal(response.status, 200);
   assert.equal(request.method, 'POST');
   assert.deepEqual(await request.json(), { scheduledTime: T0, cron: '*/15 * * * *' });
 });
-
 test('Durable Object fetch stays closed until a separate activation change is reviewed', async () => {
   const { instance } = coordinator();
   const response = await instance.fetch(new Request('https://worker.invalid/tick', { method: 'POST' }));
