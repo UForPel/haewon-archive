@@ -4332,3 +4332,26 @@ Mocked tests → least-privilege App/quota review → 7-day 15-minute dry-run �
 - After the first design merge, checked GitHub's official current billing documentation against this public repository. Standard GitHub-hosted runners for public repositories are free and unlimited; GitHub Pages runner usage is also free.
 - Added this evidence to `EXTERNAL_SIGNAL_GATE_DESIGN.md`. The <=12 dispatch/day cap remains an operational/provider-load guardrail, not a runner billing limit. Larger runners and paid services remain excluded.
 - No code, workflow, secret, data, Cloudflare account or deployment changes.
+
+
+## 2026-12-06 — Mock RSS signal coordinator implementation
+
+### Request and baseline
+- User requested implementation of mock-based Cloudflare Worker/Durable Object tests from EXTERNAL_SIGNAL_GATE_DESIGN.md, starting at main f25f80d7a3597a79f310a214806c8c13e304c683.
+- Re-fetched main: exact requested SHA was current main at start. Re-read the seven operating documents plus the external signal design, source policy, collector query packs, Worker, Wrangler config, current Production workflow and related tests.
+- Enumerated all 1,107 Actions runs across 12 pages. Latest inspected Production #707 (47605873436) was a scheduled success with successful tests, validation, data commit, Pages artifact and deployment. Open PRs were left untouched, including protected PR #182/#180/#92/#93/#94.
+
+### Implemented
+- Added cloudflare/rss-signal-coordinator.mjs: mockable Durable Object coordinator logic with a transactional lease, fixed Google/Bing feed endpoints, exact query allowlist copied from existing SEARCH_PACKS, ETag/Last-Modified conditional fetch, bounded metadata parsing, SHA-256 item IDs, dedupe, payload/body caps, Retry-After and exponential cooldown, append-only sanitized failure events, Production-busy deferral, bounded dispatch budget and outbox replay/completion polling.
+- Added cloudflare/rss-signal-worker.mjs: scheduled adapter that remains disabled unless a future activation change explicitly wires the binding and flag. It forwards schedule metadata only.
+- Added tests/cloudflare-rss-signal-coordinator.test.mjs: 17 tests including exact query-pack parity, invalid source/URL/query rejection, 304, changed ETag, duplicate item, 429 Retry-After, 5xx, timeout, malformed/redirect/oversized response, Production-active deferral, stable signal replay, in-progress workflow polling, lease expiry and Worker/DO disabled boundary.
+- Local targeted test run: 17/17 passed.
+
+### Safety and scope boundary
+- No Wrangler binding/migration/Cron change, Cloudflare deployment/account access, secrets, GitHub App, real RSS request, production dispatch, data file, or Production workflow change.
+- No Gemini API. No new RSS source or query term; tests compare the hardcoded list against the current collector's existing SEARCH_PACKS.
+- No data paths were touched. 273 legacy shared-image records and review states remain untouched by this code-only branch.
+- Tests/CI on the exact PR head are pending; no merge or live runtime verification is claimed.
+
+### Next
+Open a PR, verify exact-head full CI, review code diffs for Cloudflare compatibility, then record merge/CI. Keep runtime disabled; a separate approved phase is required for binding, live dry-run and any workflow dispatch.
