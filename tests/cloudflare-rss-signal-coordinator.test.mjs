@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { APPROVED_QUERY_TERMS, RssSignalCoordinator, SIGNAL_LIMITS, validateApprovedFeed } from '../cloudflare/rss-signal-coordinator.mjs';
+import { APPROVED_QUERY_TERMS, RssSignalCoordinator, SIGNAL_LIMITS, validateApprovedFeed, verifyFailureAuditSummary } from '../cloudflare/rss-signal-coordinator.mjs';
 import { SEARCH_PACKS } from '../scripts/collect-news.mjs';
 import worker, { invokeSignalCoordinator } from '../cloudflare/rss-signal-worker.mjs';
 
@@ -236,4 +236,78 @@ test('SQLite-backed Durable Object transactions use storage methods directly', a
   });
   assert.equal(result.status, 'queued-dry-run');
   assert.equal((await storage.get('source:google-news-rss')).etag, '"sqlite-v1"');
+});
+
+
+test('failure audit keeps legacy append-only keys untouched while writing a bounded v1 digest summary', async () => {
+  const { storage, instance } = coordinator();
+  const legacyKey = 'failure:google-news-rss:legacy:1';
+  const legacyValue = { sourceId: 'google-news-rss', code: 'legacy-event' };
+  await storage.put(legacyKey, legacyValue);
+  await instance.recordFailure('google-news-rss', T0, 429, 'rate-limited', T0 + 60_000, 1);
+  assert.deepEqual(await storage.get(legacyKey), legacyValue);
+  assert.equal(await storage.get('failure:google-news-rss:' + T0 + ':1'), undefined);
+  const summary = await storage.get('failure-audit:v1');
+  assert.equal(summary.eventCount, 1);
+  assert.equal(summary.retainedEvents.length, 1);
+  assert.equal((await verifyFailureAuditSummary(summary)).valid, true);
+});
+
+test('failure audit retention is bounded and digest chain commits compacted event history', async () => {
+  const { storage, instance } = coordinator();
+  const total = SIGNAL_LIMITS.failureAuditRetentionEvents + 17;
+  for (let index = 0; index < total; index++) {
+    const at = T0 + index * 1000;
+    await instance.recordFailure('google-news-rss', at, 503, 'upstream-server-error', at + 900_000, index + 1);
+  }
+  const summary = await storage.get('failure-audit:v1');
+  assert.equal(summary.eventCount, total);
+  assert.equal(summary.retainedEvents.length, SIGNAL_LIMITS.failureAuditRetentionEvents);
+  assert.equal(summary.retainedEvents[0].sequence, 18);
+  assert.equal(summary.firstRetainedPreviousDigest, summary.retainedEvents[0].previousDigest);
+  assert.equal((await verifyFailureAuditSummary(summary)).valid, true);
+  assert.ok(Buffer.byteLength(JSON.stringify(summary)) < 64 * 1024);
+});
+
+test('failure audit verifier detects retained-event tampering and summary rollback', async () => {
+  const { storage, instance } = coordinator();
+  for (let index = 0; index < 3; index++) {
+    await instance.recordFailure('google-news-rss', T0 + index * 1000, 503, 'upstream-server-error', T0 + 900_000, index + 1);
+  }
+  const summary = await storage.get('failure-audit:v1');
+  const tampered = structuredClone(summary);
+  tampered.retainedEvents[1].code = 'changed-after-write';
+  assert.equal((await verifyFailureAuditSummary(tampered)).valid, false);
+  const rolledBack = structuredClone(summary);
+  rolledBack.eventCount = 2;
+  assert.equal((await verifyFailureAuditSummary(rolledBack)).valid, false);
+});
+
+test('failure audit refuses to append when the existing digest chain is corrupt', async () => {
+  const { storage, instance } = coordinator();
+  await instance.recordFailure('google-news-rss', T0, 503, 'upstream-server-error', T0 + 900_000, 1);
+  const summary = await storage.get('failure-audit:v1');
+  summary.digest = 'f'.repeat(64);
+  await storage.put('failure-audit:v1', summary);
+  await assert.rejects(instance.recordFailure('google-news-rss', T0 + 1000, 503, 'upstream-server-error', T0 + 900_000, 2), /integrity-check-failed/);
+  assert.equal((await storage.get('failure-audit:v1')).eventCount, 1);
+});
+
+test('three-feed tick storage operations stay below the documented conservative daily-budget model', async () => {
+  class CountingStorage extends MockStorage {
+    constructor() { super(); this.reads = 0; this.writes = 0; }
+    async get(key) { this.reads++; return super.get(key); }
+    async put(key, value) { this.writes++; return super.put(key, value); }
+    async delete(key) { this.writes++; return super.delete(key); }
+  }
+  const storage = new CountingStorage();
+  const instance = new RssSignalCoordinator({ storage }, {});
+  const feeds = [
+    feed,
+    { sourceId: 'google-news-rss', url: 'https://news.google.com/rss/search?q=' + encodeURIComponent('해원 엔믹스') },
+    { sourceId: 'bing-news-rss', url: 'https://www.bing.com/news/search?q=' + encodeURIComponent('오해원 NMIXX') }
+  ];
+  await instance.runTick({ feeds, nowMs: T0, fetchImpl: async () => rssResponse(xml()) });
+  assert.ok(storage.reads <= SIGNAL_LIMITS.maxStorageReadsPerTickBudget, 'reads=' + storage.reads);
+  assert.ok(storage.writes <= SIGNAL_LIMITS.maxStorageWritesPerTickBudget, 'writes=' + storage.writes);
 });
