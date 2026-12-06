@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-06T13:35:04.081Z",
+  "generatedAt": "2026-12-06T17:04:02.114Z",
   "discoveryRelevance": {
-    "totalCandidates": 1688,
-    "articleCandidates": 1165,
+    "totalCandidates": 1704,
+    "articleCandidates": 1181,
     "videoCandidates": 523,
     "verifiedPublisherArticles": 203,
     "verifiedHaewonArticles": 125,
@@ -10,7 +10,7 @@
     "verifiedHaewonWithProvenanceThumbnail": 86,
     "haewonTitleMatches": 665,
     "nmixxTitleMatches": 784,
-    "otherArticleCandidates": 280,
+    "otherArticleCandidates": 296,
     "defaultScope": "haewon-title-match"
   },
   "videoThumbnailAudit": {
@@ -31,7 +31,7 @@
     "interpretation": "Only explicit HTTPS YouTube video URLs found as complete URL values in public discovery metadata can identify a video for thumbnail matching. Repeated unverified wrapper images are counted but never treated as video thumbnails; opaque news-wrapper URLs are not decoded."
   },
   "articleUrlProvenance": {
-    "totalItems": 1688,
+    "totalItems": 1704,
     "itemsWithPublisherArticleUrl": 206,
     "bingNewsItems": 210,
     "newsisRssItems": 3,
@@ -209,7 +209,7 @@
     },
     "sourceSiteHosts": {
       "www.youtube.com": 311,
-      "www.newsis.com": 147,
+      "www.newsis.com": 161,
       "youtu.be": 107,
       "www.xportsnews.com": 43,
       "news.nate.com": 39,
@@ -229,9 +229,9 @@
       "pann.nate.com": 11,
       "mydaily.co.kr": 10,
       "www.hankyung.com": 10,
+      "mobile.newsis.com": 10,
       "www.hankooki.com": 9,
       "news.tf.co.kr": 9,
-      "mobile.newsis.com": 9,
       "programs.sbs.co.kr": 8,
       "www.bntnews.co.kr": 8,
       "sports.donga.com": 8,
@@ -242,12 +242,12 @@
       "www.etnews.com": 7,
       "www.mk.co.kr": 6,
       "www.fnnews.com": 6,
+      "nwww.newsis.com": 6,
       "isplus.com": 6,
       "www.rnx.kr": 6,
       "www.blogchart.co.kr": 5,
       "www.sportsseoul.com": 5,
       "www.news1.kr": 5,
-      "nwww.newsis.com": 5,
       "mhnse.com": 5,
       "www.nc.press": 5,
       "www.yna.co.kr": 5,
@@ -421,16 +421,16 @@
       "twitter:image:src": 1
     },
     "unverifiedLegacyAssignments": 276,
-    "missingThumbnailCount": 1267,
+    "missingThumbnailCount": 1283,
     "sourceProvenanceCoverage": 34
   },
   "thumbnailMissingDiagnostics": {
-    "items": 1688,
-    "missing": 1267,
-    "classified": 1267,
+    "items": 1704,
+    "missing": 1283,
+    "classified": 1283,
     "unclassified": 0,
     "byReason": {
-      "google-news-wrapper-without-publisher-article-url": 1187,
+      "google-news-wrapper-without-publisher-article-url": 1203,
       "publisher-fetch-failed:forbidden": 15,
       "no-explicit-publisher-article-url": 4,
       "publisher-page-no-image-candidate": 40,
@@ -443,12 +443,12 @@
     "bySource": [
       {
         "source": "Google News",
-        "items": 1472,
-        "missing": 1199,
+        "items": 1488,
+        "missing": 1215,
         "missingWithPublisherArticleUrl": 0,
-        "missingWithSourceSiteUrl": 1121,
+        "missingWithSourceSiteUrl": 1137,
         "reasons": {
-          "google-news-wrapper-without-publisher-article-url": 1187,
+          "google-news-wrapper-without-publisher-article-url": 1203,
           "wrapper-only-not-followed": 12
         }
       },
@@ -1307,9 +1307,9 @@
     ]
   },
   "thumbnailAudit": {
-    "items": 1688,
+    "items": 1704,
     "withThumbnail": 421,
-    "missing": 1267,
+    "missing": 1283,
     "uniqueThumbnailUrls": 149,
     "repeatedUrlGroups": 1,
     "repeatedItems": 272,
@@ -1698,22 +1698,22 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 39,
+    "bingNewsCandidates": 19,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 36,
-    "newsCandidatesTotal": 1688,
-    "newsUniqueFetched": 63,
-    "newsAddedLastRun": 0,
-    "duplicateBeforeMergeLastRun": 2,
-    "duplicateGroupsCurrent": 1688,
+    "newsCandidatesTotal": 1704,
+    "newsUniqueFetched": 130,
+    "newsAddedLastRun": 16,
+    "duplicateBeforeMergeLastRun": 0,
+    "duplicateGroupsCurrent": 1704,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 65,
-      "after": 61,
-      "collapsed": 4,
+      "before": 130,
+      "after": 130,
+      "collapsed": 0,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 0,
@@ -1741,14 +1741,14 @@
   "sources": [
     {
       "source": "Google News",
-      "items": 1472,
-      "withUrl": 1472,
+      "items": 1488,
+      "withUrl": 1488,
       "withPublisherArticleUrl": 0,
       "withThumbnail": 273,
-      "withDate": 1472,
+      "withDate": 1488,
       "urlCoverage": 100,
       "publisherArticleUrlCoverage": 0,
-      "thumbnailCoverage": 19,
+      "thumbnailCoverage": 18,
       "dateCoverage": 100
     },
     {
@@ -2944,13 +2944,13 @@
     }
   ],
   "classification": {
-    "items": 1688,
+    "items": 1704,
     "categoryCounts": {
       "video": 523,
       "interview": 84,
-      "news": 894,
+      "news": 909,
       "event": 27,
-      "brand": 69,
+      "brand": 70,
       "performance": 74,
       "official": 27
     },
@@ -4404,7 +4404,7 @@
     "broken": [],
     "rateLimited": 0,
     "unreachable": 0,
-    "thumbnailMissing": 1267,
+    "thumbnailMissing": 1283,
     "results": [
       {
         "kind": "article",
@@ -7325,7 +7325,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-06T13:35:04.170Z",
+    "generatedAt": "2026-12-06T17:04:02.199Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -9254,16 +9254,17 @@
     "sampledUniqueUrls": 12,
     "checked": 12,
     "nonImage": [],
-    "broken": [
+    "broken": [],
+    "unreachable": [
       {
         "url": "https://cdn.sportalkorea.com/news/photo/202610/2025052909553648816_2725470_1793077511.jpg",
-        "status": 404,
-        "contentType": "text/html; charset=utf-8",
+        "status": null,
+        "contentType": "",
         "ok": false,
-        "isImage": false
+        "isImage": false,
+        "error": "The operation was aborted due to timeout"
       }
     ],
-    "unreachable": [],
     "rateLimited": [],
     "results": [
       {
@@ -9289,10 +9290,11 @@
       },
       {
         "url": "https://cdn.sportalkorea.com/news/photo/202610/2025052909553648816_2725470_1793077511.jpg",
-        "status": 404,
-        "contentType": "text/html; charset=utf-8",
+        "status": null,
+        "contentType": "",
         "ok": false,
-        "isImage": false
+        "isImage": false,
+        "error": "The operation was aborted due to timeout"
       },
       {
         "url": "https://img1.newsis.com/2026/10/23/NISI20261023_0002272013_web.jpg",
