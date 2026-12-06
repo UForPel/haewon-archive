@@ -130,15 +130,23 @@ Expected signal traffic for one Worker:
 ### Phase D — 5-minute option
 Only consider `*/5 * * * *` after Phase C is stable for at least 7 days, all metrics pass, provider policy permits the cadence, and account-level free quotas have adequate headroom. The 5-minute schedule increases ticks from 96 to 288/day; it does not guarantee five-minute ingestion because GitHub queueing and Production serialization remain. If it causes more than 12 dispatches/day, repeated 429s, queue starvation, or CPU p95 >= 7 ms, revert to 15 minutes.
 
-## 9. Explicit implementation scope for this cycle
+## 9. Implementation scope and activation boundary
 
-**Implemented now:** design documentation only (this file plus governance/session updates).
+**Implemented in this cycle (mock-only code):**
+- cloudflare/rss-signal-coordinator.mjs: Durable Object coordinator logic with transactional 60-second lease, fixed source/query allowlist, conditional ETag/Last-Modified requests, bounded RSS/Atom metadata parser, SHA-256 item deduplication, bounded outbox, append-only failure records, Retry-After/exponential cooldown, dispatch budgets and completion-aware replay.
+- cloudflare/rss-signal-worker.mjs: Worker scheduled-handler adapter and named Durable Object stub forwarding. Its scheduled handler returns disabled unless a later reviewed binding/activation change is made.
+- tests/cloudflare-rss-signal-coordinator.test.mjs: 17 mocked tests covering source/query allowlist, 304, changed ETag, duplicate metadata, 429 Retry-After, 5xx, timeout, malformed/redirect/oversized feeds, Production-active deferral, outbox replay, in-progress completion polling, lease expiry and disabled Worker/DO entrypoints.
 
-**Not implemented:** RSS polling code, Durable Object, KV/D1 namespace, Worker cron change, GitHub App or secrets changes, new GitHub Actions workflow, repository data merge, Production schedule change, Cloudflare deployment, or live signal test.
+**Not activated / not implemented:**
+- No wrangler.toml Durable Object binding, migration, Cron Trigger, deployment, Worker secret, GitHub App permission, or Cloudflare account setting was changed.
+- No actual RSS network request, GitHub workflow dispatch, repository data merge, or live 15-minute/5-minute schedule was run.
+- No dedicated rss-signal-ingest.yml was added. The injected dispatch/status callbacks are test seams only; no production dispatch implementation exists.
+- Feed configuration must be generated from the existing SEARCH_PACKS only. The coordinator validates source IDs, Google/Bing RSS endpoint paths and exact current query terms; a test asserts the allowlist exactly matches scripts/collect-news.mjs.
+- Existing hourly Production 17 * * * * and its concurrency group are unchanged.
+
+The mock suite is a code-level contract, not evidence of Cloudflare runtime compatibility, live provider behavior, account quota, or end-to-end dispatch. A separate deployment/activation review remains mandatory.
 
 No Cloudflare account was accessed, no secret was read or changed, no RSS source permission was expanded, and no production dispatch was sent.
-
-
 
 ### GitHub Actions free-tier confirmation — 2026-12-06
 
