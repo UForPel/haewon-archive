@@ -161,3 +161,56 @@ No Cloudflare account was accessed, no secret was read or changed, no RSS source
 - Cloudflare Workers pricing / Durable Objects Free allocations: https://developers.cloudflare.com/workers/platform/pricing/
 - GitHub Actions public-repository runner billing: https://docs.github.com/en/actions/concepts/billing-and-usage and https://docs.github.com/en/actions/reference/runners/github-hosted-runners
 - Existing repository implementation: `cloudflare/dispatch-worker.mjs`, `cloudflare/wrangler.toml`, `.github/workflows/cloudflare-dispatch-dry-run.yml`, `.github/workflows/collect-and-deploy.yml`, `SOURCE_POLICY.md`.
+
+
+## 11. 2026-12-06 — Free-plan compatibility, minimum permissions and operational readiness
+
+### SQLite-backed Durable Object API correction
+
+The Cloudflare Free plan supports only SQLite-backed Durable Objects. The current coordinator's key-value calls (`get`, `put`, `delete`) are supported on SQLite-backed Durable Objects and are billed as SQLite row operations. The asynchronous `storage.transaction()` API is also supported. However, the legacy transaction callback `txn` object is obsolete on SQLite-backed storage: code must call `state.storage.get/put/delete` directly inside the transaction callback. The mock coordinator has been aligned to this API and a SQLite-style mock test covers lease acquire/release plus source-state writes. This is API-level compatibility evidence, not a deployed Cloudflare runtime test.
+
+### Current official Free ceilings checked
+
+- Workers Free: 100,000 requests/day, 10 ms CPU per HTTP/Cron invocation, 128 MB memory, 50 subrequests/invocation and 5 Cron Triggers/account.
+- SQLite-backed Durable Objects Free: 100,000 requests/day, 13,000 GB-s/day, 5 million rows read/day, 100,000 rows written/day and 5 GB total account storage. SQLite-backed DO is the only DO backend available on Workers Free.
+- One 15-minute schedule is 96 ticks/day. The intended maximum of three sequential RSS feed requests per tick is 288 feed requests/day, plus one DO coordination request per tick. A hard 12 dispatches/day cap, 30-minute minimum dispatch interval, one outstanding outbox, 20 items/feed, 32 items/batch and 48 KiB payload remain in force.
+- Account-wide usage and remaining Cron Trigger capacity are not visible from public docs and remain unverified. Never automatically upgrade or add a paid dependency.
+
+### GitHub App least privilege
+
+- Install the App only on `UForPel/haewon-archive`.
+- Grant repository `Actions: write` only. This is required for `workflow_dispatch` and includes the `Actions: read` capability needed to list Production/signal workflow runs. GitHub's mandatory `Metadata: read` is implicit.
+- Do not grant App permissions for `Contents`, `Workflows`, `Administration`, `Secrets`, `Pages`, or repository settings. Do not use a PAT.
+- Keep the App private key in a Cloudflare Worker secret only after a separately approved activation step. Mint a short-lived installation token restricted to this single repository and Actions permission; never log or persist the token.
+- The later ingestion workflow uses its own scoped `GITHUB_TOKEN`: `contents: write` for the deterministic data commit, `pages: write` and `id-token: write` for Pages deployment. All other permissions default to none. The Worker App does not receive data-write permission.
+
+### 15-minute dry-run phase (no archive writes)
+
+1. Add a separately reviewed SQLite Durable Object binding/class and one 15-minute Cron Trigger only when activation is approved; keep the existing dry-run Worker and Production cron unchanged until then.
+2. The Worker passes only schedule metadata to one named Durable Object. The DO polls only the current fixed Google/Bing RSS endpoints and the exact existing `SEARCH_PACKS` terms. It uses ETag/Last-Modified, bounded body parsing, item IDs, cooldowns and a single durable outbox.
+3. On a new digest, dispatch only the existing `cloudflare-dispatch-dry-run.yml` mode=`dry-run`; that workflow must continue to report `writes=false`, `collection=false`, `deployment=false`. No archive data write is permitted in this phase.
+4. Observe 7 consecutive days. Require p95 Worker CPU <7 ms and DO CPU <7 ms, zero duplicate/lost signal IDs, no dispatch while Production is queued/running or around the Production `:17 UTC` slot, 429 Retry-After compliance, successful outbox recovery and no more than 12 dispatches/day. Stop on unknown cost/quota, repeated provider throttling or any policy uncertainty.
+5. Account-specific Free plan, account-wide Cron headroom and actual CPU/usage metrics must be verified by the owner before deployment. Public quota documentation alone is not account verification.
+
+### Separate future `rss-signal-ingest.yml` contract
+
+- Trigger: `workflow_dispatch` only; inputs limited to `signal_id` and bounded `metadata_json` (48 KiB max). Reject unknown source IDs, unknown query terms, non-HTTPS item URLs, invalid dates, excess items, duplicate IDs, oversized payloads and any fields outside the schema.
+- The Worker checks Production workflow ID `422009245` and the signal workflow for queued/in-progress runs using the App's Actions permission. Defer while Production is queued/running and avoid the hourly `:17 UTC` window. Reuse the same signal ID for every retry.
+- The workflow shares concurrency group `haewon-archive-pages` with `collect-and-deploy.yml`, using `cancel-in-progress: false`. GitHub concurrency is serialization, not guaranteed FIFO: only one unacknowledged outbox batch is allowed; if a pending run is replaced, the batch stays pending until the same signal ID is observed and successfully completed.
+- It runs deterministic schema validation, idempotency check, metadata merge and `npm test`/archive validation; it must not run the full RSS/video/photo/improvement collector. Initial writes are restricted to approved discovery metadata plus a processed-signal ledger and sanitized run log. Do not write `photos.json`, `photo-candidates.json`, curated videos, thumbnail assignments or review labels; never promote `pending-review` automatically.
+- After data commit, build/upload/deploy Pages with the workflow's narrowly scoped `GITHUB_TOKEN`. Acknowledge the DO outbox only after the run concludes `success`; failure/cancel/timeout retains the same batch for replay.
+- Before live phase, define bounded failure-event retention/compaction. The current append-only failure key pattern is not bounded and must not be enabled indefinitely on a 5 GB account storage budget.
+
+### Current activation boundary
+
+This update is design and mock-test work only. No Wrangler binding/migration/Cron, Cloudflare deployment/account access, secret, GitHub App installation, real RSS request, GitHub dispatch, new ingestion workflow, archive data write or Production workflow change is authorized or performed. The current hourly Production remains `17 * * * *`.
+
+Official references checked 2026-12-06:
+- https://developers.cloudflare.com/workers/platform/limits/
+- https://developers.cloudflare.com/durable-objects/platform/pricing/
+- https://developers.cloudflare.com/durable-objects/platform/limits/
+- https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/
+- https://docs.github.com/en/rest/actions/workflows
+- https://docs.github.com/en/rest/actions/workflow-runs
+- https://docs.github.com/en/rest/authentication/permissions-required-for-github-apps
+- https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
