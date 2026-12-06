@@ -210,3 +210,30 @@ test('Durable Object fetch stays closed until a separate activation change is re
   assert.equal(response.status, 423);
   assert.match(await response.text(), /runtime is disabled/);
 });
+
+
+class MockSqliteStorage extends MockStorage {
+  async transaction(callback) {
+    if (this.locked) throw new Error('mock SQLite transaction contention');
+    this.locked = true;
+    try { return await callback(); } finally { this.locked = false; }
+  }
+}
+
+test('SQLite-backed Durable Object transactions use storage methods directly', async () => {
+  const storage = new MockSqliteStorage();
+  const instance = new RssSignalCoordinator({ storage }, {});
+  const owner = await instance.acquireLease(T0);
+  assert.ok(owner);
+  assert.equal((await storage.get('lease')).owner, owner);
+  await instance.releaseLease(owner);
+  assert.equal(await storage.get('lease'), undefined);
+
+  const result = await instance.runTick({
+    feeds: [feed],
+    nowMs: T0,
+    fetchImpl: async () => rssResponse(xml(), { etag: '"sqlite-v1"' })
+  });
+  assert.equal(result.status, 'queued-dry-run');
+  assert.equal((await storage.get('source:google-news-rss')).etag, '"sqlite-v1"');
+});
