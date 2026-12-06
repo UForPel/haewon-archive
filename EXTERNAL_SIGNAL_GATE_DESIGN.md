@@ -223,3 +223,40 @@ Official references checked 2026-12-06:
 - Latest Production remains #707 / #47605873436; Actions job, tests, validation, data commit and Pages deploy succeeded. Run-log status is `partial` because two Bing responses were redirected HTML. Pages artifact #15969531441 (1,512,506 bytes) remains present and unexpired.
 - Protected PRs #182/#180/#94/#93/#92 and all photo/video review states remain untouched; no data files changed.
 - RSS Worker/DO remains mock-only. No account, secret, App, deployment, live poll, dispatch, ingestion workflow or archive write occurred. Before activation, bound failure-event retention/compaction and verify actual Free quota/Cron headroom; then require separate approval and a 7-day no-write dry-run.
+
+
+## 2026-12-06 — Bounded failure audit and 15-minute Free-plan budget
+
+### Failure-event retention and integrity
+
+- New failures are recorded in one versioned summary key, `failure-audit:v1`; the summary retains at most 128 detailed recent events (ring retention).
+- Every event receives a monotonic sequence, timestamp, source/status/code/retry time, previous digest and SHA-256 digest. The digest commits to the previous digest plus a canonical tuple of event fields. The summary stores the cumulative event count and final digest, plus the predecessor digest immediately before the retained window.
+- Verification recomputes the retained chain, checks sequence continuity, verifies every event digest and confirms the final digest matches the summary. Appending fails closed if the stored summary fails verification.
+- Once the ring is full, only the oldest detail is evicted from the bounded summary; its digest becomes the next retained window's predecessor. The cumulative digest and total event count continue to commit to the entire new v1 event history.
+- Existing legacy `failure:<source>:<timestamp>:<count>` keys are not rewritten or deleted. New code stops creating unbounded legacy keys. Any future legacy-key compaction requires a separate migration that first inventories and hashes every legacy record and preserves a signed/externally anchored manifest; it is not performed by this change.
+- The summary is capped at 128 details and tested below 64 KiB. This bounds new detailed failure telemetry per Durable Object; it does not claim to retroactively compact any pre-existing legacy keys.
+
+### Current official Free limits and corrected per-object ceiling
+
+Official Cloudflare pages checked 2026-12-06:
+- Workers Free: 100,000 requests/day, 10 ms CPU per HTTP/Cron invocation, 128 MB memory, 50 subrequests/request and 5 Cron Triggers/account.
+- Durable Objects Free: SQLite backend only; 100,000 DO requests/day and 13,000 GB-s/day.
+- SQLite storage: 5 million rows read/day, 100,000 rows written/day and 5 GB total account storage. Each `get/put/delete` KV call is billed as a SQLite row read/write; deletes count as writes.
+- Important correction: although the DO limits table lists a 10 GB per-object limit in its generic row, the same current page's Free-plan storage-exhaustion FAQ explicitly states 1 GB per Durable Object on Free (10 GB Paid). Use the stricter 1 GB/object ceiling for planning, plus 5 GB/account. Account-specific usage and remaining Cron slots are still unverified.
+- Free-plan excess operations fail rather than silently upgrade; daily quotas reset at 00:00 UTC.
+
+### 15-minute operating estimate (not account telemetry)
+
+- 15-minute cadence = 96 Worker Cron invocations/day.
+- One DO request per tick = 96 DO requests/day.
+- At most 3 sequential RSS fetches/tick = 288 RSS subrequests/day. If GitHub preflight/status needs at most two more calls, keep the DO invocation under 5 outbound subrequests, far below 50.
+- Each RSS fetch timeout is 8 seconds. Conservative worst-case DO active wall time is 3 × 8 seconds/tick × 96 = 2,304 seconds/day. At the documented 128 MB allocation this is approximately 288 GB-s/day, about 2.22% of the 13,000 GB-s/day Free DO allowance. Actual billable duration depends on active/hibernation behavior and must be measured; this estimate is a ceiling model, not a guarantee.
+- Conservative mock storage-operation guard: at most 40 row reads and 20 row writes per tick, or 3,840 reads/day and 1,920 writes/day at 96 ticks. These are respectively 0.0768% of 5 million reads and 1.92% of 100,000 writes. The regression test exercises a three-feed tick against these ceilings. The implementation's actual per-tick counts must be measured in a real no-write dry-run before activation.
+- Worker CPU remains constrained to 10 ms per Cron invocation; keep parsing bounded to 256 KiB per response and no more than 20 items/feed. DO active duration and Worker CPU are separate measurements.
+- No Cloudflare account usage, existing Cron occupancy, actual CPU, actual GB-s, storage footprint or billing dashboard was accessed. Do not infer account headroom from public limits.
+
+### Activation gate
+
+- Run exact-head CI and preserve the runtime-disabled boundary. No Worker binding, namespace migration, Cron, deployment, account access, secret, GitHub App, live RSS request, dispatch or archive data write is part of this change.
+- After a separate activation approval, measure 7 consecutive days of 15-minute dry-run, with archive writes disabled. Require Worker CPU p95 <7 ms and below the hard 10 ms limit; DO duration <=7 GB-s/day target (well below Free quota), <=40 reads and <=20 writes/tick, zero lost/duplicate signal IDs, no Production overlap, correct 429 Retry-After, successful outbox recovery, <=12 dispatches/day and stable bounded storage.
+- Stop if account-level Free quota/Cron headroom is unknown, any metered limit is approached, or the dry-run produces an archive write.
