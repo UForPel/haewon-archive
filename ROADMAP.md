@@ -2136,7 +2136,7 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - [x] Define GitHub App repository-only `Actions: write` permission and separate ingestion workflow GITHUB_TOKEN permissions.
 - [x] Specify 15-minute no-write dry-run gate and future bounded `rss-signal-ingest.yml` contract.
 - [ ] Run exact-head CI for this compatibility fix and documentation update.
-- [ ] Define bounded failure-event retention/compaction and verify account-level Free quota/Cron headroom.
+- [x] Implement bounded v1 failure-event retention/compaction and integrity digest; account-level Free quota/Cron headroom remains unverified.
 - [ ] Only after separate approval, configure SQLite DO binding/migration and one 15-minute Cron; run 7-day dry-run without archive writes.
 - [ ] Only after dry-run acceptance, build the separate ingestion workflow and one-batch canary; preserve all photo/video review states and 273 legacy records.
 
@@ -2148,3 +2148,13 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - [ ] Define bounded failure-event retention/compaction and verify account-level Free quota/Cron headroom.
 - [ ] Only after separate approval, configure SQLite DO binding/migration and one 15-minute Cron; run 7-day dry-run without archive writes.
 - [ ] Only after dry-run acceptance, build the separate ingestion workflow and one-batch canary.
+
+
+## 2026-12-06 — Bounded failure audit and Free-plan cost model
+- [x] Implement bounded v1 failure audit summary (128 recent details) with cumulative SHA-256 chain and integrity verifier; preserve all legacy failure keys.
+- [x] Add Mock coverage for retention, compaction continuity, tamper/rollback detection, fail-closed append and three-feed row-operation budgets.
+- [x] Reconcile Cloudflare Free quota model using official docs; plan against 1 GB per DO and 5 GB total account storage.
+- [x] Estimate 15-minute cadence: 96 ticks/day, 96 DO requests/day, 288 RSS fetches/day, ~288 GB-s/day worst-case sequential fetch model, 3,840 reads/day and 1,920 writes/day under conservative per-tick caps.
+- [ ] Exact-head CI, merge and post-merge verification for this implementation.
+- [ ] Verify account-level Free quota/Cron headroom and real CPU/GB-s/storage in a separately approved 7-day no-write dry-run.
+- [ ] Do not create Worker binding, namespace migration, Cron, Secret, App installation or deploy without separate approval.
