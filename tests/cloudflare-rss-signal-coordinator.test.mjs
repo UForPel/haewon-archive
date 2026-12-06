@@ -36,13 +36,14 @@ test('feed allowlist rejects non-HTTPS, unapproved hosts, paths, sources and que
 });
 test('HTTP 304 sends stored ETag and Last-Modified and creates no outbox', async () => {
   const { storage, instance } = coordinator();
-  await storage.put('source:google-news-rss', { etag: 'W/"v1"', lastModified: 'Sun, 06 Dec 2026 00:00:00 GMT', recentItemIds: [] });
+  await storage.put('source:google-news-rss', { etag: 'W/"v1"', lastModified: 'Sun, 06 Dec 2026 00:00:00 GMT', recentItemIds: [], lastError: 'rate-limited' });
   let request;
   const result = await instance.runTick({ feeds: [feed], nowMs: T0, fetchImpl: async (_url, init) => { request = init; return new Response(null, { status: 304 }); } });
   assert.equal(request.headers['If-None-Match'], 'W/"v1"');
   assert.equal(request.headers['If-Modified-Since'], 'Sun, 06 Dec 2026 00:00:00 GMT');
   assert.equal(result.status, 'idle');
   assert.equal((await storage.get('source:google-news-rss')).lastSuccessAt, T0);
+  assert.equal((await storage.get('source:google-news-rss')).lastError, '');
   assert.equal(await storage.get('outbox'), undefined);
 });
 test('changed ETag with new RSS metadata creates one bounded outbox batch', async () => {
@@ -93,6 +94,18 @@ test('HTTP 5xx applies bounded exponential cooldown', async () => {
   assert.ok(state.nextPollAt >= T0 + 15 * 60_000);
   assert.ok(state.nextPollAt < T0 + 16 * 60_000);
 });
+test('HTTP 401 disables the source for review instead of retrying authorization failures', async () => {
+  const { storage, instance } = coordinator();
+  await instance.runTick({ feeds: [feed], nowMs: T0, fetchImpl: async () => new Response('unauthorized', { status: 401 }) });
+  const state = await storage.get('source:google-news-rss');
+  assert.equal(state.disabled, true);
+  assert.equal(state.lastError, 'source-disabled-for-review');
+  assert.ok(await storage.get("failure:" + feed.sourceId + ":" + T0 + ":1"));
+  let called = false;
+  await instance.runTick({ feeds: [feed], nowMs: T0 + 24 * 60 * 60_000, fetchImpl: async () => { called = true; return rssResponse(xml()); } });
+  assert.equal(called, false);
+});
+
 test('network timeout records a retryable failure without losing ETag or item ledger', async () => {
   const { storage, instance } = coordinator();
   await storage.put('source:google-news-rss', { etag: '"keep"', recentItemIds: ['old-item'], failureCount: 0 });
