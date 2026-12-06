@@ -135,7 +135,7 @@ Only consider `*/5 * * * *` after Phase C is stable for at least 7 days, all met
 **Implemented in this cycle (mock-only code):**
 - cloudflare/rss-signal-coordinator.mjs: Durable Object coordinator logic with transactional 60-second lease, fixed source/query allowlist, conditional ETag/Last-Modified requests, bounded RSS/Atom metadata parser, SHA-256 item deduplication, bounded outbox, append-only failure records, Retry-After/exponential cooldown, dispatch budgets and completion-aware replay.
 - cloudflare/rss-signal-worker.mjs: Worker scheduled-handler adapter and named Durable Object stub forwarding. Its scheduled handler returns disabled unless a later reviewed binding/activation change is made.
-- tests/cloudflare-rss-signal-coordinator.test.mjs: 17 mocked tests covering source/query allowlist, 304, changed ETag, duplicate metadata, 429 Retry-After, 5xx, timeout, malformed/redirect/oversized feeds, Production-active deferral, outbox replay, in-progress completion polling, lease expiry and disabled Worker/DO entrypoints.
+- tests/cloudflare-rss-signal-coordinator.test.mjs: 18 mocked tests covering source/query allowlist, 304, changed ETag, duplicate metadata, 429 Retry-After, 5xx, timeout, malformed/redirect/oversized feeds, Production-active deferral, outbox replay, pending-backlog poll pause, in-progress completion polling, lease expiry and disabled Worker/DO entrypoints.
 
 **Not activated / not implemented:**
 - No wrangler.toml Durable Object binding, migration, Cron Trigger, deployment, Worker secret, GitHub App permission, or Cloudflare account setting was changed.
