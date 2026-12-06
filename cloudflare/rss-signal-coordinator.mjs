@@ -128,18 +128,20 @@ export class RssSignalCoordinator {
   async fetch() { return new Response("RSS signal coordinator runtime is disabled; mock-only implementation.", { status: 423 }); }
   async acquireLease(nowMs) {
     const owner = "tick-" + nowMs + "-" + Math.random().toString(36).slice(2, 10);
-    const acquired = await this.state.storage.transaction(async tx => {
-      const current = await tx.get("lease");
+    const acquired = await this.state.storage.transaction(async () => {
+      // SQLite-backed Durable Objects use the storage API directly inside a transaction.
+      // The legacy transaction callback object is obsolete on the Free-plan SQLite backend.
+      const current = await this.state.storage.get("lease");
       if (current && current.expiresAt > nowMs) return false;
-      await tx.put("lease", { owner, expiresAt: nowMs + SIGNAL_LIMITS.leaseMs });
+      await this.state.storage.put("lease", { owner, expiresAt: nowMs + SIGNAL_LIMITS.leaseMs });
       return true;
     });
     return acquired ? owner : null;
   }
   async releaseLease(owner) {
-    await this.state.storage.transaction(async tx => {
-      const current = await tx.get("lease");
-      if (current?.owner === owner) await tx.delete("lease");
+    await this.state.storage.transaction(async () => {
+      const current = await this.state.storage.get("lease");
+      if (current?.owner === owner) await this.state.storage.delete("lease");
     });
   }
   async recordFailure(sourceId, nowMs, status, code, nextPollAt, failureCount) {
@@ -211,7 +213,9 @@ export class RssSignalCoordinator {
         if (batchItems.length) { await this.state.storage.put("outbox", await makeBatch(batchItems, nowMs)); await this.state.storage.put("queued-items", remainder); }
         else await this.state.storage.put("queued-items", queue.slice(1));
       }
-      if (sourceUpdates.length) await this.state.storage.transaction(async tx => { for (const [key, value] of sourceUpdates) await tx.put(key, value); });
+      if (sourceUpdates.length) await this.state.storage.transaction(async () => {
+        for (const [key, value] of sourceUpdates) await this.state.storage.put(key, value);
+      });
       const currentOutbox = await this.state.storage.get("outbox");
       if (!currentOutbox) return { status: "idle", polled, queued: queue.length, dispatched: false };
       if (await isProductionBusy()) return { status: "deferred-production-busy", polled, queued: currentOutbox.items.length, signalId: currentOutbox.signalId, dispatched: false };
