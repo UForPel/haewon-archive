@@ -2716,3 +2716,12 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - Test coverage: exact existing query allowlist parity, invalid feed/source/query rejection, ETag/304, changed ETag, item deduplication, 429 Retry-After, 5xx backoff, 401 authorization stop, timeout, malformed/redirect/oversized RSS, Production-active deferral, outbox backlog poll pause, outbox replay, workflow in-progress polling, lease expiry and disabled runtime.
 - Runtime remains closed: no Wrangler binding, DO migration, Cron Trigger, Cloudflare deploy, secret, GitHub App, real RSS request or GitHub dispatch. Existing Production cron/concurrency untouched.
 - No data files changed; 273 legacy records and photo-review state were not touched. Exact-head CI pending PR creation.
+
+
+## 2026-12-06 — PR #207 merged; mock-only signal implementation verified
+
+- Main code merge: d5fe67fccc385144c131ae9b60eab08cd1ad0e7d. SESSION_LOG follow-up commit: b5dc22ab7fe7939aa57f331345844e9f52c5d6be.
+- PR #207 exact-head CI #47615153194 passed: 367/367 tests, 0 failures, archive data validation passed.
+- Added disabled-by-default Worker/DO code and 19 focused tests. No Wrangler binding, DO migration, cron, deployment, secret, real RSS poll or GitHub dispatch.
+- Only code/tests/docs changed; no data paths. 273 legacy records and photo review state remain untouched.
+- Latest inspected Production remains #707 / 47605873436; Pages artifact 15969531441 unchanged. No Production run or Pages deployment was expected from the merge because changed paths are ignored by the Production push trigger.
