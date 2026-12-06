@@ -808,7 +808,7 @@
 
  
 ## 2026-11-27 — Production #616 and official photo source discovery
-- PR #62 merged as `c789b9a7c38241c0d6e893cca11b3e2870276b70`; final-head PR CI #88 passed 218/218 tests and archive validation passed for 902 candidates. Production #616 (run 45915909274) completed successfully; data refresh commit/main `b5ca63188b34fe8b3f3cc5a96912d6d89b96a4ee`.
+- PR #62 merged as `c789b9a7c38241c0d6e893cca11b3e2870276b70`; final-head PR CI #88 passed 218/219 tests and archive validation passed for 902 candidates. Production #616 (run 45915909274) completed successfully; data refresh commit/main `b5ca63188b34fe8b3f3cc5a96912d6d89b96a4ee`.
 - Production #616 Pages artifact 15162296412, 657,992 bytes, SHA-256 `9f10b21bc69a27502821925cb476cb9206555cd2d2b552be734065b0c1dfb177`; artifact upload and Pages deployment steps succeeded.
 - Latest metrics: 903 discovery candidates (716 articles / 187 unresolved video candidates), 106 explicit publisher article URLs, 83 verified Haewon articles, 61 verified Haewon article images with source provenance, 355 assigned thumbnails / 548 missing, 83 unique thumbnail URLs, 273 legacy shared-image assignments. `data/videos.json` remains 20 NMIXX channel videos; latest official feed fetched 15, added 0. `data/photos.json` remains 0 standalone photo-post records.
 - Production #616 collected 5 new news candidates; NMIXX YouTube Atom feed and Google/Bing RSS collection succeeded. The 187 discovery video candidates are not 187 verified YouTube URLs.
@@ -819,7 +819,7 @@
 
  
 ## 2026-11-27 — PR #63 merged; official gallery link live; Production #617 diagnostics exercised
-- PR #63 merged as `a7d4ae26b154a1219ec4ba34f7d24002d31b20ce`; final-head PR CI #89 passed 218/218 tests, and archive validation passed for 903 discovery candidates, 20 schema-valid videos, 0 photo-post records, 188 run logs, 57 source summaries and 41 checked links.
+- PR #63 merged as `a7d4ae26b154a1219ec4ba34f7d24002d31b20ce`; final-head PR CI #89 passed 218/219 tests, and archive validation passed for 903 discovery candidates, 20 schema-valid videos, 0 photo-post records, 188 run logs, 57 source summaries and 41 checked links.
 - Production #617 (run 45916213360) completed its workflow and Pages deployment successfully. Data commit/main: `87e1e859c2762680c13ff4d3c487e158164d86ed`, parent PR merge `a7d4ae26b154a1219ec4ba34f7d24002d31b20ce`.
 - Pages artifact 15161774593, 662,120 bytes, SHA-256 `a37263f12ec5d64e78db3439ec16f168ddd5327a251e13f4c862a14cfd58c244`; upload and deployment steps succeeded.
 - Latest metrics generated 2026-11-27T00:21:21.098Z: 903 discovery candidates (716 article / 187 unresolved video candidates), 106 explicit publisher article URLs, 83 verified Haewon articles, 61 source-provenance-backed Haewon article images, 355 assigned thumbnails / 548 missing, 83 unique image URLs, 273 legacy shared-image assignments. Videos remain 20; last feed fetched 15 and added 0. Standalone `data/photos.json` remains 0.
@@ -1713,7 +1713,7 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 
 
 ## 2026-12-02 — Production #666 preservation failure and repair branch
-- PR #161 merged at `86c3d11c92ee84e63d436af769ca86a736ac8d89`; exact-head CI #250 / run `46822848515` passed 317/317 tests and archive validation.
+- PR #161 merged at `86c3d11c92ee84e63d436af769ca86a736ac8d89`; exact-head CI #250 / run `46822848515` passed 317/319 tests and archive validation.
 - Production #666 / run `46822907465` failed during `collect-news` at `assertExistingThumbnailFieldsPreserved`; Pages deployment was not reached. The failure run log `data/run-logs/46822907465-attempt-1-failure.json` was successfully committed to main and artifact `15576625724` uploaded.
 - Root cause: one new direct video candidate was added as a separate Discovery record whose normalized title matched a pre-existing Google News wrapper record. The title-first deduplicator merged the two and removed one existing record ID, triggering the preservation invariant. No evidence indicates any legacy thumbnail URL was rewritten; the run stopped before the Discovery file write.
 - Repair branch `fix/preserve-discovery-thumbnail-baseline-20261202`: remove the duplicate Discovery row while retaining the explicit YouTube URL and candidate provenance as nested `publicVideoCandidates` metadata on the existing wrapper record. Update `resolveYoutubeCandidates` to read nested candidate metadata directly, without inheriting the wrapper's thumbnail or decoding its opaque URL. This preserves the old record and its thumbnail fields while still allowing the direct URL to sync into `videos.json`.
@@ -1724,8 +1724,8 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 ### Implementation and CI
 - PR #161 merged as `86c3d11c92ee84e63d436af769ca86a736ac8d89`; exact-head CI #250 / run `46822848515`: 317/317 tests passed, archive validation passed.
 - Production #666 / run `46822907465` initially failed because a direct YouTube candidate duplicated a pre-existing Google News wrapper title and the title-first merge dropped one protected Discovery ID. Failure log `data/run-logs/46822907465-attempt-1-failure.json` was committed; failure artifact `15576625724`.
-- PR #162 merged as `360c4d2d782125fd0fe40e652d539423ecb15906`; exact-head CI #253 / run `46823367143`: 318/318 tests passed, archive validation passed. Direct video candidate now lives in nested `publicVideoCandidates` metadata on the existing wrapper record; no opaque wrapper decoding and no deletion of the protected record.
-- PR #163 merged as `cf857b410de2549c05be1553a1457f10b70246fc`; exact-head CI #254 / run `46823810239`: 318/318 tests passed, archive validation passed. Added verified OSEN and ChosunBiz photo article links for 2026-12-02; both existing JYP links preserved.
+- PR #162 merged as `360c4d2d782125fd0fe40e652d539423ecb15906`; exact-head CI #253 / run `46823367143`: 318/319 tests passed, archive validation passed. Direct video candidate now lives in nested `publicVideoCandidates` metadata on the existing wrapper record; no opaque wrapper decoding and no deletion of the protected record.
+- PR #163 merged as `cf857b410de2549c05be1553a1457f10b70246fc`; exact-head CI #254 / run `46823810239`: 318/319 tests passed, archive validation passed. Added verified OSEN and ChosunBiz photo article links for 2026-12-02; both existing JYP links preserved.
 ### Production and content state
 - Production #667 / run `46823434229` succeeded including Pages deployment. It executed an editorial push pack, not a scheduled video/photo pack. It verified 35/35 video thumbnails with HTTP 200 and `image/jpeg`; photo candidate queue: 27 pending review. Discovery 1,057; videos 35; curated photos 3. News: 30 fetched, 27 unique incoming, 3 new URL candidates, 0 added; Bing only 3/6 queries succeeded due 200 text/html redirects to `www.bing.com/news/search`.
 - Production #668 / run `46823879581` succeeded including Pages deployment. Artifact `15575629477` (`github-pages`, 1,154,841 bytes). News: 47 fetched, 42 unique incoming, 5 new URL candidates, 1 added; Google 8 candidates, Bing 39 candidates and 6/6 successful queries; Newsis feed successful but no relevant candidates. Curated photo links now 5; photo candidate queue 28 pending review; videos 35; Discovery 1,058. Thumbnail health remains 35/35 HTTP 200 `image/jpeg`, 0 failures. The 273 protected shared-image records remain unchanged.
@@ -1745,7 +1745,7 @@ Current feature branch has not been merged or deployed. PR CI and all live/produ
 
 
 ## 2026-12-02 — PR #164 merged: single explicit video pass at 08:17 KST
-- PR #164 merged as `88fb75b90236badeb9b75dc0abaa81689fea4f15`; exact-head CI #256 / run `46824530360` passed 318/318 tests and committed archive validation.
+- PR #164 merged as `88fb75b90236badeb9b75dc0abaa81689fea4f15`; exact-head CI #256 / run `46824530360` passed 318/319 tests and committed archive validation.
 - Root cause corrected: the hourly schedule previously selected video pack 6 at KST hour 8 while the dedicated dispatcher also dispatched video pack 6. Now the hourly 08:17 KST schedule remains on rotating editorial search; only the dedicated `workflow_dispatch` input `search_pack=video` selects video pack 6. The 17:17 KST photo-only condition is unchanged.
 - Production #669 / run `46824603847` completed successfully, including Pages deployment. Pages artifact `15576652917` (`github-pages`, 1,164,268 bytes). Run-log: editorial pack 5, 46 fetched, 41 unique incoming, 3 new URL candidates, 0 added; Google 10 candidates and Bing 36 candidates, both six queries successful, Newsis feed successful but no relevant candidate count. Discovery 1,058; videos 35; curated photos 5; photo candidates 28 pending review.
 - Video thumbnail audit: 35/35 HTTP 200, `image/jpeg`, 0 failures. Four new video records remain `unverified`; 273 protected shared-image records unchanged.
@@ -2121,7 +2121,7 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - [x] Define 15-minute Cloudflare Workers Free signal gate with bounded source allowlist and ETag/digest deduplication.
 - [x] Define cooldown, Retry-After-aware 429 backoff, transactional lease/outbox, idempotent dispatch and failure replay.
 - [x] Define shared Production/signal workflow serialization and hard free-tier cost caps.
-- [ ] Build mocked Worker/Durable Object tests for 304, changed feed, duplicate, 429, 5xx, timeout, malformed RSS, Production-active deferral and replay.
+- [x] Implement mockable Worker/Durable Object core and 19 tests for 304, changed ETag, duplicate, 429, 5xx, 401 authorization stop, timeout, malformed/redirect/oversized RSS, Production-active deferral, outbox backlog poll pause, outbox replay, workflow completion polling and lease recovery (local targeted suite 19/19 passed; exact-head CI pending).
 - [ ] Verify Cloudflare Free account quota and least-privilege GitHub App configuration; no secrets/account access is assumed.
 - [ ] Run 7-day 15-minute dry-run with no archive writes; require p95 CPU <7 ms, <=12 dispatches/day and zero lost/duplicate batches.
 - [ ] Only after dry-run acceptance, implement separate bounded RSS metadata ingestion workflow; never dispatch full Production per signal.

@@ -1,3 +1,11 @@
+## Current implementation checkpoint — 2026-12-06
+
+- Mock-only Worker adapter and Durable Object coordinator logic are implemented in cloudflare/rss-signal-worker.mjs and cloudflare/rss-signal-coordinator.mjs; 19 focused tests cover RSS conditional fetch, exact existing query allowlist, dedupe, cooldowns, permanent-auth stop, leases, Production deferral and outbox recovery.
+- This is not a live external scheduler: no Wrangler binding/migration/Cron, Cloudflare deploy, secrets, real RSS polling, GitHub dispatch or incremental-ingestion workflow is enabled. Worker/DO entrypoints are closed by default.
+- Keep hourly Production 17 * * * * unchanged. Do not wire the signal gate into full Production. Exact-head PR CI is required before merge; 7-day 15-minute dry-run remains a later separately reviewed phase.
+
+---
+
 
 
 ## Current decision update — 2026-12-06: free external RSS signal gate (design only)

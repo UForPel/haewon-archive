@@ -1058,3 +1058,11 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Design uses one SQLite-backed Durable Object for transactional state/lease/outbox; Workers KV is not the correctness lock because it is eventually consistent. GitHub Actions shared concurrency protects repository writes.
 - The existing Cloudflare Worker and workflow remain dry-run-only. This decision does not authorize Cloudflare account changes, secret setup, deployment, live polling, or production dispatch.
 - Design reference: `EXTERNAL_SIGNAL_GATE_DESIGN.md`.
+
+
+## 2026-12-06 — Mock-only RSS signal coordinator implementation
+
+- Implemented the Worker adapter and Durable Object coordinator as isolated mockable code, with 19 unit tests. The current collector's exact seven SEARCH_PACKS are the only query terms allowed; source IDs and Google/Bing RSS endpoint paths are validated; 401/403/404 disable a feed for human review.
+- The Worker scheduled handler and DO HTTP entrypoint remain disabled. No Wrangler binding/migration/cron, Cloudflare deployment, account or secret change, live RSS poll, GitHub dispatch, or repository data write is authorized by this implementation.
+- Production hourly schedule and haewon-archive-pages concurrency are unchanged. The separate ingestion workflow and real Production-busy GitHub API adapter remain future work after dry-run validation.
+- Targeted local tests passed 19/19; exact-head CI remains pending.

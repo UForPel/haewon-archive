@@ -2707,3 +2707,12 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - Gemini API is not used. Existing RSS permissions remain unchanged. No source, data, code, workflow, secrets, Cloudflare deployment or production dispatch changed.
 - PR #182, #180, #92, #93 and #94 were not modified. No data files were touched; 273 legacy records and review states were therefore not changed by this documentation-only branch. A post-change data comparison is not applicable until code/data changes are proposed.
 - Verification boundary: documentation only. Tests/CI are expected on the docs PR; no live Worker, 15-minute poll, 5-minute poll or ingestion has been tested.
+
+
+## 2026-12-06 — RSS signal mock implementation checkpoint
+
+- Starting main: f25f80d7a3597a79f310a214806c8c13e304c683; implementation branch: feat/mock-rss-signal-coordinator-20261206.
+- Added mock-only Durable Object coordinator and Worker adapter plus 19 unit tests. Targeted local suite: 19/19 passed.
+- Test coverage: exact existing query allowlist parity, invalid feed/source/query rejection, ETag/304, changed ETag, item deduplication, 429 Retry-After, 5xx backoff, 401 authorization stop, timeout, malformed/redirect/oversized RSS, Production-active deferral, outbox backlog poll pause, outbox replay, workflow in-progress polling, lease expiry and disabled runtime.
+- Runtime remains closed: no Wrangler binding, DO migration, Cron Trigger, Cloudflare deploy, secret, GitHub App, real RSS request or GitHub dispatch. Existing Production cron/concurrency untouched.
+- No data files changed; 273 legacy records and photo-review state were not touched. Exact-head CI pending PR creation.
