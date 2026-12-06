@@ -1049,3 +1049,12 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - A future external-trigger proposal may be reconsidered explicitly. It must be a lightweight signal gate with deduplication/cooldown and must not turn each heartbeat into a full crawl; GitHub Actions queue/concurrency still prevents guaranteeing five-minute completion.
 - Gemini API integration is not suitable for this public archive: the Additional Terms effective 2026-03-23 require API users to be 18+ and prohibit use as part of services directed to or likely accessed by under-18s. Do not integrate it or attempt an age/account workaround. Keep the archive Gemini-free and deterministic.
 - Preferred current direction: improve approved public-metadata collection, retries/backoff, scheduling observability, deduplication and human review without a paid dependency.
+
+## 2026-12-06 — Free external RSS signal gate approved for design only
+
+- Approved: document a Cloudflare Workers Free 15-minute signal gate, with a possible later 5-minute cadence gated by seven days of measured success.
+- Existing hourly GitHub Actions Production remains the authoritative full collector and deployment. The signal gate must never invoke the full Production workflow for each heartbeat; a separate bounded metadata-ingestion workflow is a later phase.
+- Gemini API is excluded. Only existing explicitly allowed RSS metadata may be read. No new source permissions, crawler, wrapper decoding, rate-limit bypass, media mirroring, or automated review-state promotion.
+- Design uses one SQLite-backed Durable Object for transactional state/lease/outbox; Workers KV is not the correctness lock because it is eventually consistent. GitHub Actions shared concurrency protects repository writes.
+- The existing Cloudflare Worker and workflow remain dry-run-only. This decision does not authorize Cloudflare account changes, secret setup, deployment, live polling, or production dispatch.
+- Design reference: `EXTERNAL_SIGNAL_GATE_DESIGN.md`.

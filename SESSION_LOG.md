@@ -4293,3 +4293,35 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - PR #182/#180/#92/#93/#94 remain untouched and open.
 - No paid API or paid infrastructure introduced. No Gemini or Cloudflare account/worker was created.
 - Next: keep observing real scheduled Production events; investigate gaps using actual timestamps/actor/cron logs. If the user chooses an external trigger, first amend the architecture decision and design a low-frequency signal gate; do not implement Gemini API for this audience.
+
+
+## 2026-12-06 — Free external RSS signal gate design
+
+### Request
+Design a free Cloudflare Workers external signal system, initially every 15 minutes with a possible later 5-minute cadence, without colliding with hourly GitHub Actions Production. Exclude Gemini API and use only allowed RSS metadata. Include dedupe, ETag, cooldown, 429 backoff, locking, cost ceilings and failure recovery.
+
+### Live baseline
+- Requested baseline: `8af612799bfa207db8e0298b5cfc014806e168b4`; current main at audit: `4815f5f0c1464b7318a8773f7b43ccb9d3d5db31`.
+- Inspected 1,105 Actions runs across 12 pages; latest Production #707 (`47605873436`) completed tests, validation, data commit and Pages deploy. Its run-log status is `partial` because two Bing queries received redirected HTML (HTTP 200, `text/html`), not RSS.
+- Open PRs #182, #180, #92, #93, #94 remain open. No protected PR was modified.
+- Read the seven operating documents and inspected Production, Monitor, Photo/Video dispatchers, source policy, `cloudflare/dispatch-worker.mjs`, `cloudflare/wrangler.toml` and the dry-run workflow.
+- Existing Worker is not a collector: it dispatches only `cloudflare-dispatch-dry-run.yml` on the existing twice-daily cron. That workflow explicitly has no collection, writes or deployment.
+
+### Design decisions
+- 15-minute initial cadence; 5-minute only after seven days of measured stability and quota headroom.
+- Hourly Production `17 * * * *` remains the full collection/deployment authority. Do not invoke it on every signal.
+- Future live ingestion uses a separate bounded metadata workflow sharing the `haewon-archive-pages` concurrency group. It waits while Production is queued/running and uses a durable outbox so canceled/failed signal batches replay safely.
+- Use a singleton SQLite-backed Durable Object for strong transactional lease/state/outbox. Workers KV is not used as a correctness lock because KV is eventually consistent.
+- Conditional requests use ETag/Last-Modified; otherwise compare a digest of bounded normalized RSS metadata. 304 means no dispatch. 429 honors Retry-After or exponential cooldown 15m→30m→1h→2h→4h→6h plus jitter. No bypass or aggressive retry.
+- GitHub App installation token is repository-scoped and Actions-only; no PAT. No token/private key is logged or committed.
+- Hard caps: <=12 signal dispatches/day, >=30m between dispatches, one unacknowledged batch, <=3 feeds/tick, <=20 items/feed, <=32 items/batch, <=48 KiB payload, 8s/feed timeout, 256 KiB/feed response cap. Never enable paid plan automatically.
+- Gemini API is explicitly excluded.
+
+### Work completed and boundary
+- Added `EXTERNAL_SIGNAL_GATE_DESIGN.md` and updated `AUTOMATION_PLAN.md`, `DECISIONS.md`, `PROJECT_STATUS.md`, `ROADMAP.md` and this log.
+- Documentation only. No Worker code, workflow, cron, GitHub App, secret, RSS source, data file or Cloudflare deployment changed. No production signal was dispatched.
+- Existing 273 legacy shared-image records and review states were not touched because no data paths were modified.
+- Tests/CI and PR verification remain pending until the documentation branch PR is created; live signal behavior is unverified by design.
+
+### Next
+Mocked tests → least-privilege App/quota review → 7-day 15-minute dry-run → separate incremental ingestion workflow → 5-minute expansion only if acceptance gates pass.

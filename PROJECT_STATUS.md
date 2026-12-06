@@ -2694,3 +2694,16 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - The Video and Photo dispatcher workflows were each introduced with their current cron expressions in their first file commits; repository path history shows no prior cron expression to explain the early runs. This narrows repository-side hypotheses but does not prove the scheduler cause. Keep the cause **UNCONFIRMED**; do not alter cron.
 - The 2026-12-04 17:17 KST Photo slot remains future at this checkpoint. The 15:50 early run is not a substitute. Verify the actual post-slot dispatcher event, exact timestamp, downstream `workflow_dispatch`, bot actor, `search_pack=photo`, run-log, `searchPack=3`, tests, data commit, artifact and Pages separately.
 - Protected PRs #182/#180/#92/#93/#94 remain open and unmerged.
+
+
+## 2026-12-06 — Free external RSS signal gate design
+
+- Live main at audit: `4815f5f0c1464b7318a8773f7b43ccb9d3d5db31`; requested baseline `8af612799bfa207db8e0298b5cfc014806e168b4` is an ancestor.
+- Inspected all 1,105 Actions runs (12 pages), current open PR list, the seven operating documents, current Production workflow, Photo/Video dispatchers, Monitor workflow, Cloudflare dry-run workflow, Worker source, Wrangler config and source policy.
+- Latest inspected Production #707 (`47605873436`) completed tests, validation, data commit and Pages deployment; run-log is `partial` due two Bing RSS queries receiving redirected HTML (HTTP 200, `text/html`). Existing hourly cron remains `17 * * * *`.
+- Current Cloudflare Worker only dispatches a dry-run workflow twice daily; it does not fetch RSS or perform collection. No production external trigger exists.
+- Added design-only plan: 15-minute initial signal, optional 5-minute expansion after 7-day evidence, separate bounded RSS metadata ingestion, ETag/digest deduplication, source cooldown/429 backoff, Durable Object lease/outbox, shared Actions concurrency, run-state acknowledgement and replay recovery.
+- Free-plan documented ceilings were checked: Workers 100,000 requests/day, 10 ms Cron CPU, 5 Cron Triggers/account; Workers KV 100,000 reads/day and 1,000 writes/day but eventual consistency; SQLite Durable Objects Free allocations documented separately. No Cloudflare account-specific quota was inspected.
+- Gemini API is not used. Existing RSS permissions remain unchanged. No source, data, code, workflow, secrets, Cloudflare deployment or production dispatch changed.
+- PR #182, #180, #92, #93 and #94 were not modified. No data files were touched; 273 legacy records and review states were therefore not changed by this documentation-only branch. A post-change data comparison is not applicable until code/data changes are proposed.
+- Verification boundary: documentation only. Tests/CI are expected on the docs PR; no live Worker, 15-minute poll, 5-minute poll or ingestion has been tested.

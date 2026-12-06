@@ -1,3 +1,16 @@
+
+
+## Current decision update — 2026-12-06: free external RSS signal gate (design only)
+
+- The user has now requested a free Cloudflare Workers-based external RSS signal gate design. This supersedes the earlier blanket statement that external schedulers are out of scope, **for design and staged dry-run planning only**.
+- Keep GitHub Actions Production `17 * * * *` as the authoritative hourly full collection. Do not dispatch the full Production workflow for every 15-minute/5-minute heartbeat.
+- Initial target is a 15-minute signal check; 5-minute cadence is a later option only after seven days of measured stability and free-quota headroom. A dedicated bounded RSS metadata ingestion workflow is a later phase, not part of this documentation cycle.
+- Gemini API is explicitly excluded. No Gemini key, model, paid API, or AI-generated query workflow is required or permitted in this design.
+- Only existing policy-approved RSS metadata may be polled. No new sources, wrapper decoding, crawling, rate-limit bypass, image/video mirroring, or pending-review promotion.
+- Use a single SQLite-backed Durable Object for transactional lease/outbox state; do not rely on eventually consistent Workers KV as the execution lock. GitHub Actions concurrency remains the repository-write lock shared with Production.
+- Current implementation remains dry-run-only: `cloudflare/dispatch-worker.mjs` dispatches `.github/workflows/cloudflare-dispatch-dry-run.yml`; `cloudflare/wrangler.toml` remains on its existing twice-daily cron. No live RSS polling or production dispatch is enabled by this decision.
+- See `EXTERNAL_SIGNAL_GATE_DESIGN.md` for the full design, caps, recovery logic and staged acceptance criteria.
+
 # Automation Plan — GitHub Actions Hourly, Gemini Optional
 
 Status: GEMINI-FREE CORE. Production collection, validation, run logging and Pages deployment must operate without Gemini or an API secret. Gemini prompt/client are optional future tools and are not invoked by the core workflow.

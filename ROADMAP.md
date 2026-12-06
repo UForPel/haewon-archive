@@ -2115,3 +2115,15 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - The Video and Photo dispatcher workflows were each introduced with their current cron expressions in their first file commits; repository path history shows no prior cron expression to explain the early runs. This narrows repository-side hypotheses but does not prove the scheduler cause. Keep the cause **UNCONFIRMED**; do not alter cron.
 - The 2026-12-04 17:17 KST Photo slot remains future at this checkpoint. The 15:50 early run is not a substitute. Verify the actual post-slot dispatcher event, exact timestamp, downstream `workflow_dispatch`, bot actor, `search_pack=photo`, run-log, `searchPack=3`, tests, data commit, artifact and Pages separately.
 - Protected PRs #182/#180/#92/#93/#94 remain open and unmerged.
+
+
+## 2026-12-06 — Free RSS signal gate (design approved; deployment pending)
+- [x] Define 15-minute Cloudflare Workers Free signal gate with bounded source allowlist and ETag/digest deduplication.
+- [x] Define cooldown, Retry-After-aware 429 backoff, transactional lease/outbox, idempotent dispatch and failure replay.
+- [x] Define shared Production/signal workflow serialization and hard free-tier cost caps.
+- [ ] Build mocked Worker/Durable Object tests for 304, changed feed, duplicate, 429, 5xx, timeout, malformed RSS, Production-active deferral and replay.
+- [ ] Verify Cloudflare Free account quota and least-privilege GitHub App configuration; no secrets/account access is assumed.
+- [ ] Run 7-day 15-minute dry-run with no archive writes; require p95 CPU <7 ms, <=12 dispatches/day and zero lost/duplicate batches.
+- [ ] Only after dry-run acceptance, implement separate bounded RSS metadata ingestion workflow; never dispatch full Production per signal.
+- [ ] Consider 5-minute cadence only after at least 7 stable days of 15-minute ingestion and quota/policy review.
+- [ ] Verify 273 legacy shared-image records, thumbnail metadata and all photo-review states remain unchanged before/after any future data-writing phase.

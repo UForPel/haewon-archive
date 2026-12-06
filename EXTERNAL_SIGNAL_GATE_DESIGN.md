@@ -1,0 +1,146 @@
+# Free external RSS signal gate — design
+
+Status: **DESIGN APPROVED; NOT DEPLOYED; PRODUCTION DISPATCH DISABLED**
+
+Date: 2026-12-06  
+Baseline main: `4815f5f0c1464b7318a8773f7b43ccb9d3d5db31`
+
+## 1. Goal and non-goals
+
+Add a low-cost external signal layer that notices changes in already-approved public RSS metadata and requests a narrowly scoped GitHub Actions ingestion run. It must not replace, accelerate, or invoke the full hourly Production collector on every heartbeat.
+
+- Initial cadence: one Cloudflare Cron Trigger every 15 minutes.
+- 5-minute cadence: a later, gated option only after 7 consecutive days of stable 15-minute measurements and a separate cost/quality review.
+- Keep GitHub Actions Production `17 * * * *` as the authoritative hourly full collection, validation, data commit and Pages deployment.
+- No Gemini API, model calls, AI-generated queries, or new external data services.
+- Only existing explicitly permitted RSS feeds and metadata fields. No new RSS sources, publisher-page crawling, YouTube scraping, Google News wrapper decoding, access-limit bypass, or image/video mirroring.
+- This document authorizes design and documentation only. It does not authorize Worker deployment, secret configuration, production workflow dispatch, or a change to the active hourly Production schedule.
+
+## 2. Current baseline inspected
+
+- Current main at design audit: `4815f5f0c1464b7318a8773f7b43ccb9d3d5db31`; requested base `8af612799bfa207db8e0298b5cfc014806e168b4` is an ancestor, not current main.
+- Production workflow ID `422009245`, file `.github/workflows/collect-and-deploy.yml`: hourly cron `17 * * * *`; workflow concurrency group `haewon-archive-pages`; full tests, RSS/video/photo candidate tasks, validation, data commit and Pages deployment.
+- Latest inspected Production run `47605873436` (#707) was a real scheduled run, with successful tests, validation, data commit and Pages deployment. Its run-log status was `partial`: two Bing queries returned redirected HTML (HTTP 200, `text/html`) instead of RSS; no retry was attempted. This is a source-response failure, not evidence that an external signal is needed to re-run the full pipeline.
+- Existing `cloudflare/dispatch-worker.mjs` only mints a narrowly scoped GitHub App installation token and dispatches `.github/workflows/cloudflare-dispatch-dry-run.yml`. It does not fetch RSS, keep ETags, or perform collection.
+- Existing `cloudflare/wrangler.toml` uses `17 11,23 * * *`; existing dry-run workflow accepts only `mode=dry-run`, has `contents: read`, and explicitly reports `writes=false`, `collection=false`, `deployment=false`.
+- `data/sources.json` keeps YouTube Atom disabled and JYP/Instagram manual-link-only. The external gate must not change those permissions. News RSS use is limited to the collector's already-configured and policy-approved RSS inputs.
+- Open PRs #182, #180, #92, #93 and #94 remain outside this design change and must not be modified.
+
+## 3. Target architecture
+
+```text
+Cloudflare Cron (15m)
+  -> one named Durable Object coordinator
+     -> atomic lease + source cooldown/state
+     -> conditional GET to existing allowed RSS endpoints only
+     -> normalize bounded public item metadata; compute digest
+     -> append to durable bounded outbox
+     -> check Production / signal workflow activity and dispatch budget
+     -> GitHub App installation token (Actions: write only)
+     -> workflow_dispatch: rss-signal-ingest.yml (separate workflow)
+        -> shared serialization with Production
+        -> validate payload against current source policy + schema
+        -> dedupe + merge into discovery data only
+        -> tests + validation + data commit + Pages deploy
+        -> success/failure visible in run status/log
+     -> coordinator marks batch acknowledged only after workflow success
+```
+
+The Worker never writes GitHub repository files. The GitHub App private key remains a Cloudflare Worker secret; the short-lived installation token is created per dispatch and never logged or persisted. Keep repository access restricted to this one repository and Actions permission only. Do not use a personal access token.
+
+### Why a separate ingestion workflow
+
+Do **not** dispatch `collect-and-deploy.yml` for every RSS change. That workflow executes the complete production collection and all candidate/improvement tasks. A dedicated `rss-signal-ingest.yml` should accept only a bounded batch of RSS metadata, run the dedicated deterministic validator/merge path, and publish data. It must share the `haewon-archive-pages` concurrency group with Production so the two writers cannot race.
+
+Before dispatch, the coordinator checks whether Production is queued or running and defers if so. It also avoids the Production `:17 UTC` window. A signal run that is canceled/replaced by a Production pending run remains in the outbox and is retried later. The coordinator sends only one unacknowledged batch at a time; it does not flood Actions while a run is pending.
+
+## 4. RSS request and metadata contract
+
+For each existing allowed feed:
+
+1. Use fixed source IDs and fixed HTTPS feed URLs from repository-controlled configuration. Never accept arbitrary URLs from a request, query result, or Worker environment variable.
+2. Send `If-None-Match` from the stored ETag and `If-Modified-Since` from stored Last-Modified when present.
+3. On HTTP 304, update only the successful-check timestamp; do not dispatch.
+4. On HTTP 200, require an RSS/Atom content type and valid bounded response. Parse only a bounded newest-item window (maximum 20 items/feed and 48 KiB total dispatch payload).
+5. Compute a stable feed digest from normalized metadata: source ID, explicit item URL or GUID, title, published timestamp and permitted source label. Prefer explicit HTTPS item URLs; do not infer publisher URLs. Do not include full descriptions, HTML bodies, cookies, headers, image binaries or page content.
+6. If validators are absent or the provider always returns 200, compare the metadata digest. Dispatch only when new stable item keys exist.
+7. Item idempotency key: SHA-256 of `sourceId + normalized explicit URL (or GUID) + publishedAt`. Do not merge unrelated records by title alone. The receiving Action revalidates every field and source ID independently.
+
+Google News wrapper URLs remain opaque and are never decoded or followed. Bing destination extraction may use only the collector's existing explicit-HTTPS parser and provenance checks; do not add redirect bypass behavior.
+
+## 5. ETag, cooldown and 429 policy
+
+Per-source durable state stores: ETag, Last-Modified, last successful check, last digest, next allowed poll time, consecutive failure count, last HTTP status, bounded Retry-After, and the source's pending item watermark.
+
+- HTTP 429: honor a valid Retry-After value; otherwise exponential cooldown starting at 15 minutes, then 30m, 1h, 2h, 4h, capped at 6h, with positive jitter. Never retry sooner than Retry-After. No parallel retry loops.
+- HTTP 5xx, network timeout, malformed RSS or transient redirect: same bounded exponential backoff, capped at 6h.
+- HTTP 403/404 or policy/robots denial: stop polling that source and record a disabled/error state for human review; do not rotate IPs, change user agents to evade controls, or retry aggressively.
+- Success resets the consecutive failure counter but does not erase append-only historical failure events.
+- The existing collector remains the fallback source of truth. A signal failure never deletes existing archive records or review state.
+
+## 6. Locking, idempotency and recovery
+
+Use a single named SQLite-backed Durable Object as the coordinator, not Workers KV as a correctness lock. Its transactional storage provides one serialized state machine for the lease, source cursors and outbox. A lease expires automatically after 60 seconds; a crashed invocation is recoverable on the next tick.
+
+- Worker-level lease: atomic transaction; skip a tick if a valid lease exists.
+- Dispatch-level lock: at most one unacknowledged signal batch. Reuse the same `signal_id` on retries.
+- GitHub-level lock: both Production and the signal-ingest workflow use the same `haewon-archive-pages` concurrency group with `cancel-in-progress: false`.
+- Before dispatch, check the Production workflow for queued/in-progress runs and defer if any exist. Do not replace a pending Production run.
+- The signal workflow uses `run-name: RSS signal <signal_id>`; the coordinator polls its Actions run status. Mark the outbox batch complete only after conclusion `success`. Failure/cancel/timeout keeps the batch pending and retries the same ID after cooldown.
+- Receiving Action persists a processed-signal ledger (signal ID + item IDs) alongside the append-only run log. Replaying the same signal or item is a no-op.
+- If GitHub dispatch is accepted but the run is not yet visible, do not immediately dispatch a second batch. Search again on the next tick; after a bounded visibility timeout, retry the same ID, relying on receiving-side idempotency.
+- On Worker/DO failure, the next scheduled tick replays the durable outbox. On Action failure, the outbox is retained. On a data-push race, the workflow refreshes main and repeats only the deterministic merge/validation step; it must not repeat RSS fetches or widen source scope.
+- A manual pause flag disables dispatch without deleting state. Resume drains the outbox oldest-first within the daily cap.
+
+## 7. Cost and load guardrails
+
+Cloudflare Free documented limits at this design review:
+- Workers: 100,000 requests/day; 10 ms CPU per Cron Trigger; maximum 5 Cron Triggers per account; Cron wall-time ceiling 15 minutes.
+- Workers KV: 100,000 reads/day and 1,000 writes/day, with eventual consistency. KV is deliberately not the lock/outbox store.
+- SQLite-backed Durable Objects on Free: 100,000 requests/day, 13,000 GB-s/day, 100,000 rows written/day and 5 GB stored data.
+
+Expected signal traffic for one Worker:
+- 15-minute cadence = 96 Cron invocations/day.
+- 5-minute cadence = 288 Cron invocations/day.
+- One coordinator request per tick plus at most 3 sequential RSS fetches per tick: at most 384 external/DO operations per day at 15m or 1,152 at 5m, excluding GitHub API calls. This is far below the published Workers request/DO request quotas, but account-wide usage and provider limits must be checked before deployment.
+- Hard application caps: maximum 12 signal dispatches/day, minimum 30 minutes between dispatches, one outstanding batch, maximum 20 items/feed, maximum 32 items/batch and 48 KiB payload, maximum 3 configured feeds per tick, request timeout 8 seconds/feed, response body cap 256 KiB/feed.
+- Stop dispatching at any configured cap; retain the outbox for later recovery. Never upgrade to a paid plan automatically. Any feature that requires payment is out of scope.
+
+## 8. 15-minute launch and 5-minute expansion gates
+
+### Phase A — dry-run validation (no data writes)
+- Keep the current hourly Production unchanged.
+- Test the Worker with mocked RSS fixtures and fake GitHub API responses; test ETag 304, changed digest, duplicate item, 429 with/without Retry-After, 5xx, timeout, malformed feed, outbox replay, duplicate dispatch, Production-active deferral and Action failure recovery.
+- The existing dry-run workflow remains dry-run-only. It must not be treated as proof of RSS polling or ingestion.
+- Verify GitHub App permissions are exactly repository-scoped Actions: write; no Contents, Administration, Secrets, or broad PAT permission.
+- Confirm Cloudflare account is on Free and no paid service/binding/plan is required. Account-specific quota and secret configuration remain unverified until owner checks them.
+
+### Phase B — 15-minute live signal, still no archive writes
+- One 15-minute Cron Trigger; poll only currently approved RSS feeds.
+- Dispatch only dry-run metadata when a new digest is found.
+- Observe for 7 consecutive days: p95 Worker CPU < 7 ms, no duplicate signal IDs, zero dispatches during Production active windows, 429 cooldown compliance, outbox recovery, and daily dispatch count <= 12.
+- Any unknown cost, quota exhaustion, repeated 429, or policy uncertainty pauses the source/Worker.
+
+### Phase C — dedicated incremental ingestion
+- Only after Phase B passes: add `rss-signal-ingest.yml` and a deterministic metadata merge module. Keep it separate from full Production.
+- Exact-head tests/CI must cover schema/allowlist, payload size, idempotency, replay, append-only failure history, race/retry and protected-data invariants.
+- Verify no change to 273 legacy shared-image records, existing thumbnail metadata, `data/photos.json`, `data/photo-candidates.json`, review labels, or pending-review states.
+- Begin with a manually observed one-batch canary; then allow 15-minute signals under the caps.
+
+### Phase D — 5-minute option
+Only consider `*/5 * * * *` after Phase C is stable for at least 7 days, all metrics pass, provider policy permits the cadence, and account-level free quotas have adequate headroom. The 5-minute schedule increases ticks from 96 to 288/day; it does not guarantee five-minute ingestion because GitHub queueing and Production serialization remain. If it causes more than 12 dispatches/day, repeated 429s, queue starvation, or CPU p95 >= 7 ms, revert to 15 minutes.
+
+## 9. Explicit implementation scope for this cycle
+
+**Implemented now:** design documentation only (this file plus governance/session updates).
+
+**Not implemented:** RSS polling code, Durable Object, KV/D1 namespace, Worker cron change, GitHub App or secrets changes, new GitHub Actions workflow, repository data merge, Production schedule change, Cloudflare deployment, or live signal test.
+
+No Cloudflare account was accessed, no secret was read or changed, no RSS source permission was expanded, and no production dispatch was sent.
+
+## 10. Official references
+
+- Cloudflare Workers limits: https://developers.cloudflare.com/workers/platform/limits/
+- Cloudflare Workers KV limits and consistency: https://developers.cloudflare.com/kv/platform/limits/ and https://developers.cloudflare.com/kv/reference/faq/
+- Cloudflare Workers pricing / Durable Objects Free allocations: https://developers.cloudflare.com/workers/platform/pricing/
+- Existing repository implementation: `cloudflare/dispatch-worker.mjs`, `cloudflare/wrangler.toml`, `.github/workflows/cloudflare-dispatch-dry-run.yml`, `.github/workflows/collect-and-deploy.yml`, `SOURCE_POLICY.md`.
