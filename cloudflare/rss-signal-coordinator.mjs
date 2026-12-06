@@ -159,21 +159,23 @@ export class RssSignalCoordinator {
         const key = "source:" + feed.sourceId, previous = await this.state.storage.get(key) || {};
         if (previous.disabled || (previous.nextPollAt || 0) > nowMs) continue;
         const headers = { Accept: "application/rss+xml, application/atom+xml, application/xml;q=0.9" };
+        let responseStatus = previous.lastStatus || 0;
         if (previous.etag) headers["If-None-Match"] = previous.etag;
         if (previous.lastModified) headers["If-Modified-Since"] = previous.lastModified;
         try {
           const response = await fetchImpl(feed.url, { method: "GET", headers, redirect: "manual", signal: AbortSignal.timeout(SIGNAL_LIMITS.requestTimeoutMs) });
           polled++;
+          responseStatus = response.status;
           if (response.status === 304) {
-            await this.state.storage.put(key, { ...previous, lastCheckedAt: nowMs, lastSuccessAt: nowMs, failureCount: 0, lastStatus: 304, nextPollAt: nowMs + SIGNAL_LIMITS.pollIntervalMs });
+            await this.state.storage.put(key, { ...previous, lastCheckedAt: nowMs, lastSuccessAt: nowMs, failureCount: 0, lastStatus: 304, lastError: "", nextPollAt: nowMs + SIGNAL_LIMITS.pollIntervalMs });
             continue;
           }
-          if (response.status === 429 || response.status >= 500 || response.status === 403 || response.status === 404 || response.status >= 300 && response.status < 400) {
+          if (response.status === 429 || response.status >= 500 || response.status === 401 || response.status === 403 || response.status === 404 || response.status >= 300 && response.status < 400) {
             const failures = (previous.failureCount || 0) + 1;
             const retryAfter = response.status === 429 ? parseRetryAfter(response.headers.get("retry-after"), nowMs) : null;
             const nextPollAt = retryAfter ?? backoffUntil(feed.sourceId, failures, nowMs);
-            const failureCode = response.status === 429 ? "rate-limited" : response.status >= 500 ? "upstream-server-error" : response.status === 403 || response.status === 404 ? "source-disabled-for-review" : "redirect-not-followed";
-            await this.state.storage.put(key, { ...previous, lastCheckedAt: nowMs, failureCount: failures, lastStatus: response.status, lastError: failureCode, nextPollAt, disabled: response.status === 403 || response.status === 404 });
+            const failureCode = response.status === 429 ? "rate-limited" : response.status >= 500 ? "upstream-server-error" : response.status === 401 || response.status === 403 || response.status === 404 ? "source-disabled-for-review" : "redirect-not-followed";
+            await this.state.storage.put(key, { ...previous, lastCheckedAt: nowMs, failureCount: failures, lastStatus: response.status, lastError: failureCode, nextPollAt, disabled: response.status === 401 || response.status === 403 || response.status === 404 });
             await this.recordFailure(feed.sourceId, nowMs, response.status, failureCode, nextPollAt, failures);
             continue;
           }
@@ -190,13 +192,13 @@ export class RssSignalCoordinator {
           const pendingIds = new Set([...(outbox?.items || []), ...pending].map(item => item.itemId));
           newItems.push(...parsed.filter(item => !recent.has(item.itemId) && !pendingIds.has(item.itemId)));
           const recentItemIds = [...new Set([...(previous.recentItemIds || []), ...parsed.map(item => item.itemId)])].slice(-SIGNAL_LIMITS.maxRecentItemIds);
-          sourceUpdates.push([key, { ...previous, etag: response.headers.get("etag") || previous.etag || "", lastModified: response.headers.get("last-modified") || previous.lastModified || "", lastDigest: await sha256(parsed.map(item => item.itemId).sort().join("\n"), cryptoImpl), recentItemIds, lastCheckedAt: nowMs, lastSuccessAt: nowMs, failureCount: 0, lastStatus: 200, nextPollAt: nowMs + SIGNAL_LIMITS.pollIntervalMs, disabled: false }]);
+          sourceUpdates.push([key, { ...previous, etag: response.headers.get("etag") || previous.etag || "", lastModified: response.headers.get("last-modified") || previous.lastModified || "", lastDigest: await sha256(parsed.map(item => item.itemId).sort().join("\n"), cryptoImpl), recentItemIds, lastCheckedAt: nowMs, lastSuccessAt: nowMs, failureCount: 0, lastStatus: 200, lastError: "", nextPollAt: nowMs + SIGNAL_LIMITS.pollIntervalMs, disabled: false }]);
         } catch (error) {
           const failures = (previous.failureCount || 0) + 1;
           const failureCode = error?.name === "TimeoutError" || error?.name === "AbortError" ? "timeout" : String(error?.message || "feed-error").slice(0, 80);
           const nextPollAt = backoffUntil(feed.sourceId, failures, nowMs);
-          await this.state.storage.put(key, { ...previous, lastCheckedAt: nowMs, failureCount: failures, lastStatus: previous.lastStatus || 0, lastError: failureCode, nextPollAt });
-          await this.recordFailure(feed.sourceId, nowMs, previous.lastStatus || 0, failureCode, nextPollAt, failures);
+          await this.state.storage.put(key, { ...previous, lastCheckedAt: nowMs, failureCount: failures, lastStatus: responseStatus, lastError: failureCode, nextPollAt });
+          await this.recordFailure(feed.sourceId, nowMs, responseStatus, failureCode, nextPollAt, failures);
         }
       }
       const queue = await this.state.storage.get("queued-items") || [];
