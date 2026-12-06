@@ -2648,3 +2648,8 @@ Haewon Archive 다음 개발 주기를 진행해. 최신 main을 재확인하고
 ## 2026-12-06 — 다음 개발 프롬프트: RSS signal 15분 dry-run 준비
 
 Haewon Archive 다음 개발을 진행해. 최신 main `8af684097b5269bdddc515f66d5600e13ac0dc13`부터 재확인하고, PR #208의 SQLite-backed Durable Object API 수정과 exact-head CI #47624016056을 기준으로 이어가. 먼저 unbounded failure-event retention/compaction과 무결성 digest를 설계·테스트해. Cloudflare Free 계정 잔여량과 Cron Trigger headroom은 실제 확인 전까지 미확인으로 둬. 15분 dry-run은 별도 승인 전까지 활성화하지 말고, 승인된 이후에도 7일간 archive write 없이 측정해. 그 후 별도 `rss-signal-ingest.yml` 구현을 진행하되 Production과 shared concurrency, bounded payload, idempotency, discovery-only write, success-only outbox ack를 유지해. 보호 PR #182/#180/#92/#93/#94, 273개 레거시 기록, thumbnail metadata, photo/video review 상태를 보존해. Cloudflare 계정·Secret·GitHub App·배포 변경은 별도 승인 없이 하지 마.
+
+
+## 2026-12-06 — 다음 개발 프롬프트: bounded audit CI 후 no-write dry-run 준비
+
+Haewon Archive 다음 개발을 진행해. 최신 main을 재확인하고 bounded `failure-audit:v1`의 exact-head CI와 병합 결과를 확인해. 128개 상세 이벤트 ring, 누적 SHA-256 chain, predecessor digest, integrity verifier 및 legacy `failure:` 키 보존 테스트를 유지해. Cloudflare Free는 1GB/DO 및 5GB/account의 보수적 한도, 100k DO requests/day, 13k GB-s/day, SQLite 5m reads/day와 100k writes/day를 기준으로 삼아. 실제 계정 quota와 Cron headroom은 미확인으로 유지해. 별도 승인 전에는 Worker binding, migration, Cron, Secret, GitHub App, 배포, live polling을 하지 마. 승인 이후 7일간 archive write 없는 15분 dry-run으로 CPU/GB-s/rows/429/중복/Production 충돌을 측정해. 보호 PR #182/#180/#92/#93/#94, 273개 레거시 이미지, thumbnail metadata와 모든 review 상태를 보존해.
