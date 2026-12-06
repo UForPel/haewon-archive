@@ -1,0 +1,334 @@
+const ALLOWED_HOST_PATHS = new Map([
+  ["news.google.com", new Set(["/rss/search"])],
+  ["www.bing.com", new Set(["/news/search"])]
+]);
+
+export const SIGNAL_LIMITS = Object.freeze({
+  leaseMs: 60_000,
+  requestTimeoutMs: 8_000,
+  responseBytes: 256 * 1024,
+  itemsPerFeed: 20,
+  itemsPerBatch: 32,
+  payloadBytes: 48 * 1024,
+  maxFeedsPerTick: 3,
+  maxDispatchesPerDay: 12,
+  minDispatchIntervalMs: 30 * 60_000,
+  pollIntervalMs: 15 * 60_000,
+  maxRecentItemIds: 100,
+  backoffMs: [15, 30, 60, 120, 240, 360].map(minutes => minutes * 60_000)
+});
+
+const encoder = new TextEncoder();
+const bytes = value => encoder.encode(String(value)).byteLength;
+const safeText = value => String(value || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/\s+/g, " ").trim();
+
+async function sha256(value, cryptoImpl = crypto) {
+  const digest = await cryptoImpl.subtle.digest("SHA-256", encoder.encode(String(value)));
+  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function readBoundedBody(response, maxBytes) {
+  const declaredLength = Number(response.headers.get("content-length") || 0);
+  if (declaredLength > maxBytes) throw new Error("feed-response-too-large");
+  if (!response.body?.getReader) {
+    const text = await response.text();
+    if (bytes(text) > maxBytes) throw new Error("feed-response-too-large");
+    return text;
+  }
+  const reader = response.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        throw new Error("feed-response-too-large");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const merged = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { merged.set(chunk, offset); offset += chunk.byteLength; }
+  return new TextDecoder().decode(merged);
+}
+
+function selectBatchItems(items) {
+  const selected = [];
+  for (const item of items.slice(0, SIGNAL_LIMITS.itemsPerBatch)) {
+    const candidate = [...selected, item];
+    if (bytes(JSON.stringify(candidate)) > SIGNAL_LIMITS.payloadBytes) break;
+    selected.push(item);
+  }
+  return selected;
+}
+
+export function validateApprovedFeed(feed) {
+  if (!feed || !/^[a-z0-9][a-z0-9-]{1,63}$/.test(String(feed.sourceId || ""))) throw new Error("Invalid RSS source ID.");
+  let url;
+  try { url = new URL(String(feed.url || "")); } catch { throw new Error("Invalid RSS feed URL."); }
+  const paths = ALLOWED_HOST_PATHS.get(url.hostname.toLowerCase());
+  if (url.protocol !== "https:" || url.username || url.password || !paths?.has(url.pathname) || url.hash) {
+    throw new Error("RSS feed URL is outside the approved Google/Bing feed endpoints.");
+  }
+  if (url.href.length > 2048) throw new Error("RSS feed URL is too long.");
+  return { sourceId: String(feed.sourceId), url: url.href };
+}
+
+function readTag(xml, name) {
+  const escaped = name.replace(/[.*+?^$()|[\]\\{}]/g, "\\$&");
+  const match = String(xml).match(new RegExp("<" + escaped + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + escaped + ">", "i"));
+  return match ? safeText(match[1]) : "";
+}
+
+function readAtomLink(entry) {
+  const tags = [...String(entry).matchAll(/<link\b([^>]*)\/?\s*>/gi)];
+  for (const [, attributes] of tags) {
+    const rel = attributes.match(/\brel\s*=\s*(["'])(.*?)\1/i)?.[2] || "alternate";
+    const href = attributes.match(/\bhref\s*=\s*(["'])(.*?)\1/i)?.[2] || "";
+    if (href && rel === "alternate") return safeText(href);
+  }
+  return "";
+}
+
+export async function parseFeedMetadata(xml, sourceId, cryptoImpl = crypto) {
+  const body = String(xml || "");
+  const rss = [...body.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].map(match => match[1]);
+  const atom = rss.length ? [] : [...body.matchAll(/<entry\b[^>]*>([\s\S]*?)<\/entry>/gi)].map(match => match[1]);
+  const entries = rss.length ? rss : atom;
+  const items = [];
+  for (const entry of entries.slice(0, SIGNAL_LIMITS.itemsPerFeed)) {
+    const title = readTag(entry, "title").slice(0, 300);
+    const rawUrl = rss.length ? readTag(entry, "link") : readAtomLink(entry);
+    const guid = readTag(entry, rss.length ? "guid" : "id").slice(0, 500);
+    const rawDate = readTag(entry, rss.length ? "pubDate" : "published") || readTag(entry, "updated");
+    const parsedDate = rawDate ? new Date(rawDate) : null;
+    const publishedAt = parsedDate && Number.isFinite(parsedDate.getTime()) ? parsedDate.toISOString() : "";
+    let itemUrl = "";
+    try {
+      const parsedUrl = new URL(rawUrl);
+      if (parsedUrl.protocol === "https:" && !parsedUrl.username && !parsedUrl.password) itemUrl = parsedUrl.href;
+    } catch { /* GUID-only items may still have a stable key. */ }
+    const stableRef = itemUrl || guid;
+    if (!title || !stableRef || !publishedAt) continue;
+    const itemId = await sha256(sourceId + "\n" + stableRef + "\n" + publishedAt, cryptoImpl);
+    items.push({ sourceId, itemId, itemUrl, guid: guid.slice(0, 500), title, publishedAt });
+  }
+  return items;
+}
+
+function parseRetryAfter(value, nowMs) {
+  const raw = String(value || "").trim();
+  if (!raw) return null;
+  if (/^\d+(?:\.\d+)?$/.test(raw)) return nowMs + Math.ceil(Number(raw) * 1000);
+  const date = Date.parse(raw);
+  return Number.isFinite(date) ? Math.max(nowMs, date) : null;
+}
+
+function backoffUntil(sourceId, failures, nowMs) {
+  const base = SIGNAL_LIMITS.backoffMs[Math.min(Math.max(failures - 1, 0), SIGNAL_LIMITS.backoffMs.length - 1)];
+  const jitterSeed = [...sourceId].reduce((sum, char) => sum + char.charCodeAt(0), 0);
+  return nowMs + base + (jitterSeed % 60_000);
+}
+
+function makeSignalId(items) {
+  return sha256(items.map(item => item.itemId).sort().join("\n"));
+}
+
+function makeBatch(items, nowMs) {
+  return makeSignalId(items).then(signalId => ({
+    signalId,
+    createdAt: new Date(nowMs).toISOString(),
+    items: items.slice(0, SIGNAL_LIMITS.itemsPerBatch),
+    attempts: 0,
+    nextAttemptAt: nowMs,
+    dispatchState: "pending"
+  }));
+}
+
+export class RssSignalCoordinator {
+  constructor(state, env = {}) {
+    this.state = state;
+    this.env = env;
+  }
+
+  // Runtime is intentionally closed in this cycle. Tests exercise runTick with mocks;
+  // no Wrangler binding, cron, RSS poll or GitHub dispatch is enabled.
+  async fetch() {
+    return new Response("RSS signal coordinator runtime is disabled; mock-only implementation.", { status: 423 });
+  }
+
+  async acquireLease(nowMs) {
+    const owner = "tick-" + nowMs + "-" + Math.random().toString(36).slice(2, 10);
+    const acquired = await this.state.storage.transaction(async tx => {
+      const current = await tx.get("lease");
+      if (current && current.expiresAt > nowMs) return false;
+      await tx.put("lease", { owner, expiresAt: nowMs + SIGNAL_LIMITS.leaseMs });
+      return true;
+    });
+    return acquired ? owner : null;
+  }
+
+  async releaseLease(owner) {
+    await this.state.storage.transaction(async tx => {
+      const current = await tx.get("lease");
+      if (current?.owner === owner) await tx.delete("lease");
+    });
+  }
+
+  async recordFailure(sourceId, nowMs, status, code, nextPollAt, failureCount) {
+    const key = "failure:" + sourceId + ":" + nowMs + ":" + failureCount;
+    await this.state.storage.put(key, { sourceId, occurredAt: new Date(nowMs).toISOString(), status, code, nextPollAt });
+  }
+
+  async runTick({
+    feeds = [], fetchImpl = fetch, nowMs = Date.now(),
+    isProductionBusy = async () => false,
+    dispatch = null, getDispatchStatus = null, cryptoImpl = crypto
+  } = {}) {
+    const owner = await this.acquireLease(nowMs);
+    if (!owner) return { status: "locked", polled: 0, queued: 0, dispatched: false };
+    try {
+      const approvedFeeds = feeds.slice(0, SIGNAL_LIMITS.maxFeedsPerTick).map(validateApprovedFeed);
+      let polled = 0;
+      let newItems = [];
+      const sourceUpdates = [];
+      for (const feed of approvedFeeds) {
+        const key = "source:" + feed.sourceId;
+        const previous = await this.state.storage.get(key) || {};
+        if (previous.disabled || (previous.nextPollAt || 0) > nowMs) continue;
+        const headers = { Accept: "application/rss+xml, application/atom+xml, application/xml;q=0.9" };
+        if (previous.etag) headers["If-None-Match"] = previous.etag;
+        if (previous.lastModified) headers["If-Modified-Since"] = previous.lastModified;
+        try {
+          const response = await fetchImpl(feed.url, {
+            method: "GET", headers, redirect: "manual",
+            signal: AbortSignal.timeout(SIGNAL_LIMITS.requestTimeoutMs)
+          });
+          polled++;
+          if (response.status === 304) {
+            await this.state.storage.put(key, {
+              ...previous, lastCheckedAt: nowMs, lastSuccessAt: nowMs,
+              failureCount: 0, lastStatus: 304, nextPollAt: nowMs + SIGNAL_LIMITS.pollIntervalMs
+            });
+            continue;
+          }
+          if (response.status === 429 || response.status >= 500 || response.status === 403 || response.status === 404 || response.status >= 300 && response.status < 400) {
+            const failures = (previous.failureCount || 0) + 1;
+            const retryAfter = response.status === 429 ? parseRetryAfter(response.headers.get("retry-after"), nowMs) : null;
+            const nextPollAt = retryAfter ?? backoffUntil(feed.sourceId, failures, nowMs);
+            const failureCode = response.status === 429 ? "rate-limited" : response.status >= 500 ? "upstream-server-error" : response.status === 403 || response.status === 404 ? "source-disabled-for-review" : "redirect-not-followed";
+            await this.state.storage.put(key, {
+              ...previous, lastCheckedAt: nowMs, failureCount: failures,
+              lastStatus: response.status, lastError: failureCode, nextPollAt,
+              disabled: response.status === 403 || response.status === 404
+            });
+            await this.recordFailure(feed.sourceId, nowMs, response.status, failureCode, nextPollAt, failures);
+            continue;
+          }
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          if (response.redirected) throw new Error("redirected-feed-response");
+          const contentType = response.headers.get("content-type") || "";
+          if (!/application\/(?:rss\+xml|atom\+xml|xml)|text\/xml/i.test(contentType)) throw new Error("invalid-feed-content-type");
+          const body = await readBoundedBody(response, SIGNAL_LIMITS.responseBytes);
+          if (!/<rss\b|<feed\b/i.test(body)) throw new Error("invalid-feed-document");
+          const parsed = await parseFeedMetadata(body, feed.sourceId, cryptoImpl);
+          const recent = new Set(previous.recentItemIds || []);
+          const pending = await this.state.storage.get("queued-items") || [];
+          const outbox = await this.state.storage.get("outbox");
+          const pendingIds = new Set([...(outbox?.items || []), ...pending].map(item => item.itemId));
+          const unseen = parsed.filter(item => !recent.has(item.itemId) && !pendingIds.has(item.itemId));
+          newItems.push(...unseen);
+          const recentItemIds = [...new Set([...(previous.recentItemIds || []), ...parsed.map(item => item.itemId)])].slice(-SIGNAL_LIMITS.maxRecentItemIds);
+          sourceUpdates.push([key, {
+            ...previous,
+            etag: response.headers.get("etag") || previous.etag || "",
+            lastModified: response.headers.get("last-modified") || previous.lastModified || "",
+            lastDigest: await sha256(parsed.map(item => item.itemId).sort().join("\n"), cryptoImpl),
+            recentItemIds, lastCheckedAt: nowMs, lastSuccessAt: nowMs,
+            failureCount: 0, lastStatus: 200,
+            nextPollAt: nowMs + SIGNAL_LIMITS.pollIntervalMs, disabled: false
+          }]);
+        } catch (error) {
+          const failures = (previous.failureCount || 0) + 1;
+          const failureCode = error?.name === "TimeoutError" || error?.name === "AbortError" ? "timeout" : String(error?.message || "feed-error").slice(0, 80);
+          const nextPollAt = backoffUntil(feed.sourceId, failures, nowMs);
+          await this.state.storage.put(key, {
+            ...previous, lastCheckedAt: nowMs, failureCount: failures,
+            lastStatus: previous.lastStatus || 0, lastError: failureCode, nextPollAt
+          });
+          await this.recordFailure(feed.sourceId, nowMs, previous.lastStatus || 0, failureCode, nextPollAt, failures);
+        }
+      }
+
+      const queue = await this.state.storage.get("queued-items") || [];
+      const queueIds = new Set(queue.map(item => item.itemId));
+      for (const item of newItems) if (!queueIds.has(item.itemId)) queue.push(item);
+      const outbox = await this.state.storage.get("outbox");
+      if (outbox) {
+        await this.state.storage.put("queued-items", queue);
+      } else if (queue.length) {
+        const batchItems = selectBatchItems(queue);
+        const remainder = queue.slice(batchItems.length);
+        if (batchItems.length) {
+          await this.state.storage.put("outbox", await makeBatch(batchItems, nowMs));
+          await this.state.storage.put("queued-items", remainder);
+        } else {
+          await this.state.storage.put("queued-items", queue.slice(1));
+        }
+      }
+
+      if (sourceUpdates.length) {
+        // Commit item watermarks only after the corresponding queue/outbox is durable.
+        await this.state.storage.transaction(async tx => {
+          for (const [key, value] of sourceUpdates) await tx.put(key, value);
+        });
+      }
+
+      const currentOutbox = await this.state.storage.get("outbox");
+      if (!currentOutbox) return { status: "idle", polled, queued: queue.length, dispatched: false };
+      if (await isProductionBusy()) return { status: "deferred-production-busy", polled, queued: currentOutbox.items.length, signalId: currentOutbox.signalId, dispatched: false };
+      if (currentOutbox.dispatchState === "in_progress") {
+        if (!getDispatchStatus) return { status: "awaiting-workflow-completion", polled, queued: currentOutbox.items.length, signalId: currentOutbox.signalId, dispatched: false };
+        const observed = await getDispatchStatus(currentOutbox);
+        if (observed?.state === "success") {
+          const history = (await this.state.storage.get("dispatch-history") || []).filter(time => time > nowMs - 24 * 60 * 60_000);
+          await this.state.storage.delete("outbox");
+          await this.state.storage.put("dispatch-history", [...history, currentOutbox.dispatchedAt || nowMs]);
+          return { status: "acknowledged", polled, queued: currentOutbox.items.length, signalId: currentOutbox.signalId, dispatched: true };
+        }
+        if (observed?.state !== "failure") return { status: "awaiting-workflow-completion", polled, queued: currentOutbox.items.length, signalId: currentOutbox.signalId, dispatched: false };
+        const retryAt = backoffUntil("dispatch", currentOutbox.attempts + 1, nowMs);
+        await this.state.storage.put("outbox", { ...currentOutbox, attempts: currentOutbox.attempts + 1, dispatchState: "pending", nextAttemptAt: retryAt });
+        return { status: "dispatch-failed-retained", polled, queued: currentOutbox.items.length, signalId: currentOutbox.signalId, dispatched: false };
+      }
+      if (!dispatch) return { status: "queued-dry-run", polled, queued: currentOutbox.items.length, signalId: currentOutbox.signalId, dispatched: false };
+      if (currentOutbox.nextAttemptAt > nowMs) return { status: "cooldown", polled, queued: currentOutbox.items.length, signalId: currentOutbox.signalId, dispatched: false };
+
+      const history = (await this.state.storage.get("dispatch-history") || []).filter(time => time > nowMs - 24 * 60 * 60_000);
+      if (history.length >= SIGNAL_LIMITS.maxDispatchesPerDay || (history.length && nowMs - history.at(-1) < SIGNAL_LIMITS.minDispatchIntervalMs)) {
+        return { status: "dispatch-budget-deferred", polled, queued: currentOutbox.items.length, signalId: currentOutbox.signalId, dispatched: false };
+      }
+      let result;
+      try { result = await dispatch(currentOutbox); }
+      catch { result = { state: "failure" }; }
+      if (result?.state === "success") {
+        await this.state.storage.delete("outbox");
+        await this.state.storage.put("dispatch-history", [...history, nowMs]);
+        return { status: "acknowledged", polled, queued: currentOutbox.items.length, signalId: currentOutbox.signalId, dispatched: true };
+      }
+      const attempts = currentOutbox.attempts + 1;
+      const retryAt = result?.state === "in_progress" ? nowMs + 60_000 : backoffUntil("dispatch", attempts, nowMs);
+      await this.state.storage.put("outbox", { ...currentOutbox, attempts, dispatchedAt: result?.state === "in_progress" ? nowMs : currentOutbox.dispatchedAt || null, nextAttemptAt: retryAt, dispatchState: result?.state === "in_progress" ? "in_progress" : "pending" });
+      if (result?.state === "in_progress") return { status: "awaiting-workflow-completion", polled, queued: currentOutbox.items.length, signalId: currentOutbox.signalId, dispatched: false };
+      return { status: "dispatch-failed-retained", polled, queued: currentOutbox.items.length, signalId: currentOutbox.signalId, dispatched: false };
+    } finally {
+      await this.releaseLease(owner);
+    }
+  }
+}
