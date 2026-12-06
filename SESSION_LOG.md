@@ -4262,3 +4262,34 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Existing 273-record shared-thumbnail group and all review states remain protected; no data or review-state mutation was made by this audit.
 - Browser visual QA remains unverified.
 - Next action: after 17:47 KST, re-enumerate Actions and verify Photo's post-17:17 run plus Monitor's post-17:47 run; inspect downstream run-log/data pack index, Production tests/validation/data commits/artifact/Pages, and compare data/review-state hashes. Keep early-run cause UNCONFIRMED unless new evidence proves it.
+## 2026-12-06 — Live automation reliability and external-trigger/Gemini feasibility audit
+
+### Live GitHub baseline
+- Live main at audit start: e9e40d99c78d6d8c95b9b948c297e609ec3f5510 (bot finalized after Production #47576276713).
+- Rechecked all seven operating documents and current workflow/code/data files.
+- Actions inventory: 1,102 runs. Protected PRs #182, #180, #92, #93, #94 remain open and unmerged.
+
+### Reliability evidence (not stable yet)
+- Production #47576276713 is a genuine schedule run (event=schedule), created 2026-12-05T22:20:04Z, actor UForPel, cron telemetry 17 * * * *, and completed successfully. Tests 348/348 passed; collection, validation, data commit, Pages artifact and Pages deployment succeeded. Run-log: data/run-logs/47576276713.json; queueDelayMs=4000; no Google/Bing query failures; Newsis RSS succeeded.
+- Previous scheduled Production #47530438081 was created 2026-12-05T14:25:19Z. The gap to #47576276713 was 7h54m45s, not an hourly interval.
+- Monitor #47599870875 is a genuine schedule run created 2026-12-06T02:45:51Z. Its output reports latest Production #47576276713 at 2026-12-05T22:20:04Z, executionAgeMs=15,954,593 (~4h25m), staleness threshold 5,400,000 ms (90m), gapMs=10,554,593 (~2h55m), status=gap, readOnly=true, automaticDispatch=false. The step exits 2 by design when a gap is detected; this is an alert outcome, not a monitor crash.
+- Earlier Monitor runs #47568177144 and #47520744008 also executed and reported schedule gaps (execution ages ~6h30m and ~8h14m). The monitor is functioning as a detector, while Production schedule continuity is not reliable enough to call stable.
+
+### Photo dispatch evidence
+- Photo dispatcher #47546177190: event=schedule, scheduleExpression=17 8 * * *, created_at=2026-12-05T17:09:32Z, actor UForPel. This was 8h52m32s after the nominal 08:17Z slot, so it is delayed rather than early.
+- Downstream Production #47546185465: event=workflow_dispatch, actor github-actions[bot], run-log searchPackInput=photo, status=success, tests 348/348, discovery added 19 candidates; photo candidate count 42, pending-review 41. No pending review was auto-promoted.
+
+### Gemini and external scheduler feasibility
+- Current Production workflow .github/workflows/collect-and-deploy.yml has no Gemini invocation or GEMINI_API_KEY reference. scripts/gemini-review.mjs exists as an optional bounded analysis client that reviews up to 40 already-collected discovery candidates; it does not perform external search/crawling. data/gemini-review.json is absent on main. Live Gemini API use/secret availability is not verified.
+- AUTOMATION_PLAN.md currently defines Gemini-free core and explicitly excludes external schedulers; no external scheduler or Cloudflare Worker is deployed. Treat any external-trigger idea as a proposal, not an adopted decision.
+- Official GitHub docs state scheduled workflows can be delayed under high load and some queued jobs may be dropped; the documented minimum interval is 5 minutes. This supports the diagnosis that Actions cron alone cannot promise exact cadence, but does not prove the root cause of any specific gap.
+- Cloudflare Workers Free plan docs currently list 5 Cron Triggers/account, 100,000 requests/day and 10ms CPU per Cron Trigger. A lightweight external signal gateway is technically possible, but dispatching to Actions still encounters Actions queue/concurrency and does not guarantee completed 5-minute collections. No account/worker was created.
+- Google Gemini API Additional Terms effective 2026-03-23 require API users to be at least 18 and prohibit use as part of websites/apps/services directed to or likely accessed by under-18s. Do not integrate Gemini API into this public fan archive or suggest bypassing age/account restrictions. Preferred safe direction is a Gemini-free, deterministic source collector with optional rules-based classification.
+- If external polling is later considered, first revise the current no-external-scheduler decision explicitly; use allowed public metadata only, conditional requests/ETags, per-source cooldown, jitter, bounded concurrency, idempotency and respectful backoff on 429. Do not turn every five-minute heartbeat into a full production crawl.
+
+### Documentation and preservation
+- Updated PROJECT_STATUS.md with a dated live operational section; historical baseline entries retained below.
+- No application code, workflow, secrets, archive data, protected 273 legacy records or review labels were modified.
+- PR #182/#180/#92/#93/#94 remain untouched and open.
+- No paid API or paid infrastructure introduced. No Gemini or Cloudflare account/worker was created.
+- Next: keep observing real scheduled Production events; investigate gaps using actual timestamps/actor/cron logs. If the user chooses an external trigger, first amend the architecture decision and design a low-frequency signal gate; do not implement Gemini API for this audience.
