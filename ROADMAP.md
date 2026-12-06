@@ -2121,7 +2121,7 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - [x] Define 15-minute Cloudflare Workers Free signal gate with bounded source allowlist and ETag/digest deduplication.
 - [x] Define cooldown, Retry-After-aware 429 backoff, transactional lease/outbox, idempotent dispatch and failure replay.
 - [x] Define shared Production/signal workflow serialization and hard free-tier cost caps.
-- [x] Implement mockable Worker/Durable Object core and 19 tests for 304, changed ETag, duplicate, 429, 5xx, 401 authorization stop, timeout, malformed/redirect/oversized RSS, Production-active deferral, outbox backlog poll pause, outbox replay, workflow completion polling and lease recovery (local targeted suite 19/19 passed; exact-head CI pending).
+- [x] Implement mockable Worker/Durable Object core and 19 tests for 304, changed ETag, duplicate, 429, 5xx, 401 authorization stop, timeout, malformed/redirect/oversized RSS, Production-active deferral, outbox backlog poll pause, outbox replay, workflow completion polling and lease recovery (local targeted suite 19/19 passed; exact-head PR CI #47615153194 passed 367/367 and archive validation).
 - [ ] Verify Cloudflare Free account quota and least-privilege GitHub App configuration; no secrets/account access is assumed.
 - [ ] Run 7-day 15-minute dry-run with no archive writes; require p95 CPU <7 ms, <=12 dispatches/day and zero lost/duplicate batches.
 - [ ] Only after dry-run acceptance, implement separate bounded RSS metadata ingestion workflow; never dispatch full Production per signal.
