@@ -2158,3 +2158,11 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - [ ] Exact-head CI, merge and post-merge verification for this implementation.
 - [ ] Verify account-level Free quota/Cron headroom and real CPU/GB-s/storage in a separately approved 7-day no-write dry-run.
 - [ ] Do not create Worker binding, namespace migration, Cron, Secret, App installation or deploy without separate approval.
+
+
+## 2026-12-06 — PR #210 merge closure
+- [x] Bounded failure audit merged as `0439bdaf77a9338f89fe1587805b2970d5309c6c`; exact-head CI #47624715485 passed.
+- [x] 128-detail retention, cumulative SHA-256 chain, predecessor digest, fail-closed append and legacy-key preservation tests passed.
+- [x] Post-merge comparison confirms no data, Production workflow, Wrangler, binding, migration, Cron or deployment change.
+- [ ] Independently verify Cloudflare account Free usage and Cron headroom before any separately approved 7-day no-write dry-run.
+- [ ] Consider external digest anchoring only if adversarial full-snapshot rollback detection is required.
