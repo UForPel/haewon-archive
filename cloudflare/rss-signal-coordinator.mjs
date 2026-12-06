@@ -2,6 +2,18 @@ const ALLOWED_HOST_PATHS = new Map([
   ["news.google.com", new Set(["/rss/search"])],
   ["www.bing.com", new Set(["/news/search"])]
 ]);
+const ALLOWED_SOURCE_IDS = new Set(["google-news-rss", "bing-news-rss"]);
+// Mirrors the existing seven SEARCH_PACKS in scripts/collect-news.mjs.
+// Keep this exact-match list synchronized by the contract test; no new search terms are enabled here.
+const APPROVED_QUERY_TERMS = new Set([
+  "오해원 NMIXX", "해원 엔믹스", "NMIXX Haewon news", "Haewon NMIXX news", "오해원 근황", "Haewon latest news",
+  "Haewon NMIXX interview", "오해원 인터뷰", "NMIXX Haewon magazine", "Haewon NMIXX editorial", "해원 화보 인터뷰", "Haewon brand campaign",
+  "오해원 방송", "해원 엔믹스 기사", "NMIXX Haewon appearance", "Haewon NMIXX event", "오해원 예능 출연", "Haewon broadcast appearance",
+  "오해원 사진", "NMIXX Haewon photos", "해원 팬사이트 프리뷰", "Haewon fansite preview", "site:newsis.com 오해원", "site:newsis.com 엔믹스 해원",
+  "오해원 팬미팅 기사", "NMIXX Haewon festival", "Haewon stage appearance news", "해원 공연 행사", "NMIXX Haewon showcase", "Haewon public schedule",
+  "NMIXX Haewon Japan news", "오해원 해외 활동", "Haewon international interview", "엔믹스 해원 활동 소식", "Haewon radio appearance", "NMIXX Haewon television",
+  "site:youtube.com/watch NMIXX HAEWON fancam", "site:youtube.com/watch 엔믹스 해원 직캠", "site:youtube.com/watch 오해원 직캠", "NMIXX HAEWON concert fancam", "엔믹스 해원 콘서트 직캠", "Haewon NMIXX focus cam fancam"
+]);
 
 export const SIGNAL_LIMITS = Object.freeze({
   leaseMs: 60_000,
@@ -69,7 +81,7 @@ function selectBatchItems(items) {
 }
 
 export function validateApprovedFeed(feed) {
-  if (!feed || !/^[a-z0-9][a-z0-9-]{1,63}$/.test(String(feed.sourceId || ""))) throw new Error("Invalid RSS source ID.");
+  if (!feed || !ALLOWED_SOURCE_IDS.has(String(feed.sourceId || ""))) throw new Error("RSS source ID is not in the current approved source set.");
   let url;
   try { url = new URL(String(feed.url || "")); } catch { throw new Error("Invalid RSS feed URL."); }
   const paths = ALLOWED_HOST_PATHS.get(url.hostname.toLowerCase());
@@ -77,6 +89,8 @@ export function validateApprovedFeed(feed) {
     throw new Error("RSS feed URL is outside the approved Google/Bing feed endpoints.");
   }
   if (url.href.length > 2048) throw new Error("RSS feed URL is too long.");
+  const query = url.searchParams.get("q") || "";
+  if (!APPROVED_QUERY_TERMS.has(query)) throw new Error("RSS query is not in the current collector search-pack allowlist.");
   return { sourceId: String(feed.sourceId), url: url.href };
 }
 
