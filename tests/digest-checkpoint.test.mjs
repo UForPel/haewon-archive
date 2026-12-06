@@ -83,5 +83,6 @@ test("checkpoint tampering and corrupt local audit both fail closed", async () =
 });
 test("checkpoint creation refuses to move behind a previously published anchor", async () => {
   const latest = await createDigestCheckpoint({ summary: await summary(7), streamId: "haewon-failure-audit", cryptoImpl });
-  await assert.rejects(() => createDigestCheckpoint({ summary: await summary(6), streamId: "haewon-failure-audit", previousCheckpoint: latest, cryptoImpl }), /audit-rollback-detected/);
+  const restored = await summary(6);
+  await assert.rejects(() => createDigestCheckpoint({ summary: restored, streamId: "haewon-failure-audit", previousCheckpoint: latest, cryptoImpl }), /audit-rollback-detected/);
 });
