@@ -2658,3 +2658,13 @@ Haewon Archive 다음 개발을 진행해. 최신 main을 재확인하고 bounde
 ## 2026-12-06 — 다음 개발 프롬프트: 감사 요약 외부 앵커와 dry-run 측정 준비
 
 Haewon Archive 다음 개발을 진행해. 최신 main `0439bdaf77a9338f89fe1587805b2970d5309c6c`부터 재확인하고 PR #210 및 exact-head CI #47624715485를 기준으로 이어가. 현재 `failure-audit:v1`의 128개 상세 보존, SHA-256 누적 체인, predecessor digest와 fail-closed 검증을 유지해. 현재 digest는 DO 내부에 있으므로 전체 snapshot rollback을 탐지하는 외부 앵커는 아니라고 문서화해. 외부 앵커가 필요하면 무료·최소권한 대안을 먼저 설계하되 계정·Secret·App 변경은 하지 마. Cloudflare Free 실제 사용량과 Cron headroom은 미확인으로 유지하고, 별도 승인 전에는 Worker runtime, binding, migration, Cron, 배포, live polling을 하지 마. 보호 PR #182/#180/#92/#93/#94, 273개 레거시 기록, thumbnail metadata 및 모든 review 상태를 보존해.
+
+
+## 2026-12-06 — Independent digest checkpoint design and Mock contract
+
+- PR #210 `failure-audit:v1` remains unchanged: 128 retained details, cumulative SHA-256 chain, predecessor digest, fail-closed append and legacy-key preservation.
+- Full-snapshot rollback gap: restoring an older valid DO snapshot restores its internally consistent digest summary, so local verification alone passes.
+- Compared same-account DO mirror, same-repository Git commit, independently controlled public Git repository, public transparency log (Sigstore Rekor) and timestamping (OpenTimestamps). A second DO key is not independent; same-owner Git ref is an operator witness only; separately controlled append-only Git repository is a low-complexity candidate; transparency log is the stronger future anchor; timestamping alone does not establish latest-head completeness.
+- Added a versioned checkpoint envelope (stream ID, sequence, audit digest, previous checkpoint digest, UTC time, canonical SHA-256), an atomic compare-and-append adapter contract and explicit rollback/lag/divergence outcomes.
+- Added Mock tests for older-valid-snapshot rollback detection, checkpoint lag distinction, idempotent replay, monotonic append, regression, equivocation, chain gap and fail-closed corruption. Mock is not production proof or an external anchor.
+- No external service or Cloudflare account, Secret, GitHub App, binding, migration, Cron, deployment, live polling, dispatch, archive data or review state changed. Actual Free quota and usage remain unverified.
