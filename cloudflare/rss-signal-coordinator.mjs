@@ -19,10 +19,44 @@ export const SIGNAL_LIMITS = Object.freeze({
   maxFeedsPerTick: 3, maxDispatchesPerDay: 12,
   minDispatchIntervalMs: 30 * 60_000, pollIntervalMs: 15 * 60_000,
   maxRecentItemIds: 100,
+  failureAuditRetentionEvents: 128,
+  maxStorageReadsPerTickBudget: 40,
+  maxStorageWritesPerTickBudget: 20,
   backoffMs: [15, 30, 60, 120, 240, 360].map(minutes => minutes * 60_000)
 });
 const encoder = new TextEncoder();
 const bytes = value => encoder.encode(String(value)).byteLength;
+const FAILURE_AUDIT_KEY = "failure-audit:v1";
+const EMPTY_AUDIT_DIGEST = "0".repeat(64);
+function failureAuditCanonical(event) {
+  return JSON.stringify([event.sequence, event.occurredAt, event.sourceId, event.status, event.code, event.nextPollAt]);
+}
+export async function verifyFailureAuditSummary(summary, cryptoImpl = crypto) {
+  if (!summary) return { valid: true, eventCount: 0, digest: EMPTY_AUDIT_DIGEST, retainedCount: 0 };
+  if (summary.schemaVersion !== 1 || !Number.isSafeInteger(summary.eventCount) || summary.eventCount < 0 ||
+      !Array.isArray(summary.retainedEvents) || summary.retainedEvents.length > SIGNAL_LIMITS.failureAuditRetentionEvents ||
+      !/^[a-f0-9]{64}$/.test(summary.digest || "") || !/^[a-f0-9]{64}$/.test(summary.firstRetainedPreviousDigest || "")) {
+    return { valid: false, reason: "invalid-summary-shape" };
+  }
+  const expectedRetained = Math.min(summary.eventCount, SIGNAL_LIMITS.failureAuditRetentionEvents);
+  if (summary.retainedEvents.length !== expectedRetained) return { valid: false, reason: "retained-count-mismatch" };
+  if (summary.eventCount === 0) {
+    const valid = summary.digest === EMPTY_AUDIT_DIGEST && summary.firstRetainedPreviousDigest === EMPTY_AUDIT_DIGEST;
+    return { valid, reason: valid ? undefined : "invalid-empty-summary", eventCount: 0, digest: summary.digest, retainedCount: 0 };
+  }
+  let previousDigest = summary.firstRetainedPreviousDigest;
+  const firstSequence = summary.eventCount - summary.retainedEvents.length + 1;
+  for (let index = 0; index < summary.retainedEvents.length; index++) {
+    const event = summary.retainedEvents[index];
+    if (event.sequence !== firstSequence + index || event.previousDigest !== previousDigest ||
+        !/^[a-f0-9]{64}$/.test(event.digest || "")) return { valid: false, reason: "broken-audit-chain", sequence: event.sequence };
+    const expectedDigest = await sha256(previousDigest + "\\n" + failureAuditCanonical(event), cryptoImpl);
+    if (event.digest !== expectedDigest) return { valid: false, reason: "event-digest-mismatch", sequence: event.sequence };
+    previousDigest = event.digest;
+  }
+  const valid = previousDigest === summary.digest;
+  return { valid, reason: valid ? undefined : "summary-digest-mismatch", eventCount: summary.eventCount, digest: summary.digest, retainedCount: summary.retainedEvents.length };
+}
 const safeText = value => String(value || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/\s+/g, " ").trim();
 
 async function sha256(value, cryptoImpl = crypto) {
@@ -145,7 +179,42 @@ export class RssSignalCoordinator {
     });
   }
   async recordFailure(sourceId, nowMs, status, code, nextPollAt, failureCount) {
-    await this.state.storage.put("failure:" + sourceId + ":" + nowMs + ":" + failureCount, { sourceId, occurredAt: new Date(nowMs).toISOString(), status, code, nextPollAt });
+    const storage = this.state.storage;
+    await storage.transaction(async () => {
+      const previous = await storage.get(FAILURE_AUDIT_KEY) || {
+        schemaVersion: 1,
+        eventCount: 0,
+        digest: EMPTY_AUDIT_DIGEST,
+        firstRetainedPreviousDigest: EMPTY_AUDIT_DIGEST,
+        retainedEvents: []
+      };
+      const integrity = await verifyFailureAuditSummary(previous);
+      if (!integrity.valid) throw new Error("failure-audit-integrity-check-failed:" + integrity.reason);
+      const sequence = previous.eventCount + 1;
+      const event = {
+        sequence,
+        occurredAt: new Date(nowMs).toISOString(),
+        sourceId,
+        status,
+        code: String(code).slice(0, 80),
+        nextPollAt,
+        previousDigest: previous.digest
+      };
+      event.digest = await sha256(event.previousDigest + "\\n" + failureAuditCanonical(event));
+      const retainedEvents = [...previous.retainedEvents, event];
+      let firstRetainedPreviousDigest = previous.firstRetainedPreviousDigest;
+      if (retainedEvents.length > SIGNAL_LIMITS.failureAuditRetentionEvents) {
+        const removed = retainedEvents.shift();
+        firstRetainedPreviousDigest = removed.digest;
+      }
+      await storage.put(FAILURE_AUDIT_KEY, {
+        schemaVersion: 1,
+        eventCount: sequence,
+        digest: event.digest,
+        firstRetainedPreviousDigest,
+        retainedEvents
+      });
+    });
   }
   async runTick({ feeds = [], fetchImpl = fetch, nowMs = Date.now(), isProductionBusy = async () => false, dispatch = null, getDispatchStatus = null, cryptoImpl = crypto } = {}) {
     const owner = await this.acquireLease(nowMs);
