@@ -14,7 +14,7 @@ async function summary(count, variant = "base") {
   for (let sequence = 1; sequence <= count; sequence++) {
     const event = { sequence, occurredAt: new Date(sequence * 1000).toISOString(), sourceId: "mock-feed", status: 503, code: variant + "-error", nextPollAt: sequence * 2000, previousDigest: previous };
     const canonical = JSON.stringify([event.sequence, event.occurredAt, event.sourceId, event.status, event.code, event.nextPollAt]);
-    event.digest = await digest(previous + "\n" + canonical);
+    event.digest = await digest(previous + "\\n" + canonical);
     previous = event.digest;
     retainedEvents.push(event);
   }
