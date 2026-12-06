@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T03:59:00.388Z",
+  "generatedAt": "2026-12-06T13:35:04.081Z",
   "discoveryRelevance": {
     "totalCandidates": 1688,
     "articleCandidates": 1165,
@@ -1697,26 +1697,26 @@
     "newsQueriesRequested": 6,
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
-    "bingNewsQueriesSuccessful": 4,
-    "bingNewsCandidates": 35,
+    "bingNewsQueriesSuccessful": 6,
+    "bingNewsCandidates": 39,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 36,
     "newsCandidatesTotal": 1688,
-    "newsUniqueFetched": 57,
-    "newsAddedLastRun": 4,
+    "newsUniqueFetched": 63,
+    "newsAddedLastRun": 0,
     "duplicateBeforeMergeLastRun": 2,
     "duplicateGroupsCurrent": 1688,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 59,
-      "after": 56,
-      "collapsed": 3,
+      "before": 65,
+      "after": 61,
+      "collapsed": 4,
       "method": "normalized exact headline first; canonical URL fallback"
     },
-    "publisherRssCandidates": 1,
+    "publisherRssCandidates": 0,
     "publisherRssStatus": "success",
     "publisherRssThumbnailEnrichment": {
       "attempted": 0,
@@ -2932,15 +2932,15 @@
     {
       "source": "Bing News RSS",
       "requested": 6,
-      "successful": 4,
-      "successRate": 67
+      "successful": 6,
+      "successRate": 100
     },
     {
       "source": "Newsis Entertainment RSS",
       "requested": 1,
       "successful": 1,
       "successRate": 100,
-      "candidates": 1
+      "candidates": 0
     }
   ],
   "classification": {
@@ -7325,7 +7325,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-06T03:59:00.463Z",
+    "generatedAt": "2026-12-06T13:35:04.170Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -9254,17 +9254,16 @@
     "sampledUniqueUrls": 12,
     "checked": 12,
     "nonImage": [],
-    "broken": [],
-    "unreachable": [
+    "broken": [
       {
         "url": "https://cdn.sportalkorea.com/news/photo/202610/2025052909553648816_2725470_1793077511.jpg",
-        "status": null,
-        "contentType": "",
+        "status": 404,
+        "contentType": "text/html; charset=utf-8",
         "ok": false,
-        "isImage": false,
-        "error": "The operation was aborted due to timeout"
+        "isImage": false
       }
     ],
+    "unreachable": [],
     "rateLimited": [],
     "results": [
       {
@@ -9290,11 +9289,10 @@
       },
       {
         "url": "https://cdn.sportalkorea.com/news/photo/202610/2025052909553648816_2725470_1793077511.jpg",
-        "status": null,
-        "contentType": "",
+        "status": 404,
+        "contentType": "text/html; charset=utf-8",
         "ok": false,
-        "isImage": false,
-        "error": "The operation was aborted due to timeout"
+        "isImage": false
       },
       {
         "url": "https://img1.newsis.com/2026/10/23/NISI20261023_0002272013_web.jpg",
@@ -9624,111 +9622,111 @@
     "redirectPolicy": "standard-http-follow-only",
     "bypassAttempted": false,
     "sampled": 12,
-    "offset": 64,
+    "offset": 88,
     "checked": 12,
     "total": 125,
     "counts": {
-      "http-responded": 7,
-      "blocked": 4,
+      "http-responded": 10,
+      "blocked": 0,
       "paywall": 0,
-      "not-found": 1,
+      "not-found": 2,
       "uncertain": 0
     },
     "results": [
       {
-        "articleId": "772e453cc3cd4b9b3a7e",
-        "url": "https://www.nme.com/news/music/nmixx-haewon-cover-sabrina-carpenter-please-please-please-3823592",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.nme.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "923e91ee0f5573745401",
-        "url": "https://www.allkpop.com/article/2024/10/nmixxs-haewon-selected-as-endorsement-model-for-bb-lab",
-        "status": 403,
-        "state": "blocked",
-        "finalHost": "www.allkpop.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "36046f8feaba91d4fded",
-        "url": "https://www.allkpop.com/article/2024/09/nmixx-haewon-zeas-dongjun-to-appear-on-running-man",
-        "status": 403,
-        "state": "blocked",
-        "finalHost": "www.allkpop.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "6c1b35df3ea9538b743b",
-        "url": "https://www.allkpop.com/article/2024/08/nmixxs-haewon-showcases-variety-show-skills-on-radio-star",
-        "status": 403,
-        "state": "blocked",
-        "finalHost": "www.allkpop.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "d3c9d850e5d6c9900bc3",
-        "url": "https://www.inven.co.kr/board/webzine/2097/2298155?sort=prd",
+        "articleId": "8717366e50a55b4dac8f",
+        "url": "https://www.osen.co.kr/article/G1112917612",
         "status": 404,
         "state": "not-found",
-        "finalHost": "www.inven.co.kr",
+        "finalHost": "www.osen.co.kr",
         "method": "HEAD"
       },
       {
-        "articleId": "32964a7facfebdec9f38",
-        "url": "https://www.mk.co.kr/en/hot-issues/11070438",
+        "articleId": "a717bbfbeaed09608ae0",
+        "url": "https://www.osen.co.kr/article/G1112917593",
+        "status": 404,
+        "state": "not-found",
+        "finalHost": "www.osen.co.kr",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "7c72044e5c9270761799",
+        "url": "https://www.msn.com/ko-kr/entertainment/%EC%9D%BC%EB%B0%98/%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8%EB%A1%9C-%EC%8A%AC%EB%A6%BC%ED%95%B4%EC%A7%84-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90/ar-AA2iF5u4",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "www.mk.co.kr",
+        "finalHost": "www.msn.com",
         "method": "HEAD"
       },
       {
-        "articleId": "b9889446cfd423ab2196",
-        "url": "https://timesofindia.indiatimes.com/entertainment/k-pop/music/news/nmixxs-haewon-to-perform-seated-after-minor-back-injury-at-midyear-special-music-core-in-japan/articleshow/111332943.cms",
+        "articleId": "e8f8c1e40063f07dd203",
+        "url": "https://www.msn.com/ko-kr/entertainment/tv/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EB%AC%BC%EC%98%A4%EB%A5%B8-%EB%AF%B8%EB%AA%A8/ar-AA2iEjGz",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "timesofindia.indiatimes.com",
+        "finalHost": "www.msn.com",
         "method": "HEAD"
       },
       {
-        "articleId": "2cb9f94fed4fc8a84db3",
-        "url": "https://tribune.com.pk/story/2474873/nmixxs-haewon-to-perform-sitting-down-after-sustaining-minor-back-injury",
+        "articleId": "131cbc00ea2945846c0a",
+        "url": "https://ent.sbs.co.kr/news/article.do?article_id=E10010325408",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "tribune.com.pk",
+        "finalHost": "ent.sbs.co.kr",
         "method": "HEAD"
       },
       {
-        "articleId": "e74f0cd5f348cd454df9",
-        "url": "https://www.mk.co.kr/en/musics/10921328",
+        "articleId": "936cfe415366395fe1fb",
+        "url": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/02/MQYTINZRGI2GMMJZMVTDANBTGY/",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "www.mk.co.kr",
+        "finalHost": "biz.chosun.com",
         "method": "HEAD"
       },
       {
-        "articleId": "5d259a8cb6440d59d5c1",
-        "url": "https://www.tempo.co/hiburan/mengenal-haewon-nmixx-yang-ungkap-perasaannya-tentang-musik-grupnya-di-bubble-165511",
-        "status": 403,
-        "state": "blocked",
-        "finalHost": "www.tempo.co",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "01d43afc81bf8da93d4a",
-        "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008299351",
+        "articleId": "75b3b796cfd4ffe535d0",
+        "url": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/02/MFRTCYJUGQYDGNBRMRRTKZJUGM/",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "sbsstar.net",
+        "finalHost": "biz.chosun.com",
         "method": "HEAD"
       },
       {
-        "articleId": "b163034ca145278d9390",
-        "url": "https://www.geo.tv/latest/477529-k-pop-group-nmixxs-haewon-discusses-former-member-for-the-first-time",
+        "articleId": "48a6bc1273aac61ca777",
+        "url": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/02/HFSTCOLGGIYTGODCHEZTSYJZMQ/",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "www.geo.tv",
+        "finalHost": "biz.chosun.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "0bf4a2b2266b35a24c3e",
+        "url": "https://www.xportsnews.com/article/2224951",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.xportsnews.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "7398d3dd1f25abc9009e",
+        "url": "https://www.xportsnews.com/article/2224949",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.xportsnews.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "493a55c21d2bb1c06f9c",
+        "url": "https://www.xportsnews.com/article/2224936",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.xportsnews.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "47d4f22036296bb5652f",
+        "url": "https://www.newsen.com/news_view.php?uid=202612020719453510",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.newsen.com",
         "method": "HEAD"
       }
     ]
