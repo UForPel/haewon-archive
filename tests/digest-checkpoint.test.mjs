@@ -9,7 +9,7 @@ async function digest(value) {
   return [...new Uint8Array(result)].map(x => x.toString(16).padStart(2, "0")).join("");
 }
 async function summary(count, variant = "base") {
-  let previous = ZERO;
+  let previous = ZERO, firstRetainedPreviousDigest = ZERO;
   const retainedEvents = [];
   for (let sequence = 1; sequence <= count; sequence++) {
     const event = { sequence, occurredAt: new Date(sequence * 1000).toISOString(), sourceId: "mock-feed", status: 503, code: variant + "-error", nextPollAt: sequence * 2000, previousDigest: previous };
@@ -17,8 +17,9 @@ async function summary(count, variant = "base") {
     event.digest = await digest(previous + "\\n" + canonical);
     previous = event.digest;
     retainedEvents.push(event);
+    if (retainedEvents.length > 128) firstRetainedPreviousDigest = retainedEvents.shift().digest;
   }
-  const result = { schemaVersion: 1, eventCount: count, digest: previous, firstRetainedPreviousDigest: ZERO, retainedEvents };
+  const result = { schemaVersion: 1, eventCount: count, digest: previous, firstRetainedPreviousDigest, retainedEvents };
   assert.equal((await verifyFailureAuditSummary(result, cryptoImpl)).valid, true);
   return result;
 }
