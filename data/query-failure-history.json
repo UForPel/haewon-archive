@@ -650,6 +650,34 @@
       "responseBodyBytes": 361,
       "responseBodySha256": "67168c0a5fb64075b2f1922cd5adc20e6ea4f6c83c404707be1807f453f651ec",
       "responseSignals": []
+    },
+    {
+      "runId": "47927286702",
+      "sourceId": "google-news-rss",
+      "query": "오해원 사진",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-07T21:50:06.617Z",
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "runId": "47927286702",
+      "sourceId": "bing-news-rss",
+      "query": "오해원 사진",
+      "error": "Bing RSS 응답이 아닙니다",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-07T21:50:06.617Z",
+      "status": 200,
+      "contentType": "text/html",
+      "responseFormat": "html",
+      "responseHost": "www.bing.com",
+      "redirected": true,
+      "responsePath": "/news/search",
+      "responseBodyBytes": 361,
+      "responseBodySha256": "67168c0a5fb64075b2f1922cd5adc20e6ea4f6c83c404707be1807f453f651ec",
+      "responseSignals": []
     }
   ]
 }
