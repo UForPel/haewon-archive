@@ -42,3 +42,38 @@ The independent checkpoint must live outside the DO snapshot and have a separate
 ## Explicit non-goals / activation gate
 
 No Cloudflare account access, Free-quota lookup, Secret, GitHub App, binding, migration, Cron, deployment, Worker activation, live RSS polling, dispatch, external transparency-log request, GitHub App permission change, archive data write or review-state mutation. Actual Free quota, account usage, Cron headroom, Worker CPU, DO GB-s and storage remain unverified. A future integration requires an explicit choice of independently controlled anchor, credential/identity review, failure/recovery policy, quota review and separate activation approval.
+
+
+## 2026-12-07 — Publisher recovery, missing-checkpoint detection and append-only verification
+
+### Publisher failure state machine (pure logic; not connected)
+
+- A single pending checkpoint is retained with stream ID, checkpoint digest, bounded attempt counter, first/last attempt timestamps, next retry timestamp and a sanitized error code. Failure never clears or mutates the PR #210 audit summary.
+- Retry uses deterministic exponential backoff: 60 seconds base, capped at 6 hours. A provider-supplied absolute `retryAfterAt` is honored up to a 24-hour maximum delay. The attempt counter saturates at 32; after 8 failures the state becomes `attention-required`, but the pending checkpoint is retained and remains retry-eligible.
+- Success clears pending state only when the acknowledged checkpoint digest and stream ID exactly match the pending checkpoint.
+- Ambiguous timeout after a successful append is recovered by replaying the exact same checkpoint. The adapter reports `already-present` when the exact head is observed; no duplicate entry is added.
+- A newer audit head may replace a failed pending candidate only when it has the same last-published parent checkpoint digest and a strictly greater sequence. It must not chain from an unpublished checkpoint. This avoids a permanent chain gap when a publication failed before reaching the external store.
+- If a compare-and-append race occurs, the adapter re-reads and verifies history before treating an identical checkpoint as already published.
+
+### Missing and overdue checkpoint detection
+
+- No checkpoint with zero audit events is `checkpoint-not-yet-required`; a non-empty audit with no checkpoint is `checkpoint-missing`.
+- Defaults are a 24-hour publication interval plus 6-hour grace, and at most 128 unanchored events. These are policy defaults for future publisher orchestration, not a configured Cron or live runtime.
+- Detection distinguishes `checkpoint-overdue`, `checkpoint-behind`, `unanchored-event-limit-exceeded`, `publisher-retry-due`, `publisher-attention-required` and a pending-state/parent mismatch. It never calls checkpoint lag a rollback.
+- After 8 failures the alert state is raised without discarding the pending checkpoint. Manual recovery can resume from the same digest.
+
+### Append-only verification boundary
+
+- The adapter contract now requires `readLatest()`, `readHistory()` and atomic `appendIfCurrent(expectedPreviousDigest, checkpoint)`.
+- Before append, the complete returned history is checked from the zero-digest genesis: each checkpoint envelope digest, stream ID, strictly increasing audit sequence and previous-checkpoint link must verify. The reported latest head must equal the final history entry.
+- After append, the adapter is read again. The complete prior digest prefix must remain byte-for-byte identical, exactly one new tail entry must exist, and both latest/history heads must equal the proposed checkpoint. A rewrite, truncation, or head/history disagreement fails closed.
+- `verifyCheckpointHistory` accepts an optional `trustedHeadDigest` supplied through a separate trust channel. This detects tail truncation relative to that pin. Without an independent pin, a complete internally valid history is only `verified-unpinned-history`; no client-side algorithm can prove that an adapter which lies consistently about both its history and latest head is append-only. Production enforcement still depends on independently administered immutable/append-only storage and its access controls.
+- Full-history reads are appropriate for this design/Mock phase only. A production provider may use a signed consistency proof or Merkle inclusion/consistency proof instead, but must preserve the same observable contract.
+
+### Added deterministic Mock coverage
+
+Thirteen additional tests cover history genesis/prefix/head verification, tamper and stream substitution, adapter contract enforcement, rewrite/truncation detection, retry backoff and Retry-After, attention escalation without data loss, exact-digest success, same-parent coalescing, missing/overdue/event-window detection, due retry/attention statuses, ambiguous success replay, compare-and-append races and pending-parent reconciliation.
+
+### Runtime and cost boundary
+
+No external publisher, Git repository, transparency log, timestamping service, Cloudflare account, Secret, GitHub App, binding, migration, Cron, deployment, live poll or dispatch was contacted or activated. No archive data, review state, thumbnail metadata or legacy shared-image record was changed. Retry/publication values above are deterministic pure-module defaults, not live quota estimates. Actual Cloudflare Free quota and account usage remain unverified.
