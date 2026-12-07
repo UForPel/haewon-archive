@@ -164,6 +164,7 @@ export async function assessCheckpointCoverage({
   const ageMs = Math.max(0, nowMs - Date.parse(checkpoint.createdAt));
   if (unanchoredEvents >= maxUnanchoredEvents) return { status: "unanchored-event-limit-exceeded", unanchoredEvents, ageMs };
   if (publisherState?.pendingCheckpoint?.streamId === checkpoint.streamId) {
+    if (publisherState.pendingCheckpoint.previousCheckpointDigest !== checkpoint.checkpointDigest || publisherState.pendingCheckpoint.sequence <= checkpoint.sequence) return { status: "publisher-state-mismatch", unanchoredEvents };
     if (publisherState.status === "attention-required") return { status: "publisher-attention-required", attempts: publisherState.attempts, nextAttemptAt: publisherState.nextAttemptAt, retryDue: isCheckpointPublicationRetryDue(publisherState, nowMs), unanchoredEvents };
     if (isCheckpointPublicationRetryDue(publisherState, nowMs)) return { status: "publisher-retry-due", attempts: publisherState.attempts, nextAttemptAt: publisherState.nextAttemptAt, unanchoredEvents };
     return { status: "publisher-pending", attempts: publisherState.attempts, nextAttemptAt: publisherState.nextAttemptAt, unanchoredEvents };
@@ -175,8 +176,9 @@ export async function assessCheckpointCoverage({
 export const DIGEST_CHECKPOINT_CONTRACT = Object.freeze({
   schemaVersion: 1,
   adapterRequirements: [
-    "readLatest returns a trusted latest checkpoint outside the DO snapshot",
+    "readLatest and readHistory return the complete trusted history outside the DO snapshot",
     "appendIfCurrent is atomic compare-and-append and cannot overwrite or truncate prior entries",
+    "verifyCheckpointHistory is checked before and after append; an optional independently pinned head detects tail truncation",
     "the backing log has an independent administrative/security boundary",
     "checkpoint publication is periodic and bounded; missing publication is reported as checkpoint-behind"
   ],

@@ -182,3 +182,31 @@ test("ambiguous publisher timeout is safe to retry because exact checkpoint appe
   assert.equal((await appendDigestCheckpoint(store, checkpoint, cryptoImpl)).status, "already-present");
   assert.equal(store.entries.length, 1);
 });
+
+test("publisher handles a lost success response by replaying the same checkpoint idempotently", async () => {
+  const checkpoint = await createDigestCheckpoint({ summary: await summary(2), streamId: "haewon-failure-audit", cryptoImpl });
+  const store = new MockAppendOnlyCheckpointStore();
+  const append = store.appendIfCurrent.bind(store);
+  let loseResponse = true;
+  store.appendIfCurrent = async (expected, value) => {
+    const result = await append(expected, value);
+    if (result && loseResponse) { loseResponse = false; throw new Error("connection-lost-after-commit"); }
+    return result;
+  };
+  await assert.rejects(() => appendDigestCheckpoint(store, checkpoint, cryptoImpl), /connection-lost-after-commit/);
+  assert.equal((await appendDigestCheckpoint(store, checkpoint, cryptoImpl)).status, "already-present");
+  assert.equal(store.entries.length, 1);
+});
+test("compare-and-append race reconciles an identical checkpoint without duplicate history", async () => {
+  const checkpoint = await createDigestCheckpoint({ summary: await summary(2), streamId: "haewon-failure-audit", cryptoImpl });
+  const store = new MockAppendOnlyCheckpointStore();
+  store.appendIfCurrent = async (_expected, value) => { store.entries.push(structuredClone(value)); return false; };
+  assert.equal((await appendDigestCheckpoint(store, checkpoint, cryptoImpl)).status, "already-present");
+  assert.equal(store.entries.length, 1);
+});
+test("publisher coverage refuses a pending checkpoint attached to the wrong published parent", async () => {
+  const checkpoint = await createDigestCheckpoint({ summary: await summary(1), streamId: "haewon-failure-audit", cryptoImpl });
+  const unrelated = await createDigestCheckpoint({ summary: await summary(2), streamId: "haewon-failure-audit", cryptoImpl });
+  const state = createCheckpointPublisherState(unrelated, 0);
+  assert.equal((await assessCheckpointCoverage({ summary: await summary(2), checkpoint, publisherState: state, nowMs: 0, cryptoImpl })).status, "publisher-state-mismatch");
+});
