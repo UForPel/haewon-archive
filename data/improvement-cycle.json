@@ -5,52 +5,52 @@
   "day": "2026-12-08",
   "timeZone": "Asia/Seoul",
   "cycle": {
-    "packIndex": 1,
+    "packIndex": 6,
     "packCount": 7,
     "activeQueries": [
-      "Haewon NMIXX interview",
-      "오해원 인터뷰",
-      "NMIXX Haewon magazine",
-      "Haewon NMIXX editorial",
-      "해원 화보 인터뷰",
-      "Haewon brand campaign"
+      "site:youtube.com/watch NMIXX HAEWON fancam",
+      "site:youtube.com/watch 엔믹스 해원 직캠",
+      "site:youtube.com/watch 오해원 직캠",
+      "NMIXX HAEWON concert fancam",
+      "엔믹스 해원 콘서트 직캠",
+      "Haewon NMIXX focus cam fancam"
     ],
-    "nextDayPackIndex": 2
+    "nextDayPackIndex": 0
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 1758,
-    "currentRunCandidates": 34,
+    "cumulativeDiscoveryCandidates": 1785,
+    "currentRunCandidates": 292,
     "uniqueVideoRecords": 36,
     "queryYield": [
       {
-        "query": "Haewon NMIXX interview",
+        "query": "site:youtube.com/watch NMIXX HAEWON fancam",
+        "candidates": 100
+      },
+      {
+        "query": "site:youtube.com/watch 엔믹스 해원 직캠",
+        "candidates": 100
+      },
+      {
+        "query": "site:youtube.com/watch 오해원 직캠",
+        "candidates": 70
+      },
+      {
+        "query": "NMIXX HAEWON concert fancam",
+        "candidates": 11
+      },
+      {
+        "query": "엔믹스 해원 콘서트 직캠",
         "candidates": 10
       },
       {
-        "query": "오해원 인터뷰",
-        "candidates": 2
-      },
-      {
-        "query": "NMIXX Haewon magazine",
-        "candidates": 10
-      },
-      {
-        "query": "Haewon NMIXX editorial",
-        "candidates": 12
-      },
-      {
-        "query": "해원 화보 인터뷰",
-        "candidates": 0
-      },
-      {
-        "query": "Haewon brand campaign",
-        "candidates": 0
+        "query": "Haewon NMIXX focus cam fancam",
+        "candidates": 1
       }
     ],
     "highestYieldQueries": [
-      "Haewon NMIXX editorial",
-      "Haewon NMIXX interview",
-      "NMIXX Haewon magazine"
+      "site:youtube.com/watch NMIXX HAEWON fancam",
+      "site:youtube.com/watch 엔믹스 해원 직캠",
+      "site:youtube.com/watch 오해원 직캠"
     ]
   },
   "evaluation": {

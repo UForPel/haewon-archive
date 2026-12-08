@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-08T05:05:16.948Z",
+  "generatedAt": "2026-12-08T08:14:31.454Z",
   "discoveryRelevance": {
-    "totalCandidates": 1758,
+    "totalCandidates": 1785,
     "articleCandidates": 1216,
-    "videoCandidates": 542,
+    "videoCandidates": 569,
     "verifiedPublisherArticles": 209,
     "verifiedHaewonArticles": 130,
     "verifiedPublisherArticlesWithProvenanceThumbnail": 145,
@@ -14,13 +14,13 @@
     "defaultScope": "haewon-title-match"
   },
   "videoThumbnailAudit": {
-    "discoveryVideoCandidates": 542,
+    "discoveryVideoCandidates": 569,
     "explicitYoutubeUrlCandidates": 4,
     "explicitYoutubeUrlCandidatesInAdditionalMetadata": 1,
     "explicitYoutubeUrlCandidatesWithMatchingThumbnail": 3,
-    "unresolvedVideoCandidates": 538,
+    "unresolvedVideoCandidates": 565,
     "unresolvedWithThumbnailUrl": 92,
-    "unresolvedMissingThumbnail": 446,
+    "unresolvedMissingThumbnail": 473,
     "unresolvedRepeatedUnverifiedThumbnail": 90,
     "unresolvedWithProvenanceImage": 2,
     "unresolvedOtherUnverifiedThumbnail": 0,
@@ -31,7 +31,7 @@
     "interpretation": "Only explicit HTTPS YouTube video URLs found as complete URL values in public discovery metadata can identify a video for thumbnail matching. Repeated unverified wrapper images are counted but never treated as video thumbnails; opaque news-wrapper URLs are not decoded."
   },
   "articleUrlProvenance": {
-    "totalItems": 1758,
+    "totalItems": 1785,
     "itemsWithPublisherArticleUrl": 212,
     "bingNewsItems": 216,
     "newsisRssItems": 4,
@@ -210,7 +210,7 @@
       "news.google.com": 12
     },
     "sourceSiteHosts": {
-      "www.youtube.com": 329,
+      "www.youtube.com": 355,
       "www.newsis.com": 182,
       "youtu.be": 107,
       "www.xportsnews.com": 44,
@@ -268,6 +268,7 @@
       "www.kdfnews.com": 3,
       "news.jtbc.co.kr": 3,
       "www.psnews.co.kr": 3,
+      "m.youtube.com": 3,
       "star.ohmynews.com": 3,
       "www.sportsworldi.com": 3,
       "www.mt.co.kr": 2,
@@ -294,7 +295,6 @@
       "www.cosmopolitan.co.kr": 2,
       "m.sedaily.com": 2,
       "m.imbc.com": 2,
-      "m.youtube.com": 2,
       "www.gamemeca.com": 2,
       "www.cbci.co.kr": 2,
       "www.dispatch.co.kr": 2,
@@ -423,16 +423,16 @@
       "twitter:image:src": 1
     },
     "unverifiedLegacyAssignments": 276,
-    "missingThumbnailCount": 1333,
+    "missingThumbnailCount": 1360,
     "sourceProvenanceCoverage": 35
   },
   "thumbnailMissingDiagnostics": {
-    "items": 1758,
-    "missing": 1333,
-    "classified": 1333,
+    "items": 1785,
+    "missing": 1360,
+    "classified": 1360,
     "unclassified": 0,
     "byReason": {
-      "google-news-wrapper-without-publisher-article-url": 1250,
+      "google-news-wrapper-without-publisher-article-url": 1277,
       "publisher-fetch-failed:forbidden": 15,
       "no-explicit-publisher-article-url": 5,
       "publisher-page-no-image-candidate": 41,
@@ -445,12 +445,12 @@
     "bySource": [
       {
         "source": "Google News",
-        "items": 1535,
-        "missing": 1262,
+        "items": 1562,
+        "missing": 1289,
         "missingWithPublisherArticleUrl": 0,
-        "missingWithSourceSiteUrl": 1184,
+        "missingWithSourceSiteUrl": 1211,
         "reasons": {
-          "google-news-wrapper-without-publisher-article-url": 1250,
+          "google-news-wrapper-without-publisher-article-url": 1277,
           "wrapper-only-not-followed": 12
         }
       },
@@ -1317,16 +1317,16 @@
     ]
   },
   "thumbnailAudit": {
-    "items": 1758,
+    "items": 1785,
     "withThumbnail": 425,
-    "missing": 1333,
+    "missing": 1360,
     "uniqueThumbnailUrls": 153,
     "repeatedUrlGroups": 1,
     "repeatedItems": 272,
     "uniqueImageCoverage": 9,
     "uniqueThumbnailAssignmentRate": 36,
     "dominantThumbnailCount": 273,
-    "dominantThumbnailShare": 16,
+    "dominantThumbnailShare": 15,
     "concentrationWarning": false,
     "repeatedUrls": [
       {
@@ -1712,22 +1712,22 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 33,
+    "bingNewsCandidates": 22,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 36,
-    "newsCandidatesTotal": 1758,
-    "newsUniqueFetched": 26,
-    "newsAddedLastRun": 1,
-    "duplicateBeforeMergeLastRun": 8,
-    "duplicateGroupsCurrent": 1758,
+    "newsCandidatesTotal": 1785,
+    "newsUniqueFetched": 213,
+    "newsAddedLastRun": 27,
+    "duplicateBeforeMergeLastRun": 79,
+    "duplicateGroupsCurrent": 1785,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 34,
-      "after": 26,
-      "collapsed": 8,
+      "before": 292,
+      "after": 212,
+      "collapsed": 80,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 0,
@@ -1755,14 +1755,14 @@
   "sources": [
     {
       "source": "Google News",
-      "items": 1535,
-      "withUrl": 1535,
+      "items": 1562,
+      "withUrl": 1562,
       "withPublisherArticleUrl": 0,
       "withThumbnail": 273,
-      "withDate": 1535,
+      "withDate": 1562,
       "urlCoverage": 100,
       "publisherArticleUrlCoverage": 0,
-      "thumbnailCoverage": 18,
+      "thumbnailCoverage": 17,
       "dateCoverage": 100
     },
     {
@@ -2970,9 +2970,9 @@
     }
   ],
   "classification": {
-    "items": 1758,
+    "items": 1785,
     "categoryCounts": {
-      "video": 542,
+      "video": 569,
       "interview": 89,
       "news": 938,
       "event": 28,
@@ -4447,8 +4447,14 @@
     "broken": [],
     "rateLimited": 0,
     "unreachable": 0,
-    "thumbnailMissing": 1333,
+    "thumbnailMissing": 1360,
     "results": [
+      {
+        "kind": "article",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1kaTcwdlZMem56b0F0Q29Kc1VvampRNkF6NHUzUEpzS0Fyc3g2aE8yNHlhdUxGU1FkWWVsQW1sYkRiektYaVE4cG14QnlxaGNMQ1FDSGJR?oc=5",
+        "status": 200,
+        "ok": true
+      },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB5VU5waEFWcGM1TlVZU25Mc1E2Q1RiMXhkQzJQQkh0cmF1amg3NkVveFNaTHdPdDQ3cHVKSTEyRTVGOElUQUlwOHNJME1NZ1N5Q0Q0UVZ3?oc=5",
@@ -4680,12 +4686,6 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBkMV9nZzFWRmx1YTVGeXA4ODl3bGZTTWx1bGphUXhQUmdRSWc1UXptWHVvS2JKZ0VJQW10eFpMNDA5cTZLclBDcTFjeDVWb01UX0R1aEpR?oc=5",
-        "status": 200,
-        "ok": true
-      },
-      {
-        "kind": "article",
-        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPdzBOSUxzb3QxeWZTUnBmY1Rid1RhOHloOGJmaHVTdlJ0ci1CRkY0S21EOHYzV3VESFBmQ1JQelB6Sy1fTjB1WDdDbDh3dTFvWXQ1OE13SlBCNm5jZ2ZNd3NDUFUyYWdDZDhyUllMcTAxcUFHTTE4TnhaWWRqNGJRODdMclE0QTRuM3p2MHZ3?oc=5",
         "status": 200,
         "ok": true
       }
@@ -7362,7 +7362,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-08T05:05:17.004Z",
+    "generatedAt": "2026-12-08T08:14:31.542Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -9659,111 +9659,111 @@
     "redirectPolicy": "standard-http-follow-only",
     "bypassAttempted": false,
     "sampled": 12,
-    "offset": 20,
+    "offset": 32,
     "checked": 12,
     "total": 130,
     "counts": {
-      "http-responded": 8,
-      "blocked": 2,
+      "http-responded": 5,
+      "blocked": 3,
       "paywall": 0,
-      "not-found": 2,
+      "not-found": 4,
       "uncertain": 0
     },
     "results": [
       {
-        "articleId": "7c01e17c474ffecfd111",
-        "url": "https://sports.khan.co.kr/article/202510231108013",
+        "articleId": "2f3af607ca1ec5db5440",
+        "url": "https://www.hankooki.com/news/articleView.html?idxno=153478",
+        "status": 404,
+        "state": "not-found",
+        "finalHost": "www.hankooki.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "66c296a7f618669fd99b",
+        "url": "https://www.wikitree.co.kr/articles/839103",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.wikitree.co.kr",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "8a3321f6676aed137f5f",
+        "url": "https://technosports.co.in/nmixxs-haewon-withdraws-from-music/",
+        "status": 403,
+        "state": "blocked",
+        "finalHost": "technosports.co.in",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "f7fabbf8ab78fa7dce01",
+        "url": "https://www.soompi.com/article/1870023wpp/nmixxs-haewon-sits-out-music-bank-in-barcelona-due-to-health",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.soompi.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "46854f9a1c9db7b51425",
+        "url": "https://sbsstar.net/article/N1008873486/nmixxs-haewon-checks-her-look-and-poses-with-a-cheek-poke",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "sbsstar.net",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "9dca85b63514c793581e",
+        "url": "https://en.sportalkorea.com/news/articleView.html?idxno=48591",
+        "status": 404,
+        "state": "not-found",
+        "finalHost": "en.sportalkorea.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "5d6fe07de3f66983abd4",
+        "url": "https://en.sportalkorea.com/news/articleView.html?idxno=48308",
+        "status": 404,
+        "state": "not-found",
+        "finalHost": "en.sportalkorea.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "9ac3fa84f552e7bd2510",
+        "url": "https://en.koreadaily.com/nmixx-haewon-slimmer-visuals-surprising-new-look/",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "en.koreadaily.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "44a8773963a6cb3a4c68",
+        "url": "https://www.koreaboo.com/news/nmixx-haewon-talks-health-issues-amid-recent-weight-loss/",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.koreaboo.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "4c30e8eab8286f86c364",
+        "url": "https://en.sportalkorea.com/news/articleView.html?idxno=42092",
+        "status": 404,
+        "state": "not-found",
+        "finalHost": "en.sportalkorea.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "3ac26625dff7962bac4c",
+        "url": "https://sports.khan.co.kr/en/article/202610240117007/",
         "status": 403,
         "state": "blocked",
         "finalHost": "sports.khan.co.kr",
         "method": "HEAD"
       },
       {
-        "articleId": "de974fb311b152bc6141",
-        "url": "https://news.nate.com/view/20250610n02412",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "news.nate.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "4d42dee82db0e72f79c1",
-        "url": "https://www.joseilbo.com/news/htmls/2025/05/20250523543941.html",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.joseilbo.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "d34bfb5dd5cb0e78a1dd",
-        "url": "https://www.job-post.co.kr/news/articleView.html?idxno=137071",
-        "status": 404,
-        "state": "not-found",
-        "finalHost": "www.job-post.co.kr",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "0435eb600a40bcc67383",
-        "url": "https://www.seoul.co.kr/news/entertainment/starinterN/2025/03/20/20250320500125",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.twig24.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "d3cf5f84705cc6c0971b",
-        "url": "https://www.xportsnews.com/article/1970283",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.xportsnews.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "5a627ec8a85422548eac",
-        "url": "https://www.xportsnews.com/article/1952261",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.xportsnews.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "e32f203bd64949f96393",
-        "url": "https://www.xportsnews.com/article/1932685",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.xportsnews.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "d103d78ba96bc58b409f",
-        "url": "https://mydaily.co.kr/page/view/2024092818150000890",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.mydaily.co.kr",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "3bbd95a333f1ae79efdc",
-        "url": "https://www.bntnews.co.kr/article/view/bnt202408300086",
+        "articleId": "937b773eb419381da3d0",
+        "url": "https://sports.khan.co.kr/en/article/202610231530007",
         "status": 403,
         "state": "blocked",
-        "finalHost": "www.bntnews.co.kr",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "2bdcb63cc45e0a446bd8",
-        "url": "https://www.inven.co.kr/board/webzine/2097/2313909?category=_%EC%B9%B4",
-        "status": 404,
-        "state": "not-found",
-        "finalHost": "www.inven.co.kr",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "b37a5009be7372f08cbb",
-        "url": "https://biz.chosun.com/entertainment/enter_general/2024/07/18/XH24HR34ZQQDRAW7QI2RIQZMLM/",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "biz.chosun.com",
+        "finalHost": "sports.khan.co.kr",
         "method": "HEAD"
       }
     ]
