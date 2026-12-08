@@ -3717,7 +3717,8 @@
     "query": "NMIXX Haewon showcase",
     "discoveredAt": "2026-12-06T21:54:35.436Z",
     "status": "candidate",
-    "relevanceScore": 8
+    "relevanceScore": 8,
+    "thumbnailMetaCandidates": []
   },
   {
     "id": "bf6aa7191e5bc78350b4",
@@ -42390,7 +42391,12 @@
     "query": "해원 공연 행사",
     "discoveredAt": "2026-12-06T21:54:35.436Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "00fcb7ecdb0a43f11e96",
@@ -42407,6 +42413,24 @@
     "discoverySource": "google-news-rss",
     "query": "site:newsis.com 오해원",
     "discoveredAt": "2026-12-07T21:50:06.617Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
+    "id": "0fdc7362ef08e58db872",
+    "title": "민주평통 보성군협의회, ‘평화통일 염원 한마당’ 개최 - 전남인터넷신문",
+    "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5tN0tQTTQxLTRQZWdTcEtCbmxnczZvdXJTRXp6OE1QaWNVQkxSaElGN3Y4UUZFcEM4Nk9MQVRHbzc2djdzUGxRVGNrb0JsemtXb2c0?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "",
+    "publishedAt": "2026-11-23T08:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiU0FVX3lxTE5tN0tQTTQxLTRQZWdTcEtCbmxnczZvdXJTRXp6OE1QaWNVQkxSaElGN3Y4UUZFcEM4Nk9MQVRHbzc2djdzUGxRVGNrb0JsemtXb2c0?oc=5\" target=\"_blank\">민주평통 보성군협의회, ‘평화통일 염원 한마당’ 개최</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">전남인터넷신문</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 공연 행사",
+    "discoveredAt": "2026-12-08T16:46:19.808Z",
     "status": "candidate",
     "relevanceScore": 0
   },
