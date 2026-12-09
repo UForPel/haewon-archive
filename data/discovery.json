@@ -7117,7 +7117,12 @@
     "query": "site:youtube.com/watch 엔믹스 해원 직캠",
     "discoveredAt": "2026-12-04T11:33:17.031Z",
     "status": "candidate",
-    "relevanceScore": 7
+    "relevanceScore": 7,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "8a3321f6676aed137f5f",
@@ -8174,7 +8179,7 @@
     "id": "937b773eb419381da3d0",
     "title": "Haewon of NMIXX, from ‘skin-and-bones’ to eye hollows… Regarding the changed appearance, “Take care of your health”",
     "url": "https://sports.khan.co.kr/en/article/202610231530007",
-    "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/news/haewon-of-nmixx-from-skin-and-bones-to-eye-hollows-regarding-the-changed-appearance-take-care-of-your-health/ar-AA2fSXii",
+    "publisherArticleUrl": "https://sports.khan.co.kr/en/article/202610231530007",
     "sourceUrl": "",
     "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0521ab154742799db1c22930968c71&url=https%3a%2f%2fsports.khan.co.kr%2fen%2farticle%2f202610231530007&c=1238094118948107116&mkt=ko-kr",
     "publisherHost": "sports.khan.co.kr",
@@ -12728,6 +12733,30 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "d09126e6bcae8e24d1db",
+    "title": "【4K】261127&28&29NMIXX1STWORLD TOUR[EPISODE1:ZEROFRONTIER]INCHEON엔믹스해원 –Birthday Wish 3days3CamsMix직캠 - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9LcVZLYkRFOWdZOUwxVFNFazVYSXNnRDBHTzdaeTNpejNvMVF2elZ2N0QzQVdwRENXM25qZnd4eks3ZU15ckQwaWlrMjNLYXF4LVlWSjl3?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-12-08T17:36:02.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE9LcVZLYkRFOWdZOUwxVFNFazVYSXNnRDBHTzdaeTNpejNvMVF2elZ2N0QzQVdwRENXM25qZnd4eks3ZU15ckQwaWlrMjNLYXF4LVlWSjl3?oc=5\" target=\"_blank\">【4K】261127&28&29NMIXX1STWORLD TOUR[EPISODE1:ZEROFRONTIER]INCHEON엔믹스해원 –Birthday Wish 3days3CamsMix직캠</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch NMIXX HAEWON fancam",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 5,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": "",
+    "thumbnailMetaFetch": null
   },
   {
     "id": "a042d340a5511457b804",
@@ -25263,6 +25292,24 @@
     "candidateSource": ""
   },
   {
+    "id": "599cbb1cbc2dc391d428",
+    "title": "261206 NMIXX KYUJIN 엔믹스 규진 AAA - \"Heavy Serenade + BEAT BEAT\" 직캠(FanCam) - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB3SlFZZW15a29xTXN1TWRxWWlGV3UydEJ6b1ZhVTZVaG53TUY2SHVzZEZQWmZHc0p6SDRuLXUtRVQ2UmV3THNvbmJxVmJXMTRTS3U5SjVQNXhRVjA5YTVvTXA3Mk1VTjhMYTFkS1VB?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://m.youtube.com",
+    "publishedAt": "2026-12-08T05:33:29.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTFB3SlFZZW15a29xTXN1TWRxWWlGV3UydEJ6b1ZhVTZVaG53TUY2SHVzZEZQWmZHc0p6SDRuLXUtRVQ2UmV3THNvbmJxVmJXMTRTS3U5SjVQNXhRVjA5YTVvTXA3Mk1VTjhMYTFkS1VB?oc=5\" target=\"_blank\">261206 NMIXX KYUJIN 엔믹스 규진 AAA - \"Heavy Serenade + BEAT BEAT\" 직캠(FanCam)</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch NMIXX HAEWON fancam",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 3
+  },
+  {
     "id": "4b56a8a75a6b0f23aed8",
     "title": "[4K] 20261129 긴 소원 (Birthday Wish) (Sullyoon 직캠 FanCam) | NMIXX ZERO FRONTIER FINALE Day 3 - YouTube",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9DSXhaUjBWRkhkcTRlRUJ0bzBCODN6MlBRYWZ1SUR2Q0hPSl9HRUJBWVk5aERZN2dfUW9GYWFVMkR1Zl9USXBBT28zWVNvUXRTU0FqR1F3?oc=5",
@@ -25277,6 +25324,29 @@
     "discoverySource": "google-news-rss",
     "query": "site:youtube.com/watch 엔믹스 해원 직캠",
     "discoveredAt": "2026-12-08T08:14:27.300Z",
+    "status": "candidate",
+    "relevanceScore": 3,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
+  },
+  {
+    "id": "7b0c3ac67aca29a3a4b5",
+    "title": "[4K] 2026 Asia Artist Awards NMIXX BAE 엔믹스 배이-\"Heavy Serenade+BEAT BEAT+Birthday Wish\" 직캠(FanCam) - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9zT3pnT3MxNjlrc0tnYXp3Y0FqMVR4d25NajVxU2stOUFNWVpEYkNqcG5oUzhWSjdYQ1JBRVg4dkFUelJhcHpRYUpURUhsc29QeWMxdjB3?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-12-07T15:42:09.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE9zT3pnT3MxNjlrc0tnYXp3Y0FqMVR4d25NajVxU2stOUFNWVpEYkNqcG5oUzhWSjdYQ1JBRVg4dkFUelJhcHpRYUpURUhsc29QeWMxdjB3?oc=5\" target=\"_blank\">[4K] 2026 Asia Artist Awards NMIXX BAE 엔믹스 배이-\"Heavy Serenade+BEAT BEAT+Birthday Wish\" 직캠(FanCam)</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch NMIXX HAEWON fancam",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
     "status": "candidate",
     "relevanceScore": 3
   },
@@ -25296,7 +25366,12 @@
     "query": "site:youtube.com/watch 엔믹스 해원 직캠",
     "discoveredAt": "2026-12-08T08:14:27.300Z",
     "status": "candidate",
-    "relevanceScore": 3
+    "relevanceScore": 3,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "eed5202cedf2a2c11685",
@@ -25314,7 +25389,12 @@
     "query": "site:youtube.com/watch NMIXX HAEWON fancam",
     "discoveredAt": "2026-12-08T08:14:27.300Z",
     "status": "candidate",
-    "relevanceScore": 3
+    "relevanceScore": 3,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "7f5d536146281f203473",
@@ -25391,7 +25471,12 @@
     "query": "site:youtube.com/watch NMIXX HAEWON fancam",
     "discoveredAt": "2026-12-08T08:14:27.300Z",
     "status": "candidate",
-    "relevanceScore": 3
+    "relevanceScore": 3,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "4ade4823ee597908487d",
@@ -25676,6 +25761,24 @@
     "candidateSource": ""
   },
   {
+    "id": "fc4d6752e307c2bd1b94",
+    "title": "[4K60P] 261127 엔믹스 설윤(SULLYOON) - DICE | NMIXX 1ST WORLD TOUR FINALE IN INCHEON 엔믹스 콘서트 직캠 - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBadDJ3X1ZiNm1TdzIxWndHQ1dnQmVlN2NJVUtqdnQ4NzNXWDRKMktHUWpmSWJldnF2bDI4Vmd2Vm95aTg5RDdKZkNpLUNTVlFsb3NOZ1BB?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-12-03T07:18:36.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTFBadDJ3X1ZiNm1TdzIxWndHQ1dnQmVlN2NJVUtqdnQ4NzNXWDRKMktHUWpmSWJldnF2bDI4Vmd2Vm95aTg5RDdKZkNpLUNTVlFsb3NOZ1BB?oc=5\" target=\"_blank\">[4K60P] 261127 엔믹스 설윤(SULLYOON) - DICE | NMIXX 1ST WORLD TOUR FINALE IN INCHEON 엔믹스 콘서트 직캠</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch 엔믹스 해원 직캠",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 3
+  },
+  {
     "id": "4404e65df348ea128b35",
     "title": "261129 엔믹스 papillon 세로 직캠 #엔믹스 #콘서트 - YouTube",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9pME14Mi1fek9VMnlFX2ZBeVljX1dmb3hQcW5jNm1vbkR4ZEFQNzA4RG5tMWdDR3ZvTUZEY1NodElockdBM25YS1A2R2Z4anNleElZcXdR?oc=5",
@@ -25797,7 +25900,12 @@
     "query": "site:youtube.com/watch 오해원 직캠",
     "discoveredAt": "2026-12-08T08:14:27.300Z",
     "status": "candidate",
-    "relevanceScore": 3
+    "relevanceScore": 3,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "d147f5f635279f455374",
@@ -25821,6 +25929,24 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "3bcd5d2e906a2754705d",
+    "title": "엔믹스 인천 피날레 멘트 직캠 | NMIXX ZERO FRONTIER FINALE IN INCHEON Talk Fancam 261129 - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1XQ1ltWUVkYTlLaGE2d29KUmNUVmh2aUZMd0VPeWh3TExKN0hkUEdubFhLbkFLaHFZem94ZFFEb2FTVWRzTEZLazZGMEFvbTItS18zMGxB?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-12-02T15:00:35.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE1XQ1ltWUVkYTlLaGE2d29KUmNUVmh2aUZMd0VPeWh3TExKN0hkUEdubFhLbkFLaHFZem94ZFFEb2FTVWRzTEZLazZGMEFvbTItS18zMGxB?oc=5\" target=\"_blank\">엔믹스 인천 피날레 멘트 직캠 | NMIXX ZERO FRONTIER FINALE IN INCHEON Talk Fancam 261129</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch 오해원 직캠",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 3
   },
   {
     "id": "c315dfd05ac97ea8330c",
@@ -25933,6 +26059,24 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "23b2569731b383ef25ed",
+    "title": "엔믹스 NMIXX 월드투어 피날레 인천 직캠 | ZERO FRONTIER FINALE IN INCHEON Fancam 261129 - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE11RVVKYXlWRG1vTmZ6MHF2T3lUdDc2R2V1QVNkSUJwaXpYQ0RrVGZZVjBmZjBoZDNnOWttb19rYmFQZFhoeTlEbVZxeHcxR1N4Zk4xVnB3?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-12-02T15:00:26.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE11RVVKYXlWRG1vTmZ6MHF2T3lUdDc2R2V1QVNkSUJwaXpYQ0RrVGZZVjBmZjBoZDNnOWttb19rYmFQZFhoeTlEbVZxeHcxR1N4Zk4xVnB3?oc=5\" target=\"_blank\">엔믹스 NMIXX 월드투어 피날레 인천 직캠 | ZERO FRONTIER FINALE IN INCHEON Fancam 261129</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch NMIXX HAEWON fancam",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 3
   },
   {
     "id": "6d8c6f7f6f89feac20fb",
@@ -26314,7 +26458,12 @@
     "query": "site:youtube.com/watch 오해원 직캠",
     "discoveredAt": "2026-12-03T22:08:23.717Z",
     "status": "candidate",
-    "relevanceScore": 3
+    "relevanceScore": 3,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "e24a036cb41037f0f4ed",
@@ -26466,7 +26615,12 @@
     "query": "site:youtube.com/watch NMIXX HAEWON fancam",
     "discoveredAt": "2026-12-08T08:14:27.300Z",
     "status": "candidate",
-    "relevanceScore": 3
+    "relevanceScore": 3,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "e4411eca9eb4e2eb5f13",
@@ -26590,7 +26744,12 @@
     "query": "site:youtube.com/watch 오해원 직캠",
     "discoveredAt": "2026-12-08T08:14:27.300Z",
     "status": "candidate",
-    "relevanceScore": 3
+    "relevanceScore": 3,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "d55b6f9f181870af5129",
@@ -26673,6 +26832,24 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "891fc8b9742e3a3c0f84",
+    "title": "엔믹스(NMIXX) - 피닉스(Phenix) 직캠 - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1DRnJQcGpYSFhFZUp6VTRWdTV0azFDQ0p2aG02LUU5MFRYVnNXMy1XWGRoY1M3XzdmQ2FmbF9kOWJmZ3A1RWdNMFNDMk4tVmNTc005dmVB?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-11-29T15:55:05.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE1DRnJQcGpYSFhFZUp6VTRWdTV0azFDQ0p2aG02LUU5MFRYVnNXMy1XWGRoY1M3XzdmQ2FmbF9kOWJmZ3A1RWdNMFNDMk4tVmNTc005dmVB?oc=5\" target=\"_blank\">엔믹스(NMIXX) - 피닉스(Phenix) 직캠</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch 오해원 직캠",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 3
   },
   {
     "id": "29f0899b2ef757a83da8",
@@ -26948,6 +27125,30 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "201760cd1231bf9f6c6d",
+    "title": "261127 엔믹스 설윤 - 별별별 + TANK + DASH + TIC TIC @NMIXX 1ST WORLD TOUR (NMIXX SULLYOON FANCAM) - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1VYXEzSHNVT2RTNjYzVjgxOTNSOGZ6V3lscWlPMXlTTGJYTmtIQnM3OHJXQjBWMlMtN2V3ejBLOGpFSDF0ZEhqR2ZWUjhuVkdaNHB3SjRB?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-11-29T01:25:35.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE1VYXEzSHNVT2RTNjYzVjgxOTNSOGZ6V3lscWlPMXlTTGJYTmtIQnM3OHJXQjBWMlMtN2V3ejBLOGpFSDF0ZEhqR2ZWUjhuVkdaNHB3SjRB?oc=5\" target=\"_blank\">261127 엔믹스 설윤 - 별별별 + TANK + DASH + TIC TIC @NMIXX 1ST WORLD TOUR (NMIXX SULLYOON FANCAM)</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch NMIXX HAEWON fancam",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 3,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": "",
+    "thumbnailMetaFetch": null
   },
   {
     "id": "2073c3c3fccd45118937",
@@ -27276,6 +27477,24 @@
     "candidateSource": ""
   },
   {
+    "id": "14f3314fe15aaf2441de",
+    "title": "261127 엔믹스 설윤 - PAXXWORD @NMIXX 1ST WORLD TOUR (NMIXX SULLYOON FANCAM) - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9NQWdpNWJ1b2hWQnlmME5LUVJHYnVGY1ktanV5ZnNudF9xVHpNUVR6cXFoMTF6ZWlBNnZVY1dNbXVIbExSNEM1allLNy1uTEhDVU5yT0FR?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-11-28T08:42:15.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE9NQWdpNWJ1b2hWQnlmME5LUVJHYnVGY1ktanV5ZnNudF9xVHpNUVR6cXFoMTF6ZWlBNnZVY1dNbXVIbExSNEM1allLNy1uTEhDVU5yT0FR?oc=5\" target=\"_blank\">261127 엔믹스 설윤 - PAXXWORD @NMIXX 1ST WORLD TOUR (NMIXX SULLYOON FANCAM)</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch 엔믹스 해원 직캠",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 3
+  },
+  {
     "id": "9982c238078a48716f3d",
     "title": "261127 엔믹스 설윤 O.O + Phoenix 직캠 4K60p NMIXX SULLYOON fancam - YouTube",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE43UzdoYThIbEJUMFFJbmNlQVRTVHR0M1h1Rk83QV9OT0FqTk5jWFFuQ29PRTB4LUNQSnZoN2F3VzRRZkRJcDY5OHVkVGZOaTFlc1ZuaVFB?oc=5",
@@ -27601,6 +27820,24 @@
     "candidateSource": ""
   },
   {
+    "id": "0c5caac7fb4b969366ba",
+    "title": "NMIXX CONCERT 'Talk 멘트 2 (With Pabllo Vittar)' 4K Fancam 직캠｜엔믹스 콘서트 앙콘 1ST WORLD TOUR FINALE 261127 - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE11WXdDZ0FXazFtYVRsNFlleTVrU0RZMnY2UUU5djZyRGpWZElxODNDRzJpaUxCY2F3dEoxc0hfZS12a19uNmp3OEtXOUIxQ2ZEVmdQZHl3?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-11-27T21:33:06.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE11WXdDZ0FXazFtYVRsNFlleTVrU0RZMnY2UUU5djZyRGpWZElxODNDRzJpaUxCY2F3dEoxc0hfZS12a19uNmp3OEtXOUIxQ2ZEVmdQZHl3?oc=5\" target=\"_blank\">NMIXX CONCERT 'Talk 멘트 2 (With Pabllo Vittar)' 4K Fancam 직캠｜엔믹스 콘서트 앙콘 1ST WORLD TOUR FINALE 261127</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch 오해원 직캠",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 3
+  },
+  {
     "id": "b3948fc9bb1b62c3acca",
     "title": "NMIXX CONCERT 'Talk 멘트 1' 4K Fancam 직캠 | 엔믹스 콘서트 앙콘 1ST WORLD TOUR 'ZERO FRONTIER' FINALE 261127 - YouTube",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9PY1d1S1NmNzFxYjZURnBoY1RCVUVtc2dVTVJONjBaOTlhYUkybjRMUFJyZXZRdU4tZXlacXBDSnNwamkwRVdsWWRBSmlMb3VZOU9fd09R?oc=5",
@@ -27616,7 +27853,12 @@
     "query": "site:youtube.com/watch 오해원 직캠",
     "discoveredAt": "2026-12-08T08:14:27.300Z",
     "status": "candidate",
-    "relevanceScore": 3
+    "relevanceScore": 3,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "9cf89def50a478281810",
@@ -27713,6 +27955,30 @@
     "thumbnailMetaFetch": null
   },
   {
+    "id": "23c819e0371bfc289f5f",
+    "title": "[4K] 261127 NMIXX BAE \"TIC TIC\" (with Pabllo Vittar) Fancam 엔믹스 배이 직캠 @ ZERO FRONTIER FINALE - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9TY1hHX0k4S01ucnZtTWIwQXdOOC1vMlZSbEZnYkhEdXpXUVloYlJ4Zks2SF96SjlOTWFHc080ZUtFUGhrNDNKcUFIX3ppTnNRbkFPUFB3?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-11-27T19:50:19.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE9TY1hHX0k4S01ucnZtTWIwQXdOOC1vMlZSbEZnYkhEdXpXUVloYlJ4Zks2SF96SjlOTWFHc080ZUtFUGhrNDNKcUFIX3ppTnNRbkFPUFB3?oc=5\" target=\"_blank\">[4K] 261127 NMIXX BAE \"TIC TIC\" (with Pabllo Vittar) Fancam 엔믹스 배이 직캠 @ ZERO FRONTIER FINALE</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch NMIXX HAEWON fancam",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 3,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": "",
+    "thumbnailMetaFetch": null
+  },
+  {
     "id": "469389911f85c34454fb",
     "title": "[4k] 261127 NMIXX 1ST WORLD TOUR [EPISODE 1: ZERO FRONTIER] FINALE full fancam 엔믹스 콘서트 직캠 - YouTube",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAyS0xFUFZHM0duYkUxazl1eFdCNHBpYzkyMmxOVDRYMHE1bk93RnJwakdqSUtWUHU3clZPYjVCOWhkdVhvLVJiWUUxbkRtd196RlpkWnRB?oc=5",
@@ -27798,7 +28064,12 @@
     "query": "site:youtube.com/watch NMIXX HAEWON fancam",
     "discoveredAt": "2026-12-03T22:08:23.717Z",
     "status": "candidate",
-    "relevanceScore": 3
+    "relevanceScore": 3,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "adfc624752a1dfe3e8d0",
@@ -27816,7 +28087,12 @@
     "query": "site:youtube.com/watch NMIXX HAEWON fancam",
     "discoveredAt": "2026-12-08T08:14:27.300Z",
     "status": "candidate",
-    "relevanceScore": 3
+    "relevanceScore": 3,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "bac2096c5d41e6e12c36",
@@ -27881,7 +28157,12 @@
     "query": "site:youtube.com/watch NMIXX HAEWON fancam",
     "discoveredAt": "2026-12-08T08:14:27.300Z",
     "status": "candidate",
-    "relevanceScore": 3
+    "relevanceScore": 3,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "625786b35adfd2ebd942",
@@ -28903,6 +29184,47 @@
     "candidateSource": ""
   },
   {
+    "id": "6b440f4a1f95982bcac2",
+    "title": "260512 NMIXX KYUJIN 엔믹스 규진 열린음악회 - Heavy Serenade 직캠(FanCam)_2160p",
+    "url": "https://www.bilibili.com/video/BV1U55G6HEvA/",
+    "publisherArticleUrl": "https://www.bilibili.com/video/BV1U55G6HEvA/",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b19065c527e4c27a2075c2e35088b75&url=https%3a%2f%2fwww.bilibili.com%2fvideo%2fBV1U55G6HEvA%2f&c=17029371014284876297&mkt=ko-kr",
+    "publisherHost": "www.bilibili.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=NMIXX%20HAEWON%20concert%20fancam&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b19065c527e4c27a2075c2e35088b75&url=https%3a%2f%2fwww.bilibili.com%2fvideo%2fBV1U55G6HEvA%2f&c=17029371014284876297&mkt=ko-kr",
+        "articleUrl": "https://www.bilibili.com/video/BV1U55G6HEvA/",
+        "host": "www.bilibili.com"
+      }
+    ],
+    "publishedAt": "2026-05-12T09:27:00.000Z",
+    "description": "260512 NMIXX KYUJIN 엔믹스 규진 열린음악회 - Heavy Serenade 직캠(FanCam)_2160p, 视频播放量 277、弹幕量 0、点赞数 23、投硬币枚数 0、收藏人数 3、转发人数 0, 视频作者 zyoho, 作者简介 ，相关视频：《Heavy ...",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "bilibili",
+    "discoverySource": "bing-news-rss",
+    "query": "NMIXX HAEWON concert fancam",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 3,
+    "thumbnailMetaCandidates": [],
+    "thumbnailMetaFetch": {
+      "status": "failed",
+      "publisherArticleUrl": "https://www.bilibili.com/video/BV1U55G6HEvA/",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.bilibili.com/video/BV1U55G6HEvA/",
+      "resolvedArticleHost": "www.bilibili.com",
+      "fetchedAt": "2026-12-09T07:42:17.415Z",
+      "statusCode": 412,
+      "errorCode": "network-error"
+    }
+  },
+  {
     "id": "d1b3063bfdfdf0990cb4",
     "title": "[4k] 260513 열린음악회 NMIXX Blue Valentine 풀캠 full fancam_2160p",
     "url": "https://www.bilibili.com/video/BV1yW5G6LEZh/",
@@ -29259,6 +29581,59 @@
     "candidateSource": ""
   },
   {
+    "id": "1e36bfc414fc5c4fc82b",
+    "title": "차승원, 편스토랑 뜬다…임영웅 반한 집밥 레시피 공개",
+    "url": "https://www.newsis.com/view/NISX20261209_0003901943",
+    "publisherArticleUrl": "https://www.newsis.com/view/NISX20261209_0003901943",
+    "sourceUrl": "https://www.newsis.com/",
+    "publishedAt": "2026-12-09T05:31:18.000Z",
+    "description": "<p><img src=\"https://image.newsis.com/2026/12/09/NISI20261209_0002314948_web.jpg?rnd=20261209142950\"/></p><br />[서울=뉴시스]전소영 인턴 기자 = 배우 차승원이 가수 임영웅도 반한 집밥 레시피를 선보인다.<br /><br />차승원은 오는 10일 방송하는 KBS 2TV 예능프로그램 &#039;신상출시 편스토랑&#039;에 출연해 집밥 레시피를 알려준다.<br /><br />이번 방송은 연말 특집으로 꾸며진다. 총 3회에 걸쳐 &#039;국민 집밥 프로젝트&#039;를 이어간다.<br /><br />&#039;편스토랑&#039;과 차승원의 만남은 7년 만에 이뤄졌다. 이날 방송에서 차승원은 제작진과 만나 \"기존에 공개된 레시피가 아니라 그냥 제가 진짜로 해서 먹는 것들을 함께 나누고 싶다\"고 말한다.<br /><br />차승원은 여의도에서 점심 밥차를 운영한다. 임영웅도 반한 차승원표 특별 메뉴를 먹기 위해 배우 현봉식·남윤수, 가수 성한빈·엔믹스, 코미디언 박명수가 찾아온다.<br /><br />차승원은 대량의 배추김치·깍두기를 담그면서 국 2가지를 동시에 끓여내기도 한다. 지켜보던 셰프 이연복은 \"나도 셰프들 사이에 손 빠르기로 유명한데 나보다 더 빠르다\"고 한다.<br /><br />이날 방송은 오후 8시30분에 만날 수 있다.<br />\n◎공감언론 뉴시스 soyeong1201@newsis.com",
+    "thumbnailUrl": "https://image.newsis.com/2026/12/09/NISI20261209_0002314948_web.jpg?rnd=20261209142950",
+    "thumbnailSource": "newsis-rss:rss-description-html",
+    "thumbnailCandidates": [
+      {
+        "url": "https://image.newsis.com/2026/12/09/NISI20261209_0002314948_web.jpg?rnd=20261209142950",
+        "source": "newsis-rss:rss-description-html",
+        "priority": 4
+      }
+    ],
+    "sourceName": "뉴시스",
+    "discoverySource": "newsis-rss",
+    "query": "newsis-entertainment",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 2,
+    "publisherHost": "www.newsis.com",
+    "discoveryUrl": "https://www.newsis.com/view/NISX20261209_0003901943",
+    "candidateSource": "newsis-rss-explicit-https-link",
+    "candidateSources": [
+      {
+        "source": "newsis-rss-explicit-https-link",
+        "feedUrl": "https://nwww.newsis.com/RSS/entertain.xml",
+        "articleUrl": "https://www.newsis.com/view/NISX20261209_0003901943",
+        "host": "www.newsis.com"
+      }
+    ],
+    "thumbnailProvenance": {
+      "source": "newsis-rss:rss-description-html",
+      "url": "https://image.newsis.com/2026/12/09/NISI20261209_0002314948_web.jpg?rnd=20261209142950",
+      "articleUrl": "https://www.newsis.com/view/NISX20261209_0003901943",
+      "observedAt": "2026-12-09T07:42:17.415Z"
+    },
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "source": "rss-image-head",
+      "publisherArticleUrl": "https://www.newsis.com/view/NISX20261209_0003901943",
+      "sourceUrl": "https://www.newsis.com/",
+      "resolvedArticleUrl": "https://www.newsis.com/view/NISX20261209_0003901943",
+      "resolvedArticleHost": "www.newsis.com",
+      "fetchedAt": "2026-12-09T07:42:17.415Z",
+      "statusCode": 200,
+      "errorCode": "",
+      "resolvedImageHost": "image.newsis.com"
+    }
+  },
+  {
     "id": "3cc65fad68730ac7e942",
     "title": "엑믹스 해원, 진짜 1/2로 '홀쭉' 해졌네..겨울 스페셜 앨범 홍보 톡톡 - OSEN",
     "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9NdkVyeWl1R3QydHVULWdxSENNOGc3eTNDSE1uTTQ4dk14QnR4T3puOUp6MDNlMlI2ZXJKalQ2TGdYRno1UWgwNmpDM2ppcV85amdFcw?oc=5",
@@ -29277,6 +29652,30 @@
     "relevanceScore": 2
   },
   {
+    "id": "a54a3024dc27f547dc4c",
+    "title": "[엔믹스] 혹시 들어올래? - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1YMEQ5ZENDeUlNeU55aGM0TWdFVy1wR0szdUpVc0hrOFhHbE5jQUI1cDA5amZ0ZGRnWThvdVdzMWIzcDVock1wYTNPYTFod1k0dW91T1p3?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-12-08T09:45:25.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE1YMEQ5ZENDeUlNeU55aGM0TWdFVy1wR0szdUpVc0hrOFhHbE5jQUI1cDA5amZ0ZGRnWThvdVdzMWIzcDVock1wYTNPYTFod1k0dW91T1p3?oc=5\" target=\"_blank\">[엔믹스] 혹시 들어올래?</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch NMIXX HAEWON fancam",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": "",
+    "thumbnailMetaFetch": null
+  },
+  {
     "id": "87a8c82e59916fb8b689",
     "title": "무려 4년만에 재발매한 엔믹스 캐롤 - YouTube",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5WOWtjMEE5QU9LeEtkR1hKM2RLSS1sanQ2MlZGbG5sSGM0VmpFN0tZUVVMXzA4RDVnNDVjdHR1UG56YV9zdTRINzZDeGVEeDUzdDE3RzZB?oc=5",
@@ -29292,7 +29691,12 @@
     "query": "site:youtube.com/watch 오해원 직캠",
     "discoveredAt": "2026-12-08T08:14:27.300Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "ac153bbadc2caf73a708",
@@ -30330,6 +30734,24 @@
     "relevanceScore": 2
   },
   {
+    "id": "78075f7b02c857242da8",
+    "title": "261129 막콘 NMIXX - Papillon - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB4UXZVZWFnSlE4d3AycTBSUDJIQkdoSXZYY0NCMjRMdmh1SFZ6MENqZTEtRlU3Q2N4LUxHd0R4czV2X1BDbEJua19STUZ6VUEwX0Nmakh3?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-12-02T04:54:37.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTFB4UXZVZWFnSlE4d3AycTBSUDJIQkdoSXZYY0NCMjRMdmh1SFZ6MENqZTEtRlU3Q2N4LUxHd0R4czV2X1BDbEJua19STUZ6VUEwX0Nmakh3?oc=5\" target=\"_blank\">261129 막콘 NMIXX - Papillon</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch 오해원 직캠",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 2
+  },
+  {
     "id": "fd7a92e115617f870a68",
     "title": "엔믹스(NMIXX), 머리부터 발끝까지 예쁨🥰 예쁨😘(출국)[뉴스엔TV] - 뉴스엔",
     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5pS3ZNREZMb2dUb3BTb0N0NF9sY1UxNTNCZFVudUJuQzdXTTFDZXN4YW1XdnNuNVUzSm9mUS1VTTlUeEcyalk4RWE0ZHlORXFBaFZXS19qNEhhSmlGa3ZPVHViTU5ZRmdx?oc=5",
@@ -30368,7 +30790,12 @@
     "query": "site:youtube.com/watch NMIXX HAEWON fancam",
     "discoveredAt": "2026-12-08T08:14:27.300Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "3ee7bd5b1ae8e0243e8d",
@@ -31210,6 +31637,24 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "5db5df21d03b5fed56c8",
+    "title": "NMIXX - Heavy Serenade + 긴 소원 (Birthday Wish) | 20261128 [EPISODE 1: ZERO FRONTIER FINALE] - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1yQjFBdm1YT29yNHgxZnl6cjhVR3FYWlBRTzBTcVdjTlBOeDZqeWdVclhDR19rZldUb1gwaE5nV0kxRDZCR041OGRlcTdCMV9hSTNKa0hB?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-12-01T11:09:59.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE1yQjFBdm1YT29yNHgxZnl6cjhVR3FYWlBRTzBTcVdjTlBOeDZqeWdVclhDR19rZldUb1gwaE5nV0kxRDZCR041OGRlcTdCMV9hSTNKa0hB?oc=5\" target=\"_blank\">NMIXX - Heavy Serenade + 긴 소원 (Birthday Wish) | 20261128 [EPISODE 1: ZERO FRONTIER FINALE]</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch 오해원 직캠",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 2
   },
   {
     "id": "07326120b8b3f62b544e",
@@ -32258,7 +32703,12 @@
     "query": "site:youtube.com/watch NMIXX HAEWON fancam",
     "discoveredAt": "2026-12-08T08:14:27.300Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "22e7529444b3ac7f9c68",
@@ -38703,6 +39153,60 @@
     "candidateSource": ""
   },
   {
+    "id": "e55d85632c2e20c50f3f",
+    "title": "2026 fromis_9 ASIA TOUR [TOMORROW GLOW.] IN SEOUL 송하영 8K 직캠 - Sound Check - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5rLXJFX2FzQzV1WXluaks4c3VELVdPUnRiRWhsWmdxRzIyaU9GbVlHMlc4THd1R3FPblhtdTk5NXhVdDlpc1Z1cWlpNERHc0djcVFROER3?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-12-08T12:30:14.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE5rLXJFX2FzQzV1WXluaks4c3VELVdPUnRiRWhsWmdxRzIyaU9GbVlHMlc4THd1R3FPblhtdTk5NXhVdDlpc1Z1cWlpNERHc0djcVFROER3?oc=5\" target=\"_blank\">2026 fromis_9 ASIA TOUR [TOMORROW GLOW.] IN SEOUL 송하영 8K 직캠 - Sound Check</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch NMIXX HAEWON fancam",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 1
+  },
+  {
+    "id": "7ba3ecae3b20fb6fc960",
+    "title": "바람마저 도와준 무대 - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9FeHlYUXpEb0xORHlnUmNpdEE2SkFyYTcxOFUtVnpEWTNqdGMwU1FvUUJ0a3U2Z0V6WDR4WnBieVJsV3hYQWxGTTZpeTNDZ19xLW5vX3R3?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-12-08T08:30:35.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE9FeHlYUXpEb0xORHlnUmNpdEE2SkFyYTcxOFUtVnpEWTNqdGMwU1FvUUJ0a3U2Z0V6WDR4WnBieVJsV3hYQWxGTTZpeTNDZ19xLW5vX3R3?oc=5\" target=\"_blank\">바람마저 도와준 무대</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch 오해원 직캠",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 1
+  },
+  {
+    "id": "79b5dfc567884adb92dc",
+    "title": "[4K][FANCAM] 261206 MEOVV ANNA 미야오 안나 ‘HIT ’EM’ 직캠 @AAA 2026 - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE45eFBBektjZldMQjdhZm9GSTl2Q3JnSmZ3aGVfbktxWDU4OERTTjJwbm92U3pQNF8yY2ppOTlxci1ZQm5SUnk5eVdVNVlDSVVuTGFvVXVB?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-12-07T14:27:25.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE45eFBBektjZldMQjdhZm9GSTl2Q3JnSmZ3aGVfbktxWDU4OERTTjJwbm92U3pQNF8yY2ppOTlxci1ZQm5SUnk5eVdVNVlDSVVuTGFvVXVB?oc=5\" target=\"_blank\">[4K][FANCAM] 261206 MEOVV ANNA 미야오 안나 ‘HIT ’EM’ 직캠 @AAA 2026</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch 오해원 직캠",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 1
+  },
+  {
     "id": "402c638e7f860e154887",
     "title": "혼혈로 오해받은 5세대 여돌 하투하 에이나 #shorts - YouTube",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAtM2xpbXVDUWw5WkNDSFdnWURJdnJuZGRJc192S2NtOVFwVGRWSHMtT1E4aTBjQWdNM2F1VWQ4b0NYZ0l0TUJVUTF3ak45SUNtdDRBdmhB?oc=5",
@@ -38813,6 +39317,24 @@
     "candidateSource": ""
   },
   {
+    "id": "0f9c7009d11ef9e6508f",
+    "title": "A2O LITE (에이투오 라이트) YOUNG (영) - 'NEON' @ MBC Show Music Core 261024 UNOFFICAL Fancam - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBTUGRVbV9vamFIWmpOeEhyNGVRQUc3NlBBWmw0WVNIaEwxb2w2WUNaZ0poMEkxMGcwU2JVbXFTdkpEY3ExaE9GVkdYYm1kck81M3hfV2ln?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-11-23T07:30:12.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTFBTUGRVbV9vamFIWmpOeEhyNGVRQUc3NlBBWmw0WVNIaEwxb2w2WUNaZ0poMEkxMGcwU2JVbXFTdkpEY3ExaE9GVkdYYm1kck81M3hfV2ln?oc=5\" target=\"_blank\">A2O LITE (에이투오 라이트) YOUNG (영) - 'NEON' @ MBC Show Music Core 261024 UNOFFICAL Fancam</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch 엔믹스 해원 직캠",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 1
+  },
+  {
     "id": "88375ab01a3c83e08ef6",
     "title": "[4K CAM] 261122 오마이걸 유빈 OH MY GIRL YUBIN 'Etoile' 세로 직캠 - YouTube",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBmeUNWcTAxakZxa0RMejliTGlScmE4UVEtQVIzdWhrQXd4azU2TFRJcDcyaU5pSGZ2QnVXYlBYQk1ZbDZUNlBUQVRwbXVXTU1Pa2J0YTJ3?oc=5",
@@ -38899,6 +39421,30 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "00c30bef4a0ab7c8d68d",
+    "title": "【2026 MMA】TOP10 - KiiiKiii 4K Fancam 직캠 | 멜론 뮤직 어워드 18TH MELON MUSIC AWARDS 261115 - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBSUHVsQmtrMWJ6S24wYWpCOWRZcldnOHV2RVZkWTJGVC12U0g0TUt0S0hSWXJkVloxOTAtVzFSMGF5ajNkWUZQTVZLSDN4UGp5Ukt0eTNR?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-11-16T13:42:11.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTFBSUHVsQmtrMWJ6S24wYWpCOWRZcldnOHV2RVZkWTJGVC12U0g0TUt0S0hSWXJkVloxOTAtVzFSMGF5ajNkWUZQTVZLSDN4UGp5Ukt0eTNR?oc=5\" target=\"_blank\">【2026 MMA】TOP10 - KiiiKiii 4K Fancam 직캠 | 멜론 뮤직 어워드 18TH MELON MUSIC AWARDS 261115</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch NMIXX HAEWON fancam",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 1,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": "",
+    "thumbnailMetaFetch": null
   },
   {
     "id": "c7cf23decaef57fcfb00",
@@ -39201,6 +39747,24 @@
     "candidateSource": ""
   },
   {
+    "id": "1d85bd1b55ec53efb269",
+    "title": "5년 일하고 10원도 못 받았던 그녀가 〈겨울왕국〉 엘사가 돼 13년 만에 돌아왔다! 베스티 정유지의 소름 돋는 인생 역전 ⛺ 덕질캠프 - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBVTlE2X2dkSHZ0WmJkc3R2RHotZjc5b2xidU4tNWNUdnRyaUxUZmJfLXQ4d1ZXNTBXazgzU01kaU1TcGdiYVR3bWFGNU9aMWFGTDJNRWJn?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-12-08T23:35:53.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTFBVTlE2X2dkSHZ0WmJkc3R2RHotZjc5b2xidU4tNWNUdnRyaUxUZmJfLXQ4d1ZXNTBXazgzU01kaU1TcGdiYVR3bWFGNU9aMWFGTDJNRWJn?oc=5\" target=\"_blank\">5년 일하고 10원도 못 받았던 그녀가 〈겨울왕국〉 엘사가 돼 13년 만에 돌아왔다! 베스티 정유지의 소름 돋는 인생 역전 ⛺ 덕질캠프</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch 오해원 직캠",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
     "id": "c2c15ff06557fa7c173a",
     "title": "김민석 \"정청래 측 자극할 언사 삼가야\"…측근들에 지시 - 뉴시스",
     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5DTkdTb3M1VVlmb1NNWXkzbktERVQ0SDFxNF85b3phcmM0YTFER21WNzZUeWQ3UkZHYnVJYW1VTHVqblc3MU9wUTg2WDd1YU9LbXRkTHRDcE5KWGlJOGFYdNIBeEFVX3lxTFBOaGZCWTlkVHZBTFVhX0plaDBOYk5rMlVHVVhWLUxSYWxlZjVuc3VLb0htbUZ5c0pWQTNvRXE5NnE2V3pON0xoVnYzOGU3aGozekQ5Yk9MM2t4MDdCdDNVWFBkYklPdXhKNnZ5UUtZb190ZVM1WVJ6OQ?oc=5",
@@ -39396,7 +39960,12 @@
     "query": "site:youtube.com/watch 오해원 직캠",
     "discoveredAt": "2026-12-08T08:14:27.300Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "604a3cdb4409854a7120",
@@ -39632,6 +40201,24 @@
     "candidateSource": ""
   },
   {
+    "id": "3b4803ebc61d7ee09134",
+    "title": "261122 콘서트 추억 기록 \"Stay This Way\" | 진심 행복한 시간! - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1LS2xwTFgyT0JaSl9ialpkSjctbWlXSFpDMTlWT2FwaU5PZk9rQ2xJMGlGN3pZVG5TLWtadWZZd1lJN0NseUdTbGo1RTQ4dktaR1RtQXJn?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-12-06T11:59:27.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE1LS2xwTFgyT0JaSl9ialpkSjctbWlXSFpDMTlWT2FwaU5PZk9rQ2xJMGlGN3pZVG5TLWtadWZZd1lJN0NseUdTbGo1RTQ4dktaR1RtQXJn?oc=5\" target=\"_blank\">261122 콘서트 추억 기록 \"Stay This Way\" | 진심 행복한 시간!</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch 오해원 직캠",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
     "id": "9e79b0e9eaab1aa31593",
     "title": "다카이치, 정치자금으로 외모 관리 논란…\"화장 못한다는 지적받아\" - 뉴시스",
     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5laXdQbXhsOGxrbFpCRm9ERFdIQkhHajVVdWJrX1NQVExPejU4ZWt1d2JYUzVwRkZ0bFE5bUpJUTdCQlVEaXZCRS1vTjZOVFd1bU84NDVLbWJCTVE5NEpmbdIBeEFVX3lxTFBBWXNDXzhyVFNvak1zeUEwaGc5cElua3BaUWN0Q0xPRGlPcVJ1UzlIdE51S3JEckQ5alUzT1JwSzFVaWtfN1dsSjIzblhQWXp4MHFtLVpSTS1yZWR5WG1aSmtsWFUyREMtUmFoaXQtVm1UQXNvUzlweQ?oc=5",
@@ -39809,6 +40396,24 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "5966b2d4c4960bbfc047",
+    "title": "\"선을 넘었다\" 산타복 품평 논란 하루 뒤… 행사장 바닥에서 카리나가 한 행동 #에스파 #카리나 #돌비하인드 - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1vSlBHdnFNUDVycksyTUYzZkJnaFJjQmtnSU9jOWw4YTRWUks0X2NmVUt4dm9WR3h5SHRmZHpJZDVWZkVMSklPaXRPcEtuZlJoNmxkVDNR?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-12-05T01:00:12.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE1vSlBHdnFNUDVycksyTUYzZkJnaFJjQmtnSU9jOWw4YTRWUks0X2NmVUt4dm9WR3h5SHRmZHpJZDVWZkVMSklPaXRPcEtuZlJoNmxkVDNR?oc=5\" target=\"_blank\">\"선을 넘었다\" 산타복 품평 논란 하루 뒤… 행사장 바닥에서 카리나가 한 행동 #에스파 #카리나 #돌비하인드</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch 오해원 직캠",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 0
   },
   {
     "id": "31ccba0bf7b0c63d14c6",
@@ -40138,7 +40743,12 @@
     "query": "site:youtube.com/watch 오해원 직캠",
     "discoveredAt": "2026-12-03T22:08:23.717Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "3c6b3fef9782f6ce3e39",
@@ -42225,7 +42835,12 @@
     "query": "site:youtube.com/watch 오해원 직캠",
     "discoveredAt": "2026-12-08T08:14:27.300Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "3e4d9cc4a91fe5752bcf",
@@ -42892,7 +43507,12 @@
     "query": "site:youtube.com/watch 오해원 직캠",
     "discoveredAt": "2026-12-08T08:14:27.300Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "ead2ce0fdb1165c86b8d",
@@ -42957,6 +43577,24 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "2654e945abcf2339ae7b",
+    "title": "나는 지우고 쟤도 지운데 얘는 윤아고 쟤도 윤아야 - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9IMnhWRkY5bUVzeExjU2hzeGVVSUxJeDdrRmNRdTVTRTJ4UHJhVzdIWjg1UlNUdlFDS09Rd1NuSTdIb1ctUnhwaUNEX2JJYnlKNVktME5R?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-11-23T08:30:24.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE9IMnhWRkY5bUVzeExjU2hzeGVVSUxJeDdrRmNRdTVTRTJ4UHJhVzdIWjg1UlNUdlFDS09Rd1NuSTdIb1ctUnhwaUNEX2JJYnlKNVktME5R?oc=5\" target=\"_blank\">나는 지우고 쟤도 지운데 얘는 윤아고 쟤도 윤아야</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch 엔믹스 해원 직캠",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 0
   },
   {
     "id": "34e838ad5d5e2e3df565",
@@ -43167,7 +43805,12 @@
     "query": "site:youtube.com/watch NMIXX HAEWON fancam",
     "discoveredAt": "2026-12-08T08:14:27.300Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "b27ca90b5c2143b5bce6",
@@ -43716,7 +44359,12 @@
     "query": "site:youtube.com/watch 엔믹스 해원 직캠",
     "discoveredAt": "2026-12-08T08:14:27.300Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "da5e701cdc835bf2c02f",
@@ -44792,6 +45440,30 @@
     "relevanceScore": 0
   },
   {
+    "id": "b7bc2e3e039d9b7ffe84",
+    "title": "oftheblue (오브더블루) - '풍선인간 (Aerotherapy)' | Line Distribution - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE41QzI4VHFLT1BSbXFWOWpqUlV3dE5jc3ZfUWpmY2VZSk1KT3pvLUd1NGt2MUFIVDBrd1JuUk9CRnhRZmRhSWFwYThwZkV4NjZfZkoyX0tn?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-11-12T09:24:43.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE41QzI4VHFLT1BSbXFWOWpqUlV3dE5jc3ZfUWpmY2VZSk1KT3pvLUd1NGt2MUFIVDBrd1JuUk9CRnhRZmRhSWFwYThwZkV4NjZfZkoyX0tn?oc=5\" target=\"_blank\">oftheblue (오브더블루) - '풍선인간 (Aerotherapy)' | Line Distribution</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch NMIXX HAEWON fancam",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": "",
+    "thumbnailMetaFetch": null
+  },
+  {
     "id": "282a5a0b12d6722b05e4",
     "title": "헌재, 내년 1월 14일 '장애인 시외이동권' 재판소원 공개변론 - 뉴시스",
     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zUzZXelVrSHFNTFVnOWc0eHdoVWRPTWYzc1BSM0FhczduSjRYWm9iRngyQzhHeXJIWnVqOHNHLXE3czlnekxpVkI1NkRHdXVhTzcwV3QzZFhON3hEbUVBTNIBeEFVX3lxTE42aEpoaFlZNXdjY2FTQW45R0ZuR0xuNFNGN0U0WHpfUkU4WkN0V2NWaDVTdS1Xb3NTbUF2M0EtalRoZ2YzN01wc0N3dWhDUHpYOUh3XzVSam5FWVVsdVZ6NXl3SHF2SGpSODFBVktnWUludzlsVmhTQw?oc=5",
@@ -44959,6 +45631,42 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "600a89da27dc84f9034f",
+    "title": "[2026 APBC] 도쿄에 입성한 대표팀! 도쿄돔 현장 훈련 LIVE - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9ZQmFSMGJrUjBocUREekRtQWxVdHJfQm44UkdTa2k1YjZkd1VjMmpKVFRBWWlJb05PdkJoQ1pyVHBoaUhsNXR4TjIwcFowV1ZqbnBreUdn?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-11-11T02:25:47.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE9ZQmFSMGJrUjBocUREekRtQWxVdHJfQm44UkdTa2k1YjZkd1VjMmpKVFRBWWlJb05PdkJoQ1pyVHBoaUhsNXR4TjIwcFowV1ZqbnBreUdn?oc=5\" target=\"_blank\">[2026 APBC] 도쿄에 입성한 대표팀! 도쿄돔 현장 훈련 LIVE</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch 오해원 직캠",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
+    "id": "01faaacf091df60565a7",
+    "title": "현시점 최고 스타.. 걸그룹 베스티, 완전체 음방 소환 직후 만남 [릴레이마이크] - YouTube",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8xSTBkNndQdm4zTFh0My0wRXlxc3FsU0N1X09wVVlPWGdpUHBJRmFWOTRqLVJBbXVqTG13T2dLNlBYZXpIWDBHa3ljbHlySEZWdnFhcGpR?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.youtube.com",
+    "publishedAt": "2026-11-10T10:00:01.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE8xSTBkNndQdm4zTFh0My0wRXlxc3FsU0N1X09wVVlPWGdpUHBJRmFWOTRqLVJBbXVqTG13T2dLNlBYZXpIWDBHa3ljbHlySEZWdnFhcGpR?oc=5\" target=\"_blank\">현시점 최고 스타.. 걸그룹 베스티, 완전체 음방 소환 직후 만남 [릴레이마이크]</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">YouTube</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:youtube.com/watch 오해원 직캠",
+    "discoveredAt": "2026-12-09T07:42:17.415Z",
+    "status": "candidate",
+    "relevanceScore": 0
   },
   {
     "id": "275a0d1bd6c8998bda05",
