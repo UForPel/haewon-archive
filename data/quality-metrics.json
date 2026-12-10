@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-10T06:55:11.432Z",
+  "generatedAt": "2026-12-10T11:18:50.032Z",
   "discoveryRelevance": {
-    "totalCandidates": 1885,
+    "totalCandidates": 1922,
     "articleCandidates": 1289,
-    "videoCandidates": 596,
+    "videoCandidates": 633,
     "verifiedPublisherArticles": 219,
     "verifiedHaewonArticles": 136,
     "verifiedPublisherArticlesWithProvenanceThumbnail": 149,
@@ -14,13 +14,13 @@
     "defaultScope": "haewon-title-match"
   },
   "videoThumbnailAudit": {
-    "discoveryVideoCandidates": 596,
+    "discoveryVideoCandidates": 633,
     "explicitYoutubeUrlCandidates": 4,
     "explicitYoutubeUrlCandidatesInAdditionalMetadata": 1,
     "explicitYoutubeUrlCandidatesWithMatchingThumbnail": 3,
-    "unresolvedVideoCandidates": 592,
+    "unresolvedVideoCandidates": 629,
     "unresolvedWithThumbnailUrl": 92,
-    "unresolvedMissingThumbnail": 500,
+    "unresolvedMissingThumbnail": 537,
     "unresolvedRepeatedUnverifiedThumbnail": 90,
     "unresolvedWithProvenanceImage": 2,
     "unresolvedOtherUnverifiedThumbnail": 0,
@@ -31,7 +31,7 @@
     "interpretation": "Only explicit HTTPS YouTube video URLs found as complete URL values in public discovery metadata can identify a video for thumbnail matching. Repeated unverified wrapper images are counted but never treated as video thumbnails; opaque news-wrapper URLs are not decoded."
   },
   "articleUrlProvenance": {
-    "totalItems": 1885,
+    "totalItems": 1922,
     "itemsWithPublisherArticleUrl": 223,
     "bingNewsItems": 225,
     "newsisRssItems": 6,
@@ -210,7 +210,7 @@
       "news.google.com": 12
     },
     "sourceSiteHosts": {
-      "www.youtube.com": 380,
+      "www.youtube.com": 417,
       "www.newsis.com": 211,
       "youtu.be": 107,
       "www.xportsnews.com": 45,
@@ -431,16 +431,16 @@
       "twitter:image:src": 1
     },
     "unverifiedLegacyAssignments": 276,
-    "missingThumbnailCount": 1456,
+    "missingThumbnailCount": 1493,
     "sourceProvenanceCoverage": 36
   },
   "thumbnailMissingDiagnostics": {
-    "items": 1885,
-    "missing": 1456,
-    "classified": 1456,
+    "items": 1922,
+    "missing": 1493,
+    "classified": 1493,
     "unclassified": 0,
     "byReason": {
-      "google-news-wrapper-without-publisher-article-url": 1366,
+      "google-news-wrapper-without-publisher-article-url": 1403,
       "publisher-fetch-failed:forbidden": 15,
       "no-explicit-publisher-article-url": 5,
       "publisher-page-no-image-candidate": 47,
@@ -453,12 +453,12 @@
     "bySource": [
       {
         "source": "Google News",
-        "items": 1651,
-        "missing": 1378,
+        "items": 1688,
+        "missing": 1415,
         "missingWithPublisherArticleUrl": 0,
-        "missingWithSourceSiteUrl": 1298,
+        "missingWithSourceSiteUrl": 1335,
         "reasons": {
-          "google-news-wrapper-without-publisher-article-url": 1366,
+          "google-news-wrapper-without-publisher-article-url": 1403,
           "wrapper-only-not-followed": 12
         }
       },
@@ -1353,9 +1353,9 @@
     ]
   },
   "thumbnailAudit": {
-    "items": 1885,
+    "items": 1922,
     "withThumbnail": 429,
-    "missing": 1456,
+    "missing": 1493,
     "uniqueThumbnailUrls": 157,
     "repeatedUrlGroups": 1,
     "repeatedItems": 272,
@@ -1749,28 +1749,28 @@
   },
   "collection": {
     "newsQueriesRequested": 6,
-    "newsQueriesSuccessful": 5,
+    "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 50,
-    "newsQuerySuccessRate": 83,
+    "bingNewsCandidates": 18,
+    "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 36,
-    "newsCandidatesTotal": 1885,
-    "newsUniqueFetched": 82,
-    "newsAddedLastRun": 3,
-    "duplicateBeforeMergeLastRun": 9,
-    "duplicateGroupsCurrent": 1885,
+    "newsCandidatesTotal": 1922,
+    "newsUniqueFetched": 224,
+    "newsAddedLastRun": 37,
+    "duplicateBeforeMergeLastRun": 85,
+    "duplicateGroupsCurrent": 1922,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 91,
-      "after": 79,
-      "collapsed": 12,
+      "before": 309,
+      "after": 223,
+      "collapsed": 86,
       "method": "normalized exact headline first; canonical URL fallback"
     },
-    "publisherRssCandidates": 2,
+    "publisherRssCandidates": 1,
     "publisherRssStatus": "success",
     "publisherRssThumbnailEnrichment": {
       "attempted": 0,
@@ -1782,38 +1782,27 @@
       "failed": 0
     },
     "thumbnailEnrichment": {
-      "attempted": 1,
+      "attempted": 0,
       "found": 0,
       "assigned": 0,
       "duplicateRejected": 0,
       "wrapperOnly": 0,
-      "missing": 1,
+      "missing": 0,
       "failed": 0,
-      "results": [
-        {
-          "id": "f9f87ac8aa002efd6eb5",
-          "status": "missing",
-          "candidate": null,
-          "candidates": [],
-          "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/tv/%EC%97%91%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%A7%84%EC%A7%9C-12%EB%A1%9C-%ED%99%80%EC%AD%89-%ED%95%B4%EC%A1%8C%EB%84%A4%EA%B2%A8%EC%9A%B8-%EC%8A%A4%ED%8E%98%EC%85%9C-%EC%95%A8%EB%B2%94-%ED%99%8D%EB%B3%B4-%ED%86%A1%ED%86%A1/ar-AA2j6Z4P",
-          "sourceUrl": "",
-          "resolvedArticleUrl": "https://www.msn.com/ko-kr/entertainment/tv/%EC%97%91%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%A7%84%EC%A7%9C-12%EB%A1%9C-%ED%99%80%EC%AD%89-%ED%95%B4%EC%A1%8C%EB%84%A4%EA%B2%A8%EC%9A%B8-%EC%8A%A4%ED%8E%98%EC%85%9C-%EC%95%A8%EB%B2%94-%ED%99%8D%EB%B3%B4-%ED%86%A1%ED%86%A1/ar-AA2j6Z4P",
-          "resolvedArticleHost": "www.msn.com"
-        }
-      ]
+      "results": []
     }
   },
   "sources": [
     {
       "source": "Google News",
-      "items": 1651,
-      "withUrl": 1651,
+      "items": 1688,
+      "withUrl": 1688,
       "withPublisherArticleUrl": 0,
       "withThumbnail": 273,
-      "withDate": 1651,
+      "withDate": 1688,
       "urlCoverage": 100,
       "publisherArticleUrlCoverage": 0,
-      "thumbnailCoverage": 17,
+      "thumbnailCoverage": 16,
       "dateCoverage": 100
     },
     {
@@ -3033,8 +3022,8 @@
     {
       "source": "Google News RSS",
       "requested": 6,
-      "successful": 5,
-      "successRate": 83
+      "successful": 6,
+      "successRate": 100
     },
     {
       "source": "NMIXX YouTube Atom",
@@ -3053,13 +3042,13 @@
       "requested": 1,
       "successful": 1,
       "successRate": 100,
-      "candidates": 2
+      "candidates": 1
     }
   ],
   "classification": {
-    "items": 1885,
+    "items": 1922,
     "categoryCounts": {
-      "video": 596,
+      "video": 633,
       "interview": 92,
       "news": 1001,
       "event": 29,
@@ -4534,8 +4523,14 @@
     "broken": [],
     "rateLimited": 0,
     "unreachable": 0,
-    "thumbnailMissing": 1456,
+    "thumbnailMissing": 1493,
     "results": [
+      {
+        "kind": "article",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE81RnBsRU1yTENSX0syalNGOF92M01URzNsd1FOTVh1dy1Eb0E0NGl0YVRDSFNDbElVcDUwMExXd2lKZl9idWNoUXVZTzMzemxJbWIta1VB?oc=5",
+        "status": 200,
+        "ok": true
+      },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1kaTcwdlZMem56b0F0Q29Kc1VvampRNkF6NHUzUEpzS0Fyc3g2aE8yNHlhdUxGU1FkWWVsQW1sYkRiektYaVE4cG14QnlxaGNMQ1FDSGJR?oc=5",
@@ -4769,12 +4764,6 @@
         "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNblUzWUF1Rl9sU3RJaXdqSkVkRE1ZZFVsSW5FSU1XMGxSR25zZ2ZlNjhfMGhTSVYwQjNsTEJhNHRJU0htMzF6MzVpdmpnRlllQU1lMk9lT1hIYlR6MWF5VWx4WXV4dTU0dy1PX1lONF90eEZiX3hGcjVMWlFrdTAwUDRHbTdreEFCbW5Nc0pR?oc=5",
         "status": 200,
         "ok": true
-      },
-      {
-        "kind": "article",
-        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBkMV9nZzFWRmx1YTVGeXA4ODl3bGZTTWx1bGphUXhQUmdRSWc1UXptWHVvS2JKZ0VJQW10eFpMNDA5cTZLclBDcTFjeDVWb01UX0R1aEpR?oc=5",
-        "status": 200,
-        "ok": true
       }
     ]
   },
@@ -4787,7 +4776,7 @@
     "metaFound": 150,
     "metaAssigned": 0,
     "assignmentRate": null,
-    "latestRunAttempted": 1,
+    "latestRunAttempted": 0,
     "latestRunFound": 0,
     "latestRunAssigned": 0,
     "latestRunAssignmentRate": null,
@@ -7448,7 +7437,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-10T06:55:11.524Z",
+    "generatedAt": "2026-12-10T11:18:50.131Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
