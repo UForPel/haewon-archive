@@ -700,6 +700,17 @@
       "status": 429,
       "contentType": "text/html; charset=UTF-8",
       "responseFormat": "html"
+    },
+    {
+      "runId": "48491217118",
+      "sourceId": "google-news-rss",
+      "query": "오해원 NMIXX",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-10T06:55:06.752Z",
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
     }
   ]
 }
