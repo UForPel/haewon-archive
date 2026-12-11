@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.2.0",
+  "runId": "48690739951",
+  "startedAt": "2026-12-11T01:30:52.000Z",
+  "finishedAt": "2026-12-11T01:31:19.835Z",
+  "trigger": "workflow_dispatch",
+  "searchPackInput": "photo",
+  "queuedAt": "2026-12-11T01:30:45.000Z",
+  "queueDelayMs": 7000,
+  "previousScheduledProductionRunId": "48679903090",
+  "previousScheduledProductionCreatedAt": "2026-12-11T00:15:15.000Z",
+  "elapsedSincePreviousScheduledProductionMs": 4530000,
+  "mode": "production",
+  "status": "partial",
+  "countsScope": "nmixx-youtube",
+  "news": {
+    "fetched": 124,
+    "uniqueIncoming": 124,
+    "newUrlCandidates": 20,
+    "added": 18,
+    "deduplicationComparison": {
+      "before": 124,
+      "after": 123,
+      "collapsed": 1,
+      "method": "normalized exact headline first; canonical URL fallback"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "nmixx-youtube",
+      "outcome": "skipped",
+      "itemsSeen": 0
+    },
+    {
+      "sourceId": "google-news-rss",
+      "outcome": "partial",
+      "itemsSeen": 103,
+      "errorCode": "RSS_QUERY_FAILURES"
+    },
+    {
+      "sourceId": "bing-news-rss",
+      "outcome": "success",
+      "itemsSeen": 20
+    },
+    {
+      "sourceId": "newsis-rss",
+      "outcome": "success",
+      "itemsSeen": 1
+    }
+  ],
+  "queryFailures": [
+    {
+      "sourceId": "google-news-rss",
+      "query": "NMIXX Haewon photos",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "sourceId": "google-news-rss",
+      "query": "해원 팬사이트 프리뷰",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "sourceId": "google-news-rss",
+      "query": "site:newsis.com 엔믹스 해원",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    }
+  ],
+  "counts": {
+    "discovered": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "uncertain": 0
+  },
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "changedPaths": [
+    "data/collection-status.json",
+    "data/discovery.json",
+    "data/improvement-cycle.json",
+    "data/news-collection-status.json",
+    "data/quality-metrics.json",
+    "data/query-failure-history.json",
+    "data/video-thumbnail-health.json",
+    "data/run-logs"
+  ],
+  "durationMs": 27835,
+  "deployment": {
+    "outcome": "pending"
+  }
+}

@@ -722,6 +722,39 @@
       "status": 429,
       "contentType": "text/html; charset=UTF-8",
       "responseFormat": "html"
+    },
+    {
+      "runId": "48690739951",
+      "sourceId": "google-news-rss",
+      "query": "NMIXX Haewon photos",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-11T01:31:02.655Z",
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "runId": "48690739951",
+      "sourceId": "google-news-rss",
+      "query": "해원 팬사이트 프리뷰",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-11T01:31:02.655Z",
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "runId": "48690739951",
+      "sourceId": "google-news-rss",
+      "query": "site:newsis.com 엔믹스 해원",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-11T01:31:02.655Z",
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
     }
   ]
 }
