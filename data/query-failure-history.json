@@ -755,6 +755,17 @@
       "status": 429,
       "contentType": "text/html; charset=UTF-8",
       "responseFormat": "html"
+    },
+    {
+      "runId": "48778653263",
+      "sourceId": "google-news-rss",
+      "query": "site:youtube.com/watch NMIXX HAEWON fancam",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-11T12:02:51.991Z",
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
     }
   ]
 }

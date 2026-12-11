@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.2.0",
+  "runId": "48778653263",
+  "startedAt": "2026-12-11T12:02:44.000Z",
+  "finishedAt": "2026-12-11T12:03:09.797Z",
+  "trigger": "workflow_dispatch",
+  "searchPackInput": "video",
+  "queuedAt": "2026-12-11T12:02:37.000Z",
+  "queueDelayMs": 7000,
+  "previousScheduledProductionRunId": "48679903090",
+  "previousScheduledProductionCreatedAt": "2026-12-11T00:15:15.000Z",
+  "elapsedSincePreviousScheduledProductionMs": 42442000,
+  "mode": "production",
+  "status": "partial",
+  "countsScope": "nmixx-youtube",
+  "news": {
+    "fetched": 220,
+    "uniqueIncoming": 208,
+    "newUrlCandidates": 39,
+    "added": 37,
+    "deduplicationComparison": {
+      "before": 220,
+      "after": 207,
+      "collapsed": 13,
+      "method": "normalized exact headline first; canonical URL fallback"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "nmixx-youtube",
+      "outcome": "skipped",
+      "itemsSeen": 0
+    },
+    {
+      "sourceId": "google-news-rss",
+      "outcome": "partial",
+      "itemsSeen": 200,
+      "errorCode": "RSS_QUERY_FAILURES"
+    },
+    {
+      "sourceId": "bing-news-rss",
+      "outcome": "success",
+      "itemsSeen": 19
+    },
+    {
+      "sourceId": "newsis-rss",
+      "outcome": "success",
+      "itemsSeen": 1
+    }
+  ],
+  "queryFailures": [
+    {
+      "sourceId": "google-news-rss",
+      "query": "site:youtube.com/watch NMIXX HAEWON fancam",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    }
+  ],
+  "counts": {
+    "discovered": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "uncertain": 0
+  },
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "changedPaths": [
+    "data/collection-status.json",
+    "data/discovery.json",
+    "data/improvement-cycle.json",
+    "data/news-collection-status.json",
+    "data/quality-metrics.json",
+    "data/query-failure-history.json",
+    "data/video-thumbnail-health.json",
+    "data/run-logs"
+  ],
+  "durationMs": 25797,
+  "deployment": {
+    "outcome": "pending"
+  }
+}
