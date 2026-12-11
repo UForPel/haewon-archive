@@ -30596,7 +30596,8 @@
       "statusCode": 200,
       "errorCode": "",
       "resolvedImageHost": "image.newsis.com"
-    }
+    },
+    "thumbnailMetaCandidates": []
   },
   {
     "id": "655a22c990efe5fe8d88",
@@ -30766,6 +30767,47 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "56a3179f6826a21264c4",
+    "title": "엔믹스, 오늘(9일) 일본 베스트 앨범 발매..나고야 팬쇼케이스까지 '열일'",
+    "url": "https://osen.co.kr/article/G1112921152",
+    "publisherArticleUrl": "https://osen.co.kr/article/G1112921152",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1c1576cc1a40e4952fe668ab690687&url=https%3a%2f%2fosen.co.kr%2farticle%2fG1112921152&c=2095192427858570747&mkt=ko-kr",
+    "publisherHost": "osen.co.kr",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=NMIXX%20Haewon%20showcase&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1c1576cc1a40e4952fe668ab690687&url=https%3a%2f%2fosen.co.kr%2farticle%2fG1112921152&c=2095192427858570747&mkt=ko-kr",
+        "articleUrl": "https://osen.co.kr/article/G1112921152",
+        "host": "osen.co.kr"
+      }
+    ],
+    "publishedAt": "2026-12-08T16:01:00.000Z",
+    "description": "또한 9일 자정 NMIXX 일본 공식 유튜브 채널에 공개된 타이틀곡 '긴 소원 (Birthday Wish)' 일본어 버전 뮤직비디오는 경쾌한 비트, 화려한 사운드와 어우러지는 행복감 넘치는 분위기로 그려졌다.",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "OSEN",
+    "discoverySource": "bing-news-rss",
+    "query": "NMIXX Haewon showcase",
+    "discoveredAt": "2026-12-11T15:23:32.855Z",
+    "status": "candidate",
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "thumbnailMetaFetch": {
+      "status": "missing",
+      "publisherArticleUrl": "https://osen.co.kr/article/G1112921152",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://osen.co.kr/article/G1112921152",
+      "resolvedArticleHost": "osen.co.kr",
+      "fetchedAt": "2026-12-11T15:23:32.855Z",
+      "statusCode": 200,
+      "errorCode": ""
+    }
   },
   {
     "id": "3cc65fad68730ac7e942",
@@ -46669,7 +46711,12 @@
     "query": "해원 공연 행사",
     "discoveredAt": "2026-12-08T16:46:19.808Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "5a03ac7c9c54f8aafad1",
