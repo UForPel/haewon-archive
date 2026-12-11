@@ -711,6 +711,17 @@
       "status": 429,
       "contentType": "text/html; charset=UTF-8",
       "responseFormat": "html"
+    },
+    {
+      "runId": "48679903090",
+      "sourceId": "google-news-rss",
+      "query": "Haewon NMIXX interview",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-11T00:15:26.891Z",
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
     }
   ]
 }

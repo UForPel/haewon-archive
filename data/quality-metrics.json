@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T11:18:50.032Z",
+  "generatedAt": "2026-12-11T00:15:32.207Z",
   "discoveryRelevance": {
     "totalCandidates": 1922,
     "articleCandidates": 1289,
@@ -1749,25 +1749,25 @@
   },
   "collection": {
     "newsQueriesRequested": 6,
-    "newsQueriesSuccessful": 6,
+    "newsQueriesSuccessful": 5,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 18,
-    "newsQuerySuccessRate": 100,
+    "bingNewsCandidates": 31,
+    "newsQuerySuccessRate": 83,
     "youtubeStatus": "disabled",
     "videosTotal": 36,
     "newsCandidatesTotal": 1922,
-    "newsUniqueFetched": 224,
-    "newsAddedLastRun": 37,
-    "duplicateBeforeMergeLastRun": 85,
+    "newsUniqueFetched": 26,
+    "newsAddedLastRun": 0,
+    "duplicateBeforeMergeLastRun": 7,
     "duplicateGroupsCurrent": 1922,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 309,
-      "after": 223,
-      "collapsed": 86,
+      "before": 33,
+      "after": 26,
+      "collapsed": 7,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 1,
@@ -3022,8 +3022,8 @@
     {
       "source": "Google News RSS",
       "requested": 6,
-      "successful": 6,
-      "successRate": 100
+      "successful": 5,
+      "successRate": 83
     },
     {
       "source": "NMIXX YouTube Atom",
@@ -4521,7 +4521,7 @@
     "sampledItems": 40,
     "checked": 40,
     "broken": [],
-    "rateLimited": 0,
+    "rateLimited": 2,
     "unreachable": 0,
     "thumbnailMissing": 1493,
     "results": [
@@ -4558,8 +4558,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1IX2ZJTHhwcG9vZmZqT0V3UEllY0pQODZ0U0hfNFJwaTFReEZSSUhlWnJfaUowVTVKZFBhOGlaZUtkQlI5d0d4WXpWRGEyVG54Y0tmUVFn?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -4672,8 +4672,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBQZVRUMkllY1JjS2JrNk9MODhaeUlETVF6aDVkdm9FN0JORi1TUlBYSDFWLUoyV1JjY1hvcEJ4aTl4aXNhNkZOcnRwNHRkaXJZNGVuTVZ3?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -7437,7 +7437,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-10T11:18:50.131Z",
+    "generatedAt": "2026-12-11T00:15:32.297Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -9366,16 +9366,17 @@
     "sampledUniqueUrls": 12,
     "checked": 12,
     "nonImage": [],
-    "broken": [
+    "broken": [],
+    "unreachable": [
       {
         "url": "https://cdn.sportalkorea.com/news/photo/202610/2025052909553648816_2725470_1793077511.jpg",
-        "status": 404,
-        "contentType": "text/html; charset=utf-8",
+        "status": null,
+        "contentType": "",
         "ok": false,
-        "isImage": false
+        "isImage": false,
+        "error": "The operation was aborted due to timeout"
       }
     ],
-    "unreachable": [],
     "rateLimited": [],
     "results": [
       {
@@ -9408,10 +9409,11 @@
       },
       {
         "url": "https://cdn.sportalkorea.com/news/photo/202610/2025052909553648816_2725470_1793077511.jpg",
-        "status": 404,
-        "contentType": "text/html; charset=utf-8",
+        "status": null,
+        "contentType": "",
         "ok": false,
-        "isImage": false
+        "isImage": false,
+        "error": "The operation was aborted due to timeout"
       },
       {
         "url": "https://img1.newsis.com/2026/10/23/NISI20261023_0002272013_web.jpg",
@@ -9734,111 +9736,112 @@
     "redirectPolicy": "standard-http-follow-only",
     "bypassAttempted": false,
     "sampled": 12,
-    "offset": 28,
+    "offset": 64,
     "checked": 12,
     "total": 136,
     "counts": {
-      "http-responded": 6,
-      "blocked": 2,
+      "http-responded": 7,
+      "blocked": 4,
       "paywall": 0,
-      "not-found": 4,
-      "uncertain": 0
+      "not-found": 0,
+      "uncertain": 1
     },
     "results": [
       {
-        "articleId": "d103d78ba96bc58b409f",
-        "url": "https://mydaily.co.kr/page/view/2024092818150000890",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.mydaily.co.kr",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "3bbd95a333f1ae79efdc",
-        "url": "https://www.bntnews.co.kr/article/view/bnt202408300086",
-        "status": 403,
-        "state": "blocked",
-        "finalHost": "www.bntnews.co.kr",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "2bdcb63cc45e0a446bd8",
-        "url": "https://www.inven.co.kr/board/webzine/2097/2313909?category=_%EC%B9%B4",
-        "status": 404,
-        "state": "not-found",
-        "finalHost": "www.inven.co.kr",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "b37a5009be7372f08cbb",
-        "url": "https://biz.chosun.com/entertainment/enter_general/2024/07/18/XH24HR34ZQQDRAW7QI2RIQZMLM/",
+        "articleId": "b73b0b6718cd750a66a5",
+        "url": "https://biz.chosun.com/en/en-entertainment/2025/02/24/IROSHWQZQRHFXL6BLQT753LDA4/",
         "status": 200,
         "state": "http-responded",
         "finalHost": "biz.chosun.com",
         "method": "HEAD"
       },
       {
-        "articleId": "2f3af607ca1ec5db5440",
-        "url": "https://www.hankooki.com/news/articleView.html?idxno=153478",
-        "status": 404,
-        "state": "not-found",
-        "finalHost": "www.hankooki.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "66c296a7f618669fd99b",
-        "url": "https://www.wikitree.co.kr/articles/839103",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.wikitree.co.kr",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "8a3321f6676aed137f5f",
-        "url": "https://technosports.co.in/nmixxs-haewon-withdraws-from-music/",
-        "status": 403,
-        "state": "blocked",
-        "finalHost": "technosports.co.in",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "f7fabbf8ab78fa7dce01",
-        "url": "https://www.soompi.com/article/1870023wpp/nmixxs-haewon-sits-out-music-bank-in-barcelona-due-to-health",
+        "articleId": "288ac9019343bb06260d",
+        "url": "https://www.soompi.com/article/1724678wpp/nmixxs-haewon-sits-out-todays-concert-in-mexico-due-to-health",
         "status": 200,
         "state": "http-responded",
         "finalHost": "www.soompi.com",
         "method": "HEAD"
       },
       {
-        "articleId": "111ed8fab5e31271ce51",
-        "url": "https://biz.chosun.com/en/en-entertainment/2026/12/08/7OVM5DOAQFFOLNNJB4EWXKO6HY/",
+        "articleId": "772e453cc3cd4b9b3a7e",
+        "url": "https://www.nme.com/news/music/nmixx-haewon-cover-sabrina-carpenter-please-please-please-3823592",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "biz.chosun.com",
+        "finalHost": "www.nme.com",
         "method": "HEAD"
       },
       {
-        "articleId": "46854f9a1c9db7b51425",
-        "url": "https://sbsstar.net/article/N1008873486/nmixxs-haewon-checks-her-look-and-poses-with-a-cheek-poke",
+        "articleId": "923e91ee0f5573745401",
+        "url": "https://www.allkpop.com/article/2024/10/nmixxs-haewon-selected-as-endorsement-model-for-bb-lab",
+        "status": 403,
+        "state": "blocked",
+        "finalHost": "www.allkpop.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "36046f8feaba91d4fded",
+        "url": "https://www.allkpop.com/article/2024/09/nmixx-haewon-zeas-dongjun-to-appear-on-running-man",
+        "status": 403,
+        "state": "blocked",
+        "finalHost": "www.allkpop.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "6c1b35df3ea9538b743b",
+        "url": "https://www.allkpop.com/article/2024/08/nmixxs-haewon-showcases-variety-show-skills-on-radio-star",
+        "status": 403,
+        "state": "blocked",
+        "finalHost": "www.allkpop.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "d3c9d850e5d6c9900bc3",
+        "url": "https://www.inven.co.kr/board/webzine/2097/2298155?sort=prd",
+        "status": null,
+        "state": "uncertain",
+        "finalHost": "",
+        "method": "HEAD",
+        "error": "TimeoutError"
+      },
+      {
+        "articleId": "32964a7facfebdec9f38",
+        "url": "https://www.mk.co.kr/en/hot-issues/11070438",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "sbsstar.net",
+        "finalHost": "www.mk.co.kr",
         "method": "HEAD"
       },
       {
-        "articleId": "9dca85b63514c793581e",
-        "url": "https://en.sportalkorea.com/news/articleView.html?idxno=48591",
-        "status": 404,
-        "state": "not-found",
-        "finalHost": "en.sportalkorea.com",
+        "articleId": "b9889446cfd423ab2196",
+        "url": "https://timesofindia.indiatimes.com/entertainment/k-pop/music/news/nmixxs-haewon-to-perform-seated-after-minor-back-injury-at-midyear-special-music-core-in-japan/articleshow/111332943.cms",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "timesofindia.indiatimes.com",
         "method": "HEAD"
       },
       {
-        "articleId": "5d6fe07de3f66983abd4",
-        "url": "https://en.sportalkorea.com/news/articleView.html?idxno=48308",
-        "status": 404,
-        "state": "not-found",
-        "finalHost": "en.sportalkorea.com",
+        "articleId": "2cb9f94fed4fc8a84db3",
+        "url": "https://tribune.com.pk/story/2474873/nmixxs-haewon-to-perform-sitting-down-after-sustaining-minor-back-injury",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "tribune.com.pk",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "e74f0cd5f348cd454df9",
+        "url": "https://www.mk.co.kr/en/musics/10921328",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.mk.co.kr",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "5d259a8cb6440d59d5c1",
+        "url": "https://www.tempo.co/hiburan/mengenal-haewon-nmixx-yang-ungkap-perasaannya-tentang-musik-grupnya-di-bubble-165511",
+        "status": 403,
+        "state": "blocked",
+        "finalHost": "www.tempo.co",
         "method": "HEAD"
       }
     ]
