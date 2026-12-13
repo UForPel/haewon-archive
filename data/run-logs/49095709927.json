@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.2.0",
+  "runId": "49095709927",
+  "startedAt": "2026-12-13T10:00:00.000Z",
+  "finishedAt": "2026-12-13T10:00:39.457Z",
+  "trigger": "workflow_dispatch",
+  "searchPackInput": "video",
+  "queuedAt": "2026-12-13T09:59:54.000Z",
+  "queueDelayMs": 6000,
+  "previousScheduledProductionRunId": "49044487383",
+  "previousScheduledProductionCreatedAt": "2026-12-13T00:13:53.000Z",
+  "elapsedSincePreviousScheduledProductionMs": 35161000,
+  "mode": "production",
+  "status": "partial",
+  "countsScope": "nmixx-youtube",
+  "news": {
+    "fetched": 218,
+    "uniqueIncoming": 153,
+    "newUrlCandidates": 14,
+    "added": 13,
+    "deduplicationComparison": {
+      "before": 218,
+      "after": 152,
+      "collapsed": 66,
+      "method": "normalized exact headline first; canonical URL fallback"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "nmixx-youtube",
+      "outcome": "skipped",
+      "itemsSeen": 0
+    },
+    {
+      "sourceId": "google-news-rss",
+      "outcome": "partial",
+      "itemsSeen": 200,
+      "errorCode": "RSS_QUERY_FAILURES"
+    },
+    {
+      "sourceId": "bing-news-rss",
+      "outcome": "success",
+      "itemsSeen": 17
+    },
+    {
+      "sourceId": "newsis-rss",
+      "outcome": "success",
+      "itemsSeen": 1
+    }
+  ],
+  "queryFailures": [
+    {
+      "sourceId": "google-news-rss",
+      "query": "site:youtube.com/watch 오해원 직캠",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    }
+  ],
+  "counts": {
+    "discovered": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "uncertain": 0
+  },
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "changedPaths": [
+    "data/collection-status.json",
+    "data/discovery.json",
+    "data/improvement-cycle.json",
+    "data/news-collection-status.json",
+    "data/quality-metrics.json",
+    "data/query-failure-history.json",
+    "data/video-thumbnail-health.json",
+    "data/run-logs"
+  ],
+  "durationMs": 39457,
+  "deployment": {
+    "outcome": "pending"
+  }
+}

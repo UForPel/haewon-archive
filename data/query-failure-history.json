@@ -766,6 +766,17 @@
       "status": 429,
       "contentType": "text/html; charset=UTF-8",
       "responseFormat": "html"
+    },
+    {
+      "runId": "49095709927",
+      "sourceId": "google-news-rss",
+      "query": "site:youtube.com/watch 오해원 직캠",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-13T10:00:06.640Z",
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
     }
   ]
 }
