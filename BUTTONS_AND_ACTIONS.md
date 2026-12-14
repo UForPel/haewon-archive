@@ -2704,3 +2704,9 @@ Haewon Archive 다음 개발을 진행해. 최신 main `0439bdaf77a9338f89fe1587
 - Protected PRs #182/#180/#94/#93/#92 remain open and untouched. PR #214 changed no data paths, so the 273 legacy shared-image records, existing thumbnail metadata and all review states remain unchanged.
 - Cloudflare Worker/DO runtime remains inactive: existing Worker guard requires an explicit enable flag and binding; DO fetch returns 423. This PR did not touch either entrypoint or Wrangler configuration. No Cloudflare account, Secret, GitHub App, binding, migration, Cron, deployment, external publisher, live polling or dispatch was used. Actual Free quota and account usage remain unverified.
 - The publisher remains pure logic + Mock. No external checkpoint has been published; append-only guarantees still depend on a separately administered provider and, for cryptographic tail-truncation detection, an independently sourced trusted-head digest.
+
+
+## 2026-12-14 — Trusted-head recovery contract
+- No user-facing control added. Publication/recovery remain Mock-only backend contracts.
+- Recovery is read-only; missing/invalid head, rollback and divergence are explicit. No automatic repair or overwrite action.
+- Regression coverage: tests/trusted-head-merkle.test.mjs.
