@@ -4492,3 +4492,12 @@ Open a PR, verify exact-head full CI, review code diffs for Cloudflare compatibi
 
 - Final live Actions inventory after merge: 1,197 runs across 12 pages (pull_request=384, push=695, schedule=94, workflow_dispatch=24). Historical conclusions across the full inventory: success=596, failure=337, cancelled=263, startup_failure=1; these are historical aggregate counts, not a current health claim. Latest PR verification is the successful exact-head run 49230969633; no post-merge run exists for the squash SHA.
 - Final verification also confirmed only the five pre-existing protected PRs #182/#180/#94/#93/#92 remain open; PR #216 is merged. Pages artifact `github-pages` ID 16719136948 is unexpired (1,700,886 bytes) from Production #737; that deploy predates this PR. Current main at time of this note: 58f4ff74ea793d79b8153f7e87dc6f2868e95a1d.
+
+
+## 2026-12-14 — PR #216 follow-up: consistency, history and CAS recovery
+- Started from live main `a21fc037712a44b1475fc9ce07cb7c292aac5c14`; requested base matched exactly. Initial live inventory: 1,197 Actions runs over 12 pages; five protected PRs #182/#180/#94/#93/#92 open.
+- Added `createMerkleConsistencyProof` / `verifyMerkleConsistencyProof` for v1 append-prefix continuity. Proof contains old prefix and appended suffix digests (O(n)); no compact-proof claim.
+- Added `verifyIndependentTrustedHeadHistory`: verifies every record digest and latest inclusion proof, stream continuity, genesis zero parent, previous-record digest links, and strictly increasing checkpoint leaf/sequence bounds.
+- Hardened publication to validate stored history before idempotency/CAS, validate consistency against prior head, reread and validate after append, reconcile CAS races, and mark write-then-throw as ambiguous so a retry can safely discover the committed head.
+- Added Mock tests for valid/tampered consistency proofs, valid-record forks, concurrent duplicate writers, competing writers, lost acknowledgement/retry, and tampered stored history. PR #210 bounded audit and publisher recovery not modified.
+- No external service, Cloudflare account, Secret, GitHub App, binding, migration, Cron, deployment, live polling or dispatch. Actual Free quota/usage unverified. Exact-head CI/PR/merge pending.
