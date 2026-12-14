@@ -2231,3 +2231,15 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - [x] Add deterministic Mock regression tests; final exact PR HEAD `a45aae617bae9a22513dc71540e90dad7149cf99` passed run `49230969633` (400/400 + committed-data validation).
 - [x] Merge PR #216 as `68138b002622f50f2607f4dbec3115a8d75c4111`.
 - [ ] Future: separately approve and evaluate an independently administered durable provider, access/retention controls and identity model before any connection. No Cloudflare account, Secret, GitHub App, binding, migration, Cron or deployment is authorized here; actual Free quota/usage remains unverified.
+
+
+## 2026-12-14 — Trusted-head consistency follow-up
+- [x] Add Merkle v1 append-consistency proof with explicit old-prefix and appended-suffix digest verification.
+- [x] Verify the entire trusted-head history chain and reject forks, tampering, truncation and broken parent links.
+- [x] Cover duplicate CAS races, competing writers and lost acknowledgement after durable mock commit.
+- [ ] Run exact-head CI, inspect full logs and resolve failures before merge.
+- [ ] Keep future real-provider integration separately gated; actual Free quota/usage remains unverified.
+
+- [x] Bind every stored trusted-head Merkle root to the exact supplied checkpoint prefix on initial validation, CAS race reconciliation and post-write validation.
+- [x] Exact-head CI: PR #217 HEAD `cd02997c21dba6dfb83037b3a66f0f66203b5614`, run `49232295157`, 407/407 tests + committed archive-data validation.
+- [ ] Merge PR #217 with expected exact HEAD and verify resulting main; no external integration or deployment.

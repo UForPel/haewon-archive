@@ -1165,3 +1165,12 @@ The SHA-256 chain provides tamper-evident consistency checks over the retained w
 ## 2026-12-14 — Independent trusted-head Merkle record
 - Adopt versioned trusted-head envelope with domain-separated Merkle leaves/nodes, full-prefix root verification, latest-leaf inclusion proof, previous trusted-head digest and atomic append contract.
 - Recovery fails closed for missing/invalid anchor, rollback and divergence; local-ahead state is checkpoint lag. Provider, identity, credentials, quota and deployment remain unactivated.
+
+
+## 2026-12-14 — Merkle append consistency and trusted-head history
+- Retain Merkle v1's duplicate-last tree and trusted-head schema v1. Add a transparent consistency proof carrying the previous leaf prefix plus appended suffix; verify both roots and exact leaf counts. This is O(n), deliberately not described as compact RFC6962.
+- Validate trusted-head history as a linked append-only chain before and after CAS. A successful commit with lost acknowledgement is reconciled only after rereading and validating the exact committed record. Competing children of one parent cannot both publish.
+- No external storage/provider, Cloudflare account, credentials, binding, migration, Cron or deployment is enabled. Actual Free quota/usage unverified.
+
+- History verification accepts the candidate checkpoint chain and verifies every historical trusted-head root against the exact prefix length recorded by that head. The same binding is required for pre-CAS validation, lost-race rereads and post-CAS validation.
+- Exact PR #217 HEAD `cd02997c21dba6dfb83037b3a66f0f66203b5614` passed CI `49232295157` (407/407, committed-data validation success).

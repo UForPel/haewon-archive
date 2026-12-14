@@ -2834,3 +2834,11 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - Added a Mock-only independent trusted-head envelope, domain-separated Merkle root/inclusion proof, prefix binding, append-only CAS contract, idempotent publication and read-only recovery classifications. PR #210 bounded audit and publisher recovery unchanged.
 - No post-merge check run exists for the squash SHA; PR verification is pull_request-only. No Production/Pages run was triggered by markdown/cloudflare-only paths. Latest prior Production #737 / `49216976162` and Pages deploy succeeded.
 - Protected PRs remain open and untouched; 273 legacy images, thumbnail metadata and all review states preserved. No external service/Cloudflare integration or deployment. Actual Free quota/usage unverified.
+
+
+## 2026-12-14 — Trusted-head consistency and CAS hardening
+- Feature branch adds v1 transparent Merkle consistency proof, complete trusted-head chain verification, CAS competing-writer handling and ambiguous-ack retry reconciliation. Proof size is O(n), not compact.
+- Mock tests cover proof tampering, forked history, concurrent writers, duplicate replay and response loss after commit. PR #210 bounded audit and publisher recovery unchanged.
+- Exact-head CI, PR review and merge pending. No external runtime or account access; actual Free quota/usage unverified.
+
+- PR #217 final exact HEAD `cd02997c21dba6dfb83037b3a66f0f66203b5614` passed Actions `49232295157`: 407/407 tests, zero failures, committed-data validation success. Every history reread is now bound to the supplied checkpoint prefixes. PR open; merge pending.

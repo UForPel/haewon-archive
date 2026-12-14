@@ -1355,3 +1355,13 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 ## 2026-12-14 — Independent trusted-head Merkle recovery
 - Added Mock-only trusted-head envelope, Merkle inclusion proof, prefix binding, append-only CAS contract and read-only recovery classifications.
 - PR #210 bounded audit and publisher recovery unchanged. Archive data, 273 legacy images, thumbnails and review states preserved. No external connection or Cloudflare runtime; actual Free quota/usage unverified.
+
+
+## 2026-12-14 — Merkle consistency and trusted-head concurrency
+- PR #216 follow-up: added transparent v1 Merkle append-consistency proofs, full trusted-head history chain validation, competing-writer CAS handling and lost-acknowledgement reconciliation, all Mock-only.
+- Consistency proof explicitly carries the old prefix and appended suffix checkpoint digests (O(n)); it is not a compact RFC6962 proof. Preserve schema v1 duplicate-last tree semantics.
+- PR #210 bounded audit and publisher recovery are untouched. No external service, Cloudflare account, Secret, GitHub App, binding, migration, Cron, deployment, poll or dispatch. Actual Free quota/usage unverified.
+
+- Exact PR #217 HEAD `cd02997c21dba6dfb83037b3a66f0f66203b5614` passed Actions run `49232295157`: 407/407 tests, zero failures, committed archive-data validation passed. History validation now binds every stored record's Merkle root to the corresponding prefix of the supplied checkpoint chain during pre-CAS, race reconciliation and post-CAS reads.
+
+- The trusted-head Mock now models the latest-head pin separately from append-only history; deleting the history tail while the pinned head remains is rejected. Coordinated rollback of both views is outside what one adapter can prove and requires the independent administrative trust boundary/pin.

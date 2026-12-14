@@ -90,3 +90,15 @@ No external publisher, Git repository, transparency log, timestamping service, C
 ### Recovery classification refinement — 2026-12-14
 - Recovery first validates the independently held trusted-head digest and latest-leaf inclusion proof. It then verifies the local chain; a shorter valid local chain is rollback, a same-length substituted chain is divergence, and a longer local chain is checkpoint-behind only when the anchored prefix matches.
 - A local prefix mismatch is never reported as ordinary lag. The operation remains read-only and fails closed.
+
+
+## 2026-12-14 — Merkle consistency and trusted-head CAS recovery
+- `createMerkleConsistencyProof(checkpointDigests, oldLeafCount)` emits schema v1 old-prefix and appended-suffix leaf digests plus both roots. `verifyMerkleConsistencyProof` checks counts, every digest and recomputed roots against the previously trusted root and candidate root. This transparent proof is O(n); it is intentionally not a compact RFC6962 consistency proof and preserves the existing duplicate-last v1 Merkle tree.
+- `verifyIndependentTrustedHeadHistory` validates every stored record's canonical trusted-head digest and latest inclusion proof, one stream identity, zero genesis parent, parent-digest linkage, stable first sequence, and strictly increasing leaf count/last sequence. Missing/truncated/reordered/forked/tampered histories fail closed.
+- Publication validates the entire stored history before treating a head as idempotent, verifies the prior-to-new Merkle prefix, and revalidates the full history/head after CAS. A false CAS is reconciled only by a fully verified reread. A write-then-throw is surfaced as `trusted-head-append-outcome-ambiguous`; retry safely discovers an exact committed record as `already-present` without appending twice.
+- Mock coverage includes consistency proof success/tampering, forked but individually valid records, duplicate concurrent publishers, competing parent children, lost acknowledgement after commit and corrupted history.
+- Existing PR #210 bounded audit and publisher recovery remain unchanged. No external service, Cloudflare account, Secret, GitHub App, binding, migration, Cron, deployment, polling or dispatch. Actual Free quota/usage unverified.
+
+- When the current checkpoint chain is available, `verifyIndependentTrustedHeadHistory` verifies every historical record against `checkpoints.slice(0, record.leafCount)`, not only its self-contained latest-leaf inclusion proof. Publication supplies that chain on initial store reads, failed-CAS reconciliation and post-append reads. This detects validly linked records whose roots describe a different checkpoint prefix.
+
+- Trust limitation: a single adapter cannot cryptographically prove that it has not truncated both its own history and its own latest-head response in concert. The latest-head pin must be independently administered or retained through a separate trust channel. The Mock models separate head/history state and rejects history-only tail truncation; this does not simulate an external provider.
