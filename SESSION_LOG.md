@@ -4480,3 +4480,12 @@ Open a PR, verify exact-head full CI, review code diffs for Cloudflare compatibi
 - No external service, Cloudflare account, Secret, GitHub App, binding, migration, Cron, deployment, polling or dispatch. Actual Free quota/usage unverified. Exact-head CI and merge pending.
 
 - CI failure analysis: run 49230526907 exposed an `await` in a non-async assertion callback; fixed by resolving the alternate fixture before `assert.rejects`. Run 49230669931 then confirmed all five tests except the expected prefix-rewrite error label; corrected prefix validation order and added explicit same-length divergence recovery coverage. Run 49230742894 passed its exact tested HEAD `6954b7643c349c763c02758a69f71ad58d1861ab` (395/395 tests and committed data validation), but later recovery-classification hardening and divergence test mean the new final HEAD still requires its own exact-head CI.
+
+
+## 2026-12-14 — PR #216 merge and verification closure
+- PR #216 merged by squash as `68138b002622f50f2607f4dbec3115a8d75c4111`; exact final PR HEAD `a45aae617bae9a22513dc71540e90dad7149cf99`.
+- Exact-head Actions run `49230969633` succeeded on that exact PR HEAD: 400/400 tests passed, 0 failed; committed archive-data validation passed. Earlier failed attempts and their causes/fixes are recorded above. The final test includes Merkle inclusion, trusted-head CAS/replay, rollback, checkpoint lag, prefix rewrite, tampering and divergent-history recovery.
+- Post-merge main is `68138b002622f50f2607f4dbec3115a8d75c4111`. No check runs were attached to the squash merge SHA; `pull-request-verification.yml` is pull_request-only, so exact-PR-head CI is the available CI evidence. Production workflow ignores markdown and cloudflare-only changes, so no Production/Pages deployment was triggered by this PR.
+- Latest independently inspected Production run #737 / `49216976162` was scheduled and successful; its test/collect/validate/data commit/Pages artifact/deploy/finalize steps all passed. This is the existing deployment, not a deployment of PR #216.
+- PR #210 bounded audit and existing publisher recovery were not changed. Protected PRs #182/#180/#94/#93/#92 remain open and untouched. PR #216 changed no archive data paths; 273 legacy shared-image records, thumbnails and every existing review state remain unchanged.
+- No external service, Cloudflare account, Secret, GitHub App, binding, migration, Cron, deployment, live polling or dispatch was used. Actual Cloudflare Free quota and usage remain unverified.
