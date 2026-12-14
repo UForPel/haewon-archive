@@ -2247,6 +2247,6 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 
 ## 2026-12-14 — Trusted-head consistency PR #217 closure
 - [x] Merge PR #217 as `f34b4ed245fdcaa71ca916468c8ea9161e21eaee`.
-- [x] Exact PR HEAD `3a43878cdfe4a3a7ac7e0b6ce2887aa25459599` passed Actions `49232586579`: 408/408 tests and committed archive-data validation.
+- [x] Exact PR HEAD `3a43878cdfe4a3a7ac7e0b6cbe2887aa25459599` passed Actions `49232586579`: 408/408 tests and committed archive-data validation.
 - [x] Preserve PR #210 bounded audit/publisher recovery and all protected archive data/review states.
 - [ ] Future compact Merkle consistency proof remains a separate optimization; current proof is transparent O(n). Any external provider requires separate approval and an independent trust boundary. Actual Free quota/usage unverified.
