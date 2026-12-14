@@ -2716,3 +2716,5 @@ Haewon Archive 다음 개발을 진행해. 최신 main `0439bdaf77a9338f89fe1587
 - No UI action or external integration added. Mock publication now validates the complete history chain and consistency proof before CAS and validates persisted history after CAS.
 - A write whose acknowledgement is lost is explicitly ambiguous; retry reconciles by reading the complete trusted history and returns already-present only for the exact verified head. Competing writers cannot overwrite or truncate the first accepted child.
 - Proof mode is transparent O(n) full-leaf prefix, not compact. No automatic repair, local history rewrite, external service, credential, binding or deployment.
+
+- Every history read during publication now validates each stored Merkle root against the matching prefix of the candidate checkpoint chain, including conflict and post-CAS rereads. Exact PR #217 HEAD `cd02997c21dba6dfb83037b3a66f0f66203b5614` passed run `49232295157` (407/407 + committed-data validation); PR merge remains pending.
