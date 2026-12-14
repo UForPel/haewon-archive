@@ -1361,3 +1361,5 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - PR #216 follow-up: added transparent v1 Merkle append-consistency proofs, full trusted-head history chain validation, competing-writer CAS handling and lost-acknowledgement reconciliation, all Mock-only.
 - Consistency proof explicitly carries the old prefix and appended suffix checkpoint digests (O(n)); it is not a compact RFC6962 proof. Preserve schema v1 duplicate-last tree semantics.
 - PR #210 bounded audit and publisher recovery are untouched. No external service, Cloudflare account, Secret, GitHub App, binding, migration, Cron, deployment, poll or dispatch. Actual Free quota/usage unverified.
+
+- Exact PR #217 HEAD `cd02997c21dba6dfb83037b3a66f0f66203b5614` passed Actions run `49232295157`: 407/407 tests, zero failures, committed archive-data validation passed. History validation now binds every stored record's Merkle root to the corresponding prefix of the supplied checkpoint chain during pre-CAS, race reconciliation and post-CAS reads.
