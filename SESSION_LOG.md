@@ -4504,3 +4504,5 @@ Open a PR, verify exact-head full CI, review code diffs for Cloudflare compatibi
 
 - Exact-head CI run `49232295157` for final PR #217 HEAD `cd02997c21dba6dfb83037b3a66f0f66203b5614` completed successfully: 407 tests passed, 0 failed; committed archive-data validation passed. The immediately preceding failed run `49232156669` was caused by a literal escaped newline in the new test file (`SyntaxError` at line 25); corrected to a real source newline and rerun. The successful final run includes the corrected test.
 - Follow-up hardening passes the candidate checkpoint chain into every history reread (initial, CAS race reconciliation, post-write) so all stored record roots are verified against their exact checkpoint prefixes. PR #217 is open; merge/post-merge validation pending.
+
+- Refined the Mock adapter to store `readTrustedHead` independently from the history array. Added a regression proving that truncating history while the independently held head pin remains is rejected. A malicious adapter that rewrites both views consistently remains outside local proof; an independently administered pin/authority is required.
