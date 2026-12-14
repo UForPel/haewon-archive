@@ -1350,3 +1350,8 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Protected PRs #182/#180/#94/#93/#92 remain open and untouched. PR #214 changed no data paths, so the 273 legacy shared-image records, existing thumbnail metadata and all review states remain unchanged.
 - Cloudflare Worker/DO runtime remains inactive: existing Worker guard requires an explicit enable flag and binding; DO fetch returns 423. This PR did not touch either entrypoint or Wrangler configuration. No Cloudflare account, Secret, GitHub App, binding, migration, Cron, deployment, external publisher, live polling or dispatch was used. Actual Free quota and account usage remain unverified.
 - The publisher remains pure logic + Mock. No external checkpoint has been published; append-only guarantees still depend on a separately administered provider and, for cryptographic tail-truncation detection, an independently sourced trusted-head digest.
+
+
+## 2026-12-14 — Independent trusted-head Merkle recovery
+- Added Mock-only trusted-head envelope, Merkle inclusion proof, prefix binding, append-only CAS contract and read-only recovery classifications.
+- PR #210 bounded audit and publisher recovery unchanged. Archive data, 273 legacy images, thumbnails and review states preserved. No external connection or Cloudflare runtime; actual Free quota/usage unverified.
