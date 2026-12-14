@@ -1690,3 +1690,5 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 
 - Publication must pass the candidate checkpoint chain into every trusted-history reread, including CAS conflict and post-append verification, so each historical Merkle root is checked against its exact checkpoint prefix—not merely its own inclusion proof.
 - PR #217 exact HEAD `cd02997c21dba6dfb83037b3a66f0f66203b5614` passed run `49232295157` (407/407 tests and committed-data validation). This is PR-head evidence; merge remains separate.
+
+- The adapter's latest-head pin must be independently held from its append-only history. A reader that truncates both views consistently cannot prove its own truncation; do not claim otherwise. Mock coverage keeps the pin separate and detects history-only tail truncation.
