@@ -4506,3 +4506,10 @@ Open a PR, verify exact-head full CI, review code diffs for Cloudflare compatibi
 - Follow-up hardening passes the candidate checkpoint chain into every history reread (initial, CAS race reconciliation, post-write) so all stored record roots are verified against their exact checkpoint prefixes. PR #217 is open; merge/post-merge validation pending.
 
 - Refined the Mock adapter to store `readTrustedHead` independently from the history array. Added a regression proving that truncating history while the independently held head pin remains is rejected. A malicious adapter that rewrites both views consistently remains outside local proof; an independently administered pin/authority is required.
+
+
+## 2026-12-14 — PR #217 merged and verified
+- PR #217 merged by squash as `f34b4ed245fdcaa71ca916468c8ea9161e21eaee`; final PR HEAD `3a43878cdfe4a3a7ac7e0b6ce2887aa25459599`? (recorded exact PR HEAD from GitHub: `3a43878cdfe4a3a7ac7e0b6ce2887aa25459599`).
+- Exact final PR-head Actions run `49232586579` passed on SHA `3a43878cdfe4a3a7ac7e0b6ce2887aa25459599`: 408/408 tests, zero failures; committed archive-data validation passed. No post-merge checks were attached to squash SHA; do not misrepresent PR-head CI as post-merge CI.
+- Merge did not touch archive data paths, 273 legacy images, thumbnails or review states. Protected PRs #182/#180/#94/#93/#92 remain open and untouched. PR #210 bounded audit and publisher recovery unchanged.
+- Latest Production #737 / `49216976162` remains the prior successful scheduled deployment; Pages artifact `16719136948` remains unexpired. No Production or Pages deployment was triggered by this code/docs-only PR. No external service/Cloudflare account/Secret/GitHub App/binding/migration/Cron/deployment/poll/dispatch. Actual Free quota/usage unverified.
