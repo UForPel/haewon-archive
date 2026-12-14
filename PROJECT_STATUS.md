@@ -2827,3 +2827,10 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - PR #210 bounded audit and publisher recovery preserved. No external runtime/service connected. Exact-head CI, merge, Production and Pages pending; actual Free quota/usage unverified.
 
 - Latest prior CI run 49230742894 passed on exact SHA 6954b7643c349c763c02758a69f71ad58d1861ab (395/395 tests and committed data validation). Subsequent recovery classification hardening added explicit divergent-history handling and a regression test; the updated HEAD is awaiting its own exact-head CI. Do not treat the earlier green run as validation of later commits.
+
+
+## 2026-12-14 — Trusted-head Merkle recovery merged
+- PR #216 merged: `68138b002622f50f2607f4dbec3115a8d75c4111`. Exact PR HEAD `a45aae617bae9a22513dc71540e90dad7149cf99` passed Actions `49230969633`: 400/400 tests, 0 failures, committed archive-data validation passed.
+- Added a Mock-only independent trusted-head envelope, domain-separated Merkle root/inclusion proof, prefix binding, append-only CAS contract, idempotent publication and read-only recovery classifications. PR #210 bounded audit and publisher recovery unchanged.
+- No post-merge check run exists for the squash SHA; PR verification is pull_request-only. No Production/Pages run was triggered by markdown/cloudflare-only paths. Latest prior Production #737 / `49216976162` and Pages deploy succeeded.
+- Protected PRs remain open and untouched; 273 legacy images, thumbnail metadata and all review states preserved. No external service/Cloudflare integration or deployment. Actual Free quota/usage unverified.
