@@ -2220,3 +2220,6 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - [x] Mock coverage for recovery, rollback, lag, tamper, prefix rewrite, replay and missing anchor.
 - [ ] Exact-head CI and fix any failures.
 - [ ] Separately approve independent durable storage before external integration; Free quota/usage remains unverified.
+
+- [x] Diagnose the first two CI failures from full job logs and fix the syntax/prefix assertions.
+- [x] Add explicit divergent-history recovery coverage; latest code HEAD exact CI pending.
