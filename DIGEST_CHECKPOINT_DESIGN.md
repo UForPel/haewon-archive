@@ -100,3 +100,5 @@ No external publisher, Git repository, transparency log, timestamping service, C
 - Existing PR #210 bounded audit and publisher recovery remain unchanged. No external service, Cloudflare account, Secret, GitHub App, binding, migration, Cron, deployment, polling or dispatch. Actual Free quota/usage unverified.
 
 - When the current checkpoint chain is available, `verifyIndependentTrustedHeadHistory` verifies every historical record against `checkpoints.slice(0, record.leafCount)`, not only its self-contained latest-leaf inclusion proof. Publication supplies that chain on initial store reads, failed-CAS reconciliation and post-append reads. This detects validly linked records whose roots describe a different checkpoint prefix.
+
+- Trust limitation: a single adapter cannot cryptographically prove that it has not truncated both its own history and its own latest-head response in concert. The latest-head pin must be independently administered or retained through a separate trust channel. The Mock models separate head/history state and rejects history-only tail truncation; this does not simulate an external provider.
