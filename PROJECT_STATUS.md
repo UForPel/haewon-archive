@@ -2840,3 +2840,5 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - Feature branch adds v1 transparent Merkle consistency proof, complete trusted-head chain verification, CAS competing-writer handling and ambiguous-ack retry reconciliation. Proof size is O(n), not compact.
 - Mock tests cover proof tampering, forked history, concurrent writers, duplicate replay and response loss after commit. PR #210 bounded audit and publisher recovery unchanged.
 - Exact-head CI, PR review and merge pending. No external runtime or account access; actual Free quota/usage unverified.
+
+- PR #217 final exact HEAD `cd02997c21dba6dfb83037b3a66f0f66203b5614` passed Actions `49232295157`: 407/407 tests, zero failures, committed-data validation success. Every history reread is now bound to the supplied checkpoint prefixes. PR open; merge pending.
