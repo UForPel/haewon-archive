@@ -2825,3 +2825,5 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 ## 2026-12-14 — Trusted-head Merkle recovery
 - Mock-only independent trusted-head record, Merkle root/inclusion proof, append-only CAS contract and read-only recovery classification implemented on feature branch.
 - PR #210 bounded audit and publisher recovery preserved. No external runtime/service connected. Exact-head CI, merge, Production and Pages pending; actual Free quota/usage unverified.
+
+- Latest prior CI run 49230742894 passed on exact SHA 6954b7643c349c763c02758a69f71ad58d1861ab (395/395 tests and committed data validation). Subsequent recovery classification hardening added explicit divergent-history handling and a regression test; the updated HEAD is awaiting its own exact-head CI. Do not treat the earlier green run as validation of later commits.
