@@ -2845,6 +2845,6 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 
 
 ## 2026-12-14 — PR #217 merged
-- PR #217 merged: `f34b4ed245fdcaa71ca916468c8ea9161e21eaee`. Exact PR HEAD `3a43878cdfe4a3a7ac7e0b6ce2887aa25459599` passed Actions `49232586579` (408/408 tests; committed archive-data validation passed).
+- PR #217 merged: `f34b4ed245fdcaa71ca916468c8ea9161e21eaee`. Exact PR HEAD `3a43878cdfe4a3a7ac7e0b6cbe2887aa25459599` passed Actions `49232586579` (408/408 tests; committed archive-data validation passed).
 - No post-merge check run exists for the squash SHA. Latest Production #737 and its unexpired Pages artifact predate this PR; no deployment was triggered by this change.
 - Protected PRs remain open and untouched. PR #210 bounded audit, publisher recovery, 273 legacy images, thumbnails and review states preserved. External services remain inactive; actual Free quota/usage unverified.
