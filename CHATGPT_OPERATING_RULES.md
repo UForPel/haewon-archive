@@ -1681,3 +1681,9 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 ## 2026-12-14 — Trusted-head recovery boundary
 - Activation requires independently administered durable read, append-only history and atomic compare-and-append. A Merkle root stored beside the protected snapshot is not independent.
 - Recovery is read-only. Keep PR #210 and publisher recovery unchanged. No external services, credentials, bindings, migration, Cron or deployment without separate approval; Free quota/usage unverified.
+
+
+## 2026-12-14 — Trusted-head history and CAS follow-up
+- Before publication, validate every stored trusted-head record's self-digest, latest inclusion proof, stream identity, genesis anchor, parent digest link and strictly increasing leaf/sequence range. Validate again after writes and after ambiguous CAS outcomes.
+- On compare-and-append false, reconcile by rereading and validating the entire history; only an exact target head is idempotent success. On lost acknowledgement, retry must discover the committed record without a duplicate append.
+- The v1 consistency proof is transparent full-leaf-prefix O(n), not compact. Keep all tests Mock-only and external runtime disabled; Free quota/usage remains unverified.
