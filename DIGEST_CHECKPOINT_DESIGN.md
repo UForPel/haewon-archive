@@ -85,3 +85,8 @@ No external publisher, Git repository, transparency log, timestamping service, C
 - Recovery is read-only: recovered, rollback-detected, divergent-history, checkpoint-behind, trusted-head-missing or trusted-head-invalid. Local audit/checkpoint data is never rewritten.
 - Mock tests cover Merkle proof, prefix replacement, tampering, CAS append, replay and recovery. PR #210 bounded audit and publisher recovery unchanged.
 - No external service, Cloudflare account, Secret, GitHub App, binding, migration, Cron, deployment, polling, dispatch or archive/review mutation. Actual Free quota/usage unverified. Merkle root beside protected snapshot is not an independent anchor.
+
+
+### Recovery classification refinement — 2026-12-14
+- Recovery first validates the independently held trusted-head digest and latest-leaf inclusion proof. It then verifies the local chain; a shorter valid local chain is rollback, a same-length substituted chain is divergence, and a longer local chain is checkpoint-behind only when the anchored prefix matches.
+- A local prefix mismatch is never reported as ordinary lag. The operation remains read-only and fails closed.
