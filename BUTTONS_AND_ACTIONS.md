@@ -2718,3 +2718,6 @@ Haewon Archive 다음 개발을 진행해. 최신 main `0439bdaf77a9338f89fe1587
 - Proof mode is transparent O(n) full-leaf prefix, not compact. No automatic repair, local history rewrite, external service, credential, binding or deployment.
 
 - Every history read during publication now validates each stored Merkle root against the matching prefix of the candidate checkpoint chain, including conflict and post-CAS rereads. Exact PR #217 HEAD `cd02997c21dba6dfb83037b3a66f0f66203b5614` passed run `49232295157` (407/407 + committed-data validation); PR merge remains pending.
+
+
+- PR #217 merged as `f34b4ed245fdcaa71ca916468c8ea9161e21eaee`. Exact PR HEAD `3a43878cdfe4a3a7ac7e0b6ce2887aa25459599` passed run `49232586579` (408/408 + committed-data validation). No post-merge check run or Production/Pages deployment was triggered; latest Production #737 / Pages artifact is prior evidence only.
