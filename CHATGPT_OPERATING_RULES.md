@@ -1687,3 +1687,6 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - Before publication, validate every stored trusted-head record's self-digest, latest inclusion proof, stream identity, genesis anchor, parent digest link and strictly increasing leaf/sequence range. Validate again after writes and after ambiguous CAS outcomes.
 - On compare-and-append false, reconcile by rereading and validating the entire history; only an exact target head is idempotent success. On lost acknowledgement, retry must discover the committed record without a duplicate append.
 - The v1 consistency proof is transparent full-leaf-prefix O(n), not compact. Keep all tests Mock-only and external runtime disabled; Free quota/usage remains unverified.
+
+- Publication must pass the candidate checkpoint chain into every trusted-history reread, including CAS conflict and post-append verification, so each historical Merkle root is checked against its exact checkpoint prefix—not merely its own inclusion proof.
+- PR #217 exact HEAD `cd02997c21dba6dfb83037b3a66f0f66203b5614` passed run `49232295157` (407/407 tests and committed-data validation). This is PR-head evidence; merge remains separate.
