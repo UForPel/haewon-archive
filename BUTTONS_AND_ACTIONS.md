@@ -2710,3 +2710,9 @@ Haewon Archive 다음 개발을 진행해. 최신 main `0439bdaf77a9338f89fe1587
 - No user-facing control added. Publication/recovery remain Mock-only backend contracts.
 - Recovery is read-only; missing/invalid head, rollback and divergence are explicit. No automatic repair or overwrite action.
 - Regression coverage: tests/trusted-head-merkle.test.mjs.
+
+
+## 2026-12-14 — Trusted-head consistency and ambiguous CAS
+- No UI action or external integration added. Mock publication now validates the complete history chain and consistency proof before CAS and validates persisted history after CAS.
+- A write whose acknowledgement is lost is explicitly ambiguous; retry reconciles by reading the complete trusted history and returns already-present only for the exact verified head. Competing writers cannot overwrite or truncate the first accepted child.
+- Proof mode is transparent O(n) full-leaf prefix, not compact. No automatic repair, local history rewrite, external service, credential, binding or deployment.
