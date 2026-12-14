@@ -1363,3 +1363,5 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 - PR #210 bounded audit and publisher recovery are untouched. No external service, Cloudflare account, Secret, GitHub App, binding, migration, Cron, deployment, poll or dispatch. Actual Free quota/usage unverified.
 
 - Exact PR #217 HEAD `cd02997c21dba6dfb83037b3a66f0f66203b5614` passed Actions run `49232295157`: 407/407 tests, zero failures, committed archive-data validation passed. History validation now binds every stored record's Merkle root to the corresponding prefix of the supplied checkpoint chain during pre-CAS, race reconciliation and post-CAS reads.
+
+- The trusted-head Mock now models the latest-head pin separately from append-only history; deleting the history tail while the pinned head remains is rejected. Coordinated rollback of both views is outside what one adapter can prove and requires the independent administrative trust boundary/pin.
