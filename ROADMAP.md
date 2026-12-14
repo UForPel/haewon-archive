@@ -2223,3 +2223,11 @@ After 17:17 KST, find a genuine dispatcher run with `event=schedule`, exact cron
 
 - [x] Diagnose the first two CI failures from full job logs and fix the syntax/prefix assertions.
 - [x] Add explicit divergent-history recovery coverage; latest code HEAD exact CI pending.
+
+
+## 2026-12-14 — Trusted-head Merkle recovery closure
+- [x] Implement canonical independent trusted-head record, domain-separated Merkle tree and latest-leaf inclusion proof.
+- [x] Implement independent append-only CAS adapter contract, prefix validation, idempotent publication and read-only recovery classifications (rollback, divergence, lag, missing/invalid anchor).
+- [x] Add deterministic Mock regression tests; final exact PR HEAD `a45aae617bae9a22513dc71540e90dad7149cf99` passed run `49230969633` (400/400 + committed-data validation).
+- [x] Merge PR #216 as `68138b002622f50f2607f4dbec3115a8d75c4111`.
+- [ ] Future: separately approve and evaluate an independently administered durable provider, access/retention controls and identity model before any connection. No Cloudflare account, Secret, GitHub App, binding, migration, Cron or deployment is authorized here; actual Free quota/usage remains unverified.
