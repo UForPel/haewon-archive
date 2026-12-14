@@ -2820,3 +2820,10 @@ After 17:17 KST, prove schedule event → `github-actions[bot]` downstream `work
 - Protected PRs #182/#180/#94/#93/#92 remain open and untouched. PR #214 changed no data paths, so the 273 legacy shared-image records, existing thumbnail metadata and all review states remain unchanged.
 - Cloudflare Worker/DO runtime remains inactive: existing Worker guard requires an explicit enable flag and binding; DO fetch returns 423. This PR did not touch either entrypoint or Wrangler configuration. No Cloudflare account, Secret, GitHub App, binding, migration, Cron, deployment, external publisher, live polling or dispatch was used. Actual Free quota and account usage remain unverified.
 - The publisher remains pure logic + Mock. No external checkpoint has been published; append-only guarantees still depend on a separately administered provider and, for cryptographic tail-truncation detection, an independently sourced trusted-head digest.
+
+
+## 2026-12-14 — Trusted-head Merkle recovery
+- Mock-only independent trusted-head record, Merkle root/inclusion proof, append-only CAS contract and read-only recovery classification implemented on feature branch.
+- PR #210 bounded audit and publisher recovery preserved. No external runtime/service connected. Exact-head CI, merge, Production and Pages pending; actual Free quota/usage unverified.
+
+- Latest prior CI run 49230742894 passed on exact SHA 6954b7643c349c763c02758a69f71ad58d1861ab (395/395 tests and committed data validation). Subsequent recovery classification hardening added explicit divergent-history handling and a regression test; the updated HEAD is awaiting its own exact-head CI. Do not treat the earlier green run as validation of later commits.

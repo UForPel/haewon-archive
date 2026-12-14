@@ -1160,3 +1160,8 @@ The SHA-256 chain provides tamper-evident consistency checks over the retained w
 - Protected PRs #182/#180/#94/#93/#92 remain open and untouched. PR #214 changed no data paths, so the 273 legacy shared-image records, existing thumbnail metadata and all review states remain unchanged.
 - Cloudflare Worker/DO runtime remains inactive: existing Worker guard requires an explicit enable flag and binding; DO fetch returns 423. This PR did not touch either entrypoint or Wrangler configuration. No Cloudflare account, Secret, GitHub App, binding, migration, Cron, deployment, external publisher, live polling or dispatch was used. Actual Free quota and account usage remain unverified.
 - The publisher remains pure logic + Mock. No external checkpoint has been published; append-only guarantees still depend on a separately administered provider and, for cryptographic tail-truncation detection, an independently sourced trusted-head digest.
+
+
+## 2026-12-14 — Independent trusted-head Merkle record
+- Adopt versioned trusted-head envelope with domain-separated Merkle leaves/nodes, full-prefix root verification, latest-leaf inclusion proof, previous trusted-head digest and atomic append contract.
+- Recovery fails closed for missing/invalid anchor, rollback and divergence; local-ahead state is checkpoint lag. Provider, identity, credentials, quota and deployment remain unactivated.

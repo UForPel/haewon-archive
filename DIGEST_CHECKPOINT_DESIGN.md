@@ -77,3 +77,16 @@ Thirteen additional tests cover history genesis/prefix/head verification, tamper
 ### Runtime and cost boundary
 
 No external publisher, Git repository, transparency log, timestamping service, Cloudflare account, Secret, GitHub App, binding, migration, Cron, deployment, live poll or dispatch was contacted or activated. No archive data, review state, thumbnail metadata or legacy shared-image record was changed. Retry/publication values above are deterministic pure-module defaults, not live quota estimates. Actual Cloudflare Free quota and account usage remain unverified.
+
+
+## 2026-12-14 — Independent trusted-head Merkle recovery (Mock only)
+- Trusted-head record binds stream, checkpoint leaf count/sequence range, latest checkpoint digest, Merkle root, prior trusted-head digest, timestamp and latest-leaf inclusion proof. Leaf and node hashes use separate domain prefixes; odd-width levels duplicate the last node.
+- Store contract: durable readTrustedHead/readTrustedHeadHistory and atomic compareAndAppendTrustedHead. Publication validates parent/head agreement and confirms append-only prefix after write; exact replay is idempotent.
+- Recovery is read-only: recovered, rollback-detected, divergent-history, checkpoint-behind, trusted-head-missing or trusted-head-invalid. Local audit/checkpoint data is never rewritten.
+- Mock tests cover Merkle proof, prefix replacement, tampering, CAS append, replay and recovery. PR #210 bounded audit and publisher recovery unchanged.
+- No external service, Cloudflare account, Secret, GitHub App, binding, migration, Cron, deployment, polling, dispatch or archive/review mutation. Actual Free quota/usage unverified. Merkle root beside protected snapshot is not an independent anchor.
+
+
+### Recovery classification refinement — 2026-12-14
+- Recovery first validates the independently held trusted-head digest and latest-leaf inclusion proof. It then verifies the local chain; a shorter valid local chain is rollback, a same-length substituted chain is divergence, and a longer local chain is checkpoint-behind only when the anchored prefix matches.
+- A local prefix mismatch is never reported as ordinary lag. The operation remains read-only and fails closed.

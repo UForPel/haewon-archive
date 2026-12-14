@@ -4471,3 +4471,12 @@ Open a PR, verify exact-head full CI, review code diffs for Cloudflare compatibi
 - Protected PRs #182/#180/#94/#93/#92 remain open and untouched. PR #214 changed no data paths, so the 273 legacy shared-image records, existing thumbnail metadata and all review states remain unchanged.
 - Cloudflare Worker/DO runtime remains inactive: existing Worker guard requires an explicit enable flag and binding; DO fetch returns 423. This PR did not touch either entrypoint or Wrangler configuration. No Cloudflare account, Secret, GitHub App, binding, migration, Cron, deployment, external publisher, live polling or dispatch was used. Actual Free quota and account usage remain unverified.
 - The publisher remains pure logic + Mock. No external checkpoint has been published; append-only guarantees still depend on a separately administered provider and, for cryptographic tail-truncation detection, an independently sourced trusted-head digest.
+
+
+## 2026-12-14 — Independent trusted-head Merkle recovery
+- Requested base fbb2ad70ce3d044c534c169a92eac2f99cd6252f is ancestor of live main ff491b27a9e7df5d0c7df40c52a39cebbdeff573 by 50 commits; branch starts at live main to preserve intervening updates.
+- Added cloudflare/trusted-head-merkle.mjs and tests/trusted-head-merkle.test.mjs: canonical record, domain-separated Merkle root/inclusion proof, prefix binding, atomic CAS publication, idempotency and read-only recovery.
+- Existing digest-checkpoint.mjs, PR #210 bounded audit and publisher recovery unchanged. Protected PRs #182/#180/#92/#93/#94 untouched. No archive data, 273 legacy images, thumbnail assignments or review states changed.
+- No external service, Cloudflare account, Secret, GitHub App, binding, migration, Cron, deployment, polling or dispatch. Actual Free quota/usage unverified. Exact-head CI and merge pending.
+
+- CI failure analysis: run 49230526907 exposed an `await` in a non-async assertion callback; fixed by resolving the alternate fixture before `assert.rejects`. Run 49230669931 then confirmed all five tests except the expected prefix-rewrite error label; corrected prefix validation order and added explicit same-length divergence recovery coverage. Run 49230742894 passed its exact tested HEAD `6954b7643c349c763c02758a69f71ad58d1861ab` (395/395 tests and committed data validation), but later recovery-classification hardening and divergence test mean the new final HEAD still requires its own exact-head CI.
