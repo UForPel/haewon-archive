@@ -5,52 +5,52 @@
   "day": "2026-12-15",
   "timeZone": "Asia/Seoul",
   "cycle": {
-    "packIndex": 5,
+    "packIndex": 3,
     "packCount": 7,
     "activeQueries": [
-      "NMIXX Haewon Japan news",
-      "오해원 해외 활동",
-      "Haewon international interview",
-      "엔믹스 해원 활동 소식",
-      "Haewon radio appearance",
-      "NMIXX Haewon television"
+      "오해원 사진",
+      "NMIXX Haewon photos",
+      "해원 팬사이트 프리뷰",
+      "Haewon fansite preview",
+      "site:newsis.com 오해원",
+      "site:newsis.com 엔믹스 해원"
     ],
-    "nextDayPackIndex": 6
+    "nextDayPackIndex": 4
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 2151,
-    "currentRunCandidates": 43,
+    "cumulativeDiscoveryCandidates": 2168,
+    "currentRunCandidates": 124,
     "uniqueVideoRecords": 36,
     "queryYield": [
       {
-        "query": "NMIXX Haewon Japan news",
+        "query": "오해원 사진",
         "candidates": 10
       },
       {
-        "query": "오해원 해외 활동",
-        "candidates": 4
-      },
-      {
-        "query": "Haewon international interview",
-        "candidates": 1
-      },
-      {
-        "query": "엔믹스 해원 활동 소식",
-        "candidates": 15
-      },
-      {
-        "query": "Haewon radio appearance",
-        "candidates": 2
-      },
-      {
-        "query": "NMIXX Haewon television",
+        "query": "NMIXX Haewon photos",
         "candidates": 11
+      },
+      {
+        "query": "해원 팬사이트 프리뷰",
+        "candidates": 0
+      },
+      {
+        "query": "Haewon fansite preview",
+        "candidates": 0
+      },
+      {
+        "query": "site:newsis.com 오해원",
+        "candidates": 100
+      },
+      {
+        "query": "site:newsis.com 엔믹스 해원",
+        "candidates": 2
       }
     ],
     "highestYieldQueries": [
-      "엔믹스 해원 활동 소식",
-      "NMIXX Haewon television",
-      "NMIXX Haewon Japan news"
+      "site:newsis.com 오해원",
+      "NMIXX Haewon photos",
+      "오해원 사진"
     ]
   },
   "evaluation": {
