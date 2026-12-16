@@ -2476,7 +2476,12 @@
     "query": "오해원 방송",
     "discoveredAt": "2026-12-15T16:51:19.856Z",
     "status": "candidate",
-    "relevanceScore": 8
+    "relevanceScore": 8,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "5221eb016254bf0b5021",
@@ -15970,7 +15975,12 @@
     "query": "해원 엔믹스 기사",
     "discoveredAt": "2026-12-15T16:51:19.856Z",
     "status": "candidate",
-    "relevanceScore": 4
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "7f0db49b5c3baff25935",
@@ -16913,6 +16923,47 @@
       "resolvedArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9D%BC%EB%B0%98/%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8%EB%A1%9C-%EC%8A%AC%EB%A6%BC%ED%95%B4%EC%A7%84-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90/ar-AA2iF5u4",
       "resolvedArticleHost": "www.msn.com",
       "fetchedAt": "2026-12-05T04:25:37.597Z",
+      "statusCode": 200,
+      "errorCode": ""
+    }
+  },
+  {
+    "id": "9f2e17c2d3dc7671f981",
+    "title": "다이어트로 슬림해진 엔믹스 해원",
+    "url": "https://www.msn.com/ko-kr/entertainment/other/%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8%EB%A1%9C-%EC%8A%AC%EB%A6%BC%ED%95%B4%EC%A7%84-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90/ar-AA2iF5u4",
+    "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/other/%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8%EB%A1%9C-%EC%8A%AC%EB%A6%BC%ED%95%B4%EC%A7%84-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90/ar-AA2iF5u4",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b224626872d4397a87212d188864b3a&url=https%3a%2f%2fwww.msn.com%2fko-kr%2fentertainment%2fother%2f%eb%8b%a4%ec%9d%b4%ec%96%b4%ed%8a%b8%eb%a1%9c-%ec%8a%ac%eb%a6%bc%ed%95%b4%ec%a7%84-%ec%97%94%eb%af%b9%ec%8a%a4-%ed%95%b4%ec%9b%90%2far-AA2iF5u4&c=9675443033300256686&mkt=ko-kr",
+    "publisherHost": "www.msn.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%ED%95%B4%EC%9B%90%20%EC%97%94%EB%AF%B9%EC%8A%A4%20%EA%B8%B0%EC%82%AC&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b224626872d4397a87212d188864b3a&url=https%3a%2f%2fwww.msn.com%2fko-kr%2fentertainment%2fother%2f%eb%8b%a4%ec%9d%b4%ec%96%b4%ed%8a%b8%eb%a1%9c-%ec%8a%ac%eb%a6%bc%ed%95%b4%ec%a7%84-%ec%97%94%eb%af%b9%ec%8a%a4-%ed%95%b4%ec%9b%90%2far-AA2iF5u4&c=9675443033300256686&mkt=ko-kr",
+        "articleUrl": "https://www.msn.com/ko-kr/entertainment/other/%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8%EB%A1%9C-%EC%8A%AC%EB%A6%BC%ED%95%B4%EC%A7%84-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90/ar-AA2iF5u4",
+        "host": "www.msn.com"
+      }
+    ],
+    "publishedAt": "2026-12-01T15:44:26.000Z",
+    "description": "그룹 엔믹스(NMIXX, 릴리&#183;해원&#183;설윤&#183;배이&#183;지우&#183;규진)가 2일 김포국제공항을 통해 해외 일정 참석 차 일본으로 출국했다. 엔믹스는 오는 9일 일본 데뷔 베스트 앨범 ‘엔이퀄믹스’를 발매하고 현지..",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "OSEN on MSN",
+    "discoverySource": "bing-news-rss",
+    "query": "해원 엔믹스 기사",
+    "discoveredAt": "2026-12-16T08:04:52.915Z",
+    "status": "candidate",
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "thumbnailMetaFetch": {
+      "status": "missing",
+      "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/other/%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8%EB%A1%9C-%EC%8A%AC%EB%A6%BC%ED%95%B4%EC%A7%84-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90/ar-AA2iF5u4",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.msn.com/ko-kr/entertainment/other/%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8%EB%A1%9C-%EC%8A%AC%EB%A6%BC%ED%95%B4%EC%A7%84-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90/ar-AA2iF5u4",
+      "resolvedArticleHost": "www.msn.com",
+      "fetchedAt": "2026-12-16T08:04:52.915Z",
       "statusCode": 200,
       "errorCode": ""
     }
@@ -27109,6 +27160,47 @@
     "thumbnailMetaFetch": null
   },
   {
+    "id": "985d446070fe7feb5b68",
+    "title": "[현장] 엔믹스 6인이 직접 입어본 이스타항공 새 유니폼…안무도 거뜬, 산뜻한 색감",
+    "url": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%ED%98%84%EC%9E%A5-%EC%97%94%EB%AF%B9%EC%8A%A4-6%EC%9D%B8%EC%9D%B4-%EC%A7%81%EC%A0%91-%EC%9E%85%EC%96%B4%EB%B3%B8-%EC%9D%B4%EC%8A%A4%ED%83%80%ED%95%AD%EA%B3%B5-%EC%83%88-%EC%9C%A0%EB%8B%88%ED%8F%BC-%EC%95%88%EB%AC%B4%EB%8F%84-%EA%B1%B0%EB%9C%AC-%EC%82%B0%EB%9C%BB%ED%95%9C-%EC%83%89%EA%B0%90/ar-AA2jCY6V",
+    "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%ED%98%84%EC%9E%A5-%EC%97%94%EB%AF%B9%EC%8A%A4-6%EC%9D%B8%EC%9D%B4-%EC%A7%81%EC%A0%91-%EC%9E%85%EC%96%B4%EB%B3%B8-%EC%9D%B4%EC%8A%A4%ED%83%80%ED%95%AD%EA%B3%B5-%EC%83%88-%EC%9C%A0%EB%8B%88%ED%8F%BC-%EC%95%88%EB%AC%B4%EB%8F%84-%EA%B1%B0%EB%9C%AC-%EC%82%B0%EB%9C%BB%ED%95%9C-%EC%83%89%EA%B0%90/ar-AA2jCY6V",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b224626872d4397a87212d188864b3a&url=https%3a%2f%2fwww.msn.com%2fko-kr%2fentertainment%2f%25EC%259C%25A0%25EB%25AA%2585-%25EC%259D%25B8%25EC%2582%25AC%2f%25ED%2598%2584%25EC%259E%25A5-%25EC%2597%2594%25EB%25AF%25B9%25EC%258A%25A4-6%25EC%259D%25B8%25EC%259D%25B4-%25EC%25A7%2581%25EC%25A0%2591-%25EC%259E%2585%25EC%2596%25B4%25EB%25B3%25B8-%25EC%259D%25B4%25EC%258A%25A4%25ED%2583%2580%25ED%2595%25AD%25EA%25B3%25B5-%25EC%2583%2588-%25EC%259C%25A0%25EB%258B%2588%25ED%258F%25BC-%25EC%2595%2588%25EB%25AC%25B4%25EB%258F%2584-%25EA%25B1%25B0%25EB%259C%25AC-%25EC%2582%25B0%25EB%259C%25BB%25ED%2595%259C-%25EC%2583%2589%25EA%25B0%2590%2far-AA2jCY6V&c=4149232479045136613&mkt=ko-kr",
+    "publisherHost": "www.msn.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%ED%95%B4%EC%9B%90%20%EC%97%94%EB%AF%B9%EC%8A%A4%20%EA%B8%B0%EC%82%AC&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b224626872d4397a87212d188864b3a&url=https%3a%2f%2fwww.msn.com%2fko-kr%2fentertainment%2f%25EC%259C%25A0%25EB%25AA%2585-%25EC%259D%25B8%25EC%2582%25AC%2f%25ED%2598%2584%25EC%259E%25A5-%25EC%2597%2594%25EB%25AF%25B9%25EC%258A%25A4-6%25EC%259D%25B8%25EC%259D%25B4-%25EC%25A7%2581%25EC%25A0%2591-%25EC%259E%2585%25EC%2596%25B4%25EB%25B3%25B8-%25EC%259D%25B4%25EC%258A%25A4%25ED%2583%2580%25ED%2595%25AD%25EA%25B3%25B5-%25EC%2583%2588-%25EC%259C%25A0%25EB%258B%2588%25ED%258F%25BC-%25EC%2595%2588%25EB%25AC%25B4%25EB%258F%2584-%25EA%25B1%25B0%25EB%259C%25AC-%25EC%2582%25B0%25EB%259C%25BB%25ED%2595%259C-%25EC%2583%2589%25EA%25B0%2590%2far-AA2jCY6V&c=4149232479045136613&mkt=ko-kr",
+        "articleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%ED%98%84%EC%9E%A5-%EC%97%94%EB%AF%B9%EC%8A%A4-6%EC%9D%B8%EC%9D%B4-%EC%A7%81%EC%A0%91-%EC%9E%85%EC%96%B4%EB%B3%B8-%EC%9D%B4%EC%8A%A4%ED%83%80%ED%95%AD%EA%B3%B5-%EC%83%88-%EC%9C%A0%EB%8B%88%ED%8F%BC-%EC%95%88%EB%AC%B4%EB%8F%84-%EA%B1%B0%EB%9C%AC-%EC%82%B0%EB%9C%BB%ED%95%9C-%EC%83%89%EA%B0%90/ar-AA2jCY6V",
+        "host": "www.msn.com"
+      }
+    ],
+    "publishedAt": "2026-12-15T14:26:00.000Z",
+    "description": "JYP 엔터테인먼트 소속 다국적 걸그룹 엔믹스(NMIXX) 멤버 6인이 치마와 구두를 없앤 이스타항공의 새 객실승무원 유니폼을 직접 입고 무대에 올라 생생한 착용 후기를 전했다. 격식보다 안전과 실용성을 앞세운 새 복장에 멤버들은 “..",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "에너지경제신문 on MSN",
+    "discoverySource": "bing-news-rss",
+    "query": "해원 엔믹스 기사",
+    "discoveredAt": "2026-12-16T08:04:52.915Z",
+    "status": "candidate",
+    "relevanceScore": 3,
+    "thumbnailMetaCandidates": [],
+    "thumbnailMetaFetch": {
+      "status": "missing",
+      "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%ED%98%84%EC%9E%A5-%EC%97%94%EB%AF%B9%EC%8A%A4-6%EC%9D%B8%EC%9D%B4-%EC%A7%81%EC%A0%91-%EC%9E%85%EC%96%B4%EB%B3%B8-%EC%9D%B4%EC%8A%A4%ED%83%80%ED%95%AD%EA%B3%B5-%EC%83%88-%EC%9C%A0%EB%8B%88%ED%8F%BC-%EC%95%88%EB%AC%B4%EB%8F%84-%EA%B1%B0%EB%9C%AC-%EC%82%B0%EB%9C%BB%ED%95%9C-%EC%83%89%EA%B0%90/ar-AA2jCY6V",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%ED%98%84%EC%9E%A5-%EC%97%94%EB%AF%B9%EC%8A%A4-6%EC%9D%B8%EC%9D%B4-%EC%A7%81%EC%A0%91-%EC%9E%85%EC%96%B4%EB%B3%B8-%EC%9D%B4%EC%8A%A4%ED%83%80%ED%95%AD%EA%B3%B5-%EC%83%88-%EC%9C%A0%EB%8B%88%ED%8F%BC-%EC%95%88%EB%AC%B4%EB%8F%84-%EA%B1%B0%EB%9C%AC-%EC%82%B0%EB%9C%BB%ED%95%9C-%EC%83%89%EA%B0%90/ar-AA2jCY6V",
+      "resolvedArticleHost": "www.msn.com",
+      "fetchedAt": "2026-12-16T08:04:52.915Z",
+      "statusCode": 200,
+      "errorCode": ""
+    }
+  },
+  {
     "id": "c14b25b68e271b03173c",
     "title": "261212 엔믹스 나고야 데뷔 쇼케이스 세로직캠 FAN CAM l NMIXX JAPAN DEBUT SHOWCASE - YouTube",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1fWEpmaEpqd0ptSExrQnAxeG1YV3Y5UUE4SVhRZ1JVWHNrVmxmZVVnS05XLUFKTFoydXNaVElKQ05iU2NxeG43MlVQUGlXMUdJS2J0eEZn?oc=5",
@@ -32577,6 +32669,24 @@
     "candidateSource": ""
   },
   {
+    "id": "c687446ea7a115e54438",
+    "title": "엔믹스, 美 빌보드 ‘올해 최고의 K팝 앨범’ 2위..日 나고야 쇼케이스 성료 - 브레이크뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE0teWZ2LUIxM1NSU2Y5MnZPZ0xkZ20xdDRlUzNveHE4X2tUaFdVcmplU1dON2g2OU5TOVl4VW1VcnQyOTAzVGdz?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "",
+    "publishedAt": "2026-12-16T06:32:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiR0FVX3lxTE0teWZ2LUIxM1NSU2Y5MnZPZ0xkZ20xdDRlUzNveHE4X2tUaFdVcmplU1dON2g2OU5TOVl4VW1VcnQyOTAzVGdz?oc=5\" target=\"_blank\">엔믹스, 美 빌보드 ‘올해 최고의 K팝 앨범’ 2위..日 나고야 쇼케이스 성료</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">브레이크뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스 기사",
+    "discoveredAt": "2026-12-16T08:04:52.915Z",
+    "status": "candidate",
+    "relevanceScore": 2
+  },
+  {
     "id": "19cb86026a47d2e5e0f1",
     "title": "[현장] 이스타항공 ‘새 옷’ 입은 엔믹스…“안무도 할 수 있을 만큼 편해” - 열린뉴스통신",
     "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5SU2JscmtLVms5djFGZVFucmhaeUcyMFhmaU1OQ1gxOGZZQktLV0UzQm1BTGVHcDFwcEkwOGtKMHZIXzQ1RjFiYUc2eHNwZWxiYzhpbndSd2dSNEFFakdjaEZzM013QQ?oc=5",
@@ -32592,7 +32702,12 @@
     "query": "해원 엔믹스 기사",
     "discoveredAt": "2026-12-15T16:51:19.856Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "5b83af1e5b3157216050",
@@ -32628,7 +32743,65 @@
     "query": "해원 엔믹스 기사",
     "discoveredAt": "2026-12-15T16:51:19.856Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
+  },
+  {
+    "id": "92affc6b404b0c1920d2",
+    "title": "엔믹스 '승무원으로 깜짝 등장'…이스타항공 새 유니폼 공개 [TF사진관]",
+    "url": "https://news.tf.co.kr/read/photomovie/2401246.htm",
+    "publisherArticleUrl": "https://news.tf.co.kr/read/photomovie/2401246.htm",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b224626872d4397a87212d188864b3a&url=https%3a%2f%2fnews.tf.co.kr%2fread%2fphotomovie%2f2401246.htm&c=13949368355411920042&mkt=ko-kr",
+    "publisherHost": "news.tf.co.kr",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%ED%95%B4%EC%9B%90%20%EC%97%94%EB%AF%B9%EC%8A%A4%20%EA%B8%B0%EC%82%AC&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b224626872d4397a87212d188864b3a&url=https%3a%2f%2fnews.tf.co.kr%2fread%2fphotomovie%2f2401246.htm&c=13949368355411920042&mkt=ko-kr",
+        "articleUrl": "https://news.tf.co.kr/read/photomovie/2401246.htm",
+        "host": "news.tf.co.kr"
+      }
+    ],
+    "publishedAt": "2026-12-15T04:55:00.000Z",
+    "description": "새로 공개된 이스타항공의 유니폼은 치마와 구두를 없애고 바지와 운동화를 적용해 실용성을 강조했다. 비상 상황에서 승무원이 신속하게 움직이고 승객의 대피를 도울 수 있도록 활동성을 높였다. 코오롱인더스트리FnC부문과 협업해 신축성이 높은 기능성 소재도 적용했다. 신규 유니폼은 내년 3월부터 도입된다.",
+    "thumbnailUrl": "https://img.tf.co.kr/article/home/2026/12/15/202624731797306135.jpg",
+    "thumbnailSource": "og:image",
+    "thumbnailCandidates": [],
+    "sourceName": "더팩트",
+    "discoverySource": "bing-news-rss",
+    "query": "해원 엔믹스 기사",
+    "discoveredAt": "2026-12-16T08:04:52.915Z",
+    "status": "candidate",
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://img.tf.co.kr/article/home/2026/12/15/202624731797306135.jpg",
+        "source": "og:image",
+        "priority": 1
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://news.tf.co.kr/read/photomovie/2401246.htm",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://news.tf.co.kr/read/photomovie/2401246.htm",
+      "resolvedArticleHost": "news.tf.co.kr",
+      "fetchedAt": "2026-12-16T08:04:52.915Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "og:image",
+      "url": "https://img.tf.co.kr/article/home/2026/12/15/202624731797306135.jpg",
+      "articleUrl": "https://news.tf.co.kr/read/photomovie/2401246.htm",
+      "observedAt": "2026-12-16T08:04:52.915Z"
+    }
   },
   {
     "id": "0f5890befc2817036b0f",
@@ -36739,6 +36912,24 @@
     "candidateSource": ""
   },
   {
+    "id": "293214d6225caeddb0ff",
+    "title": "엔믹스, 17개 도시 누빈 첫 월드투어…인천서 24회 여정 마무리 - 스페셜경제",
+    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE53R1VSRE5zYzNJUzdZQmo3RFFLRWdERDlrUjVzM2pFaGdHNDg0TklYSzhrWmhMUFZHTTdOYzFjOUFoUDdvSG9RWHd0SVhuTUtXUDFmRVdyaUJXRHduWEJLYUhQNllYR3c1U1NDbQ?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.speconomy.com",
+    "publishedAt": "2026-11-30T08:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMibEFVX3lxTE53R1VSRE5zYzNJUzdZQmo3RFFLRWdERDlrUjVzM2pFaGdHNDg0TklYSzhrWmhMUFZHTTdOYzFjOUFoUDdvSG9RWHd0SVhuTUtXUDFmRVdyaUJXRHduWEJLYUhQNllYR3c1U1NDbQ?oc=5\" target=\"_blank\">엔믹스, 17개 도시 누빈 첫 월드투어…인천서 24회 여정 마무리</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">스페셜경제</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스 기사",
+    "discoveredAt": "2026-12-16T08:04:52.915Z",
+    "status": "candidate",
+    "relevanceScore": 2
+  },
+  {
     "id": "4a509983e4f7084a47d3",
     "title": "엔믹스, 첫 월드투어 피날레 장식…17개 도시&#183;24회 대장정 마무리",
     "url": "https://enter.etoday.co.kr/news/view/305992",
@@ -36999,7 +37190,12 @@
     "query": "해원 엔믹스 기사",
     "discoveredAt": "2026-12-15T16:51:19.856Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "4fbb5f91eb0e4d9bbac4",
@@ -46511,6 +46707,24 @@
     "candidateSource": ""
   },
   {
+    "id": "102363770424584453f3",
+    "title": "개그콘서트 동창회 코너, 맥주밤 퍼포먼스와 엉뚱한 대화가 이어진 현장 - www.famtimes.co.kr",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5DN1FCbjdVR1l6cFZKanZTaFYwejZJT3NxaDhuZWtDdUhLeVlUa0FuOV9aWHBhMm1BdGd1eXRCZ3o5eFFFZ3JORnBpRFBORF9ISzZzRmdFUlRfVXRCUXpLZ250V3FXZk5DeTh1T01n?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.famtimes.co.kr",
+    "publishedAt": "2026-12-14T03:00:41.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTE5DN1FCbjdVR1l6cFZKanZTaFYwejZJT3NxaDhuZWtDdUhLeVlUa0FuOV9aWHBhMm1BdGd1eXRCZ3o5eFFFZ3JORnBpRFBORF9ISzZzRmdFUlRfVXRCUXpLZ250V3FXZk5DeTh1T01n?oc=5\" target=\"_blank\">개그콘서트 동창회 코너, 맥주밤 퍼포먼스와 엉뚱한 대화가 이어진 현장</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">www.famtimes.co.kr</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 예능 출연",
+    "discoveredAt": "2026-12-16T08:04:52.915Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
     "id": "e3f5d94c0dc85ba82015",
     "title": "【RESCENE中字】年末企劃：送禮物給每位成員！Woni個人頻道261213（繁體中文字幕） - YouTube",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9STG1vSWI1ZmpYWW1TWDBxRHg5MHFlczVwYVRia1VOb083YVpHazB6SGFqZXdwdkZfbjVfNlVPLUwwVWxzOURnN2xrS0hneG9WM2lJM1pn?oc=5",
@@ -52776,7 +52990,12 @@
     "query": "오해원 예능 출연",
     "discoveredAt": "2026-12-15T16:51:19.856Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "8d3885eae7eb11c59037",
