@@ -2,55 +2,55 @@
   "schemaVersion": "1.0.0",
   "algorithm": "bounded-recursive-imitation",
   "algorithmVersion": "1.3.0",
-  "day": "2026-12-18",
+  "day": "2026-12-19",
   "timeZone": "Asia/Seoul",
   "cycle": {
-    "packIndex": 3,
+    "packIndex": 2,
     "packCount": 7,
     "activeQueries": [
-      "오해원 사진",
-      "NMIXX Haewon photos",
-      "해원 팬사이트 프리뷰",
-      "Haewon fansite preview",
-      "site:newsis.com 오해원",
-      "site:newsis.com 엔믹스 해원"
+      "오해원 방송",
+      "해원 엔믹스 기사",
+      "NMIXX Haewon appearance",
+      "Haewon NMIXX event",
+      "오해원 예능 출연",
+      "Haewon broadcast appearance"
     ],
-    "nextDayPackIndex": 4
+    "nextDayPackIndex": 3
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 2431,
-    "currentRunCandidates": 139,
+    "cumulativeDiscoveryCandidates": 2436,
+    "currentRunCandidates": 67,
     "uniqueVideoRecords": 36,
     "queryYield": [
       {
-        "query": "오해원 사진",
-        "candidates": 24
+        "query": "오해원 방송",
+        "candidates": 8
       },
       {
-        "query": "NMIXX Haewon photos",
-        "candidates": 12
+        "query": "해원 엔믹스 기사",
+        "candidates": 33
       },
       {
-        "query": "해원 팬사이트 프리뷰",
-        "candidates": 0
+        "query": "NMIXX Haewon appearance",
+        "candidates": 11
       },
       {
-        "query": "Haewon fansite preview",
-        "candidates": 0
+        "query": "Haewon NMIXX event",
+        "candidates": 4
       },
       {
-        "query": "site:newsis.com 오해원",
-        "candidates": 100
+        "query": "오해원 예능 출연",
+        "candidates": 6
       },
       {
-        "query": "site:newsis.com 엔믹스 해원",
-        "candidates": 2
+        "query": "Haewon broadcast appearance",
+        "candidates": 5
       }
     ],
     "highestYieldQueries": [
-      "site:newsis.com 오해원",
-      "오해원 사진",
-      "NMIXX Haewon photos"
+      "해원 엔믹스 기사",
+      "NMIXX Haewon appearance",
+      "오해원 방송"
     ]
   },
   "evaluation": {
