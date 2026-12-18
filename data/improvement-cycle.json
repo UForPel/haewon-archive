@@ -18,8 +18,8 @@
     "nextDayPackIndex": 2
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 2414,
-    "currentRunCandidates": 36,
+    "cumulativeDiscoveryCandidates": 2416,
+    "currentRunCandidates": 34,
     "uniqueVideoRecords": 36,
     "queryYield": [
       {
@@ -28,15 +28,15 @@
       },
       {
         "query": "오해원 인터뷰",
-        "candidates": 3
+        "candidates": 4
       },
       {
         "query": "NMIXX Haewon magazine",
-        "candidates": 10
+        "candidates": 11
       },
       {
         "query": "Haewon NMIXX editorial",
-        "candidates": 11
+        "candidates": 7
       },
       {
         "query": "해원 화보 인터뷰",
@@ -48,9 +48,9 @@
       }
     ],
     "highestYieldQueries": [
-      "Haewon NMIXX editorial",
       "Haewon NMIXX interview",
-      "NMIXX Haewon magazine"
+      "NMIXX Haewon magazine",
+      "Haewon NMIXX editorial"
     ]
   },
   "evaluation": {

@@ -7835,6 +7835,36 @@
     "candidateSource": ""
   },
   {
+    "id": "1242b9e3b817e6c9bec7",
+    "title": "NMIXX Charts on X: \"NMIXX’s Haewon gains attention with her stage presence in “Birthday Wish” performance today.\"",
+    "url": "https://x.com/nmixxiee/status/2113245340539420919",
+    "publisherArticleUrl": "",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b252c6e04a240e2bab5f0ded4405a34&url=https%3a%2f%2fx.com%2fnmixxiee%2fstatus%2f2113245340539420919&c=13904791968435431985&mkt=ko-kr",
+    "publisherHost": "",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=NMIXX%20Haewon%20magazine&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b252c6e04a240e2bab5f0ded4405a34&url=https%3a%2f%2fx.com%2fnmixxiee%2fstatus%2f2113245340539420919&c=13904791968435431985&mkt=ko-kr",
+        "articleUrl": "https://x.com/nmixxiee/status/2113245340539420919",
+        "host": "x.com"
+      }
+    ],
+    "publishedAt": "2026-10-22T05:25:00.000Z",
+    "description": "NMIXX is such a perfect group that they rarely get involved in controversies, but now we, NSWERs, have to deal with a wave of hate towards the group because Haewon’s current appearance has gone viral ...",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "x",
+    "discoverySource": "bing-news-rss",
+    "query": "NMIXX Haewon magazine",
+    "discoveredAt": "2026-12-18T12:51:56.416Z",
+    "status": "candidate",
+    "relevanceScore": 7
+  },
+  {
     "id": "8a3321f6676aed137f5f",
     "title": "NMIXX’s Haewon Withdraws From Music Bank in Barcelona Due to Health Concerns",
     "url": "https://technosports.co.in/nmixxs-haewon-withdraws-from-music/",
@@ -8904,6 +8934,59 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "837adfe4660d32bad3fc",
+    "title": "NMIXX Haewon’s “Skin And Bones” Figure In New Video Stir Up Huge Shock",
+    "url": "https://www.koreaboo.com/news/nmixx-haewons-skin-bones-figure-in-new-video-sparks-major-shock/",
+    "publisherArticleUrl": "https://www.koreaboo.com/news/nmixx-haewons-skin-bones-figure-in-new-video-sparks-major-shock/",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b252c6e04a240e2bab5f0ded4405a34&url=https%3a%2f%2fwww.koreaboo.com%2fnews%2fnmixx-haewons-skin-bones-figure-in-new-video-sparks-major-shock%2f&c=12062103420633711511&mkt=ko-kr",
+    "publisherHost": "www.koreaboo.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=NMIXX%20Haewon%20magazine&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b252c6e04a240e2bab5f0ded4405a34&url=https%3a%2f%2fwww.koreaboo.com%2fnews%2fnmixx-haewons-skin-bones-figure-in-new-video-sparks-major-shock%2f&c=12062103420633711511&mkt=ko-kr",
+        "articleUrl": "https://www.koreaboo.com/news/nmixx-haewons-skin-bones-figure-in-new-video-sparks-major-shock/",
+        "host": "www.koreaboo.com"
+      }
+    ],
+    "publishedAt": "2026-11-06T00:59:00.000Z",
+    "description": "Haewon recently appeared in a video with Girls’ Generation‘s Hyoyeon. Screenshots from the video were shared in an article with the title, “Haewon of NMIXX, reduced to skin and bones, her face looks ...",
+    "thumbnailUrl": "https://image.koreaboo.com/2026/11/FD2870-15.jpg",
+    "thumbnailSource": "og:image",
+    "thumbnailCandidates": [],
+    "sourceName": "koreaboo",
+    "discoverySource": "bing-news-rss",
+    "query": "NMIXX Haewon magazine",
+    "discoveredAt": "2026-12-18T12:51:56.416Z",
+    "status": "candidate",
+    "relevanceScore": 6,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://image.koreaboo.com/2026/11/FD2870-15.jpg",
+        "source": "og:image",
+        "priority": 1
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://www.koreaboo.com/news/nmixx-haewons-skin-bones-figure-in-new-video-sparks-major-shock/",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.koreaboo.com/news/nmixx-haewons-skin-bones-figure-in-new-video-sparks-major-shock/",
+      "resolvedArticleHost": "www.koreaboo.com",
+      "fetchedAt": "2026-12-18T12:51:56.416Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "og:image",
+      "url": "https://image.koreaboo.com/2026/11/FD2870-15.jpg",
+      "articleUrl": "https://www.koreaboo.com/news/nmixx-haewons-skin-bones-figure-in-new-video-sparks-major-shock/",
+      "observedAt": "2026-12-18T12:51:56.416Z"
+    }
   },
   {
     "id": "25f24ed53a7bc9d5c2c5",
@@ -50093,7 +50176,12 @@
     "query": "오해원 인터뷰",
     "discoveredAt": "2026-12-18T05:28:19.846Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "6091b0eb45b6cf35585e",
