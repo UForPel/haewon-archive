@@ -844,6 +844,17 @@
       "status": 429,
       "contentType": "text/html; charset=UTF-8",
       "responseFormat": "html"
+    },
+    {
+      "runId": "50232447617",
+      "sourceId": "google-news-rss",
+      "query": "Haewon NMIXX editorial",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-18T05:28:19.846Z",
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
     }
   ]
 }

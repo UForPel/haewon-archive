@@ -10019,6 +10019,59 @@
     "candidateSource": ""
   },
   {
+    "id": "a049fcbec326b1829754",
+    "title": "\"Let's Collaborate\" NMIXX's Haewon Chooses Park Line, Not Yoo Line ('Boss in the Mirror')",
+    "url": "https://www.mk.co.kr/en/broadcasting-service/12050383",
+    "publisherArticleUrl": "https://www.mk.co.kr/en/broadcasting-service/12050383",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24c475d500432ab835fa5fc8fc1bc9&url=https%3a%2f%2fwww.mk.co.kr%2fen%2fbroadcasting-service%2f12050383&c=8777913227538836859&mkt=ko-kr",
+    "publisherHost": "www.mk.co.kr",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=Haewon%20NMIXX%20editorial&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24c475d500432ab835fa5fc8fc1bc9&url=https%3a%2f%2fwww.mk.co.kr%2fen%2fbroadcasting-service%2f12050383&c=8777913227538836859&mkt=ko-kr",
+        "articleUrl": "https://www.mk.co.kr/en/broadcasting-service/12050383",
+        "host": "www.mk.co.kr"
+      }
+    ],
+    "publishedAt": "2026-05-17T10:26:00.000Z",
+    "description": "※ This article was translated using AI technology for reader convenience. Maeil Business(MK) provides these translations \"as they are\" and makes no warranties of any kind, either explicitly or ...",
+    "thumbnailUrl": "https://pimg.mk.co.kr/news/cms/202605/17/news-p.v1.20260517.88e722bd9ead4ac292b2e1de99f1c065_R.jpg",
+    "thumbnailSource": "og:image",
+    "thumbnailCandidates": [],
+    "sourceName": "매일경제",
+    "discoverySource": "bing-news-rss",
+    "query": "Haewon NMIXX editorial",
+    "discoveredAt": "2026-12-18T05:28:19.846Z",
+    "status": "candidate",
+    "relevanceScore": 6,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://pimg.mk.co.kr/news/cms/202605/17/news-p.v1.20260517.88e722bd9ead4ac292b2e1de99f1c065_R.jpg",
+        "source": "og:image",
+        "priority": 1
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://www.mk.co.kr/en/broadcasting-service/12050383",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.mk.co.kr/en/broadcasting-service/12050383",
+      "resolvedArticleHost": "www.mk.co.kr",
+      "fetchedAt": "2026-12-18T05:28:19.846Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "og:image",
+      "url": "https://pimg.mk.co.kr/news/cms/202605/17/news-p.v1.20260517.88e722bd9ead4ac292b2e1de99f1c065_R.jpg",
+      "articleUrl": "https://www.mk.co.kr/en/broadcasting-service/12050383",
+      "observedAt": "2026-12-18T05:28:19.846Z"
+    }
+  },
+  {
     "id": "dd3ff76131473b5aa9c2",
     "title": "‘놀라운 토요일’ 서울 상도전통시장 맛집, 푸팟퐁커리 & 모둠전 맛집 위치는? “오해원·배이·김채원·카즈하와 함께…” - 톱스타뉴스",
     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5FR1FxcnVfUlozdEd6aERkeExEQ2RWX21rMmpuT3h4b3NXc2hhX09LTFcwOWw2OHR1MW1lRkpYSHdWOUhRaXJFN3dndlJKUzVGNU1fbVd1Vzl2dDRKVnF5ZVBBWTdfQ01LU1otdXM4MkNTdw?oc=5",
@@ -50021,6 +50074,24 @@
     "discoverySource": "google-news-rss",
     "query": "site:newsis.com 오해원",
     "discoveredAt": "2026-12-16T03:41:50.760Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
+    "id": "0617d3eddc3c08e27ba3",
+    "title": "“더 단단한 선수 될게요!”… 눈물 씻은 안세영의 다짐 - 문화일보",
+    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE54bWkyazdoTjk3NTVXdlpuS1JlbFhkZGQ2NmtybWo2V0tTTkRZazNZRnJjWWVvcWwyc1l4dFdGVVZhMFlRaUsxUW9CX1ZhcW0z?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.munhwa.com",
+    "publishedAt": "2026-12-14T07:04:47.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiUEFVX3lxTE54bWkyazdoTjk3NTVXdlpuS1JlbFhkZGQ2NmtybWo2V0tTTkRZazNZRnJjWWVvcWwyc1l4dFdGVVZhMFlRaUsxUW9CX1ZhcW0z?oc=5\" target=\"_blank\">“더 단단한 선수 될게요!”… 눈물 씻은 안세영의 다짐</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">문화일보</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 인터뷰",
+    "discoveredAt": "2026-12-18T05:28:19.846Z",
     "status": "candidate",
     "relevanceScore": 0
   },
