@@ -5,52 +5,52 @@
   "day": "2026-12-18",
   "timeZone": "Asia/Seoul",
   "cycle": {
-    "packIndex": 1,
+    "packIndex": 3,
     "packCount": 7,
     "activeQueries": [
-      "Haewon NMIXX interview",
-      "오해원 인터뷰",
-      "NMIXX Haewon magazine",
-      "Haewon NMIXX editorial",
-      "해원 화보 인터뷰",
-      "Haewon brand campaign"
+      "오해원 사진",
+      "NMIXX Haewon photos",
+      "해원 팬사이트 프리뷰",
+      "Haewon fansite preview",
+      "site:newsis.com 오해원",
+      "site:newsis.com 엔믹스 해원"
     ],
-    "nextDayPackIndex": 2
+    "nextDayPackIndex": 4
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 2416,
-    "currentRunCandidates": 34,
+    "cumulativeDiscoveryCandidates": 2431,
+    "currentRunCandidates": 139,
     "uniqueVideoRecords": 36,
     "queryYield": [
       {
-        "query": "Haewon NMIXX interview",
-        "candidates": 11
+        "query": "오해원 사진",
+        "candidates": 24
       },
       {
-        "query": "오해원 인터뷰",
-        "candidates": 4
+        "query": "NMIXX Haewon photos",
+        "candidates": 12
       },
       {
-        "query": "NMIXX Haewon magazine",
-        "candidates": 11
-      },
-      {
-        "query": "Haewon NMIXX editorial",
-        "candidates": 7
-      },
-      {
-        "query": "해원 화보 인터뷰",
+        "query": "해원 팬사이트 프리뷰",
         "candidates": 0
       },
       {
-        "query": "Haewon brand campaign",
+        "query": "Haewon fansite preview",
         "candidates": 0
+      },
+      {
+        "query": "site:newsis.com 오해원",
+        "candidates": 100
+      },
+      {
+        "query": "site:newsis.com 엔믹스 해원",
+        "candidates": 2
       }
     ],
     "highestYieldQueries": [
-      "Haewon NMIXX interview",
-      "NMIXX Haewon magazine",
-      "Haewon NMIXX editorial"
+      "site:newsis.com 오해원",
+      "오해원 사진",
+      "NMIXX Haewon photos"
     ]
   },
   "evaluation": {
