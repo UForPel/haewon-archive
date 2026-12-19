@@ -889,6 +889,28 @@
       "responseBodyBytes": 361,
       "responseBodySha256": "67168c0a5fb64075b2f1922cd5adc20e6ea4f6c83c404707be1807f453f651ec",
       "responseSignals": []
+    },
+    {
+      "runId": "50496680591",
+      "sourceId": "google-news-rss",
+      "query": "오해원 사진",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-19T14:06:05.207Z",
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "runId": "50496680591",
+      "sourceId": "google-news-rss",
+      "query": "site:newsis.com 오해원",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-19T14:06:05.207Z",
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
     }
   ]
 }

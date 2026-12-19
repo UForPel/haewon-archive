@@ -8180,6 +8180,69 @@
     "thumbnailMetaCandidates": []
   },
   {
+    "id": "fb7e30dccd3320c82170",
+    "title": "“Let’s Go to Japan With NMIXX’s Sullyoon and HAEWON”... Eastar Jet’s Calculated Marketing",
+    "url": "https://www.mk.co.kr/en/business/12238439",
+    "publisherArticleUrl": "https://www.mk.co.kr/en/business/12238439",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b268f4ea5cf4419a7abb4a3e63ac90a&url=https%3a%2f%2fwww.mk.co.kr%2fen%2fbusiness%2f12238439&c=11045651234025609419&mkt=ko-kr",
+    "publisherHost": "www.mk.co.kr",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=NMIXX%20Haewon%20photos&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b268f4ea5cf4419a7abb4a3e63ac90a&url=https%3a%2f%2fwww.mk.co.kr%2fen%2fbusiness%2f12238439&c=11045651234025609419&mkt=ko-kr",
+        "articleUrl": "https://www.mk.co.kr/en/business/12238439",
+        "host": "www.mk.co.kr"
+      }
+    ],
+    "publishedAt": "2026-12-18T22:32:00.000Z",
+    "description": "At a Dec. 15 press conference where Eastar Jet unveiled a new corporate identity and cabin crew uniforms for its 20th anniversary, the uniforms were not the only thing to catch reporters’ attention. T ...",
+    "thumbnailUrl": "https://pimg.mk.co.kr/news/cms/202612/19/news-p.v1.20261218.4e56400475524b1f985847e54179e55f_R.png",
+    "thumbnailSource": "og:image",
+    "thumbnailCandidates": [],
+    "sourceName": "Maeil Business Newspaper",
+    "discoverySource": "bing-news-rss",
+    "query": "NMIXX Haewon photos",
+    "discoveredAt": "2026-12-19T14:06:05.207Z",
+    "status": "candidate",
+    "relevanceScore": 6,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://pimg.mk.co.kr/news/cms/202612/19/news-p.v1.20261218.4e56400475524b1f985847e54179e55f_R.png",
+        "source": "og:image",
+        "priority": 1
+      },
+      {
+        "url": "https://pimg.mk.co.kr/news/cms/202612/19/news-p.v1.20261218.aac3719496c44d638f06af2dcbb74d3b_R.jpg",
+        "source": "jsonld:image",
+        "priority": 5
+      },
+      {
+        "url": "https://pimg.mk.co.kr/news/cms/202612/19/news-p.v1.20261218.99448179a24e4e338c8e0873ee0bbb5a_R.png",
+        "source": "jsonld:image",
+        "priority": 5
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://www.mk.co.kr/en/business/12238439",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.mk.co.kr/en/business/12238439",
+      "resolvedArticleHost": "www.mk.co.kr",
+      "fetchedAt": "2026-12-19T14:06:05.207Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "og:image",
+      "url": "https://pimg.mk.co.kr/news/cms/202612/19/news-p.v1.20261218.4e56400475524b1f985847e54179e55f_R.png",
+      "articleUrl": "https://www.mk.co.kr/en/business/12238439",
+      "observedAt": "2026-12-19T14:06:05.207Z"
+    }
+  },
+  {
     "id": "e6931d63d7609f0ae4e6",
     "title": "NMIXX's Asia Artist Awards Performance Tops 1.57 Million Views [Star Focus]",
     "url": "https://www.starnewskorea.com/en/star/2026/12/15/2026121509081719499",
