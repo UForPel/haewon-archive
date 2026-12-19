@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "1.2.0",
+  "runId": "50497593776",
+  "startedAt": "2026-12-19T14:14:55.000Z",
+  "finishedAt": "2026-12-19T14:16:31.553Z",
+  "trigger": "github_schedule",
+  "scheduleExpression": "17 * * * *",
+  "queuedAt": "2026-12-19T14:14:43.000Z",
+  "queueDelayMs": 12000,
+  "previousScheduledProductionRunId": "50462511046",
+  "previousScheduledProductionCreatedAt": "2026-12-19T07:57:33.000Z",
+  "elapsedSincePreviousScheduledProductionMs": 22630000,
+  "mode": "production",
+  "status": "partial",
+  "countsScope": "nmixx-youtube",
+  "news": {
+    "fetched": 19,
+    "uniqueIncoming": 16,
+    "newUrlCandidates": 2,
+    "added": 1,
+    "deduplicationComparison": {
+      "before": 19,
+      "after": 16,
+      "collapsed": 3,
+      "method": "normalized exact headline first; canonical URL fallback"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "nmixx-youtube",
+      "outcome": "skipped",
+      "itemsSeen": 0
+    },
+    {
+      "sourceId": "google-news-rss",
+      "outcome": "failed",
+      "itemsSeen": 0,
+      "errorCode": "RSS_QUERY_FAILURES"
+    },
+    {
+      "sourceId": "bing-news-rss",
+      "outcome": "success",
+      "itemsSeen": 19
+    },
+    {
+      "sourceId": "newsis-rss",
+      "outcome": "success",
+      "itemsSeen": 0
+    }
+  ],
+  "queryFailures": [
+    {
+      "sourceId": "google-news-rss",
+      "query": "오해원 팬미팅 기사",
+      "error": "HTTP 503",
+      "retryAttempted": false,
+      "status": 503,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "sourceId": "google-news-rss",
+      "query": "NMIXX Haewon festival",
+      "error": "HTTP 503",
+      "retryAttempted": false,
+      "status": 503,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "sourceId": "google-news-rss",
+      "query": "Haewon stage appearance news",
+      "error": "HTTP 503",
+      "retryAttempted": false,
+      "status": 503,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "sourceId": "google-news-rss",
+      "query": "해원 공연 행사",
+      "error": "HTTP 503",
+      "retryAttempted": false,
+      "status": 503,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "sourceId": "google-news-rss",
+      "query": "NMIXX Haewon showcase",
+      "error": "HTTP 503",
+      "retryAttempted": false,
+      "status": 503,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "sourceId": "google-news-rss",
+      "query": "Haewon public schedule",
+      "error": "HTTP 503",
+      "retryAttempted": false,
+      "status": 503,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    }
+  ],
+  "counts": {
+    "discovered": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "uncertain": 0
+  },
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "changedPaths": [
+    "data/collection-status.json",
+    "data/discovery.json",
+    "data/improvement-cycle.json",
+    "data/news-collection-status.json",
+    "data/quality-metrics.json",
+    "data/query-failure-history.json",
+    "data/video-thumbnail-health.json",
+    "data/run-logs"
+  ],
+  "durationMs": 96553,
+  "deployment": {
+    "outcome": "pending"
+  }
+}
