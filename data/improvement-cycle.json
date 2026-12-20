@@ -5,52 +5,52 @@
   "day": "2026-12-20",
   "timeZone": "Asia/Seoul",
   "cycle": {
-    "packIndex": 6,
+    "packIndex": 0,
     "packCount": 7,
     "activeQueries": [
-      "site:youtube.com/watch NMIXX HAEWON fancam",
-      "site:youtube.com/watch 엔믹스 해원 직캠",
-      "site:youtube.com/watch 오해원 직캠",
-      "NMIXX HAEWON concert fancam",
-      "엔믹스 해원 콘서트 직캠",
-      "Haewon NMIXX focus cam fancam"
+      "오해원 NMIXX",
+      "해원 엔믹스",
+      "NMIXX Haewon news",
+      "Haewon NMIXX news",
+      "오해원 근황",
+      "Haewon latest news"
     ],
-    "nextDayPackIndex": 0
+    "nextDayPackIndex": 1
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 2516,
-    "currentRunCandidates": 312,
+    "cumulativeDiscoveryCandidates": 2533,
+    "currentRunCandidates": 138,
     "uniqueVideoRecords": 36,
     "queryYield": [
       {
-        "query": "site:youtube.com/watch NMIXX HAEWON fancam",
-        "candidates": 100
+        "query": "오해원 NMIXX",
+        "candidates": 11
       },
       {
-        "query": "site:youtube.com/watch 엔믹스 해원 직캠",
-        "candidates": 100
+        "query": "해원 엔믹스",
+        "candidates": 83
       },
       {
-        "query": "site:youtube.com/watch 오해원 직캠",
-        "candidates": 100
+        "query": "NMIXX Haewon news",
+        "candidates": 16
       },
       {
-        "query": "NMIXX HAEWON concert fancam",
-        "candidates": 6
+        "query": "Haewon NMIXX news",
+        "candidates": 15
       },
       {
-        "query": "엔믹스 해원 콘서트 직캠",
-        "candidates": 4
+        "query": "오해원 근황",
+        "candidates": 12
       },
       {
-        "query": "Haewon NMIXX focus cam fancam",
-        "candidates": 2
+        "query": "Haewon latest news",
+        "candidates": 1
       }
     ],
     "highestYieldQueries": [
-      "site:youtube.com/watch NMIXX HAEWON fancam",
-      "site:youtube.com/watch 엔믹스 해원 직캠",
-      "site:youtube.com/watch 오해원 직캠"
+      "해원 엔믹스",
+      "NMIXX Haewon news",
+      "Haewon NMIXX news"
     ]
   },
   "evaluation": {
