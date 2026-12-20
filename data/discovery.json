@@ -9591,7 +9591,7 @@
     "id": "937b773eb419381da3d0",
     "title": "Haewon of NMIXX, from ‘skin-and-bones’ to eye hollows… Regarding the changed appearance, “Take care of your health”",
     "url": "https://sports.khan.co.kr/en/article/202610231530007",
-    "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/news/haewon-of-nmixx-from-skin-and-bones-to-eye-hollows-regarding-the-changed-appearance-take-care-of-your-health/ar-AA2fSXii",
+    "publisherArticleUrl": "https://sports.khan.co.kr/en/article/202610231530007",
     "sourceUrl": "",
     "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0521ab154742799db1c22930968c71&url=https%3a%2f%2fsports.khan.co.kr%2fen%2farticle%2f202610231530007&c=1238094118948107116&mkt=ko-kr",
     "publisherHost": "sports.khan.co.kr",
@@ -12446,6 +12446,74 @@
       "fetchedAt": "2026-11-28T04:44:17.129Z",
       "statusCode": 403,
       "errorCode": "forbidden"
+    }
+  },
+  {
+    "id": "04e000fe9d5ae10b20ae",
+    "title": "‘얼굴천재’ 차은우, ‘대세돌’ 오해원, ‘육상여신’ 김민지까지 “기부 췍!”[위아자2024]",
+    "url": "https://www.joongang.co.kr/article/25286783",
+    "publisherArticleUrl": "https://www.joongang.co.kr/article/25286783",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b27d7258fee4417b32bef6dd199db2e&url=https%3a%2f%2fwww.joongang.co.kr%2farticle%2f25286783&c=5300918191749684133&mkt=ko-kr",
+    "publisherHost": "www.joongang.co.kr",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%EC%98%A4%ED%95%B4%EC%9B%90%20NMIXX&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b27d7258fee4417b32bef6dd199db2e&url=https%3a%2f%2fwww.joongang.co.kr%2farticle%2f25286783&c=5300918191749684133&mkt=ko-kr",
+        "articleUrl": "https://www.joongang.co.kr/article/25286783",
+        "host": "www.joongang.co.kr"
+      }
+    ],
+    "publishedAt": "2024-10-24T07:26:00.000Z",
+    "description": "출중한 외모와 예능감으로 다양한 분야에서 활약하고 있는 아이돌 차은우와 오해원, 그리고 육상선수 김민지가 위아자와 함께한다. 차은우는 자신의 첫 솔로 미니앨범 수록곡 'WHERE AM I ...",
+    "thumbnailUrl": "https://pds.joongang.co.kr/news/component/htmlphoto_mmdata/202410/28/aadaa98b-f916-4b0c-9ae0-b6ac3acf6802.jpg",
+    "thumbnailSource": "og:image",
+    "thumbnailCandidates": [],
+    "sourceName": "joongang",
+    "discoverySource": "bing-news-rss",
+    "query": "오해원 NMIXX",
+    "discoveredAt": "2026-12-20T13:24:51.276Z",
+    "status": "candidate",
+    "relevanceScore": 6,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://pds.joongang.co.kr/news/component/htmlphoto_mmdata/202410/28/aadaa98b-f916-4b0c-9ae0-b6ac3acf6802.jpg",
+        "source": "og:image",
+        "priority": 1
+      },
+      {
+        "url": "https://pds.joongang.co.kr/news/component/htmlphoto_mmdata/202410/28/b29e6484-58ab-460a-b0c2-cc3f7983e2f0.jpg",
+        "source": "jsonld:image",
+        "priority": 5
+      },
+      {
+        "url": "https://pds.joongang.co.kr/news/component/htmlphoto_mmdata/202410/28/44e01b07-a222-4669-9756-d8efd2ca8363.jpg",
+        "source": "jsonld:image",
+        "priority": 5
+      },
+      {
+        "url": "https://pds.joongang.co.kr/news/component/htmlphoto_mmdata/202410/28/fb13268b-dbe4-43f8-8d29-fa9a399502af.jpg",
+        "source": "jsonld:image",
+        "priority": 5
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://www.joongang.co.kr/article/25286783",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.joongang.co.kr/article/25286783",
+      "resolvedArticleHost": "www.joongang.co.kr",
+      "fetchedAt": "2026-12-20T13:24:51.276Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "og:image",
+      "url": "https://pds.joongang.co.kr/news/component/htmlphoto_mmdata/202410/28/aadaa98b-f916-4b0c-9ae0-b6ac3acf6802.jpg",
+      "articleUrl": "https://www.joongang.co.kr/article/25286783",
+      "observedAt": "2026-12-20T13:24:51.276Z"
     }
   },
   {
@@ -15550,7 +15618,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-20T06:25:22.330Z",
     "status": "candidate",
-    "relevanceScore": 4
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "1c42613bd140f1ebb30d",
@@ -15568,7 +15641,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-20T06:25:22.330Z",
     "status": "candidate",
-    "relevanceScore": 4
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "938b9c3d50607689e076",
@@ -35240,7 +35318,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-20T06:25:22.330Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "39429018f96604ab1361",
@@ -35258,7 +35341,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-20T06:25:22.330Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "9aedee4c1cdf11f7ae3a",
@@ -35276,7 +35364,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-20T06:25:22.330Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "2b29459ad141e3df9c39",
@@ -35294,7 +35387,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-20T06:25:22.330Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "4b347a7f4fdf275463bc",
@@ -35312,7 +35410,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-20T06:25:22.330Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "9bbc8bcac17fb66c059b",
@@ -35330,7 +35433,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-20T06:25:22.330Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "409de5b377bfae2561b0",
@@ -35348,7 +35456,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-20T06:25:22.330Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "0cbaa1ba1bee4b569d07",
@@ -35366,7 +35479,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-20T06:25:22.330Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "d9bd6cb35303c33b18eb",
@@ -39301,7 +39419,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-20T06:25:22.330Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "2d1d0abc63c8145810e1",
@@ -39565,7 +39688,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-20T06:25:22.330Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "95be875cfad1575f15c4",
@@ -41013,7 +41141,12 @@
     "query": "해원 엔믹스",
     "discoveredAt": "2026-12-20T06:25:22.330Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "4a509983e4f7084a47d3",
