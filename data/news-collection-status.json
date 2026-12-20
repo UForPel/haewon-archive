@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "collectedAt": "2026-12-20T18:28:26.517Z",
+  "collectedAt": "2026-12-20T22:27:30.024Z",
   "searchPack": 1,
   "googleNewsRssFreshnessFilter": "when:30d",
   "googleCandidates": 2,
@@ -15,8 +15,8 @@
     "httpStatus": 200,
     "contentType": "text/xml",
     "responseFormat": "rss",
-    "feedItems": 61,
-    "directHttpsPublisherArticleUrls": 61,
+    "feedItems": 68,
+    "directHttpsPublisherArticleUrls": 68,
     "candidates": 0,
     "itemsWithImageCandidates": 0,
     "imageCandidates": 0,
@@ -26,9 +26,9 @@
       "titleOrDescriptionMatches": 0,
       "contentEncodedKeywordMatches": 0,
       "titleDescriptionOrContentEncodedMatches": 0,
-      "excludedWithoutKeyword": 61,
-      "directItemsWithImageCandidates": 61,
-      "directImageCandidates": 126
+      "excludedWithoutKeyword": 68,
+      "directItemsWithImageCandidates": 68,
+      "directImageCandidates": 143
     },
     "errorCode": ""
   },
@@ -87,8 +87,8 @@
         "datedCandidates": 2,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 179.6,
-        "p90PublicationLagHours": 293.9
+        "medianPublicationLagHours": 183.5,
+        "p90PublicationLagHours": 297.9
       },
       {
         "query": "NMIXX Haewon magazine",
@@ -206,118 +206,34 @@
     "bingNewsRss": [
       {
         "query": "Haewon NMIXX interview",
-        "candidates": 9,
-        "publicationFreshness": {
-          "within7Days": 1,
-          "within30Days": 0,
-          "within90Days": 1,
-          "olderThan90Days": 7,
-          "unknown": 0,
-          "future": 0,
-          "within7DaysRate": 11,
-          "within30DaysRate": 11
-        },
-        "uniqueCandidates": 9,
-        "duplicateUrlOccurrences": 0,
-        "duplicateTitleGroups": 0,
-        "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 8,
-        "titleKeywordMatchRate": 89,
-        "explicitPublisherUrls": 9,
-        "explicitPublisherUrlRate": 100,
-        "crossQueryDuplicateUrls": 5,
-        "datedCandidates": 9,
-        "unknownDates": 0,
-        "futureDated": 0,
-        "medianPublicationLagHours": 8043.1,
-        "p90PublicationLagHours": 17171
-      },
-      {
-        "query": "오해원 인터뷰",
-        "candidates": 1,
-        "publicationFreshness": {
-          "within7Days": 0,
-          "within30Days": 0,
-          "within90Days": 0,
-          "olderThan90Days": 1,
-          "unknown": 0,
-          "future": 0,
-          "within7DaysRate": 0,
-          "within30DaysRate": 0
-        },
-        "uniqueCandidates": 1,
-        "duplicateUrlOccurrences": 0,
-        "duplicateTitleGroups": 0,
-        "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 1,
-        "titleKeywordMatchRate": 100,
-        "explicitPublisherUrls": 1,
-        "explicitPublisherUrlRate": 100,
-        "crossQueryDuplicateUrls": 0,
-        "datedCandidates": 1,
-        "unknownDates": 0,
-        "futureDated": 0,
-        "medianPublicationLagHours": 15370.6,
-        "p90PublicationLagHours": 15370.6
-      },
-      {
-        "query": "NMIXX Haewon magazine",
-        "candidates": 6,
+        "candidates": 4,
         "publicationFreshness": {
           "within7Days": 2,
           "within30Days": 0,
           "within90Days": 1,
-          "olderThan90Days": 3,
+          "olderThan90Days": 1,
           "unknown": 0,
           "future": 0,
-          "within7DaysRate": 33,
-          "within30DaysRate": 33
+          "within7DaysRate": 50,
+          "within30DaysRate": 50
         },
-        "uniqueCandidates": 6,
+        "uniqueCandidates": 4,
         "duplicateUrlOccurrences": 0,
         "duplicateTitleGroups": 0,
         "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 6,
+        "titleKeywordMatches": 4,
         "titleKeywordMatchRate": 100,
-        "explicitPublisherUrls": 6,
-        "explicitPublisherUrlRate": 100,
-        "crossQueryDuplicateUrls": 5,
-        "datedCandidates": 6,
-        "unknownDates": 0,
-        "futureDated": 0,
-        "medianPublicationLagHours": 8385.6,
-        "p90PublicationLagHours": 22525
-      },
-      {
-        "query": "Haewon NMIXX editorial",
-        "candidates": 11,
-        "publicationFreshness": {
-          "within7Days": 1,
-          "within30Days": 0,
-          "within90Days": 1,
-          "olderThan90Days": 9,
-          "unknown": 0,
-          "future": 0,
-          "within7DaysRate": 9,
-          "within30DaysRate": 9
-        },
-        "uniqueCandidates": 11,
-        "duplicateUrlOccurrences": 0,
-        "duplicateTitleGroups": 0,
-        "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 10,
-        "titleKeywordMatchRate": 91,
-        "explicitPublisherUrls": 11,
+        "explicitPublisherUrls": 4,
         "explicitPublisherUrlRate": 100,
         "crossQueryDuplicateUrls": 4,
-        "datedCandidates": 11,
+        "datedCandidates": 4,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 12994.3,
-        "p90PublicationLagHours": 30201.2
+        "medianPublicationLagHours": 719.9,
+        "p90PublicationLagHours": 11183.1
       },
       {
-        "query": "해원 화보 인터뷰",
+        "query": "오해원 인터뷰",
         "candidates": 2,
         "publicationFreshness": {
           "within7Days": 0,
@@ -341,8 +257,92 @@
         "datedCandidates": 2,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 18648.2,
-        "p90PublicationLagHours": 19120.9
+        "medianPublicationLagHours": 17444,
+        "p90PublicationLagHours": 19099.6
+      },
+      {
+        "query": "NMIXX Haewon magazine",
+        "candidates": 7,
+        "publicationFreshness": {
+          "within7Days": 2,
+          "within30Days": 0,
+          "within90Days": 2,
+          "olderThan90Days": 3,
+          "unknown": 0,
+          "future": 0,
+          "within7DaysRate": 29,
+          "within30DaysRate": 29
+        },
+        "uniqueCandidates": 7,
+        "duplicateUrlOccurrences": 0,
+        "duplicateTitleGroups": 0,
+        "duplicateTitleOccurrences": 0,
+        "titleKeywordMatches": 7,
+        "titleKeywordMatchRate": 100,
+        "explicitPublisherUrls": 7,
+        "explicitPublisherUrlRate": 100,
+        "crossQueryDuplicateUrls": 5,
+        "datedCandidates": 7,
+        "unknownDates": 0,
+        "futureDated": 0,
+        "medianPublicationLagHours": 1406,
+        "p90PublicationLagHours": 18552
+      },
+      {
+        "query": "Haewon NMIXX editorial",
+        "candidates": 11,
+        "publicationFreshness": {
+          "within7Days": 1,
+          "within30Days": 0,
+          "within90Days": 1,
+          "olderThan90Days": 9,
+          "unknown": 0,
+          "future": 0,
+          "within7DaysRate": 9,
+          "within30DaysRate": 9
+        },
+        "uniqueCandidates": 11,
+        "duplicateUrlOccurrences": 0,
+        "duplicateTitleGroups": 0,
+        "duplicateTitleOccurrences": 0,
+        "titleKeywordMatches": 10,
+        "titleKeywordMatchRate": 91,
+        "explicitPublisherUrls": 11,
+        "explicitPublisherUrlRate": 100,
+        "crossQueryDuplicateUrls": 3,
+        "datedCandidates": 11,
+        "unknownDates": 0,
+        "futureDated": 0,
+        "medianPublicationLagHours": 5846.2,
+        "p90PublicationLagHours": 14637.9
+      },
+      {
+        "query": "해원 화보 인터뷰",
+        "candidates": 0,
+        "publicationFreshness": {
+          "within7Days": 0,
+          "within30Days": 0,
+          "within90Days": 0,
+          "olderThan90Days": 0,
+          "unknown": 0,
+          "future": 0,
+          "within7DaysRate": null,
+          "within30DaysRate": null
+        },
+        "uniqueCandidates": 0,
+        "duplicateUrlOccurrences": 0,
+        "duplicateTitleGroups": 0,
+        "duplicateTitleOccurrences": 0,
+        "titleKeywordMatches": 0,
+        "titleKeywordMatchRate": null,
+        "explicitPublisherUrls": 0,
+        "explicitPublisherUrlRate": null,
+        "crossQueryDuplicateUrls": 0,
+        "datedCandidates": 0,
+        "unknownDates": 0,
+        "futureDated": 0,
+        "medianPublicationLagHours": null,
+        "p90PublicationLagHours": null
       },
       {
         "query": "Haewon brand campaign",
@@ -407,87 +407,87 @@
   "queries": [
     {
       "query": "Haewon NMIXX interview",
-      "candidates": 9,
-      "publicationFreshness": {
-        "within7Days": 1,
-        "within30Days": 0,
-        "within90Days": 1,
-        "olderThan90Days": 7,
-        "unknown": 0,
-        "future": 0,
-        "within7DaysRate": 11,
-        "within30DaysRate": 11
-      },
-      "uniqueCandidates": 9,
-      "duplicateUrlOccurrences": 0,
-      "duplicateTitleGroups": 0,
-      "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 8,
-      "titleKeywordMatchRate": 89,
-      "explicitPublisherUrls": 9,
-      "explicitPublisherUrlRate": 100,
-      "crossQueryDuplicateUrls": 5,
-      "datedCandidates": 9,
-      "unknownDates": 0,
-      "futureDated": 0,
-      "medianPublicationLagHours": 8043.1,
-      "p90PublicationLagHours": 17171
-    },
-    {
-      "query": "오해원 인터뷰",
-      "candidates": 3,
-      "publicationFreshness": {
-        "within7Days": 1,
-        "within30Days": 1,
-        "within90Days": 0,
-        "olderThan90Days": 1,
-        "unknown": 0,
-        "future": 0,
-        "within7DaysRate": 33,
-        "within30DaysRate": 67
-      },
-      "uniqueCandidates": 3,
-      "duplicateUrlOccurrences": 0,
-      "duplicateTitleGroups": 0,
-      "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 1,
-      "titleKeywordMatchRate": 33,
-      "explicitPublisherUrls": 1,
-      "explicitPublisherUrlRate": 33,
-      "crossQueryDuplicateUrls": 0,
-      "datedCandidates": 3,
-      "unknownDates": 0,
-      "futureDated": 0,
-      "medianPublicationLagHours": 322.5,
-      "p90PublicationLagHours": 12361
-    },
-    {
-      "query": "NMIXX Haewon magazine",
-      "candidates": 6,
+      "candidates": 4,
       "publicationFreshness": {
         "within7Days": 2,
         "within30Days": 0,
         "within90Days": 1,
-        "olderThan90Days": 3,
+        "olderThan90Days": 1,
         "unknown": 0,
         "future": 0,
-        "within7DaysRate": 33,
-        "within30DaysRate": 33
+        "within7DaysRate": 50,
+        "within30DaysRate": 50
       },
-      "uniqueCandidates": 6,
+      "uniqueCandidates": 4,
       "duplicateUrlOccurrences": 0,
       "duplicateTitleGroups": 0,
       "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 6,
+      "titleKeywordMatches": 4,
       "titleKeywordMatchRate": 100,
-      "explicitPublisherUrls": 6,
+      "explicitPublisherUrls": 4,
       "explicitPublisherUrlRate": 100,
-      "crossQueryDuplicateUrls": 5,
-      "datedCandidates": 6,
+      "crossQueryDuplicateUrls": 4,
+      "datedCandidates": 4,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 8385.6,
-      "p90PublicationLagHours": 22525
+      "medianPublicationLagHours": 719.9,
+      "p90PublicationLagHours": 11183.1
+    },
+    {
+      "query": "오해원 인터뷰",
+      "candidates": 4,
+      "publicationFreshness": {
+        "within7Days": 1,
+        "within30Days": 1,
+        "within90Days": 0,
+        "olderThan90Days": 2,
+        "unknown": 0,
+        "future": 0,
+        "within7DaysRate": 25,
+        "within30DaysRate": 50
+      },
+      "uniqueCandidates": 4,
+      "duplicateUrlOccurrences": 0,
+      "duplicateTitleGroups": 0,
+      "duplicateTitleOccurrences": 0,
+      "titleKeywordMatches": 2,
+      "titleKeywordMatchRate": 50,
+      "explicitPublisherUrls": 2,
+      "explicitPublisherUrlRate": 50,
+      "crossQueryDuplicateUrls": 0,
+      "datedCandidates": 4,
+      "unknownDates": 0,
+      "futureDated": 0,
+      "medianPublicationLagHours": 7850.5,
+      "p90PublicationLagHours": 18271.8
+    },
+    {
+      "query": "NMIXX Haewon magazine",
+      "candidates": 7,
+      "publicationFreshness": {
+        "within7Days": 2,
+        "within30Days": 0,
+        "within90Days": 2,
+        "olderThan90Days": 3,
+        "unknown": 0,
+        "future": 0,
+        "within7DaysRate": 29,
+        "within30DaysRate": 29
+      },
+      "uniqueCandidates": 7,
+      "duplicateUrlOccurrences": 0,
+      "duplicateTitleGroups": 0,
+      "duplicateTitleOccurrences": 0,
+      "titleKeywordMatches": 7,
+      "titleKeywordMatchRate": 100,
+      "explicitPublisherUrls": 7,
+      "explicitPublisherUrlRate": 100,
+      "crossQueryDuplicateUrls": 5,
+      "datedCandidates": 7,
+      "unknownDates": 0,
+      "futureDated": 0,
+      "medianPublicationLagHours": 1406,
+      "p90PublicationLagHours": 18552
     },
     {
       "query": "Haewon NMIXX editorial",
@@ -510,40 +510,40 @@
       "titleKeywordMatchRate": 91,
       "explicitPublisherUrls": 11,
       "explicitPublisherUrlRate": 100,
-      "crossQueryDuplicateUrls": 4,
+      "crossQueryDuplicateUrls": 3,
       "datedCandidates": 11,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 12994.3,
-      "p90PublicationLagHours": 30201.2
+      "medianPublicationLagHours": 5846.2,
+      "p90PublicationLagHours": 14637.9
     },
     {
       "query": "해원 화보 인터뷰",
-      "candidates": 2,
+      "candidates": 0,
       "publicationFreshness": {
         "within7Days": 0,
         "within30Days": 0,
         "within90Days": 0,
-        "olderThan90Days": 2,
+        "olderThan90Days": 0,
         "unknown": 0,
         "future": 0,
-        "within7DaysRate": 0,
-        "within30DaysRate": 0
+        "within7DaysRate": null,
+        "within30DaysRate": null
       },
-      "uniqueCandidates": 2,
+      "uniqueCandidates": 0,
       "duplicateUrlOccurrences": 0,
       "duplicateTitleGroups": 0,
       "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 2,
-      "titleKeywordMatchRate": 100,
-      "explicitPublisherUrls": 2,
-      "explicitPublisherUrlRate": 100,
+      "titleKeywordMatches": 0,
+      "titleKeywordMatchRate": null,
+      "explicitPublisherUrls": 0,
+      "explicitPublisherUrlRate": null,
       "crossQueryDuplicateUrls": 0,
-      "datedCandidates": 2,
+      "datedCandidates": 0,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 18648.2,
-      "p90PublicationLagHours": 19120.9
+      "medianPublicationLagHours": null,
+      "p90PublicationLagHours": null
     },
     {
       "query": "Haewon brand campaign",
@@ -577,13 +577,13 @@
   "requestedQueries": 6,
   "successfulQueries": 6,
   "bingSuccessfulQueries": 6,
-  "bingCandidates": 29,
+  "bingCandidates": 24,
   "bingFailedQueries": [],
   "failedQueries": [],
-  "fetched": 31,
-  "uniqueIncoming": 23,
-  "newUrlCandidates": 6,
-  "added": 4,
+  "fetched": 26,
+  "uniqueIncoming": 19,
+  "newUrlCandidates": 4,
+  "added": 2,
   "rssImageSignals": {
     "items": 2,
     "sourceUrlItems": 2,
@@ -599,9 +599,9 @@
     "itemsWithImageSignals": 0
   },
   "bingRssImageSignals": {
-    "items": 29,
+    "items": 24,
     "sourceUrlItems": 0,
-    "publisherArticleUrlItems": 29,
+    "publisherArticleUrlItems": 24,
     "mediaThumbnailTags": 0,
     "mediaContentTags": 0,
     "enclosureTags": 0,
@@ -626,105 +626,82 @@
     "results": []
   },
   "thumbnailEnrichment": {
-    "attempted": 4,
+    "attempted": 2,
     "found": 2,
     "assigned": 2,
     "duplicateRejected": 0,
     "wrapperOnly": 0,
-    "missing": 1,
-    "failed": 1,
+    "missing": 0,
+    "failed": 0,
     "results": [
       {
-        "id": "8ea96e49d5e2d89fff79",
+        "id": "4b344685a7c93c872acf",
         "status": "assigned",
         "candidate": {
-          "url": "https://cdnweb01.wikitree.co.kr/webdata/editor/202410/10/img_20241010093830_d571c784.png",
+          "url": "https://a.ksd-i.com/a/2026-04-21/-1055005.jpeg",
           "source": "og:image",
           "priority": 1
         },
         "candidates": [
           {
-            "url": "https://cdnweb01.wikitree.co.kr/webdata/editor/202410/10/img_20241010093830_d571c784.png",
+            "url": "https://a.ksd-i.com/a/2026-04-21/-1055005.jpeg",
+            "source": "og:image",
+            "priority": 1
+          }
+        ],
+        "assigned": true,
+        "publisherArticleUrl": "https://www.koreastardaily.com/tc/news/162349",
+        "sourceUrl": "",
+        "resolvedArticleUrl": "https://www.koreastardaily.com/tc/news/162349",
+        "resolvedArticleHost": "www.koreastardaily.com"
+      },
+      {
+        "id": "9f2ae38da1ed86af38ce",
+        "status": "assigned",
+        "candidate": {
+          "url": "https://cdns.klimg.com/resized/1280x720/p/photonews/haewon-nmixx-lancar-berbahasa-spanyol-k-43391a.jpg",
+          "source": "og:image",
+          "priority": 1
+        },
+        "candidates": [
+          {
+            "url": "https://cdns.klimg.com/resized/1280x720/p/photonews/haewon-nmixx-lancar-berbahasa-spanyol-k-43391a.jpg",
             "source": "og:image",
             "priority": 1
           },
           {
-            "url": "https://cdnweb01.wikitree.co.kr/webdata/editor/202410/10/img_20241010093830_d571c784.webp",
+            "url": "https://cdns.klimg.com/resized/1200x600/p/photonews/haewon-nmixx-lancar-berbahasa-spanyol-k-43391a.jpg",
             "source": "jsonld:image",
             "priority": 5
           },
           {
-            "url": "https://cdnweb01.wikitree.co.kr/webdata/editor/202410/10/img_20241010093856_79baa449.webp",
-            "source": "jsonld:image",
-            "priority": 5
-          },
-          {
-            "url": "https://cdnweb01.wikitree.co.kr/webdata/editor/202410/10/img_20241010093916_de51f068.webp",
-            "source": "jsonld:image",
+            "url": "https://cdns.klimg.com/resized/180x90/p/photonews/haewon-nmixx-lancar-berbahasa-spanyol-k-43391a.jpg",
+            "source": "jsonld:thumbnailUrl",
             "priority": 5
           }
         ],
         "assigned": true,
-        "publisherArticleUrl": "https://www.wikitree.co.kr/articles/989752",
+        "publisherArticleUrl": "https://www.kapanlagi.com/foto/berita-foto/korea/haewon-nmixx-lancar-berbahasa-spanyol-kejutkan-penggemar---kemampuan-multilingualnya-dibanjiri-pujian.html",
         "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.wikitree.co.kr/articles/989752",
-        "resolvedArticleHost": "www.wikitree.co.kr"
-      },
-      {
-        "id": "83be596c9466eefcc6d9",
-        "status": "failed",
-        "publisherArticleUrl": "https://www.beritasatu.com/lifestyle/2825473/haewon-nmixx-tetap-tampil-dalam-event-music-core-in-japan-meski-cedera",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.beritasatu.com/lifestyle/2825473/haewon-nmixx-tetap-tampil-dalam-event-music-core-in-japan-meski-cedera",
-        "resolvedArticleHost": "www.beritasatu.com"
-      },
-      {
-        "id": "76cebb1f48fc4fffd74b",
-        "status": "missing",
-        "candidate": null,
-        "candidates": [],
-        "publisherArticleUrl": "https://www.msn.com/ko-kr/news/other/%EC%97%94%EB%AF%B9%EC%8A%A4-%EC%84%A4%EC%9C%A4-%ED%95%B4%EC%9B%90%EC%9D%B4%EB%9E%91-%EA%B0%99%EC%9D%B4-%EC%9D%BC%EB%B3%B8-%EA%B0%80%EC%8B%9C%EC%A3%A0-%EC%9D%B4%EC%8A%A4%ED%83%80%ED%95%AD%EA%B3%B5%EC%9D%98-%EA%B3%84%EC%82%B0%EB%90%9C-%EB%A7%88%EC%BC%80%ED%8C%85/ar-AA2jVytk",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.msn.com/ko-kr/news/other/%EC%97%94%EB%AF%B9%EC%8A%A4-%EC%84%A4%EC%9C%A4-%ED%95%B4%EC%9B%90%EC%9D%B4%EB%9E%91-%EA%B0%99%EC%9D%B4-%EC%9D%BC%EB%B3%B8-%EA%B0%80%EC%8B%9C%EC%A3%A0-%EC%9D%B4%EC%8A%A4%ED%83%80%ED%95%AD%EA%B3%B5%EC%9D%98-%EA%B3%84%EC%82%B0%EB%90%9C-%EB%A7%88%EC%BC%80%ED%8C%85/ar-AA2jVytk",
-        "resolvedArticleHost": "www.msn.com"
-      },
-      {
-        "id": "3a79886f0ed2842e4ea1",
-        "status": "assigned",
-        "candidate": {
-          "url": "https://cdnimage.dailian.co.kr/news/202411/news_1732758057_1434536_m_1.jpeg",
-          "source": "twitter:image",
-          "priority": 2
-        },
-        "candidates": [
-          {
-            "url": "https://cdnimage.dailian.co.kr/news/202411/news_1732758057_1434536_m_1.jpeg",
-            "source": "twitter:image",
-            "priority": 2
-          }
-        ],
-        "assigned": true,
-        "publisherArticleUrl": "https://www.dailian.co.kr/news/view/1434536",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.dailian.co.kr/news/view/1434536/%EB%A5%B4%EA%BC%AC%EB%81%84-%EC%8A%A4%ED%8F%AC%EB%A5%B4%ED%8B%B0%EB%B8%8C-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90%EC%84%A4%EC%9C%A4%EA%B3%BC-2024",
-        "resolvedArticleHost": "www.dailian.co.kr"
+        "resolvedArticleUrl": "https://www.kapanlagi.com/foto/berita-foto/korea/haewon-nmixx-lancar-berbahasa-spanyol-kejutkan-penggemar---kemampuan-multilingualnya-dibanjiri-pujian.html",
+        "resolvedArticleHost": "www.kapanlagi.com"
       }
     ]
   },
   "deduplicationComparison": {
-    "before": 31,
-    "after": 23,
-    "collapsed": 8,
+    "before": 26,
+    "after": 19,
+    "collapsed": 7,
     "method": "normalized exact headline first; canonical URL fallback"
   },
   "thumbnailPreservation": {
-    "checkedRecords": 2548,
+    "checkedRecords": 2552,
     "changedRecords": 0,
-    "protectedExistingIds": 2548,
+    "protectedExistingIds": 2552,
     "fields": [
       "thumbnailUrl",
       "thumbnailMetaFetch"
     ]
   },
-  "totalCandidates": 2552
+  "totalCandidates": 2554
 }

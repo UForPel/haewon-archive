@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-20T18:28:35.170Z",
+  "generatedAt": "2026-12-20T22:27:34.964Z",
   "discoveryRelevance": {
-    "totalCandidates": 2552,
-    "articleCandidates": 1537,
+    "totalCandidates": 2554,
+    "articleCandidates": 1539,
     "videoCandidates": 1015,
-    "verifiedPublisherArticles": 284,
-    "verifiedHaewonArticles": 171,
-    "verifiedPublisherArticlesWithProvenanceThumbnail": 192,
-    "verifiedHaewonWithProvenanceThumbnail": 112,
-    "haewonTitleMatches": 746,
-    "nmixxTitleMatches": 919,
+    "verifiedPublisherArticles": 286,
+    "verifiedHaewonArticles": 172,
+    "verifiedPublisherArticlesWithProvenanceThumbnail": 194,
+    "verifiedHaewonWithProvenanceThumbnail": 113,
+    "haewonTitleMatches": 747,
+    "nmixxTitleMatches": 921,
     "otherArticleCandidates": 500,
     "defaultScope": "haewon-title-match"
   },
@@ -31,12 +31,12 @@
     "interpretation": "Only explicit HTTPS YouTube video URLs found as complete URL values in public discovery metadata can identify a video for thumbnail matching. Repeated unverified wrapper images are counted but never treated as video thumbnails; opaque news-wrapper URLs are not decoded."
   },
   "articleUrlProvenance": {
-    "totalItems": 2552,
-    "itemsWithPublisherArticleUrl": 289,
-    "bingNewsItems": 290,
+    "totalItems": 2554,
+    "itemsWithPublisherArticleUrl": 291,
+    "bingNewsItems": 292,
     "newsisRssItems": 10,
     "candidateSourceCounts": {
-      "bing-news-rss-explicit-url-param": 308,
+      "bing-news-rss-explicit-url-param": 310,
       "newsis-rss-explicit-https-link": 10,
       "public-index-explicit-youtube-url": 3
     },
@@ -72,7 +72,9 @@
       "www.forbes.com": 2,
       "www.starnewskorea.com": 2,
       "www.sportschosun.com": 2,
+      "www.kapanlagi.com": 2,
       "www.chosun.com": 2,
+      "www.koreastardaily.com": 2,
       "www.koreadaily.com": 2,
       "www.slist.kr": 2,
       "www.tvdaily.co.kr": 2,
@@ -90,7 +92,6 @@
       "sbsstar.net": 1,
       "www.idntimes.com": 1,
       "www.channelnewsasia.com": 1,
-      "www.kapanlagi.com": 1,
       "ca.news.yahoo.com": 1,
       "tw.news.yahoo.com": 1,
       "www.nme.com": 1,
@@ -98,7 +99,6 @@
       "www.beritasatu.com": 1,
       "timesofindia.indiatimes.com": 1,
       "tribune.com.pk": 1,
-      "www.koreastardaily.com": 1,
       "www.tempo.co": 1,
       "www.geo.tv": 1,
       "www.onews.tv": 1,
@@ -165,7 +165,9 @@
       "www.wikitree.co.kr": 2,
       "www.starnewskorea.com": 2,
       "www.sportschosun.com": 2,
+      "www.kapanlagi.com": 2,
       "www.chosun.com": 2,
+      "www.koreastardaily.com": 2,
       "www.koreadaily.com": 2,
       "www.slist.kr": 2,
       "www.tvdaily.co.kr": 2,
@@ -184,7 +186,6 @@
       "www.idntimes.com": 1,
       "www.channelnewsasia.com": 1,
       "www.forbes.com": 1,
-      "www.kapanlagi.com": 1,
       "ca.news.yahoo.com": 1,
       "tw.news.yahoo.com": 1,
       "www.nme.com": 1,
@@ -192,7 +193,6 @@
       "www.beritasatu.com": 1,
       "timesofindia.indiatimes.com": 1,
       "tribune.com.pk": 1,
-      "www.koreastardaily.com": 1,
       "www.tempo.co": 1,
       "www.geo.tv": 1,
       "www.onews.tv": 1,
@@ -445,16 +445,16 @@
       "www.obsnews.co.kr": 1
     },
     "discoveryWrapperHosts": {
-      "www.bing.com": 290,
+      "www.bing.com": 292,
       "www.newsis.com": 10,
       "zzalbox.com": 3
     }
   },
   "thumbnailProvenance": {
-    "assignedTotal": 472,
+    "assignedTotal": 474,
     "assignedBySource": {
       "unverified-legacy": 276,
-      "og:image": 163,
+      "og:image": 165,
       "twitter:image": 19,
       "newsis-rss:rss-description-html": 10,
       "link:image_src": 3,
@@ -465,7 +465,7 @@
     "sourceProvenanceCoverage": 42
   },
   "thumbnailMissingDiagnostics": {
-    "items": 2552,
+    "items": 2554,
     "missing": 2080,
     "classified": 2080,
     "unclassified": 0,
@@ -1078,7 +1078,7 @@
       },
       {
         "source": "KapanLagi",
-        "items": 1,
+        "items": 2,
         "missing": 0,
         "missingWithPublisherArticleUrl": 0,
         "missingWithSourceSiteUrl": 0,
@@ -1094,7 +1094,7 @@
       },
       {
         "source": "KSD 韓星網",
-        "items": 1,
+        "items": 2,
         "missing": 0,
         "missingWithPublisherArticleUrl": 0,
         "missingWithSourceSiteUrl": 0,
@@ -1543,14 +1543,14 @@
     ]
   },
   "thumbnailAudit": {
-    "items": 2552,
-    "withThumbnail": 472,
+    "items": 2554,
+    "withThumbnail": 474,
     "missing": 2080,
-    "uniqueThumbnailUrls": 200,
+    "uniqueThumbnailUrls": 202,
     "repeatedUrlGroups": 1,
     "repeatedItems": 272,
     "uniqueImageCoverage": 8,
-    "uniqueThumbnailAssignmentRate": 42,
+    "uniqueThumbnailAssignmentRate": 43,
     "dominantThumbnailCount": 273,
     "dominantThumbnailShare": 11,
     "concentrationWarning": false,
@@ -1701,7 +1701,15 @@
         "count": 2
       },
       {
+        "host": "cdns.klimg.com",
+        "count": 2
+      },
+      {
         "host": "chosun.com",
+        "count": 2
+      },
+      {
+        "host": "a.ksd-i.com",
         "count": 2
       },
       {
@@ -1757,10 +1765,6 @@
         "count": 1
       },
       {
-        "host": "cdns.klimg.com",
-        "count": 1
-      },
-      {
         "host": "nme.com",
         "count": 1
       },
@@ -1778,10 +1782,6 @@
       },
       {
         "host": "img7.yna.co.kr",
-        "count": 1
-      },
-      {
-        "host": "a.ksd-i.com",
         "count": 1
       },
       {
@@ -1982,22 +1982,22 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 29,
+    "bingNewsCandidates": 24,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 36,
-    "newsCandidatesTotal": 2552,
-    "newsUniqueFetched": 23,
-    "newsAddedLastRun": 4,
-    "duplicateBeforeMergeLastRun": 8,
-    "duplicateGroupsCurrent": 2552,
+    "newsCandidatesTotal": 2554,
+    "newsUniqueFetched": 19,
+    "newsAddedLastRun": 2,
+    "duplicateBeforeMergeLastRun": 7,
+    "duplicateGroupsCurrent": 2554,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 31,
-      "after": 23,
-      "collapsed": 8,
+      "before": 26,
+      "after": 19,
+      "collapsed": 7,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 0,
@@ -2012,88 +2012,65 @@
       "failed": 0
     },
     "thumbnailEnrichment": {
-      "attempted": 4,
+      "attempted": 2,
       "found": 2,
       "assigned": 2,
       "duplicateRejected": 0,
       "wrapperOnly": 0,
-      "missing": 1,
-      "failed": 1,
+      "missing": 0,
+      "failed": 0,
       "results": [
         {
-          "id": "8ea96e49d5e2d89fff79",
+          "id": "4b344685a7c93c872acf",
           "status": "assigned",
           "candidate": {
-            "url": "https://cdnweb01.wikitree.co.kr/webdata/editor/202410/10/img_20241010093830_d571c784.png",
+            "url": "https://a.ksd-i.com/a/2026-04-21/-1055005.jpeg",
             "source": "og:image",
             "priority": 1
           },
           "candidates": [
             {
-              "url": "https://cdnweb01.wikitree.co.kr/webdata/editor/202410/10/img_20241010093830_d571c784.png",
+              "url": "https://a.ksd-i.com/a/2026-04-21/-1055005.jpeg",
+              "source": "og:image",
+              "priority": 1
+            }
+          ],
+          "assigned": true,
+          "publisherArticleUrl": "https://www.koreastardaily.com/tc/news/162349",
+          "sourceUrl": "",
+          "resolvedArticleUrl": "https://www.koreastardaily.com/tc/news/162349",
+          "resolvedArticleHost": "www.koreastardaily.com"
+        },
+        {
+          "id": "9f2ae38da1ed86af38ce",
+          "status": "assigned",
+          "candidate": {
+            "url": "https://cdns.klimg.com/resized/1280x720/p/photonews/haewon-nmixx-lancar-berbahasa-spanyol-k-43391a.jpg",
+            "source": "og:image",
+            "priority": 1
+          },
+          "candidates": [
+            {
+              "url": "https://cdns.klimg.com/resized/1280x720/p/photonews/haewon-nmixx-lancar-berbahasa-spanyol-k-43391a.jpg",
               "source": "og:image",
               "priority": 1
             },
             {
-              "url": "https://cdnweb01.wikitree.co.kr/webdata/editor/202410/10/img_20241010093830_d571c784.webp",
+              "url": "https://cdns.klimg.com/resized/1200x600/p/photonews/haewon-nmixx-lancar-berbahasa-spanyol-k-43391a.jpg",
               "source": "jsonld:image",
               "priority": 5
             },
             {
-              "url": "https://cdnweb01.wikitree.co.kr/webdata/editor/202410/10/img_20241010093856_79baa449.webp",
-              "source": "jsonld:image",
-              "priority": 5
-            },
-            {
-              "url": "https://cdnweb01.wikitree.co.kr/webdata/editor/202410/10/img_20241010093916_de51f068.webp",
-              "source": "jsonld:image",
+              "url": "https://cdns.klimg.com/resized/180x90/p/photonews/haewon-nmixx-lancar-berbahasa-spanyol-k-43391a.jpg",
+              "source": "jsonld:thumbnailUrl",
               "priority": 5
             }
           ],
           "assigned": true,
-          "publisherArticleUrl": "https://www.wikitree.co.kr/articles/989752",
+          "publisherArticleUrl": "https://www.kapanlagi.com/foto/berita-foto/korea/haewon-nmixx-lancar-berbahasa-spanyol-kejutkan-penggemar---kemampuan-multilingualnya-dibanjiri-pujian.html",
           "sourceUrl": "",
-          "resolvedArticleUrl": "https://www.wikitree.co.kr/articles/989752",
-          "resolvedArticleHost": "www.wikitree.co.kr"
-        },
-        {
-          "id": "83be596c9466eefcc6d9",
-          "status": "failed",
-          "publisherArticleUrl": "https://www.beritasatu.com/lifestyle/2825473/haewon-nmixx-tetap-tampil-dalam-event-music-core-in-japan-meski-cedera",
-          "sourceUrl": "",
-          "resolvedArticleUrl": "https://www.beritasatu.com/lifestyle/2825473/haewon-nmixx-tetap-tampil-dalam-event-music-core-in-japan-meski-cedera",
-          "resolvedArticleHost": "www.beritasatu.com"
-        },
-        {
-          "id": "76cebb1f48fc4fffd74b",
-          "status": "missing",
-          "candidate": null,
-          "candidates": [],
-          "publisherArticleUrl": "https://www.msn.com/ko-kr/news/other/%EC%97%94%EB%AF%B9%EC%8A%A4-%EC%84%A4%EC%9C%A4-%ED%95%B4%EC%9B%90%EC%9D%B4%EB%9E%91-%EA%B0%99%EC%9D%B4-%EC%9D%BC%EB%B3%B8-%EA%B0%80%EC%8B%9C%EC%A3%A0-%EC%9D%B4%EC%8A%A4%ED%83%80%ED%95%AD%EA%B3%B5%EC%9D%98-%EA%B3%84%EC%82%B0%EB%90%9C-%EB%A7%88%EC%BC%80%ED%8C%85/ar-AA2jVytk",
-          "sourceUrl": "",
-          "resolvedArticleUrl": "https://www.msn.com/ko-kr/news/other/%EC%97%94%EB%AF%B9%EC%8A%A4-%EC%84%A4%EC%9C%A4-%ED%95%B4%EC%9B%90%EC%9D%B4%EB%9E%91-%EA%B0%99%EC%9D%B4-%EC%9D%BC%EB%B3%B8-%EA%B0%80%EC%8B%9C%EC%A3%A0-%EC%9D%B4%EC%8A%A4%ED%83%80%ED%95%AD%EA%B3%B5%EC%9D%98-%EA%B3%84%EC%82%B0%EB%90%9C-%EB%A7%88%EC%BC%80%ED%8C%85/ar-AA2jVytk",
-          "resolvedArticleHost": "www.msn.com"
-        },
-        {
-          "id": "3a79886f0ed2842e4ea1",
-          "status": "assigned",
-          "candidate": {
-            "url": "https://cdnimage.dailian.co.kr/news/202411/news_1732758057_1434536_m_1.jpeg",
-            "source": "twitter:image",
-            "priority": 2
-          },
-          "candidates": [
-            {
-              "url": "https://cdnimage.dailian.co.kr/news/202411/news_1732758057_1434536_m_1.jpeg",
-              "source": "twitter:image",
-              "priority": 2
-            }
-          ],
-          "assigned": true,
-          "publisherArticleUrl": "https://www.dailian.co.kr/news/view/1434536",
-          "sourceUrl": "",
-          "resolvedArticleUrl": "https://www.dailian.co.kr/news/view/1434536/%EB%A5%B4%EA%BC%AC%EB%81%84-%EC%8A%A4%ED%8F%AC%EB%A5%B4%ED%8B%B0%EB%B8%8C-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90%EC%84%A4%EC%9C%A4%EA%B3%BC-2024",
-          "resolvedArticleHost": "www.dailian.co.kr"
+          "resolvedArticleUrl": "https://www.kapanlagi.com/foto/berita-foto/korea/haewon-nmixx-lancar-berbahasa-spanyol-kejutkan-penggemar---kemampuan-multilingualnya-dibanjiri-pujian.html",
+          "resolvedArticleHost": "www.kapanlagi.com"
         }
       ]
     }
@@ -2604,6 +2581,30 @@
       "dateCoverage": 100
     },
     {
+      "source": "KapanLagi",
+      "items": 2,
+      "withUrl": 2,
+      "withPublisherArticleUrl": 2,
+      "withThumbnail": 2,
+      "withDate": 2,
+      "urlCoverage": 100,
+      "publisherArticleUrlCoverage": 100,
+      "thumbnailCoverage": 100,
+      "dateCoverage": 100
+    },
+    {
+      "source": "KSD 韓星網",
+      "items": 2,
+      "withUrl": 2,
+      "withPublisherArticleUrl": 2,
+      "withThumbnail": 2,
+      "withDate": 2,
+      "urlCoverage": 100,
+      "publisherArticleUrlCoverage": 100,
+      "thumbnailCoverage": 100,
+      "dateCoverage": 100
+    },
+    {
       "source": "미주중앙일보",
       "items": 2,
       "withUrl": 2,
@@ -2868,18 +2869,6 @@
       "dateCoverage": 100
     },
     {
-      "source": "KapanLagi",
-      "items": 1,
-      "withUrl": 1,
-      "withPublisherArticleUrl": 1,
-      "withThumbnail": 1,
-      "withDate": 1,
-      "urlCoverage": 100,
-      "publisherArticleUrlCoverage": 100,
-      "thumbnailCoverage": 100,
-      "dateCoverage": 100
-    },
-    {
       "source": "Yahoo News",
       "items": 1,
       "withUrl": 1,
@@ -2953,18 +2942,6 @@
     },
     {
       "source": "The Express Tribune",
-      "items": 1,
-      "withUrl": 1,
-      "withPublisherArticleUrl": 1,
-      "withThumbnail": 1,
-      "withDate": 1,
-      "urlCoverage": 100,
-      "publisherArticleUrlCoverage": 100,
-      "thumbnailCoverage": 100,
-      "dateCoverage": 100
-    },
-    {
-      "source": "KSD 韓星網",
       "items": 1,
       "withUrl": 1,
       "withPublisherArticleUrl": 1,
@@ -3568,11 +3545,11 @@
     }
   ],
   "classification": {
-    "items": 2552,
+    "items": 2554,
     "categoryCounts": {
       "video": 1015,
       "interview": 105,
-      "news": 1206,
+      "news": 1208,
       "event": 35,
       "brand": 80,
       "performance": 86,
@@ -3585,14 +3562,14 @@
     "accuracyLabel": "not measured (no category review labels)"
   },
   "thumbnailReviewMetrics": {
-    "eligible": 711,
+    "eligible": 715,
     "reviewed": 0,
     "reviewCoverage": 0,
     "relevant": 0,
     "unsuitable": 0,
     "excluded": 0,
     "precision": null,
-    "selectedEligible": 472,
+    "selectedEligible": 474,
     "selectedReviewed": 0,
     "selectedPrecision": null,
     "counts": {
@@ -4195,6 +4172,23 @@
       "assignmentRate": 50
     },
     {
+      "host": "www.kapanlagi.com",
+      "attempted": 2,
+      "assigned": 2,
+      "found": 2,
+      "missing": 0,
+      "failed": 0,
+      "wrapperOnly": 0,
+      "duplicateRejected": 0,
+      "errorCodes": {},
+      "finalHosts": {
+        "www.kapanlagi.com": 2
+      },
+      "successRate": 100,
+      "candidateRate": 100,
+      "assignmentRate": 100
+    },
+    {
       "host": "www.koreadaily.com",
       "attempted": 2,
       "assigned": 2,
@@ -4206,6 +4200,23 @@
       "errorCodes": {},
       "finalHosts": {
         "www.koreadaily.com": 2
+      },
+      "successRate": 100,
+      "candidateRate": 100,
+      "assignmentRate": 100
+    },
+    {
+      "host": "www.koreastardaily.com",
+      "attempted": 2,
+      "assigned": 2,
+      "found": 2,
+      "missing": 0,
+      "failed": 0,
+      "wrapperOnly": 0,
+      "duplicateRejected": 0,
+      "errorCodes": {},
+      "finalHosts": {
+        "www.koreastardaily.com": 2
       },
       "successRate": 100,
       "candidateRate": 100,
@@ -4834,23 +4845,6 @@
       "assignmentRate": 100
     },
     {
-      "host": "www.kapanlagi.com",
-      "attempted": 1,
-      "assigned": 1,
-      "found": 1,
-      "missing": 0,
-      "failed": 0,
-      "wrapperOnly": 0,
-      "duplicateRejected": 0,
-      "errorCodes": {},
-      "finalHosts": {
-        "www.kapanlagi.com": 1
-      },
-      "successRate": 100,
-      "candidateRate": 100,
-      "assignmentRate": 100
-    },
-    {
       "host": "www.khgames.co.kr",
       "attempted": 1,
       "assigned": 1,
@@ -4879,23 +4873,6 @@
       "errorCodes": {},
       "finalHosts": {
         "www.koreaherald.com": 1
-      },
-      "successRate": 100,
-      "candidateRate": 100,
-      "assignmentRate": 100
-    },
-    {
-      "host": "www.koreastardaily.com",
-      "attempted": 1,
-      "assigned": 1,
-      "found": 1,
-      "missing": 0,
-      "failed": 0,
-      "wrapperOnly": 0,
-      "duplicateRejected": 0,
-      "errorCodes": {},
-      "finalHosts": {
-        "www.koreastardaily.com": 1
       },
       "successRate": 100,
       "candidateRate": 100,
@@ -5481,29 +5458,29 @@
     ]
   },
   "thumbnailCandidateComparison": {
-    "articlesCompared": 190,
+    "articlesCompared": 192,
     "rssOnly": 0,
-    "metaOnly": 190,
+    "metaOnly": 192,
     "bothSources": 0,
     "articlesWithSharedUrl": 0,
-    "metaFound": 190,
+    "metaFound": 192,
     "metaAssigned": 2,
     "assignmentRate": 100,
-    "latestRunAttempted": 4,
+    "latestRunAttempted": 2,
     "latestRunFound": 2,
     "latestRunAssigned": 2,
     "latestRunAssignmentRate": 100,
-    "persistedMetaCandidateRecords": 190,
-    "persistedThumbnailRecords": 186,
-    "persistedThumbnailRecordsTotal": 472,
-    "persistedThumbnailMatchesMetaCandidate": 186,
+    "persistedMetaCandidateRecords": 192,
+    "persistedThumbnailRecords": 188,
+    "persistedThumbnailRecordsTotal": 474,
+    "persistedThumbnailMatchesMetaCandidate": 188,
     "persistedThumbnailDoesNotMatchMetaCandidate": 0,
     "sourceCounts": {
       "link:image_src": 7,
-      "og:image": 181,
-      "jsonld:image": 153,
+      "og:image": 183,
+      "jsonld:image": 154,
       "twitter:image": 27,
-      "jsonld:thumbnailUrl": 26,
+      "jsonld:thumbnailUrl": 27,
       "jsonld:contentUrl": 1,
       "og:image:secure_url": 4,
       "twitter:image:src": 1,
@@ -5576,6 +5553,10 @@
       },
       {
         "host": "s.yimg.com",
+        "count": 5
+      },
+      {
+        "host": "cdns.klimg.com",
         "count": 5
       },
       {
@@ -5659,11 +5640,11 @@
         "count": 2
       },
       {
-        "host": "cdns.klimg.com",
+        "host": "www.chosun.com",
         "count": 2
       },
       {
-        "host": "www.chosun.com",
+        "host": "a.ksd-i.com",
         "count": 2
       },
       {
@@ -5744,10 +5725,6 @@
       },
       {
         "host": "static.mk.co.kr",
-        "count": 1
-      },
-      {
-        "host": "a.ksd-i.com",
         "count": 1
       },
       {
@@ -7217,6 +7194,34 @@
         "persistedThumbnailMatchesMetaCandidate": true
       },
       {
+        "id": "9f2ae38da1ed86af38ce",
+        "title": "Haewon NMIXX Lancar Berbahasa Spanyol, Kejutkan Penggemar - Kemampuan Multilingualnya Dibanjiri Pujian",
+        "articleUrl": "https://www.kapanlagi.com/foto/berita-foto/korea/haewon-nmixx-lancar-berbahasa-spanyol-kejutkan-penggemar---kemampuan-multilingualnya-dibanjiri-pujian.html",
+        "rssCandidates": [],
+        "metaCandidates": [
+          {
+            "url": "https://cdns.klimg.com/resized/1280x720/p/photonews/haewon-nmixx-lancar-berbahasa-spanyol-k-43391a.jpg",
+            "source": "og:image",
+            "priority": 1
+          },
+          {
+            "url": "https://cdns.klimg.com/resized/1200x600/p/photonews/haewon-nmixx-lancar-berbahasa-spanyol-k-43391a.jpg",
+            "source": "jsonld:image",
+            "priority": 5
+          },
+          {
+            "url": "https://cdns.klimg.com/resized/180x90/p/photonews/haewon-nmixx-lancar-berbahasa-spanyol-k-43391a.jpg",
+            "source": "jsonld:thumbnailUrl",
+            "priority": 5
+          }
+        ],
+        "sharedUrls": [],
+        "assigned": true,
+        "metaStatus": "assigned",
+        "persistedThumbnailUrl": "https://cdns.klimg.com/resized/1280x720/p/photonews/haewon-nmixx-lancar-berbahasa-spanyol-k-43391a.jpg",
+        "persistedThumbnailMatchesMetaCandidate": true
+      },
+      {
         "id": "a093a5e94886fe4c0b7c",
         "title": "NMIXX Haewon targeted by laser during Chile birthday livestream",
         "articleUrl": "https://biz.chosun.com/en/en-entertainment/2026/02/26/QWMLGGJWL5AS7LWUX5WDBNXYTI/",
@@ -8233,29 +8238,11 @@
         "metaStatus": "not-attempted",
         "persistedThumbnailUrl": "https://photo.newsen.com/news_photo/2026/12/19/202612190851173510_1.jpg",
         "persistedThumbnailMatchesMetaCandidate": true
-      },
-      {
-        "id": "de436ebab45228b6e696",
-        "title": "엔믹스 해원, 뼈말라 몸매로 걱정 불렀는데 “먹는 양 진짜 많아” 야식 먹방 인증",
-        "articleUrl": "https://www.newsen.com/news_view.php?uid=202612171439560310",
-        "rssCandidates": [],
-        "metaCandidates": [
-          {
-            "url": "https://photo.newsen.com/news_photo/2026/12/17/202612171439560310_51.jpg",
-            "source": "og:image",
-            "priority": 1
-          }
-        ],
-        "sharedUrls": [],
-        "assigned": false,
-        "metaStatus": "not-attempted",
-        "persistedThumbnailUrl": "https://photo.newsen.com/news_photo/2026/12/17/202612171439560310_51.jpg",
-        "persistedThumbnailMatchesMetaCandidate": true
       }
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-20T18:28:35.288Z",
+    "generatedAt": "2026-12-20T22:27:35.032Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -10552,75 +10539,17 @@
     "redirectPolicy": "standard-http-follow-only",
     "bypassAttempted": false,
     "sampled": 12,
-    "offset": 132,
+    "offset": 140,
     "checked": 12,
-    "total": 171,
+    "total": 172,
     "counts": {
-      "http-responded": 10,
+      "http-responded": 11,
       "blocked": 0,
       "paywall": 0,
-      "not-found": 0,
-      "uncertain": 2
+      "not-found": 1,
+      "uncertain": 0
     },
     "results": [
-      {
-        "articleId": "9f2e17c2d3dc7671f981",
-        "url": "https://www.msn.com/ko-kr/entertainment/other/%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8%EB%A1%9C-%EC%8A%AC%EB%A6%BC%ED%95%B4%EC%A7%84-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90/ar-AA2iF5u4",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.msn.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "0879bb82ae90c49a3761",
-        "url": "https://www.msn.com/ko-kr/entertainment/music/%EC%97%94%EB%AF%B9%EC%8A%A4-%EC%A7%80%EC%9A%B0-%ED%95%B4%EC%9B%90-%EB%B0%B0%EC%9D%B4-%EC%9D%BC%EB%B3%B8%EC%9C%BC%EB%A1%9C-%EB%96%A0%EB%82%98%EC%9A%94/ar-AA2iELhh",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.msn.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "e8f8c1e40063f07dd203",
-        "url": "https://www.msn.com/ko-kr/entertainment/tv/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EB%AC%BC%EC%98%A4%EB%A5%B8-%EB%AF%B8%EB%AA%A8/ar-AA2iEjGz",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.msn.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "131cbc00ea2945846c0a",
-        "url": "https://ent.sbs.co.kr/news/article.do?article_id=E10010325408",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "ent.sbs.co.kr",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "936cfe415366395fe1fb",
-        "url": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/02/MQYTINZRGI2GMMJZMVTDANBTGY/",
-        "status": null,
-        "state": "uncertain",
-        "finalHost": "",
-        "method": "HEAD",
-        "error": "TimeoutError"
-      },
-      {
-        "articleId": "75b3b796cfd4ffe535d0",
-        "url": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/02/MFRTCYJUGQYDGNBRMRRTKZJUGM/",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "biz.chosun.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "48a6bc1273aac61ca777",
-        "url": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/02/HFSTCOLGGIYTGODCHEZTSYJZMQ/",
-        "status": null,
-        "state": "uncertain",
-        "finalHost": "",
-        "method": "HEAD",
-        "error": "TimeoutError"
-      },
       {
         "articleId": "0bf4a2b2266b35a24c3e",
         "url": "https://www.xportsnews.com/article/2224951",
@@ -10659,6 +10588,62 @@
         "status": 200,
         "state": "http-responded",
         "finalHost": "www.msn.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "acc3649085bc58237439",
+        "url": "https://www.xportsnews.com/article/2220870",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.xportsnews.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "6876f635b800bea5bf90",
+        "url": "https://www.msn.com/ko-kr/news/other/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EB%BC%88%EB%A7%90%EB%9D%BC-%EC%9A%B0%EB%A0%A4-%EC%86%8D-%EC%99%B8%EB%AA%A8-%EA%B0%95%EB%B0%95-%EA%B3%A0%EB%B0%B1-%EB%82%98%EB%85%B8-%EB%8B%A8%EC%9C%84-%EC%96%BC%EA%B5%B4-%ED%8F%89%EA%B0%80/ar-AA2hFg9V",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.msn.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "da2ca32f9a2115bbb975",
+        "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1020506",
+        "status": 404,
+        "state": "not-found",
+        "finalHost": "www.spotvnews.co.kr",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "87055ce3b232156f603a",
+        "url": "https://www.msn.com/ko-kr/news/other/%EB%BC%88%EB%A7%90%EB%9D%BC-%EB%90%9C-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%99%B8%EB%AA%A8-%EA%B0%95%EB%B0%95-%EC%96%B8%EA%B8%89-%EC%9E%AC%EC%A1%B0%EB%AA%85-%EC%95%88%EC%93%B0%EB%9F%AC%EC%9B%8C-%EC%9D%B4%EC%8A%88s/ar-AA2hFYnv",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.msn.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "f60f0f16157da91b9bf1",
+        "url": "https://www.tvdaily.co.kr/read.php3?aid=17949766171810215010",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.tvdaily.co.kr",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "8a8f08aee0d72b0bc7b3",
+        "url": "https://www.msn.com/ko-kr/news/other/%EB%BC%88%EB%A7%90%EB%9D%BC-%EB%90%9C-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%96%BC%EA%B5%B4-%EC%99%9C-%EB%82%98%EB%85%B8-%EB%8B%A8%EC%9C%84%EB%A1%9C-%EB%B4%90-%EA%B3%BC%EA%B1%B0-%EC%86%8C%EC%8B%A0-%EB%B0%9C%EC%96%B8-%EC%9E%AC%EC%A1%B0%EB%AA%85/ar-AA2hF5jF",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.msn.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "0ffa4f472cdb2ae24b00",
+        "url": "https://www.sportsseoul.com/news/read/1650573",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.sportsseoul.com",
         "method": "HEAD"
       }
     ]
