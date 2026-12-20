@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-20T01:03:30.481Z",
+  "generatedAt": "2026-12-20T01:56:55.794Z",
   "discoveryRelevance": {
-    "totalCandidates": 2467,
-    "articleCandidates": 1499,
-    "videoCandidates": 968,
-    "verifiedPublisherArticles": 274,
+    "totalCandidates": 2516,
+    "articleCandidates": 1501,
+    "videoCandidates": 1015,
+    "verifiedPublisherArticles": 275,
     "verifiedHaewonArticles": 164,
-    "verifiedPublisherArticlesWithProvenanceThumbnail": 187,
+    "verifiedPublisherArticlesWithProvenanceThumbnail": 188,
     "verifiedHaewonWithProvenanceThumbnail": 109,
-    "haewonTitleMatches": 736,
-    "nmixxTitleMatches": 896,
+    "haewonTitleMatches": 737,
+    "nmixxTitleMatches": 898,
     "otherArticleCandidates": 486,
     "defaultScope": "haewon-title-match"
   },
   "videoThumbnailAudit": {
-    "discoveryVideoCandidates": 968,
+    "discoveryVideoCandidates": 1015,
     "explicitYoutubeUrlCandidates": 4,
     "explicitYoutubeUrlCandidatesInAdditionalMetadata": 1,
     "explicitYoutubeUrlCandidatesWithMatchingThumbnail": 3,
-    "unresolvedVideoCandidates": 964,
+    "unresolvedVideoCandidates": 1011,
     "unresolvedWithThumbnailUrl": 92,
-    "unresolvedMissingThumbnail": 872,
+    "unresolvedMissingThumbnail": 919,
     "unresolvedRepeatedUnverifiedThumbnail": 90,
     "unresolvedWithProvenanceImage": 2,
     "unresolvedOtherUnverifiedThumbnail": 0,
@@ -31,12 +31,12 @@
     "interpretation": "Only explicit HTTPS YouTube video URLs found as complete URL values in public discovery metadata can identify a video for thumbnail matching. Repeated unverified wrapper images are counted but never treated as video thumbnails; opaque news-wrapper URLs are not decoded."
   },
   "articleUrlProvenance": {
-    "totalItems": 2467,
-    "itemsWithPublisherArticleUrl": 279,
-    "bingNewsItems": 279,
+    "totalItems": 2516,
+    "itemsWithPublisherArticleUrl": 280,
+    "bingNewsItems": 281,
     "newsisRssItems": 10,
     "candidateSourceCounts": {
-      "bing-news-rss-explicit-url-param": 296,
+      "bing-news-rss-explicit-url-param": 298,
       "newsis-rss-explicit-https-link": 10,
       "public-index-explicit-youtube-url": 3
     },
@@ -88,6 +88,7 @@
       "entertainment.inquirer.net": 1,
       "sbsstar.net": 1,
       "www.idntimes.com": 1,
+      "www.channelnewsasia.com": 1,
       "www.kapanlagi.com": 1,
       "ca.news.yahoo.com": 1,
       "tw.news.yahoo.com": 1,
@@ -178,6 +179,7 @@
       "technosports.co.in": 1,
       "entertainment.inquirer.net": 1,
       "www.idntimes.com": 1,
+      "www.channelnewsasia.com": 1,
       "www.forbes.com": 1,
       "www.kapanlagi.com": 1,
       "ca.news.yahoo.com": 1,
@@ -226,7 +228,7 @@
       "news.google.com": 12
     },
     "sourceSiteHosts": {
-      "www.youtube.com": 752,
+      "www.youtube.com": 799,
       "www.newsis.com": 298,
       "youtu.be": 107,
       "www.xportsnews.com": 46,
@@ -439,36 +441,36 @@
       "www.obsnews.co.kr": 1
     },
     "discoveryWrapperHosts": {
-      "www.bing.com": 279,
+      "www.bing.com": 281,
       "www.newsis.com": 10,
       "zzalbox.com": 3
     }
   },
   "thumbnailProvenance": {
-    "assignedTotal": 467,
+    "assignedTotal": 468,
     "assignedBySource": {
       "unverified-legacy": 276,
-      "og:image": 159,
+      "og:image": 160,
       "twitter:image": 18,
       "newsis-rss:rss-description-html": 10,
       "link:image_src": 3,
       "twitter:image:src": 1
     },
     "unverifiedLegacyAssignments": 276,
-    "missingThumbnailCount": 2000,
+    "missingThumbnailCount": 2048,
     "sourceProvenanceCoverage": 41
   },
   "thumbnailMissingDiagnostics": {
-    "items": 2467,
-    "missing": 2000,
-    "classified": 2000,
+    "items": 2516,
+    "missing": 2048,
+    "classified": 2048,
     "unclassified": 0,
     "byReason": {
-      "google-news-wrapper-without-publisher-article-url": 1890,
+      "google-news-wrapper-without-publisher-article-url": 1937,
       "publisher-fetch-failed:forbidden": 16,
       "publisher-fetch-failed:network-error": 6,
       "publisher-page-no-image-candidate": 62,
-      "no-explicit-publisher-article-url": 7,
+      "no-explicit-publisher-article-url": 8,
       "candidate-rejected-as-duplicate": 4,
       "publisher-fetch-failed:method-not-allowed": 2,
       "publisher-metadata-not-attempted-or-not-recorded": 1,
@@ -477,12 +479,12 @@
     "bySource": [
       {
         "source": "Google News",
-        "items": 2175,
-        "missing": 1902,
+        "items": 2222,
+        "missing": 1949,
         "missingWithPublisherArticleUrl": 0,
-        "missingWithSourceSiteUrl": 1822,
+        "missingWithSourceSiteUrl": 1869,
         "reasons": {
-          "google-news-wrapper-without-publisher-article-url": 1890,
+          "google-news-wrapper-without-publisher-article-url": 1937,
           "wrapper-only-not-followed": 12
         }
       },
@@ -507,6 +509,17 @@
         }
       },
       {
+        "source": "x",
+        "items": 11,
+        "missing": 9,
+        "missingWithPublisherArticleUrl": 0,
+        "missingWithSourceSiteUrl": 0,
+        "reasons": {
+          "no-explicit-publisher-article-url": 8,
+          "publisher-fetch-failed:forbidden": 1
+        }
+      },
+      {
         "source": "OSEN on MSN",
         "items": 8,
         "missing": 8,
@@ -514,17 +527,6 @@
         "missingWithSourceSiteUrl": 0,
         "reasons": {
           "publisher-page-no-image-candidate": 8
-        }
-      },
-      {
-        "source": "x",
-        "items": 10,
-        "missing": 8,
-        "missingWithPublisherArticleUrl": 0,
-        "missingWithSourceSiteUrl": 0,
-        "reasons": {
-          "no-explicit-publisher-article-url": 7,
-          "publisher-fetch-failed:forbidden": 1
         }
       },
       {
@@ -940,6 +942,14 @@
       },
       {
         "source": "BroadwayWorld",
+        "items": 1,
+        "missing": 0,
+        "missingWithPublisherArticleUrl": 0,
+        "missingWithSourceSiteUrl": 0,
+        "reasons": {}
+      },
+      {
+        "source": "Channel NewsAsia Singapore",
         "items": 1,
         "missing": 0,
         "missingWithPublisherArticleUrl": 0,
@@ -1501,10 +1511,10 @@
     ]
   },
   "thumbnailAudit": {
-    "items": 2467,
-    "withThumbnail": 467,
-    "missing": 2000,
-    "uniqueThumbnailUrls": 195,
+    "items": 2516,
+    "withThumbnail": 468,
+    "missing": 2048,
+    "uniqueThumbnailUrls": 196,
     "repeatedUrlGroups": 1,
     "repeatedItems": 272,
     "uniqueImageCoverage": 8,
@@ -1704,6 +1714,10 @@
       },
       {
         "host": "image.idn.media",
+        "count": 1
+      },
+      {
+        "host": "dam.mediacorp.sg",
         "count": 1
       },
       {
@@ -1932,22 +1946,22 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 33,
+    "bingNewsCandidates": 12,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 36,
-    "newsCandidatesTotal": 2467,
-    "newsUniqueFetched": 32,
-    "newsAddedLastRun": 1,
-    "duplicateBeforeMergeLastRun": 7,
-    "duplicateGroupsCurrent": 2467,
+    "newsCandidatesTotal": 2516,
+    "newsUniqueFetched": 231,
+    "newsAddedLastRun": 49,
+    "duplicateBeforeMergeLastRun": 81,
+    "duplicateGroupsCurrent": 2516,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 39,
-      "after": 32,
-      "collapsed": 7,
+      "before": 312,
+      "after": 230,
+      "collapsed": 82,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 0,
@@ -1971,25 +1985,30 @@
       "failed": 0,
       "results": [
         {
-          "id": "0aa4730a46eabd85fe9b",
+          "id": "ffc93654a3c878829b9f",
           "status": "assigned",
           "candidate": {
-            "url": "https://photo.newsen.com/news_photo/2026/12/19/202612190851173510_1.jpg",
+            "url": "https://dam.mediacorp.sg/image/upload/s--1st2KC3Q--/c_crop,h_900,w_1600,x_0,y_292/c_fill,g_auto,h_676,w_1200/f_auto,q_auto/v1/mediacorp/cna/image/2026/06/21/nmixx_singapore_2026.jpeg?itok=iDrv9mGW",
             "source": "og:image",
             "priority": 1
           },
           "candidates": [
             {
-              "url": "https://photo.newsen.com/news_photo/2026/12/19/202612190851173510_1.jpg",
+              "url": "https://dam.mediacorp.sg/image/upload/s--1st2KC3Q--/c_crop,h_900,w_1600,x_0,y_292/c_fill,g_auto,h_676,w_1200/f_auto,q_auto/v1/mediacorp/cna/image/2026/06/21/nmixx_singapore_2026.jpeg?itok=iDrv9mGW",
               "source": "og:image",
               "priority": 1
+            },
+            {
+              "url": "https://dam.mediacorp.sg/image/upload/s--1st2KC3Q--/c_crop,h_900,w_1600,x_0,y_292/c_fill,g_auto,h_338,w_600/f_auto,q_auto/v1/mediacorp/cna/image/2026/06/21/nmixx_singapore_2026.jpeg?itok=iDrv9mGW",
+              "source": "link:image_src",
+              "priority": 3
             }
           ],
           "assigned": true,
-          "publisherArticleUrl": "https://www.newsen.com/news_view.php?uid=202612190851173510",
+          "publisherArticleUrl": "https://www.channelnewsasia.com/lifestyle/entertainment/nmixx-singapore-concert-review-2026-episode-1-zero-frontier-6197666",
           "sourceUrl": "",
-          "resolvedArticleUrl": "https://www.newsen.com/news_view.php?uid=202612190851173510",
-          "resolvedArticleHost": "www.newsen.com"
+          "resolvedArticleUrl": "https://www.channelnewsasia.com/lifestyle/entertainment/nmixx-singapore-concert-review-2026-episode-1-zero-frontier-6197666",
+          "resolvedArticleHost": "www.channelnewsasia.com"
         }
       ]
     }
@@ -1997,14 +2016,14 @@
   "sources": [
     {
       "source": "Google News",
-      "items": 2175,
-      "withUrl": 2175,
+      "items": 2222,
+      "withUrl": 2222,
       "withPublisherArticleUrl": 0,
       "withThumbnail": 273,
-      "withDate": 2175,
+      "withDate": 2222,
       "urlCoverage": 100,
       "publisherArticleUrlCoverage": 0,
-      "thumbnailCoverage": 13,
+      "thumbnailCoverage": 12,
       "dateCoverage": 100
     },
     {
@@ -2044,6 +2063,18 @@
       "dateCoverage": 100
     },
     {
+      "source": "x",
+      "items": 11,
+      "withUrl": 11,
+      "withPublisherArticleUrl": 0,
+      "withThumbnail": 2,
+      "withDate": 11,
+      "urlCoverage": 100,
+      "publisherArticleUrlCoverage": 0,
+      "thumbnailCoverage": 18,
+      "dateCoverage": 100
+    },
+    {
       "source": "SportsKyunghyang",
       "items": 11,
       "withUrl": 11,
@@ -2053,18 +2084,6 @@
       "urlCoverage": 100,
       "publisherArticleUrlCoverage": 100,
       "thumbnailCoverage": 91,
-      "dateCoverage": 100
-    },
-    {
-      "source": "x",
-      "items": 10,
-      "withUrl": 10,
-      "withPublisherArticleUrl": 0,
-      "withThumbnail": 2,
-      "withDate": 10,
-      "urlCoverage": 100,
-      "publisherArticleUrlCoverage": 0,
-      "thumbnailCoverage": 20,
       "dateCoverage": 100
     },
     {
@@ -2717,6 +2736,18 @@
     },
     {
       "source": "idntimes",
+      "items": 1,
+      "withUrl": 1,
+      "withPublisherArticleUrl": 1,
+      "withThumbnail": 1,
+      "withDate": 1,
+      "urlCoverage": 100,
+      "publisherArticleUrlCoverage": 100,
+      "thumbnailCoverage": 100,
+      "dateCoverage": 100
+    },
+    {
+      "source": "Channel NewsAsia Singapore",
       "items": 1,
       "withUrl": 1,
       "withPublisherArticleUrl": 1,
@@ -3416,14 +3447,14 @@
     }
   ],
   "classification": {
-    "items": 2467,
+    "items": 2516,
     "categoryCounts": {
-      "video": 968,
+      "video": 1015,
       "interview": 104,
       "news": 1176,
       "event": 34,
       "brand": 76,
-      "performance": 84,
+      "performance": 86,
       "official": 45
     },
     "reviewedSamples": 0,
@@ -3433,14 +3464,14 @@
     "accuracyLabel": "not measured (no category review labels)"
   },
   "thumbnailReviewMetrics": {
-    "eligible": 699,
+    "eligible": 701,
     "reviewed": 0,
     "reviewCoverage": 0,
     "relevant": 0,
     "unsuitable": 0,
     "excluded": 0,
     "precision": null,
-    "selectedEligible": 467,
+    "selectedEligible": 468,
     "selectedReviewed": 0,
     "selectedPrecision": null,
     "counts": {
@@ -4389,6 +4420,23 @@
       "assignmentRate": 100
     },
     {
+      "host": "www.channelnewsasia.com",
+      "attempted": 1,
+      "assigned": 1,
+      "found": 1,
+      "missing": 0,
+      "failed": 0,
+      "wrapperOnly": 0,
+      "duplicateRejected": 0,
+      "errorCodes": {},
+      "finalHosts": {
+        "www.channelnewsasia.com": 1
+      },
+      "successRate": 100,
+      "candidateRate": 100,
+      "assignmentRate": 100
+    },
+    {
       "host": "www.dailian.co.kr",
       "attempted": 1,
       "assigned": 1,
@@ -5031,8 +5079,20 @@
     "broken": [],
     "rateLimited": 0,
     "unreachable": 0,
-    "thumbnailMissing": 2000,
+    "thumbnailMissing": 2048,
     "results": [
+      {
+        "kind": "article",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1GSFR4S1BrSXlDaWtNalRKUjUzLUMtRHZoN2VENHVIV1o3UkY1QS1NalU5cUY3NUJkZUdHeFl1bzl3djVsZkZ5YlQzZ1l5amN6OHk1QUlB?oc=5",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "kind": "article",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9rU3pSUjA5bkVleGU4c3ZSMWR3cFNlQWpkRVR6OERtV1FhbXlxNkxtWHVmUGJxZVMxTlNWemduU2ZicGNUaWFROXMtVkdEMHZVdG9LaWR3?oc=5",
+        "status": 200,
+        "ok": true
+      },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1GM0F3TGR3Z00tVnJzdm44XzhmSmFyUFViVzJGcVFFTV9nNnc2Qm5uZklCeEVQdExiV2RCd1U4ekxTVXJZX0FYZThKWkdsdmlrYlItdUNR?oc=5",
@@ -5260,42 +5320,30 @@
         "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxObm0zT0FqQl84OVBuS2xvLUZ4WWRybEVNZ2ZlQW5SdEstajhlTDdMSGxmelZMMlNPcERMVngzYjFNNlR6ZElySEtxa1RQM2I1ODVqUHkxVzAydEVWUnlRSlIySmloQmoyME1yOXRPb3RLVlQwTDVHd05ldFRmWXNCWThmdmYyZUZHSkM2QkNR?oc=5",
         "status": 200,
         "ok": true
-      },
-      {
-        "kind": "article",
-        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOTnVPeldVeU9ra2tLYlRXMFNIczZ0bkY0X25rWl9XWmdaX2NDQzkxZnd2d3g2dlFReWFFYWFxMF9oVU9pclhJQkNZWEc5Z0FSM1p3VjRxdHgtZlFoM0JzN3BZR3EydkRhS055S2lCRDBjSW9KTXRnOVZ5VFpneU0xVkNEcEdfNjVhVnFSM0pn?oc=5",
-        "status": 200,
-        "ok": true
-      },
-      {
-        "kind": "article",
-        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOVmxLZHpod0c3WmROMTMtWlZLVmNhS0NRRG5MLTJKYlFMelB1ZlgyaE9JR1BYTzUtdEVpRTVjUUhIUGpYTVVCOFVJaVRyS1BOd19SNDVPTVQ0OTY5RTV6N2pXVXgycTVhR2pKeUhjLWpKQ0tHVTc4OUlITFI2V0N2b3M1UVVsSTZ0YjZiYVpB?oc=5",
-        "status": 200,
-        "ok": true
       }
     ]
   },
   "thumbnailCandidateComparison": {
-    "articlesCompared": 185,
+    "articlesCompared": 186,
     "rssOnly": 0,
-    "metaOnly": 185,
+    "metaOnly": 186,
     "bothSources": 0,
     "articlesWithSharedUrl": 0,
-    "metaFound": 185,
+    "metaFound": 186,
     "metaAssigned": 1,
     "assignmentRate": 100,
     "latestRunAttempted": 1,
     "latestRunFound": 1,
     "latestRunAssigned": 1,
     "latestRunAssignmentRate": 100,
-    "persistedMetaCandidateRecords": 185,
-    "persistedThumbnailRecords": 181,
-    "persistedThumbnailRecordsTotal": 467,
-    "persistedThumbnailMatchesMetaCandidate": 181,
+    "persistedMetaCandidateRecords": 186,
+    "persistedThumbnailRecords": 182,
+    "persistedThumbnailRecordsTotal": 468,
+    "persistedThumbnailMatchesMetaCandidate": 182,
     "persistedThumbnailDoesNotMatchMetaCandidate": 0,
     "sourceCounts": {
-      "link:image_src": 6,
-      "og:image": 177,
+      "link:image_src": 7,
+      "og:image": 178,
       "jsonld:image": 147,
       "twitter:image": 26,
       "jsonld:thumbnailUrl": 26,
@@ -5443,6 +5491,10 @@
       },
       {
         "host": "pbs.twimg.com",
+        "count": 2
+      },
+      {
+        "host": "dam.mediacorp.sg",
         "count": 2
       },
       {
@@ -6940,6 +6992,29 @@
         "persistedThumbnailMatchesMetaCandidate": true
       },
       {
+        "id": "ffc93654a3c878829b9f",
+        "title": "Nmixx Episode 1 Zero Frontier concert in Singapore: K-pop sextet dazzles with powerhouse vocals and heartfelt chemistry",
+        "articleUrl": "https://www.channelnewsasia.com/lifestyle/entertainment/nmixx-singapore-concert-review-2026-episode-1-zero-frontier-6197666",
+        "rssCandidates": [],
+        "metaCandidates": [
+          {
+            "url": "https://dam.mediacorp.sg/image/upload/s--1st2KC3Q--/c_crop,h_900,w_1600,x_0,y_292/c_fill,g_auto,h_676,w_1200/f_auto,q_auto/v1/mediacorp/cna/image/2026/06/21/nmixx_singapore_2026.jpeg?itok=iDrv9mGW",
+            "source": "og:image",
+            "priority": 1
+          },
+          {
+            "url": "https://dam.mediacorp.sg/image/upload/s--1st2KC3Q--/c_crop,h_900,w_1600,x_0,y_292/c_fill,g_auto,h_338,w_600/f_auto,q_auto/v1/mediacorp/cna/image/2026/06/21/nmixx_singapore_2026.jpeg?itok=iDrv9mGW",
+            "source": "link:image_src",
+            "priority": 3
+          }
+        ],
+        "sharedUrls": [],
+        "assigned": true,
+        "metaStatus": "assigned",
+        "persistedThumbnailUrl": "https://dam.mediacorp.sg/image/upload/s--1st2KC3Q--/c_crop,h_900,w_1600,x_0,y_292/c_fill,g_auto,h_676,w_1200/f_auto,q_auto/v1/mediacorp/cna/image/2026/06/21/nmixx_singapore_2026.jpeg?itok=iDrv9mGW",
+        "persistedThumbnailMatchesMetaCandidate": true
+      },
+      {
         "id": "a049fcbec326b1829754",
         "title": "\"Let's Collaborate\" NMIXX's Haewon Chooses Park Line, Not Yoo Line ('Boss in the Mirror')",
         "articleUrl": "https://www.mk.co.kr/en/broadcasting-service/12050383",
@@ -7942,8 +8017,8 @@
           }
         ],
         "sharedUrls": [],
-        "assigned": true,
-        "metaStatus": "assigned",
+        "assigned": false,
+        "metaStatus": "not-attempted",
         "persistedThumbnailUrl": "https://photo.newsen.com/news_photo/2026/12/19/202612190851173510_1.jpg",
         "persistedThumbnailMatchesMetaCandidate": true
       },
@@ -8000,29 +8075,11 @@
         "metaStatus": "not-attempted",
         "persistedThumbnailUrl": "https://biz.chosun.com/resizer/v2/MQYGMZBQMFRWIZRYGA4TGZJTGM.jpg?auth=c4fcf476616252edfe21ac2e8cfb5921efda7809434e122c0585441bef082896&width=600&height=315&smart=true",
         "persistedThumbnailMatchesMetaCandidate": true
-      },
-      {
-        "id": "b854cc59758e072c880e",
-        "title": "엔믹스 해원, \"중안부 길어? 내 인정머린 안 길어\" 외모 악플 안 참았다 [핫피플]",
-        "articleUrl": "https://biz.chosun.com/entertainment/enter_general/2026/12/10/MZRWCMTEGBQTIYJTGQZDINRSMU/",
-        "rssCandidates": [],
-        "metaCandidates": [
-          {
-            "url": "https://biz.chosun.com/resizer/v2/GQYDCNBWMM2TAMTEMEZWMYZRGY.png?auth=6fdcf6d49e9602bd12820699904ca8aa68b6e1e8779062f0d83f2eb5340425dc&width=650&height=341&smart=true",
-            "source": "og:image",
-            "priority": 1
-          }
-        ],
-        "sharedUrls": [],
-        "assigned": false,
-        "metaStatus": "not-attempted",
-        "persistedThumbnailUrl": "",
-        "persistedThumbnailMatchesMetaCandidate": false
       }
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-20T01:03:30.569Z",
+    "generatedAt": "2026-12-20T01:56:55.915Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
