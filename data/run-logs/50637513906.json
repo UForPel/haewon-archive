@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "runId": "50637513906",
   "startedAt": "2026-12-20T14:28:58.000Z",
-  "finishedAt": "2026-12-20T14:29:25.358Z",
+  "finishedAt": "2026-12-20T14:29:46.282Z",
   "trigger": "workflow_dispatch",
   "searchPackInput": "photo",
   "queuedAt": "2026-12-20T14:28:31.000Z",
@@ -68,8 +68,8 @@
     "data/video-thumbnail-health.json",
     "data/run-logs"
   ],
-  "durationMs": 27358,
+  "durationMs": 48282,
   "deployment": {
-    "outcome": "pending"
+    "outcome": "success"
   }
 }
