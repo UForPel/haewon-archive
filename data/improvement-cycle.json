@@ -5,52 +5,52 @@
   "day": "2026-12-21",
   "timeZone": "Asia/Seoul",
   "cycle": {
-    "packIndex": 1,
+    "packIndex": 2,
     "packCount": 7,
     "activeQueries": [
-      "Haewon NMIXX interview",
-      "오해원 인터뷰",
-      "NMIXX Haewon magazine",
-      "Haewon NMIXX editorial",
-      "해원 화보 인터뷰",
-      "Haewon brand campaign"
+      "오해원 방송",
+      "해원 엔믹스 기사",
+      "NMIXX Haewon appearance",
+      "Haewon NMIXX event",
+      "오해원 예능 출연",
+      "Haewon broadcast appearance"
     ],
-    "nextDayPackIndex": 2
+    "nextDayPackIndex": 3
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 2600,
-    "currentRunCandidates": 34,
+    "cumulativeDiscoveryCandidates": 2604,
+    "currentRunCandidates": 75,
     "uniqueVideoRecords": 36,
     "queryYield": [
       {
-        "query": "Haewon NMIXX interview",
-        "candidates": 3
+        "query": "오해원 방송",
+        "candidates": 8
       },
       {
-        "query": "오해원 인터뷰",
-        "candidates": 10
+        "query": "해원 엔믹스 기사",
+        "candidates": 39
       },
       {
-        "query": "NMIXX Haewon magazine",
-        "candidates": 10
-      },
-      {
-        "query": "Haewon NMIXX editorial",
+        "query": "NMIXX Haewon appearance",
         "candidates": 11
       },
       {
-        "query": "해원 화보 인터뷰",
-        "candidates": 0
+        "query": "Haewon NMIXX event",
+        "candidates": 8
       },
       {
-        "query": "Haewon brand campaign",
-        "candidates": 0
+        "query": "오해원 예능 출연",
+        "candidates": 7
+      },
+      {
+        "query": "Haewon broadcast appearance",
+        "candidates": 2
       }
     ],
     "highestYieldQueries": [
-      "Haewon NMIXX editorial",
-      "NMIXX Haewon magazine",
-      "오해원 인터뷰"
+      "해원 엔믹스 기사",
+      "NMIXX Haewon appearance",
+      "Haewon NMIXX event"
     ]
   },
   "evaluation": {
