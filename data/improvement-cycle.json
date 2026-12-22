@@ -5,52 +5,52 @@
   "day": "2026-12-23",
   "timeZone": "Asia/Seoul",
   "cycle": {
-    "packIndex": 1,
+    "packIndex": 0,
     "packCount": 7,
     "activeQueries": [
-      "Haewon NMIXX interview",
-      "오해원 인터뷰",
-      "NMIXX Haewon magazine",
-      "Haewon NMIXX editorial",
-      "해원 화보 인터뷰",
-      "Haewon brand campaign"
+      "오해원 NMIXX",
+      "해원 엔믹스",
+      "NMIXX Haewon news",
+      "Haewon NMIXX news",
+      "오해원 근황",
+      "Haewon latest news"
     ],
-    "nextDayPackIndex": 2
+    "nextDayPackIndex": 1
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 2751,
-    "currentRunCandidates": 42,
+    "cumulativeDiscoveryCandidates": 2755,
+    "currentRunCandidates": 116,
     "uniqueVideoRecords": 36,
     "queryYield": [
       {
-        "query": "Haewon NMIXX interview",
-        "candidates": 11
+        "query": "오해원 NMIXX",
+        "candidates": 7
       },
       {
-        "query": "오해원 인터뷰",
-        "candidates": 3
+        "query": "해원 엔믹스",
+        "candidates": 71
       },
       {
-        "query": "NMIXX Haewon magazine",
+        "query": "NMIXX Haewon news",
+        "candidates": 14
+      },
+      {
+        "query": "Haewon NMIXX news",
         "candidates": 12
       },
       {
-        "query": "Haewon NMIXX editorial",
+        "query": "오해원 근황",
         "candidates": 12
       },
       {
-        "query": "해원 화보 인터뷰",
-        "candidates": 4
-      },
-      {
-        "query": "Haewon brand campaign",
+        "query": "Haewon latest news",
         "candidates": 0
       }
     ],
     "highestYieldQueries": [
-      "Haewon NMIXX editorial",
-      "NMIXX Haewon magazine",
-      "Haewon NMIXX interview"
+      "해원 엔믹스",
+      "NMIXX Haewon news",
+      "Haewon NMIXX news"
     ]
   },
   "evaluation": {
