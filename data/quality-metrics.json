@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-22T15:50:41.620Z",
+  "generatedAt": "2026-12-22T16:51:04.411Z",
   "discoveryRelevance": {
-    "totalCandidates": 2749,
-    "articleCandidates": 1636,
+    "totalCandidates": 2751,
+    "articleCandidates": 1638,
     "videoCandidates": 1113,
-    "verifiedPublisherArticles": 294,
-    "verifiedHaewonArticles": 175,
-    "verifiedPublisherArticlesWithProvenanceThumbnail": 198,
-    "verifiedHaewonWithProvenanceThumbnail": 115,
-    "haewonTitleMatches": 751,
-    "nmixxTitleMatches": 929,
+    "verifiedPublisherArticles": 295,
+    "verifiedHaewonArticles": 176,
+    "verifiedPublisherArticlesWithProvenanceThumbnail": 199,
+    "verifiedHaewonWithProvenanceThumbnail": 116,
+    "haewonTitleMatches": 752,
+    "nmixxTitleMatches": 930,
     "otherArticleCandidates": 588,
     "defaultScope": "haewon-title-match"
   },
@@ -31,12 +31,12 @@
     "interpretation": "Only explicit HTTPS YouTube video URLs found as complete URL values in public discovery metadata can identify a video for thumbnail matching. Repeated unverified wrapper images are counted but never treated as video thumbnails; opaque news-wrapper URLs are not decoded."
   },
   "articleUrlProvenance": {
-    "totalItems": 2749,
-    "itemsWithPublisherArticleUrl": 299,
-    "bingNewsItems": 300,
+    "totalItems": 2751,
+    "itemsWithPublisherArticleUrl": 300,
+    "bingNewsItems": 302,
     "newsisRssItems": 10,
     "candidateSourceCounts": {
-      "bing-news-rss-explicit-url-param": 319,
+      "bing-news-rss-explicit-url-param": 321,
       "newsis-rss-explicit-https-link": 10,
       "public-index-explicit-youtube-url": 3
     },
@@ -114,6 +114,7 @@
       "www.spotvnews.co.kr": 1,
       "www.broadwayworld.com": 1,
       "m.koreaherald.com": 1,
+      "cine21.com": 1,
       "www.inews24.com": 1,
       "www.news1.kr": 1,
       "www.mt.co.kr": 1,
@@ -210,6 +211,7 @@
       "news.sbs.co.kr": 1,
       "www.broadwayworld.com": 1,
       "m.koreaherald.com": 1,
+      "cine21.com": 1,
       "www.inews24.com": 1,
       "www.news1.kr": 1,
       "www.mt.co.kr": 1,
@@ -450,36 +452,36 @@
       "www.obsnews.co.kr": 1
     },
     "discoveryWrapperHosts": {
-      "www.bing.com": 300,
+      "www.bing.com": 302,
       "www.newsis.com": 10,
       "zzalbox.com": 3
     }
   },
   "thumbnailProvenance": {
-    "assignedTotal": 478,
+    "assignedTotal": 479,
     "assignedBySource": {
       "unverified-legacy": 276,
-      "og:image": 168,
+      "og:image": 169,
       "twitter:image": 20,
       "newsis-rss:rss-description-html": 10,
       "link:image_src": 3,
       "twitter:image:src": 1
     },
     "unverifiedLegacyAssignments": 276,
-    "missingThumbnailCount": 2271,
+    "missingThumbnailCount": 2272,
     "sourceProvenanceCoverage": 42
   },
   "thumbnailMissingDiagnostics": {
-    "items": 2749,
-    "missing": 2271,
-    "classified": 2271,
+    "items": 2751,
+    "missing": 2272,
+    "classified": 2272,
     "unclassified": 0,
     "byReason": {
       "google-news-wrapper-without-publisher-article-url": 2151,
       "publisher-fetch-failed:forbidden": 18,
       "publisher-fetch-failed:network-error": 6,
       "publisher-page-no-image-candidate": 69,
-      "no-explicit-publisher-article-url": 8,
+      "no-explicit-publisher-article-url": 9,
       "candidate-rejected-as-duplicate": 4,
       "publisher-fetch-failed:method-not-allowed": 2,
       "publisher-metadata-not-attempted-or-not-recorded": 1,
@@ -519,12 +521,12 @@
       },
       {
         "source": "x",
-        "items": 11,
-        "missing": 9,
+        "items": 12,
+        "missing": 10,
         "missingWithPublisherArticleUrl": 0,
         "missingWithSourceSiteUrl": 0,
         "reasons": {
-          "no-explicit-publisher-article-url": 8,
+          "no-explicit-publisher-article-url": 9,
           "publisher-fetch-failed:forbidden": 1
         }
       },
@@ -1468,6 +1470,14 @@
         "reasons": {}
       },
       {
+        "source": "씨네21",
+        "items": 1,
+        "missing": 0,
+        "missingWithPublisherArticleUrl": 0,
+        "missingWithSourceSiteUrl": 0,
+        "reasons": {}
+      },
+      {
         "source": "아이티타임스",
         "items": 1,
         "missing": 0,
@@ -1558,13 +1568,13 @@
     ]
   },
   "thumbnailAudit": {
-    "items": 2749,
-    "withThumbnail": 478,
-    "missing": 2271,
-    "uniqueThumbnailUrls": 206,
+    "items": 2751,
+    "withThumbnail": 479,
+    "missing": 2272,
+    "uniqueThumbnailUrls": 207,
     "repeatedUrlGroups": 1,
     "repeatedItems": 272,
-    "uniqueImageCoverage": 7,
+    "uniqueImageCoverage": 8,
     "uniqueThumbnailAssignmentRate": 43,
     "dominantThumbnailCount": 273,
     "dominantThumbnailShare": 10,
@@ -1856,6 +1866,10 @@
         "count": 1
       },
       {
+        "host": "image.cine21.com",
+        "count": 1
+      },
+      {
         "host": "i3n.news1.kr",
         "count": 1
       },
@@ -1997,22 +2011,22 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 17,
+    "bingNewsCandidates": 41,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 36,
-    "newsCandidatesTotal": 2749,
-    "newsUniqueFetched": 132,
-    "newsAddedLastRun": 67,
-    "duplicateBeforeMergeLastRun": 0,
-    "duplicateGroupsCurrent": 2749,
+    "newsCandidatesTotal": 2751,
+    "newsUniqueFetched": 37,
+    "newsAddedLastRun": 2,
+    "duplicateBeforeMergeLastRun": 5,
+    "duplicateGroupsCurrent": 2751,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 132,
-      "after": 132,
-      "collapsed": 0,
+      "before": 42,
+      "after": 36,
+      "collapsed": 6,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 0,
@@ -2027,14 +2041,36 @@
       "failed": 0
     },
     "thumbnailEnrichment": {
-      "attempted": 0,
-      "found": 0,
-      "assigned": 0,
+      "attempted": 1,
+      "found": 1,
+      "assigned": 1,
       "duplicateRejected": 0,
       "wrapperOnly": 0,
       "missing": 0,
       "failed": 0,
-      "results": []
+      "results": [
+        {
+          "id": "f17823397b73b0c89a66",
+          "status": "assigned",
+          "candidate": {
+            "url": "https://image.cine21.com/resize/cine21/still/2013/0304/15_25_50__51343e6ed2cb3[S1000,1000].jpg",
+            "source": "og:image",
+            "priority": 1
+          },
+          "candidates": [
+            {
+              "url": "https://image.cine21.com/resize/cine21/still/2013/0304/15_25_50__51343e6ed2cb3[S1000,1000].jpg",
+              "source": "og:image",
+              "priority": 1
+            }
+          ],
+          "assigned": true,
+          "publisherArticleUrl": "https://cine21.com/news/view/?mag_id=72759",
+          "sourceUrl": "",
+          "resolvedArticleUrl": "https://cine21.com/news/view/?mag_id=72759",
+          "resolvedArticleHost": "cine21.com"
+        }
+      ]
     }
   },
   "sources": [
@@ -2100,14 +2136,14 @@
     },
     {
       "source": "x",
-      "items": 11,
-      "withUrl": 11,
+      "items": 12,
+      "withUrl": 12,
       "withPublisherArticleUrl": 0,
       "withThumbnail": 2,
-      "withDate": 11,
+      "withDate": 12,
       "urlCoverage": 100,
       "publisherArticleUrlCoverage": 0,
-      "thumbnailCoverage": 18,
+      "thumbnailCoverage": 17,
       "dateCoverage": 100
     },
     {
@@ -3191,6 +3227,18 @@
       "dateCoverage": 100
     },
     {
+      "source": "씨네21",
+      "items": 1,
+      "withUrl": 1,
+      "withPublisherArticleUrl": 1,
+      "withThumbnail": 1,
+      "withDate": 1,
+      "urlCoverage": 100,
+      "publisherArticleUrlCoverage": 100,
+      "thumbnailCoverage": 100,
+      "dateCoverage": 100
+    },
+    {
       "source": "스포츠경향 on MSN",
       "items": 1,
       "withUrl": 1,
@@ -3519,15 +3567,15 @@
     }
   ],
   "classification": {
-    "items": 2749,
+    "items": 2751,
     "categoryCounts": {
       "video": 1113,
-      "interview": 107,
+      "interview": 108,
       "news": 1294,
       "event": 37,
       "brand": 81,
       "performance": 91,
-      "official": 49
+      "official": 50
     },
     "reviewedSamples": 0,
     "accuracy": null,
@@ -3536,14 +3584,14 @@
     "accuracyLabel": "not measured (no category review labels)"
   },
   "thumbnailReviewMetrics": {
-    "eligible": 720,
+    "eligible": 721,
     "reviewed": 0,
     "reviewCoverage": 0,
     "relevant": 0,
     "unsuitable": 0,
     "excluded": 0,
     "precision": null,
-    "selectedEligible": 478,
+    "selectedEligible": 479,
     "selectedReviewed": 0,
     "selectedPrecision": null,
     "counts": {
@@ -4327,6 +4375,23 @@
       "errorCodes": {},
       "finalHosts": {
         "ca.news.yahoo.com": 1
+      },
+      "successRate": 100,
+      "candidateRate": 100,
+      "assignmentRate": 100
+    },
+    {
+      "host": "cine21.com",
+      "attempted": 1,
+      "assigned": 1,
+      "found": 1,
+      "missing": 0,
+      "failed": 0,
+      "wrapperOnly": 0,
+      "duplicateRejected": 0,
+      "errorCodes": {},
+      "finalHosts": {
+        "cine21.com": 1
       },
       "successRate": 100,
       "candidateRate": 100,
@@ -5221,9 +5286,9 @@
     "sampledItems": 40,
     "checked": 40,
     "broken": [],
-    "rateLimited": 0,
+    "rateLimited": 3,
     "unreachable": 0,
-    "thumbnailMissing": 2271,
+    "thumbnailMissing": 2272,
     "results": [
       {
         "kind": "article",
@@ -5390,8 +5455,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9tVkNtV2tVTUd6RDZ0R2pQLVlJSnJwcS1SSFk1b3lLcHg4NGE0azBRUnhaX3lJdVBWUllOb1U0UVpQejRtMnIwS2hNWUx1ODM3M3FmcE53?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5414,8 +5479,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQOEZXQjRCSU5zUDhqelRKTmdUWG12enF5RGVpQ3Y5VWRBVWU0NlcxTlVXaUtkYXdGeFhKRFl6M2psT1d0V0hfRDZnWDdsLTNyV0hpZjRDeVN3OGdMUno4Nk45OGt5bHUtWXo0TWQ2bFdpbGFZN3QxM2lSaUNXV29QWGZ4OHBhdXdMOVJZdmRn?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5456,8 +5521,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPMTdGUXktd3dUZ3VlVnhYOVhaN1NfZHhfUmJYeTNkWlQwbmRHb2wtdFMycEtGS1pab1hrRUFzZ3FlYUJMS1oyMXJEV2lybVhTRlhob1RfZnNDMzJvbWJHQ2xuWjVyWFhRSHNIZUJkRmJiOHdLWEpPSENBRVVqWmYydHpDdzFYaGNhVmJaTUJB?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5468,26 +5533,26 @@
     ]
   },
   "thumbnailCandidateComparison": {
-    "articlesCompared": 196,
+    "articlesCompared": 197,
     "rssOnly": 0,
-    "metaOnly": 196,
+    "metaOnly": 197,
     "bothSources": 0,
     "articlesWithSharedUrl": 0,
-    "metaFound": 196,
-    "metaAssigned": 0,
-    "assignmentRate": null,
-    "latestRunAttempted": 0,
-    "latestRunFound": 0,
-    "latestRunAssigned": 0,
-    "latestRunAssignmentRate": null,
-    "persistedMetaCandidateRecords": 196,
-    "persistedThumbnailRecords": 192,
-    "persistedThumbnailRecordsTotal": 478,
-    "persistedThumbnailMatchesMetaCandidate": 192,
+    "metaFound": 197,
+    "metaAssigned": 1,
+    "assignmentRate": 100,
+    "latestRunAttempted": 1,
+    "latestRunFound": 1,
+    "latestRunAssigned": 1,
+    "latestRunAssignmentRate": 100,
+    "persistedMetaCandidateRecords": 197,
+    "persistedThumbnailRecords": 193,
+    "persistedThumbnailRecordsTotal": 479,
+    "persistedThumbnailMatchesMetaCandidate": 193,
     "persistedThumbnailDoesNotMatchMetaCandidate": 0,
     "sourceCounts": {
       "link:image_src": 7,
-      "og:image": 186,
+      "og:image": 187,
       "jsonld:image": 154,
       "twitter:image": 28,
       "jsonld:thumbnailUrl": 28,
@@ -5787,6 +5852,10 @@
       },
       {
         "host": "menu.starnewskorea.com",
+        "count": 1
+      },
+      {
+        "host": "image.cine21.com",
         "count": 1
       },
       {
@@ -8252,7 +8321,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-22T15:50:41.698Z",
+    "generatedAt": "2026-12-22T16:51:04.512Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -10190,7 +10259,24 @@
         "isImage": false
       }
     ],
-    "unreachable": [],
+    "unreachable": [
+      {
+        "url": "https://image.fnnews.com/resource/media/image/2026/11/05/202611051550361665_e.jpg",
+        "status": null,
+        "contentType": "",
+        "ok": false,
+        "isImage": false,
+        "error": "The operation was aborted due to timeout"
+      },
+      {
+        "url": "https://image.fnnews.com/resource/media/image/2026/10/23/202610231255430831_e.jpg",
+        "status": null,
+        "contentType": "",
+        "ok": false,
+        "isImage": false,
+        "error": "The operation was aborted due to timeout"
+      }
+    ],
     "rateLimited": [],
     "results": [
       {
@@ -10230,10 +10316,11 @@
       },
       {
         "url": "https://image.fnnews.com/resource/media/image/2026/11/05/202611051550361665_e.jpg",
-        "status": 200,
-        "contentType": "image/jpeg",
-        "ok": true,
-        "isImage": true
+        "status": null,
+        "contentType": "",
+        "ok": false,
+        "isImage": false,
+        "error": "The operation was aborted due to timeout"
       },
       {
         "url": "https://img1.newsis.com/2026/11/05/NISI20261105_0002284219_web.jpg",
@@ -10272,10 +10359,11 @@
       },
       {
         "url": "https://image.fnnews.com/resource/media/image/2026/10/23/202610231255430831_e.jpg",
-        "status": 200,
-        "contentType": "image/jpeg",
-        "ok": true,
-        "isImage": true
+        "status": null,
+        "contentType": "",
+        "ok": false,
+        "isImage": false,
+        "error": "The operation was aborted due to timeout"
       }
     ]
   },
@@ -10549,112 +10637,111 @@
     "redirectPolicy": "standard-http-follow-only",
     "bypassAttempted": false,
     "sampled": 12,
-    "offset": 131,
+    "offset": 56,
     "checked": 12,
-    "total": 175,
+    "total": 176,
     "counts": {
-      "http-responded": 7,
-      "blocked": 0,
+      "http-responded": 8,
+      "blocked": 3,
       "paywall": 0,
-      "not-found": 4,
-      "uncertain": 1
+      "not-found": 1,
+      "uncertain": 0
     },
     "results": [
       {
-        "articleId": "e0999d9026f5db431008",
-        "url": "https://www.osen.co.kr/article/G1112917609",
+        "articleId": "44a8773963a6cb3a4c68",
+        "url": "https://www.koreaboo.com/news/nmixx-haewon-talks-health-issues-amid-recent-weight-loss/",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.koreaboo.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "4c30e8eab8286f86c364",
+        "url": "https://en.sportalkorea.com/news/articleView.html?idxno=42092",
         "status": 404,
         "state": "not-found",
-        "finalHost": "www.osen.co.kr",
+        "finalHost": "en.sportalkorea.com",
         "method": "HEAD"
       },
       {
-        "articleId": "65d93e887848305d94c3",
-        "url": "https://www.osen.co.kr/article/G1112917580",
-        "status": 404,
-        "state": "not-found",
-        "finalHost": "www.osen.co.kr",
+        "articleId": "3ac26625dff7962bac4c",
+        "url": "https://sports.khan.co.kr/en/article/202610240117007/",
+        "status": 403,
+        "state": "blocked",
+        "finalHost": "sports.khan.co.kr",
         "method": "HEAD"
       },
       {
-        "articleId": "8717366e50a55b4dac8f",
-        "url": "https://www.osen.co.kr/article/G1112917612",
-        "status": 404,
-        "state": "not-found",
-        "finalHost": "www.osen.co.kr",
+        "articleId": "937b773eb419381da3d0",
+        "url": "https://sports.khan.co.kr/en/article/202610231530007",
+        "status": 403,
+        "state": "blocked",
+        "finalHost": "sports.khan.co.kr",
         "method": "HEAD"
       },
       {
-        "articleId": "a717bbfbeaed09608ae0",
-        "url": "https://www.osen.co.kr/article/G1112917593",
-        "status": 404,
-        "state": "not-found",
-        "finalHost": "www.osen.co.kr",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "7c72044e5c9270761799",
-        "url": "https://www.msn.com/ko-kr/entertainment/%EC%9D%BC%EB%B0%98/%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8%EB%A1%9C-%EC%8A%AC%EB%A6%BC%ED%95%B4%EC%A7%84-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90/ar-AA2iF5u4",
+        "articleId": "ac8c7b7b6eacdb869bb4",
+        "url": "https://www.idntimes.com/korea/kpop/fakta-sing-to-the-moon-lagu-duet-lily-dan-haewon-nmixx-c1c2-01-2kxv1-5p2kcj",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "www.msn.com",
+        "finalHost": "www.idntimes.com",
         "method": "HEAD"
       },
       {
-        "articleId": "9f2e17c2d3dc7671f981",
-        "url": "https://www.msn.com/ko-kr/entertainment/other/%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8%EB%A1%9C-%EC%8A%AC%EB%A6%BC%ED%95%B4%EC%A7%84-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90/ar-AA2iF5u4",
+        "articleId": "bfe53579db328d52b340",
+        "url": "https://www.koreaboo.com/news/nmixx-haewon-proportions-worry-weight-loss/",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "www.msn.com",
+        "finalHost": "www.koreaboo.com",
         "method": "HEAD"
       },
       {
-        "articleId": "0879bb82ae90c49a3761",
-        "url": "https://www.msn.com/ko-kr/entertainment/music/%EC%97%94%EB%AF%B9%EC%8A%A4-%EC%A7%80%EC%9A%B0-%ED%95%B4%EC%9B%90-%EB%B0%B0%EC%9D%B4-%EC%9D%BC%EB%B3%B8%EC%9C%BC%EB%A1%9C-%EB%96%A0%EB%82%98%EC%9A%94/ar-AA2iELhh",
+        "articleId": "8483bee976c1fb0427a8",
+        "url": "https://sports.khan.co.kr/en/article/202609201357007",
+        "status": 403,
+        "state": "blocked",
+        "finalHost": "sports.khan.co.kr",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "06353d771cba5526f941",
+        "url": "https://www.koreaboo.com/news/nmixx-haewon-dieting-surgery-allegations/",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "www.msn.com",
+        "finalHost": "www.koreaboo.com",
         "method": "HEAD"
       },
       {
-        "articleId": "e8f8c1e40063f07dd203",
-        "url": "https://www.msn.com/ko-kr/entertainment/tv/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EB%AC%BC%EC%98%A4%EB%A5%B8-%EB%AF%B8%EB%AA%A8/ar-AA2iEjGz",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.msn.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "131cbc00ea2945846c0a",
-        "url": "https://ent.sbs.co.kr/news/article.do?article_id=E10010325408",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "ent.sbs.co.kr",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "936cfe415366395fe1fb",
-        "url": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/02/MQYTINZRGI2GMMJZMVTDANBTGY/",
+        "articleId": "f09df33b20baa8f03b54",
+        "url": "https://biz.chosun.com/en/en-entertainment/2026/07/10/UEECI6QMJBGTFBWEOEIJHBBRNQ/",
         "status": 200,
         "state": "http-responded",
         "finalHost": "biz.chosun.com",
         "method": "HEAD"
       },
       {
-        "articleId": "75b3b796cfd4ffe535d0",
-        "url": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/02/MFRTCYJUGQYDGNBRMRRTKZJUGM/",
-        "status": null,
-        "state": "uncertain",
-        "finalHost": "",
-        "method": "HEAD",
-        "error": "TimeoutError"
-      },
-      {
-        "articleId": "48a6bc1273aac61ca777",
-        "url": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/02/HFSTCOLGGIYTGODCHEZTSYJZMQ/",
+        "articleId": "a049fcbec326b1829754",
+        "url": "https://www.mk.co.kr/en/broadcasting-service/12050383",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "biz.chosun.com",
+        "finalHost": "www.mk.co.kr",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "eb1509691290e61b7637",
+        "url": "https://www.soompi.com/article/1839633wpp/watch-nmixxs-haewon-and-bae-le-sserafims-chaewon-and-kazuha-come-together-in-amazing-saturday-preview",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.soompi.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "9f2ae38da1ed86af38ce",
+        "url": "https://www.kapanlagi.com/foto/berita-foto/korea/haewon-nmixx-lancar-berbahasa-spanyol-kejutkan-penggemar---kemampuan-multilingualnya-dibanjiri-pujian.html",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.kapanlagi.com",
         "method": "HEAD"
       }
     ]
