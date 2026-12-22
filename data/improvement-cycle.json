@@ -5,52 +5,52 @@
   "day": "2026-12-22",
   "timeZone": "Asia/Seoul",
   "cycle": {
-    "packIndex": 6,
+    "packIndex": 5,
     "packCount": 7,
     "activeQueries": [
-      "site:youtube.com/watch NMIXX HAEWON fancam",
-      "site:youtube.com/watch 엔믹스 해원 직캠",
-      "site:youtube.com/watch 오해원 직캠",
-      "NMIXX HAEWON concert fancam",
-      "엔믹스 해원 콘서트 직캠",
-      "Haewon NMIXX focus cam fancam"
+      "NMIXX Haewon Japan news",
+      "오해원 해외 활동",
+      "Haewon international interview",
+      "엔믹스 해원 활동 소식",
+      "Haewon radio appearance",
+      "NMIXX Haewon television"
     ],
-    "nextDayPackIndex": 0
+    "nextDayPackIndex": 6
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 2680,
-    "currentRunCandidates": 316,
+    "cumulativeDiscoveryCandidates": 2682,
+    "currentRunCandidates": 35,
     "uniqueVideoRecords": 36,
     "queryYield": [
       {
-        "query": "site:youtube.com/watch NMIXX HAEWON fancam",
-        "candidates": 100
+        "query": "NMIXX Haewon Japan news",
+        "candidates": 8
       },
       {
-        "query": "site:youtube.com/watch 엔믹스 해원 직캠",
-        "candidates": 100
+        "query": "오해원 해외 활동",
+        "candidates": 0
       },
       {
-        "query": "site:youtube.com/watch 오해원 직캠",
-        "candidates": 100
+        "query": "Haewon international interview",
+        "candidates": 1
       },
       {
-        "query": "NMIXX HAEWON concert fancam",
-        "candidates": 10
+        "query": "엔믹스 해원 활동 소식",
+        "candidates": 13
       },
       {
-        "query": "엔믹스 해원 콘서트 직캠",
-        "candidates": 4
-      },
-      {
-        "query": "Haewon NMIXX focus cam fancam",
+        "query": "Haewon radio appearance",
         "candidates": 2
+      },
+      {
+        "query": "NMIXX Haewon television",
+        "candidates": 11
       }
     ],
     "highestYieldQueries": [
-      "site:youtube.com/watch NMIXX HAEWON fancam",
-      "site:youtube.com/watch 엔믹스 해원 직캠",
-      "site:youtube.com/watch 오해원 직캠"
+      "엔믹스 해원 활동 소식",
+      "NMIXX Haewon television",
+      "NMIXX Haewon Japan news"
     ]
   },
   "evaluation": {
