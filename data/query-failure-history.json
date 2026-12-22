@@ -977,6 +977,17 @@
       "status": 503,
       "contentType": "text/html; charset=UTF-8",
       "responseFormat": "html"
+    },
+    {
+      "runId": "50945094344",
+      "sourceId": "google-news-rss",
+      "query": "NMIXX Haewon showcase",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-22T01:29:52.497Z",
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
     }
   ]
 }
