@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.2.0",
+  "runId": "51236678693",
+  "startedAt": "2026-12-23T03:20:46.000Z",
+  "finishedAt": "2026-12-23T03:21:10.187Z",
+  "trigger": "workflow_dispatch",
+  "searchPackInput": "video",
+  "queuedAt": "2026-12-23T03:20:33.000Z",
+  "queueDelayMs": 13000,
+  "previousScheduledProductionRunId": "51228011638",
+  "previousScheduledProductionCreatedAt": "2026-12-23T02:26:13.000Z",
+  "elapsedSincePreviousScheduledProductionMs": 3260000,
+  "mode": "production",
+  "status": "partial",
+  "countsScope": "nmixx-youtube",
+  "news": {
+    "fetched": 119,
+    "uniqueIncoming": 119,
+    "newUrlCandidates": 12,
+    "added": 10,
+    "deduplicationComparison": {
+      "before": 119,
+      "after": 119,
+      "collapsed": 0,
+      "method": "normalized exact headline first; canonical URL fallback"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "nmixx-youtube",
+      "outcome": "skipped",
+      "itemsSeen": 0
+    },
+    {
+      "sourceId": "google-news-rss",
+      "outcome": "partial",
+      "itemsSeen": 101,
+      "errorCode": "RSS_QUERY_FAILURES"
+    },
+    {
+      "sourceId": "bing-news-rss",
+      "outcome": "success",
+      "itemsSeen": 17
+    },
+    {
+      "sourceId": "newsis-rss",
+      "outcome": "success",
+      "itemsSeen": 1
+    }
+  ],
+  "queryFailures": [
+    {
+      "sourceId": "google-news-rss",
+      "query": "site:youtube.com/watch 엔믹스 해원 직캠",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "sourceId": "google-news-rss",
+      "query": "site:youtube.com/watch 오해원 직캠",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    }
+  ],
+  "counts": {
+    "discovered": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "uncertain": 0
+  },
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "changedPaths": [
+    "data/collection-status.json",
+    "data/discovery.json",
+    "data/improvement-cycle.json",
+    "data/news-collection-status.json",
+    "data/quality-metrics.json",
+    "data/query-failure-history.json",
+    "data/video-thumbnail-health.json",
+    "data/run-logs"
+  ],
+  "durationMs": 24187,
+  "deployment": {
+    "outcome": "pending"
+  }
+}

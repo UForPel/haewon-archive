@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-23T02:26:43.153Z",
+  "generatedAt": "2026-12-23T03:20:59.052Z",
   "discoveryRelevance": {
-    "totalCandidates": 2761,
+    "totalCandidates": 2771,
     "articleCandidates": 1648,
-    "videoCandidates": 1113,
+    "videoCandidates": 1123,
     "verifiedPublisherArticles": 296,
     "verifiedHaewonArticles": 176,
     "verifiedPublisherArticlesWithProvenanceThumbnail": 200,
@@ -14,13 +14,13 @@
     "defaultScope": "haewon-title-match"
   },
   "videoThumbnailAudit": {
-    "discoveryVideoCandidates": 1113,
+    "discoveryVideoCandidates": 1123,
     "explicitYoutubeUrlCandidates": 4,
     "explicitYoutubeUrlCandidatesInAdditionalMetadata": 1,
     "explicitYoutubeUrlCandidatesWithMatchingThumbnail": 3,
-    "unresolvedVideoCandidates": 1109,
+    "unresolvedVideoCandidates": 1119,
     "unresolvedWithThumbnailUrl": 92,
-    "unresolvedMissingThumbnail": 1017,
+    "unresolvedMissingThumbnail": 1027,
     "unresolvedRepeatedUnverifiedThumbnail": 90,
     "unresolvedWithProvenanceImage": 2,
     "unresolvedOtherUnverifiedThumbnail": 0,
@@ -31,7 +31,7 @@
     "interpretation": "Only explicit HTTPS YouTube video URLs found as complete URL values in public discovery metadata can identify a video for thumbnail matching. Repeated unverified wrapper images are counted but never treated as video thumbnails; opaque news-wrapper URLs are not decoded."
   },
   "articleUrlProvenance": {
-    "totalItems": 2761,
+    "totalItems": 2771,
     "itemsWithPublisherArticleUrl": 301,
     "bingNewsItems": 303,
     "newsisRssItems": 11,
@@ -238,7 +238,7 @@
       "news.google.com": 12
     },
     "sourceSiteHosts": {
-      "www.youtube.com": 895,
+      "www.youtube.com": 905,
       "www.newsis.com": 335,
       "youtu.be": 107,
       "nwww.newsis.com": 66,
@@ -467,16 +467,16 @@
       "twitter:image:src": 1
     },
     "unverifiedLegacyAssignments": 276,
-    "missingThumbnailCount": 2281,
+    "missingThumbnailCount": 2291,
     "sourceProvenanceCoverage": 43
   },
   "thumbnailMissingDiagnostics": {
-    "items": 2761,
-    "missing": 2281,
-    "classified": 2281,
+    "items": 2771,
+    "missing": 2291,
+    "classified": 2291,
     "unclassified": 0,
     "byReason": {
-      "google-news-wrapper-without-publisher-article-url": 2159,
+      "google-news-wrapper-without-publisher-article-url": 2169,
       "publisher-fetch-failed:forbidden": 18,
       "publisher-fetch-failed:network-error": 6,
       "publisher-page-no-image-candidate": 69,
@@ -489,12 +489,12 @@
     "bySource": [
       {
         "source": "Google News",
-        "items": 2444,
-        "missing": 2171,
+        "items": 2454,
+        "missing": 2181,
         "missingWithPublisherArticleUrl": 0,
-        "missingWithSourceSiteUrl": 2091,
+        "missingWithSourceSiteUrl": 2101,
         "reasons": {
-          "google-news-wrapper-without-publisher-article-url": 2159,
+          "google-news-wrapper-without-publisher-article-url": 2169,
           "wrapper-only-not-followed": 12
         }
       },
@@ -1567,9 +1567,9 @@
     ]
   },
   "thumbnailAudit": {
-    "items": 2761,
+    "items": 2771,
     "withThumbnail": 480,
-    "missing": 2281,
+    "missing": 2291,
     "uniqueThumbnailUrls": 208,
     "repeatedUrlGroups": 1,
     "repeatedItems": 272,
@@ -2007,34 +2007,34 @@
   },
   "collection": {
     "newsQueriesRequested": 6,
-    "newsQueriesSuccessful": 6,
+    "newsQueriesSuccessful": 4,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 51,
-    "newsQuerySuccessRate": 100,
+    "bingNewsCandidates": 17,
+    "newsQuerySuccessRate": 67,
     "youtubeStatus": "disabled",
     "videosTotal": 36,
-    "newsCandidatesTotal": 2761,
-    "newsUniqueFetched": 110,
-    "newsAddedLastRun": 6,
-    "duplicateBeforeMergeLastRun": 15,
-    "duplicateGroupsCurrent": 2761,
+    "newsCandidatesTotal": 2771,
+    "newsUniqueFetched": 119,
+    "newsAddedLastRun": 10,
+    "duplicateBeforeMergeLastRun": 0,
+    "duplicateGroupsCurrent": 2771,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 125,
-      "after": 108,
-      "collapsed": 17,
+      "before": 119,
+      "after": 119,
+      "collapsed": 0,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 1,
     "publisherRssStatus": "success",
     "publisherRssThumbnailEnrichment": {
-      "attempted": 1,
-      "processed": 1,
-      "found": 1,
-      "assigned": 1,
+      "attempted": 0,
+      "processed": 0,
+      "found": 0,
+      "assigned": 0,
       "duplicateRejected": 0,
       "missing": 0,
       "failed": 0
@@ -2053,11 +2053,11 @@
   "sources": [
     {
       "source": "Google News",
-      "items": 2444,
-      "withUrl": 2444,
+      "items": 2454,
+      "withUrl": 2454,
       "withPublisherArticleUrl": 0,
       "withThumbnail": 273,
-      "withDate": 2444,
+      "withDate": 2454,
       "urlCoverage": 100,
       "publisherArticleUrlCoverage": 0,
       "thumbnailCoverage": 11,
@@ -3520,8 +3520,8 @@
     {
       "source": "Google News RSS",
       "requested": 6,
-      "successful": 6,
-      "successRate": 100
+      "successful": 4,
+      "successRate": 67
     },
     {
       "source": "NMIXX YouTube Atom",
@@ -3544,9 +3544,9 @@
     }
   ],
   "classification": {
-    "items": 2761,
+    "items": 2771,
     "categoryCounts": {
-      "video": 1113,
+      "video": 1123,
       "interview": 108,
       "news": 1304,
       "event": 37,
@@ -5263,13 +5263,19 @@
     "sampledItems": 40,
     "checked": 40,
     "broken": [],
-    "rateLimited": 0,
+    "rateLimited": 15,
     "unreachable": 0,
-    "thumbnailMissing": 2281,
+    "thumbnailMissing": 2291,
     "results": [
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5WSFRLYWlUQlk5Vl9jZEtvMjhFWTlUai1KczJDVFYyNE5ibFNTM0I4anQ4LWZpUlZJSjgw?oc=5",
+        "status": 429,
+        "ok": false
+      },
+      {
+        "kind": "article",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE44X2V1Ni1na3FsU1FPRVVvTVdDQlRaakVuYmRqNEExLWpIajRaQ0dCNEtTT0drakNPWW9SN2MxaFh6WFZ6dEw3SkVmOGtZNXJGeEttS2dR?oc=5",
         "status": 200,
         "ok": true
       },
@@ -5288,14 +5294,14 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9rU3pSUjA5bkVleGU4c3ZSMWR3cFNlQWpkRVR6OERtV1FhbXlxNkxtWHVmUGJxZVMxTlNWemduU2ZicGNUaWFROXMtVkdEMHZVdG9LaWR3?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1GM0F3TGR3Z00tVnJzdm44XzhmSmFyUFViVzJGcVFFTV9nNnc2Qm5uZklCeEVQdExiV2RCd1U4ekxTVXJZX0FYZThKWkdsdmlrYlItdUNR?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5306,8 +5312,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8ySVNuRTI1OWpySGVFY2tTcnR6X0dnd1JoV3N3RjFkRUswVFRHci1jbWFNN0pBd2dEZWw1eXRhNS1sNnp2eTJ4QzRlU2U2Qm9NQTQzLWZ3?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5324,8 +5330,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBiS0RjLThXU29UNUh2RE5RTUFqdFJqaVQtOTZkbHQ0SFY2VFB2QmR0blpTZ2dHc2xqQUdUWFdNQXVERnh6cTZfN2d3NW1MMGh0NTZuR2R3?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5348,8 +5354,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1IX2ZJTHhwcG9vZmZqT0V3UEllY0pQODZ0U0hfNFJwaTFReEZSSUhlWnJfaUowVTVKZFBhOGlaZUtkQlI5d0d4WXpWRGEyVG54Y0tmUVFn?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5360,14 +5366,14 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9RYWd1V1NVZElmX2lpQ3hZN0t3SnhZYlJwWDFNSzdHcDdFMVplRDA0eUxVeGRXZDd6cjhfNFR4ZlAxX2cweGpNM3plWGlmRDlyZnVWS3B3?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5ydkp6QVBpZ3VmTGRtWXN5VWQyXzdNMjlxSWV2WEN4NEFnYVZNZmVmdi1BekJpSVFOcFJLbExWUThsLTFFTHFKaUpzWUZOZ012eEhZUTBB?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5378,8 +5384,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA0aXJUM0gtYlpfYmowV2V0TW5TWUpib0JtS05sS1g2amJYQ1hjVHQ5d0lDa1Q4cXpXa085LU9WOERHdmJNVWdPWlJNQlRGOWdoU2llcm13?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5450,8 +5456,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBrS0cwVEF6clZsSS05VDFHRVJLVkZfTUppa2x0eGFsQnhVdWJTVzZ1NDllVzBpNUY1Q2pRMkV2TkJTd29FR2pQNTFfVnhlc0FtdFpnZGF3?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5462,20 +5468,20 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBQZVRUMkllY1JjS2JrNk9MODhaeUlETVF6aDVkdm9FN0JORi1TUlBYSDFWLUoyV1JjY1hvcEJ4aTl4aXNhNkZOcnRwNHRkaXJZNGVuTVZ3?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQTFwMFctV1JhQkJBYW5PaFZpWG1YRmZjTmhkTmJfLV9sTExYcjhxVU9FbFhOZFFtWnVXOGJaejBrQW5OTFpPZTkxNXU2MGtaWjRVZ3NIbUNGU1pvbkJ1T1NEUnd5TjViQURzb09BYjlseXFTTWczV19aTVhGMG40Sk9Cc05rSUpjZzdOX2RR?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9zNXZTUWYtbjVTY1NncER1ZzBPMnlLSnNQZlMxYUo5elN6UVdKcko2bWdoZFBEcnplRmU0Tnlva3ZaYWhLMVROb3IzbDgwVnpLbjNBak1R?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5486,24 +5492,18 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0yUXIzc1BLcHZwYnhEclp1QzZfN3c2bEVWM1dmQjN1TTk4Z09OZl9JcGJPT18ya1ZuR3pSMnRsTGRBc2Q4S1FJUU9iYUVvUVg5bEM2M2JR?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9pRGRWb2dqR0FuZkNXQUxNcVNkcllBT1BMUkRGR3VuV1FfbkJHTlhqS3BleHNJWXpDUW1JVHRHelQtaDhfUFFuUEplZVIzQk5QZlFIeXJB?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPMTdGUXktd3dUZ3VlVnhYOVhaN1NfZHhfUmJYeTNkWlQwbmRHb2wtdFMycEtGS1pab1hrRUFzZ3FlYUJMS1oyMXJEV2lybVhTRlhob1RfZnNDMzJvbWJHQ2xuWjVyWFhRSHNIZUJkRmJiOHdLWEpPSENBRVVqWmYydHpDdzFYaGNhVmJaTUJB?oc=5",
-        "status": 200,
-        "ok": true
-      },
-      {
-        "kind": "article",
-        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNWE9iN1Y2QkRPZlhINy1aaGZUOHZUaHNLTkVTSjRON2JWdUo1bTVlQnlNQzl5Qzg3ejRkWG01eWxpYUNIQXprZlJheDR0cG9Fc084Q0N2Q3BlT2FNcjFGdEpiY0xLRWl2S2h1TGZ5emk3UnJzbjVWVG5nOWlFMExTU2hmQ3ktcjMtZHBmalRR?oc=5",
         "status": 200,
         "ok": true
       }
@@ -8298,7 +8298,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-23T02:26:43.288Z",
+    "generatedAt": "2026-12-23T03:20:59.184Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [

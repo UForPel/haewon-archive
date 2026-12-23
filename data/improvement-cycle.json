@@ -5,52 +5,52 @@
   "day": "2026-12-23",
   "timeZone": "Asia/Seoul",
   "cycle": {
-    "packIndex": 0,
+    "packIndex": 6,
     "packCount": 7,
     "activeQueries": [
-      "오해원 NMIXX",
-      "해원 엔믹스",
-      "NMIXX Haewon news",
-      "Haewon NMIXX news",
-      "오해원 근황",
-      "Haewon latest news"
+      "site:youtube.com/watch NMIXX HAEWON fancam",
+      "site:youtube.com/watch 엔믹스 해원 직캠",
+      "site:youtube.com/watch 오해원 직캠",
+      "NMIXX HAEWON concert fancam",
+      "엔믹스 해원 콘서트 직캠",
+      "Haewon NMIXX focus cam fancam"
     ],
-    "nextDayPackIndex": 1
+    "nextDayPackIndex": 0
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 2761,
-    "currentRunCandidates": 125,
+    "cumulativeDiscoveryCandidates": 2771,
+    "currentRunCandidates": 119,
     "uniqueVideoRecords": 36,
     "queryYield": [
       {
-        "query": "오해원 NMIXX",
+        "query": "site:youtube.com/watch NMIXX HAEWON fancam",
+        "candidates": 100
+      },
+      {
+        "query": "site:youtube.com/watch 엔믹스 해원 직캠",
+        "candidates": 0
+      },
+      {
+        "query": "site:youtube.com/watch 오해원 직캠",
+        "candidates": 0
+      },
+      {
+        "query": "NMIXX HAEWON concert fancam",
         "candidates": 10
       },
       {
-        "query": "해원 엔믹스",
-        "candidates": 76
+        "query": "엔믹스 해원 콘서트 직캠",
+        "candidates": 5
       },
       {
-        "query": "NMIXX Haewon news",
-        "candidates": 13
-      },
-      {
-        "query": "Haewon NMIXX news",
-        "candidates": 13
-      },
-      {
-        "query": "오해원 근황",
-        "candidates": 12
-      },
-      {
-        "query": "Haewon latest news",
-        "candidates": 0
+        "query": "Haewon NMIXX focus cam fancam",
+        "candidates": 3
       }
     ],
     "highestYieldQueries": [
-      "해원 엔믹스",
-      "Haewon NMIXX news",
-      "NMIXX Haewon news"
+      "site:youtube.com/watch NMIXX HAEWON fancam",
+      "NMIXX HAEWON concert fancam",
+      "엔믹스 해원 콘서트 직캠"
     ]
   },
   "evaluation": {
