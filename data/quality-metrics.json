@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-23T15:46:12.798Z",
+  "generatedAt": "2026-12-23T17:23:10.631Z",
   "discoveryRelevance": {
-    "totalCandidates": 2820,
-    "articleCandidates": 1697,
+    "totalCandidates": 2824,
+    "articleCandidates": 1701,
     "videoCandidates": 1123,
     "verifiedPublisherArticles": 296,
     "verifiedHaewonArticles": 176,
     "verifiedPublisherArticlesWithProvenanceThumbnail": 200,
     "verifiedHaewonWithProvenanceThumbnail": 116,
     "haewonTitleMatches": 756,
-    "nmixxTitleMatches": 939,
-    "otherArticleCandidates": 637,
+    "nmixxTitleMatches": 940,
+    "otherArticleCandidates": 640,
     "defaultScope": "haewon-title-match"
   },
   "videoThumbnailAudit": {
@@ -31,12 +31,12 @@
     "interpretation": "Only explicit HTTPS YouTube video URLs found as complete URL values in public discovery metadata can identify a video for thumbnail matching. Repeated unverified wrapper images are counted but never treated as video thumbnails; opaque news-wrapper URLs are not decoded."
   },
   "articleUrlProvenance": {
-    "totalItems": 2820,
+    "totalItems": 2824,
     "itemsWithPublisherArticleUrl": 301,
     "bingNewsItems": 303,
     "newsisRssItems": 11,
     "candidateSourceCounts": {
-      "bing-news-rss-explicit-url-param": 322,
+      "bing-news-rss-explicit-url-param": 323,
       "newsis-rss-explicit-https-link": 11,
       "public-index-explicit-youtube-url": 3
     },
@@ -246,7 +246,7 @@
       "www.munhwa.com": 45,
       "biz.chosun.com": 44,
       "m.newsen.com": 42,
-      "news.nate.com": 40,
+      "news.nate.com": 42,
       "www.osen.co.kr": 30,
       "www.famtimes.co.kr": 28,
       "www.slist.kr": 26,
@@ -261,10 +261,10 @@
       "mydaily.co.kr": 12,
       "www.tvj.co.kr": 12,
       "www.sedaily.com": 11,
+      "www.starnewskorea.com": 10,
       "www.breaknews.com": 10,
       "news.tf.co.kr": 10,
       "www.hankyung.com": 10,
-      "www.starnewskorea.com": 9,
       "www.bntnews.co.kr": 9,
       "www.hankooki.com": 9,
       "programs.sbs.co.kr": 8,
@@ -427,6 +427,7 @@
       "www.artinsight.co.kr": 1,
       "www.geconomy.co.kr": 1,
       "sports.news.nate.com": 1,
+      "www.financialpost.co.kr": 1,
       "www.techm.kr": 1,
       "www.viva100.com": 1,
       "www.logosian.com": 1,
@@ -467,16 +468,16 @@
       "twitter:image:src": 1
     },
     "unverifiedLegacyAssignments": 276,
-    "missingThumbnailCount": 2340,
+    "missingThumbnailCount": 2344,
     "sourceProvenanceCoverage": 43
   },
   "thumbnailMissingDiagnostics": {
-    "items": 2820,
-    "missing": 2340,
-    "classified": 2340,
+    "items": 2824,
+    "missing": 2344,
+    "classified": 2344,
     "unclassified": 0,
     "byReason": {
-      "google-news-wrapper-without-publisher-article-url": 2218,
+      "google-news-wrapper-without-publisher-article-url": 2222,
       "publisher-fetch-failed:forbidden": 18,
       "publisher-fetch-failed:network-error": 6,
       "publisher-page-no-image-candidate": 69,
@@ -489,12 +490,12 @@
     "bySource": [
       {
         "source": "Google News",
-        "items": 2503,
-        "missing": 2230,
+        "items": 2507,
+        "missing": 2234,
         "missingWithPublisherArticleUrl": 0,
-        "missingWithSourceSiteUrl": 2150,
+        "missingWithSourceSiteUrl": 2154,
         "reasons": {
-          "google-news-wrapper-without-publisher-article-url": 2218,
+          "google-news-wrapper-without-publisher-article-url": 2222,
           "wrapper-only-not-followed": 12
         }
       },
@@ -1567,9 +1568,9 @@
     ]
   },
   "thumbnailAudit": {
-    "items": 2820,
+    "items": 2824,
     "withThumbnail": 480,
-    "missing": 2340,
+    "missing": 2344,
     "uniqueThumbnailUrls": 208,
     "repeatedUrlGroups": 1,
     "repeatedItems": 272,
@@ -2010,22 +2011,22 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 15,
+    "bingNewsCandidates": 36,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 36,
-    "newsCandidatesTotal": 2820,
-    "newsUniqueFetched": 134,
-    "newsAddedLastRun": 49,
-    "duplicateBeforeMergeLastRun": 0,
-    "duplicateGroupsCurrent": 2820,
+    "newsCandidatesTotal": 2824,
+    "newsUniqueFetched": 74,
+    "newsAddedLastRun": 4,
+    "duplicateBeforeMergeLastRun": 5,
+    "duplicateGroupsCurrent": 2824,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 134,
-      "after": 134,
-      "collapsed": 0,
+      "before": 79,
+      "after": 73,
+      "collapsed": 6,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 1,
@@ -2053,11 +2054,11 @@
   "sources": [
     {
       "source": "Google News",
-      "items": 2503,
-      "withUrl": 2503,
+      "items": 2507,
+      "withUrl": 2507,
       "withPublisherArticleUrl": 0,
       "withThumbnail": 273,
-      "withDate": 2503,
+      "withDate": 2507,
       "urlCoverage": 100,
       "publisherArticleUrlCoverage": 0,
       "thumbnailCoverage": 11,
@@ -3544,11 +3545,11 @@
     }
   ],
   "classification": {
-    "items": 2820,
+    "items": 2824,
     "categoryCounts": {
       "video": 1123,
       "interview": 108,
-      "news": 1351,
+      "news": 1355,
       "event": 37,
       "brand": 81,
       "performance": 91,
@@ -5263,9 +5264,9 @@
     "sampledItems": 40,
     "checked": 40,
     "broken": [],
-    "rateLimited": 2,
+    "rateLimited": 0,
     "unreachable": 0,
-    "thumbnailMissing": 2340,
+    "thumbnailMissing": 2344,
     "results": [
       {
         "kind": "article",
@@ -5330,8 +5331,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBiS0RjLThXU29UNUh2RE5RTUFqdFJqaVQtOTZkbHQ0SFY2VFB2QmR0blpTZ2dHc2xqQUdUWFdNQXVERnh6cTZfN2d3NW1MMGh0NTZuR2R3?oc=5",
-        "status": 429,
-        "ok": false
+        "status": 200,
+        "ok": true
       },
       {
         "kind": "article",
@@ -5348,8 +5349,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBRcFhHNHR5LWJZemlJVlFSSVhiam1qQXVFd1BJSTNiT3A0V2F5WDk1YnQzSHo5NWRmS0JYcUM1Z081YVk1Wlo0dTdVTUppOEctNlU4aXB3?oc=5",
-        "status": 429,
-        "ok": false
+        "status": 200,
+        "ok": true
       },
       {
         "kind": "article",
@@ -8298,7 +8299,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-23T15:46:12.905Z",
+    "generatedAt": "2026-12-23T17:23:10.720Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -10226,7 +10227,15 @@
   "thumbnailResponseAudit": {
     "sampledUniqueUrls": 12,
     "checked": 12,
-    "nonImage": [],
+    "nonImage": [
+      {
+        "url": "https://en.koreadaily.com/wp-content/uploads/2026/12/202612101726778356_6b1a6a0000f8a.png",
+        "status": 200,
+        "contentType": "text/html",
+        "ok": true,
+        "isImage": false
+      }
+    ],
     "broken": [
       {
         "url": "https://cdn.sportalkorea.com/news/photo/202610/2025052909553648816_2725470_1793077511.jpg",
@@ -10256,9 +10265,9 @@
       {
         "url": "https://en.koreadaily.com/wp-content/uploads/2026/12/202612101726778356_6b1a6a0000f8a.png",
         "status": 200,
-        "contentType": "image/png",
+        "contentType": "text/html",
         "ok": true,
-        "isImage": true
+        "isImage": false
       },
       {
         "url": "https://upload3.inven.co.kr/upload/2026/11/30/bbs/i1337624507595878.webp?MW=800",
@@ -10600,10 +10609,10 @@
     "total": 176,
     "counts": {
       "http-responded": 11,
-      "blocked": 1,
+      "blocked": 0,
       "paywall": 0,
       "not-found": 0,
-      "uncertain": 0
+      "uncertain": 1
     },
     "results": [
       {
@@ -10617,8 +10626,8 @@
       {
         "articleId": "baaea643c6e7d0c5b9b4",
         "url": "https://www.sportskeeda.com/pop-culture/nmixx-s-haewon-diagnosed-covid-19",
-        "status": 403,
-        "state": "blocked",
+        "status": 405,
+        "state": "uncertain",
         "finalHost": "www.sportskeeda.com",
         "method": "HEAD"
       },
