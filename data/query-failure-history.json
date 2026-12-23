@@ -1032,6 +1032,28 @@
       "status": 429,
       "contentType": "text/html; charset=UTF-8",
       "responseFormat": "html"
+    },
+    {
+      "runId": "51459071962",
+      "sourceId": "google-news-rss",
+      "query": "Haewon NMIXX event",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-23T23:01:28.773Z",
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
+    },
+    {
+      "runId": "51459071962",
+      "sourceId": "google-news-rss",
+      "query": "Haewon broadcast appearance",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "occurredAt": "2026-12-23T23:01:28.773Z",
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
     }
   ]
 }

@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-23T17:23:10.631Z",
+  "generatedAt": "2026-12-23T23:01:34.878Z",
   "discoveryRelevance": {
-    "totalCandidates": 2824,
-    "articleCandidates": 1701,
+    "totalCandidates": 2826,
+    "articleCandidates": 1703,
     "videoCandidates": 1123,
-    "verifiedPublisherArticles": 296,
+    "verifiedPublisherArticles": 298,
     "verifiedHaewonArticles": 176,
-    "verifiedPublisherArticlesWithProvenanceThumbnail": 200,
+    "verifiedPublisherArticlesWithProvenanceThumbnail": 202,
     "verifiedHaewonWithProvenanceThumbnail": 116,
     "haewonTitleMatches": 756,
-    "nmixxTitleMatches": 940,
-    "otherArticleCandidates": 640,
+    "nmixxTitleMatches": 941,
+    "otherArticleCandidates": 641,
     "defaultScope": "haewon-title-match"
   },
   "videoThumbnailAudit": {
@@ -31,12 +31,12 @@
     "interpretation": "Only explicit HTTPS YouTube video URLs found as complete URL values in public discovery metadata can identify a video for thumbnail matching. Repeated unverified wrapper images are counted but never treated as video thumbnails; opaque news-wrapper URLs are not decoded."
   },
   "articleUrlProvenance": {
-    "totalItems": 2824,
-    "itemsWithPublisherArticleUrl": 301,
-    "bingNewsItems": 303,
+    "totalItems": 2826,
+    "itemsWithPublisherArticleUrl": 303,
+    "bingNewsItems": 305,
     "newsisRssItems": 11,
     "candidateSourceCounts": {
-      "bing-news-rss-explicit-url-param": 323,
+      "bing-news-rss-explicit-url-param": 325,
       "newsis-rss-explicit-https-link": 11,
       "public-index-explicit-youtube-url": 3
     },
@@ -52,9 +52,9 @@
       "www.allkpop.com": 7,
       "www.sportsseoul.com": 6,
       "www.soompi.com": 6,
+      "news.tf.co.kr": 5,
       "www.koreaboo.com": 5,
       "www.newsen.com": 5,
-      "news.tf.co.kr": 4,
       "en.sportalkorea.com": 4,
       "news.sbs.co.kr": 4,
       "en.koreadaily.com": 3,
@@ -110,6 +110,7 @@
       "www.news33.net": 1,
       "sisa-news.com": 1,
       "www.ilovepcbang.com": 1,
+      "www.thisisgame.com": 1,
       "ent.sbs.co.kr": 1,
       "www.spotvnews.co.kr": 1,
       "www.broadwayworld.com": 1,
@@ -149,9 +150,9 @@
       "www.allkpop.com": 7,
       "www.sportsseoul.com": 6,
       "www.soompi.com": 6,
+      "news.tf.co.kr": 5,
       "www.koreaboo.com": 5,
       "www.newsen.com": 5,
-      "news.tf.co.kr": 4,
       "sbsstar.net": 4,
       "en.sportalkorea.com": 4,
       "en.koreadaily.com": 3,
@@ -206,6 +207,7 @@
       "www.news33.net": 1,
       "sisa-news.com": 1,
       "www.ilovepcbang.com": 1,
+      "www.thisisgame.com": 1,
       "ent.sbs.co.kr": 1,
       "www.spotvnews.co.kr": 1,
       "news.sbs.co.kr": 1,
@@ -452,16 +454,16 @@
       "www.obsnews.co.kr": 1
     },
     "discoveryWrapperHosts": {
-      "www.bing.com": 303,
+      "www.bing.com": 305,
       "www.newsis.com": 11,
       "zzalbox.com": 3
     }
   },
   "thumbnailProvenance": {
-    "assignedTotal": 480,
+    "assignedTotal": 482,
     "assignedBySource": {
       "unverified-legacy": 276,
-      "og:image": 169,
+      "og:image": 171,
       "twitter:image": 20,
       "newsis-rss:rss-description-html": 11,
       "link:image_src": 3,
@@ -472,7 +474,7 @@
     "sourceProvenanceCoverage": 43
   },
   "thumbnailMissingDiagnostics": {
-    "items": 2824,
+    "items": 2826,
     "missing": 2344,
     "classified": 2344,
     "unclassified": 0,
@@ -823,7 +825,7 @@
       },
       {
         "source": "더팩트",
-        "items": 4,
+        "items": 5,
         "missing": 1,
         "missingWithPublisherArticleUrl": 1,
         "missingWithSourceSiteUrl": 0,
@@ -1350,6 +1352,14 @@
         "reasons": {}
       },
       {
+        "source": "디스이즈게임",
+        "items": 1,
+        "missing": 0,
+        "missingWithPublisherArticleUrl": 0,
+        "missingWithSourceSiteUrl": 0,
+        "reasons": {}
+      },
+      {
         "source": "리얼푸드",
         "items": 1,
         "missing": 0,
@@ -1568,14 +1578,14 @@
     ]
   },
   "thumbnailAudit": {
-    "items": 2824,
-    "withThumbnail": 480,
+    "items": 2826,
+    "withThumbnail": 482,
     "missing": 2344,
-    "uniqueThumbnailUrls": 208,
+    "uniqueThumbnailUrls": 210,
     "repeatedUrlGroups": 1,
     "repeatedItems": 272,
     "uniqueImageCoverage": 7,
-    "uniqueThumbnailAssignmentRate": 43,
+    "uniqueThumbnailAssignmentRate": 44,
     "dominantThumbnailCount": 273,
     "dominantThumbnailShare": 10,
     "concentrationWarning": false,
@@ -1674,6 +1684,10 @@
         "count": 4
       },
       {
+        "host": "img.tf.co.kr",
+        "count": 4
+      },
+      {
         "host": "en.koreadaily.com",
         "count": 3
       },
@@ -1695,10 +1709,6 @@
       },
       {
         "host": "i.ytimg.com",
-        "count": 3
-      },
-      {
-        "host": "img.tf.co.kr",
         "count": 3
       },
       {
@@ -1851,6 +1861,10 @@
       },
       {
         "host": "cdn.ilovepcbang.com",
+        "count": 1
+      },
+      {
+        "host": "file.thisisgame.com",
         "count": 1
       },
       {
@@ -2008,28 +2022,28 @@
   },
   "collection": {
     "newsQueriesRequested": 6,
-    "newsQueriesSuccessful": 6,
+    "newsQueriesSuccessful": 4,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 36,
-    "newsQuerySuccessRate": 100,
+    "bingNewsCandidates": 34,
+    "newsQuerySuccessRate": 67,
     "youtubeStatus": "disabled",
     "videosTotal": 36,
-    "newsCandidatesTotal": 2824,
-    "newsUniqueFetched": 74,
-    "newsAddedLastRun": 4,
-    "duplicateBeforeMergeLastRun": 5,
-    "duplicateGroupsCurrent": 2824,
+    "newsCandidatesTotal": 2826,
+    "newsUniqueFetched": 75,
+    "newsAddedLastRun": 2,
+    "duplicateBeforeMergeLastRun": 1,
+    "duplicateGroupsCurrent": 2826,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 79,
+      "before": 76,
       "after": 73,
-      "collapsed": 6,
+      "collapsed": 3,
       "method": "normalized exact headline first; canonical URL fallback"
     },
-    "publisherRssCandidates": 1,
+    "publisherRssCandidates": 0,
     "publisherRssStatus": "success",
     "publisherRssThumbnailEnrichment": {
       "attempted": 0,
@@ -2041,14 +2055,57 @@
       "failed": 0
     },
     "thumbnailEnrichment": {
-      "attempted": 0,
-      "found": 0,
-      "assigned": 0,
+      "attempted": 2,
+      "found": 2,
+      "assigned": 2,
       "duplicateRejected": 0,
       "wrapperOnly": 0,
       "missing": 0,
       "failed": 0,
-      "results": []
+      "results": [
+        {
+          "id": "f27349a7a3641ba7f9a7",
+          "status": "assigned",
+          "candidate": {
+            "url": "https://img.tf.co.kr/article/home/2026/12/21/20261501179801755000.jpg",
+            "source": "og:image",
+            "priority": 1
+          },
+          "candidates": [
+            {
+              "url": "https://img.tf.co.kr/article/home/2026/12/21/20261501179801755000.jpg",
+              "source": "og:image",
+              "priority": 1
+            }
+          ],
+          "assigned": true,
+          "publisherArticleUrl": "https://news.tf.co.kr/read/entertain/2405058.htm",
+          "sourceUrl": "",
+          "resolvedArticleUrl": "https://news.tf.co.kr/read/entertain/2405058.htm",
+          "resolvedArticleHost": "news.tf.co.kr"
+        },
+        {
+          "id": "192f35661ab3ef3326f4",
+          "status": "assigned",
+          "candidate": {
+            "url": "https://file.thisisgame.com/upload/email-attachments/2026/12/03/1639318582533060545_ecc3e93e-67d2-4687-8a93-4d21c40dbf0c_%5B%EB%84%A5%EC%8A%A8%20%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C%5D%20%EB%84%A5%EC%8A%A8%2C%20%E2%80%98%EC%84%9C%EB%93%A0%EC%96%B4%ED%83%9D%E2%80%99%EC%97%90%20%EA%B1%B8%EA%B7%B8%EB%A3%B9%20%E2%80%98%EC%97%94%EB%AF%B9%EC%8A%A4%28NMIXX%29%E2%80%99%20%EC%8B%A0%EA%B7%9C%20%EC%BA%90%EB%A6%AD%ED%84%B0%20%EC%B6%9C%EC%8B%9C.jpg",
+            "source": "og:image",
+            "priority": 1
+          },
+          "candidates": [
+            {
+              "url": "https://file.thisisgame.com/upload/email-attachments/2026/12/03/1639318582533060545_ecc3e93e-67d2-4687-8a93-4d21c40dbf0c_%5B%EB%84%A5%EC%8A%A8%20%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C%5D%20%EB%84%A5%EC%8A%A8%2C%20%E2%80%98%EC%84%9C%EB%93%A0%EC%96%B4%ED%83%9D%E2%80%99%EC%97%90%20%EA%B1%B8%EA%B7%B8%EB%A3%B9%20%E2%80%98%EC%97%94%EB%AF%B9%EC%8A%A4%28NMIXX%29%E2%80%99%20%EC%8B%A0%EA%B7%9C%20%EC%BA%90%EB%A6%AD%ED%84%B0%20%EC%B6%9C%EC%8B%9C.jpg",
+              "source": "og:image",
+              "priority": 1
+            }
+          ],
+          "assigned": true,
+          "publisherArticleUrl": "https://www.thisisgame.com/articles/433805",
+          "sourceUrl": "",
+          "resolvedArticleUrl": "https://www.thisisgame.com/articles/433805",
+          "resolvedArticleHost": "www.thisisgame.com"
+        }
+      ]
     }
   },
   "sources": [
@@ -2245,6 +2302,18 @@
       "dateCoverage": 100
     },
     {
+      "source": "더팩트",
+      "items": 5,
+      "withUrl": 5,
+      "withPublisherArticleUrl": 5,
+      "withThumbnail": 4,
+      "withDate": 5,
+      "urlCoverage": 100,
+      "publisherArticleUrlCoverage": 100,
+      "thumbnailCoverage": 80,
+      "dateCoverage": 100
+    },
+    {
       "source": "koreaboo",
       "items": 5,
       "withUrl": 5,
@@ -2266,18 +2335,6 @@
       "urlCoverage": 100,
       "publisherArticleUrlCoverage": 100,
       "thumbnailCoverage": 100,
-      "dateCoverage": 100
-    },
-    {
-      "source": "더팩트",
-      "items": 4,
-      "withUrl": 4,
-      "withPublisherArticleUrl": 4,
-      "withThumbnail": 3,
-      "withDate": 4,
-      "urlCoverage": 100,
-      "publisherArticleUrlCoverage": 100,
-      "thumbnailCoverage": 75,
       "dateCoverage": 100
     },
     {
@@ -3121,6 +3178,18 @@
       "dateCoverage": 100
     },
     {
+      "source": "디스이즈게임",
+      "items": 1,
+      "withUrl": 1,
+      "withPublisherArticleUrl": 1,
+      "withThumbnail": 1,
+      "withDate": 1,
+      "urlCoverage": 100,
+      "publisherArticleUrlCoverage": 100,
+      "thumbnailCoverage": 100,
+      "dateCoverage": 100
+    },
+    {
       "source": "싱글리스트 on MSN",
       "items": 1,
       "withUrl": 1,
@@ -3521,8 +3590,8 @@
     {
       "source": "Google News RSS",
       "requested": 6,
-      "successful": 6,
-      "successRate": 100
+      "successful": 4,
+      "successRate": 67
     },
     {
       "source": "NMIXX YouTube Atom",
@@ -3541,15 +3610,15 @@
       "requested": 1,
       "successful": 1,
       "successRate": 100,
-      "candidates": 1
+      "candidates": 0
     }
   ],
   "classification": {
-    "items": 2824,
+    "items": 2826,
     "categoryCounts": {
       "video": 1123,
       "interview": 108,
-      "news": 1355,
+      "news": 1357,
       "event": 37,
       "brand": 81,
       "performance": 91,
@@ -3562,14 +3631,14 @@
     "accuracyLabel": "not measured (no category review labels)"
   },
   "thumbnailReviewMetrics": {
-    "eligible": 723,
+    "eligible": 725,
     "reviewed": 0,
     "reviewCoverage": 0,
     "relevant": 0,
     "unsuitable": 0,
     "excluded": 0,
     "precision": null,
-    "selectedEligible": 480,
+    "selectedEligible": 482,
     "selectedReviewed": 0,
     "selectedPrecision": null,
     "counts": {
@@ -3802,6 +3871,23 @@
       "assignmentRate": 100
     },
     {
+      "host": "news.tf.co.kr",
+      "attempted": 5,
+      "assigned": 4,
+      "found": 4,
+      "missing": 1,
+      "failed": 0,
+      "wrapperOnly": 0,
+      "duplicateRejected": 0,
+      "errorCodes": {},
+      "finalHosts": {
+        "news.tf.co.kr": 5
+      },
+      "successRate": 80,
+      "candidateRate": 80,
+      "assignmentRate": 100
+    },
+    {
       "host": "www.koreaboo.com",
       "attempted": 5,
       "assigned": 5,
@@ -3868,23 +3954,6 @@
       },
       "successRate": 100,
       "candidateRate": 100,
-      "assignmentRate": 100
-    },
-    {
-      "host": "news.tf.co.kr",
-      "attempted": 4,
-      "assigned": 3,
-      "found": 3,
-      "missing": 1,
-      "failed": 0,
-      "wrapperOnly": 0,
-      "duplicateRejected": 0,
-      "errorCodes": {},
-      "finalHosts": {
-        "news.tf.co.kr": 4
-      },
-      "successRate": 75,
-      "candidateRate": 75,
       "assignmentRate": 100
     },
     {
@@ -5242,6 +5311,23 @@
       "assignmentRate": 100
     },
     {
+      "host": "www.thisisgame.com",
+      "attempted": 1,
+      "assigned": 1,
+      "found": 1,
+      "missing": 0,
+      "failed": 0,
+      "wrapperOnly": 0,
+      "duplicateRejected": 0,
+      "errorCodes": {},
+      "finalHosts": {
+        "www.thisisgame.com": 1
+      },
+      "successRate": 100,
+      "candidateRate": 100,
+      "assignmentRate": 100
+    },
+    {
       "host": "www.weeklytoday.com",
       "attempted": 1,
       "assigned": 1,
@@ -5264,7 +5350,7 @@
     "sampledItems": 40,
     "checked": 40,
     "broken": [],
-    "rateLimited": 0,
+    "rateLimited": 22,
     "unreachable": 0,
     "thumbnailMissing": 2344,
     "results": [
@@ -5277,20 +5363,20 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE44X2V1Ni1na3FsU1FPRVVvTVdDQlRaakVuYmRqNEExLWpIajRaQ0dCNEtTT0drakNPWW9SN2MxaFh6WFZ6dEw3SkVmOGtZNXJGeEttS2dR?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9rZXdDbEZ2LTNFMEJxRW5zXzNhUHNxSHdmYVM4akx1RkhxYlltYUlFTTlZRFhLLWI0SC1qUjZPeC1VSlFzLV91WVNsRGhVMU9WSE5wMnF3?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1GSFR4S1BrSXlDaWtNalRKUjUzLUMtRHZoN2VENHVIV1o3UkY1QS1NalU5cUY3NUJkZUdHeFl1bzl3djVsZkZ5YlQzZ1l5amN6OHk1QUlB?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5307,8 +5393,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9uS1hwRmRjREJXdjZYSjBKUWRPODVfbFk5OHM1alBaM3hvUW5ycjNYYWtOSmluT1lZbWVlZEQxM0o0cEthbHR6Zmk2M0VObVBHU2x5d0l3?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5319,20 +5405,20 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE81RnBsRU1yTENSX0syalNGOF92M01URzNsd1FOTVh1dy1Eb0E0NGl0YVRDSFNDbElVcDUwMExXd2lKZl9idWNoUXVZTzMzemxJbWIta1VB?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1kaTcwdlZMem56b0F0Q29Kc1VvampRNkF6NHUzUEpzS0Fyc3g2aE8yNHlhdUxGU1FkWWVsQW1sYkRiektYaVE4cG14QnlxaGNMQ1FDSGJR?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBiS0RjLThXU29UNUh2RE5RTUFqdFJqaVQtOTZkbHQ0SFY2VFB2QmR0blpTZ2dHc2xqQUdUWFdNQXVERnh6cTZfN2d3NW1MMGh0NTZuR2R3?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5343,14 +5429,14 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBuVk5WcUNSTVdDYk5WNHRtamttZWw1TDVwQjdIOFdtTjVBd0JQQjBHZjFQVld6TkFxQk8weTFaM2Rwd2dBUzFlVzNzSFFQSlRETm9yS3NR?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBRcFhHNHR5LWJZemlJVlFSSVhiam1qQXVFd1BJSTNiT3A0V2F5WDk1YnQzSHo5NWRmS0JYcUM1Z081YVk1Wlo0dTdVTUppOEctNlU4aXB3?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5361,44 +5447,44 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBSVWRaaFk1b1YyMWtCdDdOa3RXa1owX0hHWkNvQ3VkQjZEeXhqTUJ5QzlQYzhJLWJNQUlSMTBIVW9MMUlCNnZ0aTRpa2Ywc1hDZ3U4cjBB?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9RYWd1V1NVZElmX2lpQ3hZN0t3SnhZYlJwWDFNSzdHcDdFMVplRDA0eUxVeGRXZDd6cjhfNFR4ZlAxX2cweGpNM3plWGlmRDlyZnVWS3B3?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5ydkp6QVBpZ3VmTGRtWXN5VWQyXzdNMjlxSWV2WEN4NEFnYVZNZmVmdi1BekJpSVFOcFJLbExWUThsLTFFTHFKaUpzWUZOZ012eEhZUTBB?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBlem1PNWZGdndESVFyM0NsdG5NR0ZDWG8ycGRGYWlYUm9jUXNhakEwV1VlcDdwTy00TUVYTFY1anJLY2VlbDBmVmtJdjEyYi13VGF6elZB?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA0aXJUM0gtYlpfYmowV2V0TW5TWUpib0JtS05sS1g2amJYQ1hjVHQ5d0lDa1Q4cXpXa085LU9WOERHdmJNVWdPWlJNQlRGOWdoU2llcm13?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1paFN0b2NtTklJTHVuUzA4OV9aWG56b2pzVW5LSG1GcHQzSjN0Y2RZOGQwMTdaYTVDU1VndDdOWkc1VDJqQ3ZZQnZUaHJkOEktVlV1Uzdn?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBFa2VaY1hvVVptTUFXNEtUb2Q4NEJ1bjFCQmdxUHhWSDlaa25qTUd5WHVCR2pLRUU4aEZnNmsxUUZyMFlINW1wV2RYTmZfT3VuZFVGM21n?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5427,8 +5513,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA0dW05M1daZ2Q1OHMtVzBGMk1QRU5kVnMzbF9nbVJ6cEhmeW5IZGlFbGJQZUNUVkJ4R0tEYnVBMXpLbnpOWE1ydWlYM2JLVGVIODQ1dE1R?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5451,8 +5537,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8wRFRLLURSTGxTaUFDdmhISldvUXBRaXFsY0FOZjRBRkNWQTl5Uno1by1UNU42RUhfcUhrdnc5STloZTlNdDJuZmtOdDIyQXFiem40WFFR?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5463,8 +5549,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQOEZXQjRCSU5zUDhqelRKTmdUWG12enF5RGVpQ3Y5VWRBVWU0NlcxTlVXaUtkYXdGeFhKRFl6M2psT1d0V0hfRDZnWDdsLTNyV0hpZjRDeVN3OGdMUno4Nk45OGt5bHUtWXo0TWQ2bFdpbGFZN3QxM2lSaUNXV29QWGZ4OHBhdXdMOVJZdmRn?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5475,8 +5561,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQTFwMFctV1JhQkJBYW5PaFZpWG1YRmZjTmhkTmJfLV9sTExYcjhxVU9FbFhOZFFtWnVXOGJaejBrQW5OTFpPZTkxNXU2MGtaWjRVZ3NIbUNGU1pvbkJ1T1NEUnd5TjViQURzb09BYjlseXFTTWczV19aTVhGMG40Sk9Cc05rSUpjZzdOX2RR?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5493,8 +5579,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0yUXIzc1BLcHZwYnhEclp1QzZfN3c2bEVWM1dmQjN1TTk4Z09OZl9JcGJPT18ya1ZuR3pSMnRsTGRBc2Q4S1FJUU9iYUVvUVg5bEM2M2JR?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -5505,32 +5591,32 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPMTdGUXktd3dUZ3VlVnhYOVhaN1NfZHhfUmJYeTNkWlQwbmRHb2wtdFMycEtGS1pab1hrRUFzZ3FlYUJMS1oyMXJEV2lybVhTRlhob1RfZnNDMzJvbWJHQ2xuWjVyWFhRSHNIZUJkRmJiOHdLWEpPSENBRVVqWmYydHpDdzFYaGNhVmJaTUJB?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       }
     ]
   },
   "thumbnailCandidateComparison": {
-    "articlesCompared": 197,
+    "articlesCompared": 199,
     "rssOnly": 0,
-    "metaOnly": 197,
+    "metaOnly": 199,
     "bothSources": 0,
     "articlesWithSharedUrl": 0,
-    "metaFound": 197,
-    "metaAssigned": 0,
-    "assignmentRate": null,
-    "latestRunAttempted": 0,
-    "latestRunFound": 0,
-    "latestRunAssigned": 0,
-    "latestRunAssignmentRate": null,
-    "persistedMetaCandidateRecords": 197,
-    "persistedThumbnailRecords": 193,
-    "persistedThumbnailRecordsTotal": 480,
-    "persistedThumbnailMatchesMetaCandidate": 193,
+    "metaFound": 199,
+    "metaAssigned": 2,
+    "assignmentRate": 100,
+    "latestRunAttempted": 2,
+    "latestRunFound": 2,
+    "latestRunAssigned": 2,
+    "latestRunAssignmentRate": 100,
+    "persistedMetaCandidateRecords": 199,
+    "persistedThumbnailRecords": 195,
+    "persistedThumbnailRecordsTotal": 482,
+    "persistedThumbnailMatchesMetaCandidate": 195,
     "persistedThumbnailDoesNotMatchMetaCandidate": 0,
     "sourceCounts": {
       "link:image_src": 7,
-      "og:image": 187,
+      "og:image": 189,
       "jsonld:image": 154,
       "twitter:image": 28,
       "jsonld:thumbnailUrl": 28,
@@ -5629,6 +5715,10 @@
         "count": 4
       },
       {
+        "host": "img.tf.co.kr",
+        "count": 4
+      },
+      {
         "host": "wimg.heraldcorp.com",
         "count": 4
       },
@@ -5662,10 +5752,6 @@
       },
       {
         "host": "static.toiimg.com",
-        "count": 3
-      },
-      {
-        "host": "img.tf.co.kr",
         "count": 3
       },
       {
@@ -5818,6 +5904,10 @@
       },
       {
         "host": "cdn.ilovepcbang.com",
+        "count": 1
+      },
+      {
+        "host": "file.thisisgame.com",
         "count": 1
       },
       {
@@ -8299,7 +8389,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-23T17:23:10.720Z",
+    "generatedAt": "2026-12-23T23:01:34.974Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -10227,15 +10317,7 @@
   "thumbnailResponseAudit": {
     "sampledUniqueUrls": 12,
     "checked": 12,
-    "nonImage": [
-      {
-        "url": "https://en.koreadaily.com/wp-content/uploads/2026/12/202612101726778356_6b1a6a0000f8a.png",
-        "status": 200,
-        "contentType": "text/html",
-        "ok": true,
-        "isImage": false
-      }
-    ],
+    "nonImage": [],
     "broken": [
       {
         "url": "https://cdn.sportalkorea.com/news/photo/202610/2025052909553648816_2725470_1793077511.jpg",
@@ -10265,9 +10347,9 @@
       {
         "url": "https://en.koreadaily.com/wp-content/uploads/2026/12/202612101726778356_6b1a6a0000f8a.png",
         "status": 200,
-        "contentType": "text/html",
+        "contentType": "image/png",
         "ok": true,
-        "isImage": false
+        "isImage": true
       },
       {
         "url": "https://upload3.inven.co.kr/upload/2026/11/30/bbs/i1337624507595878.webp?MW=800",
@@ -10604,111 +10686,111 @@
     "redirectPolicy": "standard-http-follow-only",
     "bypassAttempted": false,
     "sampled": 12,
-    "offset": 104,
+    "offset": 116,
     "checked": 12,
     "total": 176,
     "counts": {
-      "http-responded": 11,
+      "http-responded": 12,
       "blocked": 0,
       "paywall": 0,
       "not-found": 0,
-      "uncertain": 1
+      "uncertain": 0
     },
     "results": [
       {
-        "articleId": "078e957d2a33141e5d6c",
-        "url": "https://www.soompi.com/article/1523740wpp/nmixxs-haewon-injures-ankle-to-sit-out-parts-of-upcoming-kcon-performance",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.soompi.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "baaea643c6e7d0c5b9b4",
-        "url": "https://www.sportskeeda.com/pop-culture/nmixx-s-haewon-diagnosed-covid-19",
-        "status": 405,
-        "state": "uncertain",
-        "finalHost": "www.sportskeeda.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "20b79e1521fe03642833",
-        "url": "https://www.soompi.com/article/1521113wpp/nmixxs-haewon-and-jiwoo-diagnosed-with-covid-19",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.soompi.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "7a49d65f7b53c36a6e52",
-        "url": "https://www.xportsnews.com/article/2224303",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.xportsnews.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "dbb392fc3002c20eeb37",
-        "url": "https://biz.chosun.com/entertainment/enter_general/2025/09/19/EHMBSG3B5WUZYJZMMNPBSLO4EM/",
+        "articleId": "b854cc59758e072c880e",
+        "url": "https://biz.chosun.com/entertainment/enter_general/2026/12/10/MZRWCMTEGBQTIYJTGQZDINRSMU/",
         "status": 200,
         "state": "http-responded",
         "finalHost": "biz.chosun.com",
         "method": "HEAD"
       },
       {
-        "articleId": "76cebb1f48fc4fffd74b",
-        "url": "https://www.msn.com/ko-kr/news/other/%EC%97%94%EB%AF%B9%EC%8A%A4-%EC%84%A4%EC%9C%A4-%ED%95%B4%EC%9B%90%EC%9D%B4%EB%9E%91-%EA%B0%99%EC%9D%B4-%EC%9D%BC%EB%B3%B8-%EA%B0%80%EC%8B%9C%EC%A3%A0-%EC%9D%B4%EC%8A%A4%ED%83%80%ED%95%AD%EA%B3%B5%EC%9D%98-%EA%B3%84%EC%82%B0%EB%90%9C-%EB%A7%88%EC%BC%80%ED%8C%85/ar-AA2jVytk",
+        "articleId": "1cb8e6604fb5104c2858",
+        "url": "https://www.msn.com/ko-kr/entertainment/tv/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%A4%91%EC%95%88%EB%B6%80-%EA%B8%B8%EC%96%B4-%EB%82%B4-%EC%9D%B8%EC%A0%95%EB%A8%B8%EB%A6%B0-%EC%95%88-%EA%B8%B8%EC%96%B4-%EC%99%B8%EB%AA%A8-%EC%95%85%ED%94%8C-%EC%95%88-%EC%B0%B8%EC%95%98%EB%8B%A4-%ED%95%AB%ED%94%BC%ED%94%8C/ar-AA2jg6dQ",
         "status": 200,
         "state": "http-responded",
         "finalHost": "www.msn.com",
         "method": "HEAD"
       },
       {
-        "articleId": "d6ee0f6d6f50694ade78",
-        "url": "https://www.newsen.com/news_view.php?uid=202612190859343510",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.newsen.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "0aa4730a46eabd85fe9b",
-        "url": "https://www.newsen.com/news_view.php?uid=202612190851173510",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.newsen.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "2073f454943d0e46dc81",
-        "url": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EB%B3%B8%EC%9D%B8%EC%9D%B4-%EB%B4%90%EB%8F%84-%EC%98%88%EC%81%9C-%EC%96%BC%EA%B5%B4-%ED%8F%AC%ED%86%A0%EC%97%94hd/ar-AA2jTBnq",
+        "articleId": "2abde4aeef671950ced7",
+        "url": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%A4%91%EC%95%88%EB%B6%80-%EA%B8%B8%EC%96%B4-%EB%82%B4-%EC%9D%B8%EC%A0%95%EB%A8%B8%EB%A6%B0-%EC%95%88-%EA%B8%B8%EC%96%B4-%EC%99%B8%EB%AA%A8-%EC%95%85%ED%94%8C-%EC%95%88-%EC%B0%B8%EC%95%98%EB%8B%A4-%ED%95%AB%ED%94%BC%ED%94%8C/ar-AA2jg6dQ",
         "status": 200,
         "state": "http-responded",
         "finalHost": "www.msn.com",
         "method": "HEAD"
       },
       {
-        "articleId": "b906d478b8b261c52dbd",
-        "url": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%ED%95%B8%EB%93%9C%ED%8F%B0-%EC%86%8D-%EC%98%88%EC%81%A8-%EC%B2%B4%ED%81%AC-%ED%8F%AC%ED%86%A0%EC%97%94hd/ar-AA2jTPIw",
+        "articleId": "1559ed26e60e649a2b3a",
+        "url": "https://www.koreadaily.com/article/20261210010415675",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "www.msn.com",
+        "finalHost": "www.koreadaily.com",
         "method": "HEAD"
       },
       {
-        "articleId": "de436ebab45228b6e696",
-        "url": "https://www.newsen.com/news_view.php?uid=202612171439560310",
+        "articleId": "8f3b592317ecc82b71c1",
+        "url": "https://www.newsen.com/news_view.php?uid=202612092108021310",
         "status": 200,
         "state": "http-responded",
         "finalHost": "www.newsen.com",
         "method": "HEAD"
       },
       {
-        "articleId": "938b54381fac289b22a0",
-        "url": "https://biz.chosun.com/en/en-entertainment/2026/12/10/H3CRYMFYP5BI7NFW3X75MPZ3GE/",
+        "articleId": "f9f87ac8aa002efd6eb5",
+        "url": "https://www.msn.com/ko-kr/entertainment/tv/%EC%97%91%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%A7%84%EC%A7%9C-12%EB%A1%9C-%ED%99%80%EC%AD%89-%ED%95%B4%EC%A1%8C%EB%84%A4%EA%B2%A8%EC%9A%B8-%EC%8A%A4%ED%8E%98%EC%85%9C-%EC%95%A8%EB%B2%94-%ED%99%8D%EB%B3%B4-%ED%86%A1%ED%86%A1/ar-AA2j6Z4P",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "biz.chosun.com",
+        "finalHost": "www.msn.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "81b1a57ed05836114976",
+        "url": "https://www.msn.com/ko-kr/entertainment/%EC%9D%BC%EB%B0%98/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EA%B2%80%EC%A0%95-%EC%8A%A4%ED%83%80%ED%82%B9-aaa-2026-%EB%A0%88%EB%93%9C%EC%B9%B4%ED%8E%AB-%EB%8C%80%EB%A7%8C%EC%9D%B4-%EB%93%A4%EC%8D%A9%EC%9D%B8-%EC%9D%B4%EC%9C%A0/ar-AA2j3K97",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.msn.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "3e1bf97c0dbf5614e753",
+        "url": "https://www.msn.com/ko-kr/news/other/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EA%B2%80%EC%A0%95-%EC%8A%A4%ED%83%80%ED%82%B9-aaa-2026-%EB%A0%88%EB%93%9C%EC%B9%B4%ED%8E%AB-%EB%8C%80%EB%A7%8C%EC%9D%B4-%EB%93%A4%EC%8D%A9%EC%9D%B8-%EC%9D%B4%EC%9C%A0/ar-AA2j3K97",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.msn.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "2da2ff29ff4e9caebd39",
+        "url": "https://www.tenasia.co.kr/article/2026120735494",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.tenasia.co.kr",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "e83c742e3abc786d4e46",
+        "url": "https://www.msn.com/ko-kr/money/%EC%9D%BC%EB%B0%98/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%A4%91%EC%95%88%EB%B6%80-%EB%8C%93%EA%B8%80%EC%97%90-%EC%B0%A8%EB%8B%A8-%EC%84%A0%EC%96%B8%ED%95%9C-%EC%9D%B4%EC%9C%A0-%EB%8B%A8%EB%B0%9C-%EB%9D%BC%EC%9D%B4%EB%B8%8C-%EC%9E%AC%EC%B9%98-%EB%8C%80%EC%B2%98/ar-AA2j1ycH",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.msn.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "d753fae5264d2c0940e2",
+        "url": "https://www.msn.com/ko-kr/entertainment/music/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%A4%91%EC%95%88%EB%B6%80-%EB%8C%93%EA%B8%80%EC%97%90-%EC%B0%A8%EB%8B%A8-%EC%84%A0%EC%96%B8%ED%95%9C-%EC%9D%B4%EC%9C%A0-%EB%8B%A8%EB%B0%9C-%EB%9D%BC%EC%9D%B4%EB%B8%8C-%EC%9E%AC%EC%B9%98-%EB%8C%80%EC%B2%98/ar-AA2j1ycH",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.msn.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "189be3d7115d68c76ef0",
+        "url": "https://www.msn.com/ko-kr/news/other/%EC%A4%91%EC%95%88%EB%B6%80-%EA%B8%B8%EC%96%B4-%EB%B3%B4%EC%97%AC-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%99%B8%EB%AA%A8-%ED%92%88%ED%8F%89-%EC%95%85%ED%94%8C%EC%97%90-%EC%B9%BC%EC%B0%A8%EB%8B%A8-%EC%84%A0%EC%96%B8/ar-AA2j0Rau",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.msn.com",
         "method": "HEAD"
       }
     ]
