@@ -2,55 +2,55 @@
   "schemaVersion": "1.0.0",
   "algorithm": "bounded-recursive-imitation",
   "algorithmVersion": "1.3.0",
-  "day": "2026-12-24",
+  "day": "2026-12-25",
   "timeZone": "Asia/Seoul",
   "cycle": {
-    "packIndex": 4,
+    "packIndex": 3,
     "packCount": 7,
     "activeQueries": [
-      "오해원 팬미팅 기사",
-      "NMIXX Haewon festival",
-      "Haewon stage appearance news",
-      "해원 공연 행사",
-      "NMIXX Haewon showcase",
-      "Haewon public schedule"
+      "오해원 사진",
+      "NMIXX Haewon photos",
+      "해원 팬사이트 프리뷰",
+      "Haewon fansite preview",
+      "site:newsis.com 오해원",
+      "site:newsis.com 엔믹스 해원"
     ],
-    "nextDayPackIndex": 5
+    "nextDayPackIndex": 4
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 2873,
-    "currentRunCandidates": 15,
+    "cumulativeDiscoveryCandidates": 2913,
+    "currentRunCandidates": 141,
     "uniqueVideoRecords": 36,
     "queryYield": [
       {
-        "query": "오해원 팬미팅 기사",
+        "query": "오해원 사진",
+        "candidates": 28
+      },
+      {
+        "query": "NMIXX Haewon photos",
+        "candidates": 12
+      },
+      {
+        "query": "해원 팬사이트 프리뷰",
         "candidates": 0
       },
       {
-        "query": "NMIXX Haewon festival",
-        "candidates": 2
+        "query": "Haewon fansite preview",
+        "candidates": 0
       },
       {
-        "query": "Haewon stage appearance news",
-        "candidates": 2
+        "query": "site:newsis.com 오해원",
+        "candidates": 100
       },
       {
-        "query": "해원 공연 행사",
+        "query": "site:newsis.com 엔믹스 해원",
         "candidates": 1
-      },
-      {
-        "query": "NMIXX Haewon showcase",
-        "candidates": 10
-      },
-      {
-        "query": "Haewon public schedule",
-        "candidates": 0
       }
     ],
     "highestYieldQueries": [
-      "NMIXX Haewon showcase",
-      "Haewon stage appearance news",
-      "NMIXX Haewon festival"
+      "site:newsis.com 오해원",
+      "오해원 사진",
+      "NMIXX Haewon photos"
     ]
   },
   "evaluation": {

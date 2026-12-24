@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.2.0",
+  "runId": "51616794029",
+  "startedAt": "2026-12-24T15:39:54.000Z",
+  "finishedAt": "2026-12-24T15:40:19.333Z",
+  "trigger": "workflow_dispatch",
+  "searchPackInput": "photo",
+  "queuedAt": "2026-12-24T15:39:43.000Z",
+  "queueDelayMs": 11000,
+  "previousScheduledProductionRunId": "51576126737",
+  "previousScheduledProductionCreatedAt": "2026-12-24T11:32:33.000Z",
+  "elapsedSincePreviousScheduledProductionMs": 14830000,
+  "mode": "production",
+  "status": "partial",
+  "countsScope": "nmixx-youtube",
+  "news": {
+    "fetched": 141,
+    "uniqueIncoming": 141,
+    "newUrlCandidates": 40,
+    "added": 40,
+    "deduplicationComparison": {
+      "before": 141,
+      "after": 141,
+      "collapsed": 0,
+      "method": "normalized exact headline first; canonical URL fallback"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "nmixx-youtube",
+      "outcome": "skipped",
+      "itemsSeen": 0
+    },
+    {
+      "sourceId": "google-news-rss",
+      "outcome": "success",
+      "itemsSeen": 129
+    },
+    {
+      "sourceId": "bing-news-rss",
+      "outcome": "partial",
+      "itemsSeen": 12,
+      "errorCode": "BING_RSS_QUERY_FAILURES"
+    },
+    {
+      "sourceId": "newsis-rss",
+      "outcome": "success",
+      "itemsSeen": 0
+    }
+  ],
+  "queryFailures": [
+    {
+      "sourceId": "bing-news-rss",
+      "query": "오해원 사진",
+      "error": "Bing RSS 응답이 아닙니다",
+      "retryAttempted": false,
+      "status": 200,
+      "contentType": "text/html",
+      "responseFormat": "html",
+      "responseHost": "www.bing.com",
+      "responsePath": "/news/search",
+      "responseBodyBytes": 361,
+      "responseBodySha256": "67168c0a5fb64075b2f1922cd5adc20e6ea4f6c83c404707be1807f453f651ec",
+      "responseSignals": [],
+      "redirected": true
+    }
+  ],
+  "counts": {
+    "discovered": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "uncertain": 0
+  },
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "changedPaths": [
+    "data/collection-status.json",
+    "data/discovery.json",
+    "data/improvement-cycle.json",
+    "data/news-collection-status.json",
+    "data/photo-candidates.json",
+    "data/quality-metrics.json",
+    "data/query-failure-history.json",
+    "data/video-thumbnail-health.json",
+    "data/run-logs"
+  ],
+  "durationMs": 25333,
+  "deployment": {
+    "outcome": "pending"
+  }
+}
