@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-24T03:19:31.095Z",
+  "generatedAt": "2026-12-24T11:32:59.434Z",
   "discoveryRelevance": {
-    "totalCandidates": 2871,
-    "articleCandidates": 1703,
+    "totalCandidates": 2873,
+    "articleCandidates": 1705,
     "videoCandidates": 1168,
-    "verifiedPublisherArticles": 298,
-    "verifiedHaewonArticles": 176,
+    "verifiedPublisherArticles": 299,
+    "verifiedHaewonArticles": 177,
     "verifiedPublisherArticlesWithProvenanceThumbnail": 202,
     "verifiedHaewonWithProvenanceThumbnail": 116,
-    "haewonTitleMatches": 756,
-    "nmixxTitleMatches": 941,
+    "haewonTitleMatches": 758,
+    "nmixxTitleMatches": 943,
     "otherArticleCandidates": 641,
     "defaultScope": "haewon-title-match"
   },
@@ -31,12 +31,12 @@
     "interpretation": "Only explicit HTTPS YouTube video URLs found as complete URL values in public discovery metadata can identify a video for thumbnail matching. Repeated unverified wrapper images are counted but never treated as video thumbnails; opaque news-wrapper URLs are not decoded."
   },
   "articleUrlProvenance": {
-    "totalItems": 2871,
-    "itemsWithPublisherArticleUrl": 304,
-    "bingNewsItems": 306,
+    "totalItems": 2873,
+    "itemsWithPublisherArticleUrl": 305,
+    "bingNewsItems": 307,
     "newsisRssItems": 11,
     "candidateSourceCounts": {
-      "bing-news-rss-explicit-url-param": 326,
+      "bing-news-rss-explicit-url-param": 327,
       "newsis-rss-explicit-https-link": 11,
       "public-index-explicit-youtube-url": 3
     },
@@ -46,7 +46,7 @@
       "sports.khan.co.kr": 17,
       "www.newsis.com": 15,
       "www.xportsnews.com": 14,
-      "www.mk.co.kr": 12,
+      "www.mk.co.kr": 13,
       "www.osen.co.kr": 9,
       "www.inven.co.kr": 7,
       "www.allkpop.com": 7,
@@ -144,7 +144,7 @@
       "sports.khan.co.kr": 17,
       "www.newsis.com": 15,
       "www.xportsnews.com": 14,
-      "www.mk.co.kr": 12,
+      "www.mk.co.kr": 13,
       "www.osen.co.kr": 8,
       "www.inven.co.kr": 7,
       "www.allkpop.com": 7,
@@ -276,10 +276,10 @@
       "www.mk.co.kr": 7,
       "mhnse.com": 7,
       "www.etnews.com": 7,
+      "isplus.com": 7,
       "www.sportsseoul.com": 6,
       "www.news1.kr": 6,
       "www.fnnews.com": 6,
-      "isplus.com": 6,
       "www.rnx.kr": 6,
       "www.blogchart.co.kr": 5,
       "www.koreadaily.com": 5,
@@ -454,7 +454,7 @@
       "www.obsnews.co.kr": 1
     },
     "discoveryWrapperHosts": {
-      "www.bing.com": 306,
+      "www.bing.com": 307,
       "www.newsis.com": 11,
       "zzalbox.com": 3
     }
@@ -470,20 +470,21 @@
       "twitter:image:src": 1
     },
     "unverifiedLegacyAssignments": 276,
-    "missingThumbnailCount": 2389,
+    "missingThumbnailCount": 2391,
     "sourceProvenanceCoverage": 43
   },
   "thumbnailMissingDiagnostics": {
-    "items": 2871,
-    "missing": 2389,
-    "classified": 2389,
+    "items": 2873,
+    "missing": 2391,
+    "classified": 2391,
     "unclassified": 0,
     "byReason": {
-      "google-news-wrapper-without-publisher-article-url": 2266,
+      "google-news-wrapper-without-publisher-article-url": 2267,
       "publisher-fetch-failed:forbidden": 18,
       "publisher-fetch-failed:network-error": 7,
       "publisher-page-no-image-candidate": 69,
       "no-explicit-publisher-article-url": 10,
+      "publisher-fetch-failed:timeout": 1,
       "candidate-rejected-as-duplicate": 4,
       "publisher-fetch-failed:method-not-allowed": 2,
       "publisher-metadata-not-attempted-or-not-recorded": 1,
@@ -492,12 +493,12 @@
     "bySource": [
       {
         "source": "Google News",
-        "items": 2551,
-        "missing": 2278,
+        "items": 2552,
+        "missing": 2279,
         "missingWithPublisherArticleUrl": 0,
-        "missingWithSourceSiteUrl": 2198,
+        "missingWithSourceSiteUrl": 2199,
         "reasons": {
-          "google-news-wrapper-without-publisher-article-url": 2266,
+          "google-news-wrapper-without-publisher-article-url": 2267,
           "wrapper-only-not-followed": 12
         }
       },
@@ -711,6 +712,16 @@
         "missingWithSourceSiteUrl": 0,
         "reasons": {
           "publisher-page-no-image-candidate": 1
+        }
+      },
+      {
+        "source": "Maeil Business Newspaper",
+        "items": 4,
+        "missing": 1,
+        "missingWithPublisherArticleUrl": 1,
+        "missingWithSourceSiteUrl": 0,
+        "reasons": {
+          "publisher-fetch-failed:timeout": 1
         }
       },
       {
@@ -1114,14 +1125,6 @@
       {
         "source": "KSD 韓星網",
         "items": 2,
-        "missing": 0,
-        "missingWithPublisherArticleUrl": 0,
-        "missingWithSourceSiteUrl": 0,
-        "reasons": {}
-      },
-      {
-        "source": "Maeil Business Newspaper",
-        "items": 3,
         "missing": 0,
         "missingWithPublisherArticleUrl": 0,
         "missingWithSourceSiteUrl": 0,
@@ -1578,9 +1581,9 @@
     ]
   },
   "thumbnailAudit": {
-    "items": 2871,
+    "items": 2873,
     "withThumbnail": 482,
-    "missing": 2389,
+    "missing": 2391,
     "uniqueThumbnailUrls": 210,
     "repeatedUrlGroups": 1,
     "repeatedItems": 272,
@@ -2025,21 +2028,21 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 21,
+    "bingNewsCandidates": 13,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 36,
-    "newsCandidatesTotal": 2871,
-    "newsUniqueFetched": 20,
-    "newsAddedLastRun": 0,
+    "newsCandidatesTotal": 2873,
+    "newsUniqueFetched": 13,
+    "newsAddedLastRun": 2,
     "duplicateBeforeMergeLastRun": 2,
-    "duplicateGroupsCurrent": 2871,
+    "duplicateGroupsCurrent": 2873,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 22,
-      "after": 20,
+      "before": 15,
+      "after": 13,
       "collapsed": 2,
       "method": "normalized exact headline first; canonical URL fallback"
     },
@@ -2055,24 +2058,33 @@
       "failed": 0
     },
     "thumbnailEnrichment": {
-      "attempted": 0,
+      "attempted": 1,
       "found": 0,
       "assigned": 0,
       "duplicateRejected": 0,
       "wrapperOnly": 0,
       "missing": 0,
-      "failed": 0,
-      "results": []
+      "failed": 1,
+      "results": [
+        {
+          "id": "d9168b0514a514943f15",
+          "status": "failed",
+          "publisherArticleUrl": "https://www.mk.co.kr/en/entertain/12242177",
+          "sourceUrl": "",
+          "resolvedArticleUrl": "https://www.mk.co.kr/en/entertain/12242177",
+          "resolvedArticleHost": "www.mk.co.kr"
+        }
+      ]
     }
   },
   "sources": [
     {
       "source": "Google News",
-      "items": 2551,
-      "withUrl": 2551,
+      "items": 2552,
+      "withUrl": 2552,
       "withPublisherArticleUrl": 0,
       "withThumbnail": 273,
-      "withDate": 2551,
+      "withDate": 2552,
       "urlCoverage": 100,
       "publisherArticleUrlCoverage": 0,
       "thumbnailCoverage": 11,
@@ -2307,6 +2319,18 @@
       "dateCoverage": 100
     },
     {
+      "source": "Maeil Business Newspaper",
+      "items": 4,
+      "withUrl": 4,
+      "withPublisherArticleUrl": 4,
+      "withThumbnail": 3,
+      "withDate": 4,
+      "urlCoverage": 100,
+      "publisherArticleUrlCoverage": 100,
+      "thumbnailCoverage": 75,
+      "dateCoverage": 100
+    },
+    {
       "source": "en.sportalkorea.com",
       "items": 4,
       "withUrl": 4,
@@ -2380,18 +2404,6 @@
     },
     {
       "source": "HANKOOKI",
-      "items": 3,
-      "withUrl": 3,
-      "withPublisherArticleUrl": 3,
-      "withThumbnail": 3,
-      "withDate": 3,
-      "urlCoverage": 100,
-      "publisherArticleUrlCoverage": 100,
-      "thumbnailCoverage": 100,
-      "dateCoverage": 100
-    },
-    {
-      "source": "Maeil Business Newspaper",
       "items": 3,
       "withUrl": 3,
       "withPublisherArticleUrl": 3,
@@ -3571,11 +3583,11 @@
     }
   ],
   "classification": {
-    "items": 2871,
+    "items": 2873,
     "categoryCounts": {
       "video": 1168,
       "interview": 108,
-      "news": 1357,
+      "news": 1359,
       "event": 37,
       "brand": 81,
       "performance": 91,
@@ -3704,6 +3716,25 @@
       "assignmentRate": 100
     },
     {
+      "host": "www.mk.co.kr",
+      "attempted": 13,
+      "assigned": 12,
+      "found": 12,
+      "missing": 0,
+      "failed": 1,
+      "wrapperOnly": 0,
+      "duplicateRejected": 0,
+      "errorCodes": {
+        "timeout": 1
+      },
+      "finalHosts": {
+        "www.mk.co.kr": 13
+      },
+      "successRate": 92,
+      "candidateRate": 92,
+      "assignmentRate": 100
+    },
+    {
       "host": "news.google.com",
       "attempted": 12,
       "assigned": 0,
@@ -3719,23 +3750,6 @@
       "successRate": 0,
       "candidateRate": 0,
       "assignmentRate": null
-    },
-    {
-      "host": "www.mk.co.kr",
-      "attempted": 12,
-      "assigned": 12,
-      "found": 12,
-      "missing": 0,
-      "failed": 0,
-      "wrapperOnly": 0,
-      "duplicateRejected": 0,
-      "errorCodes": {},
-      "finalHosts": {
-        "www.mk.co.kr": 12
-      },
-      "successRate": 100,
-      "candidateRate": 100,
-      "assignmentRate": 100
     },
     {
       "host": "www.osen.co.kr",
@@ -5309,7 +5323,7 @@
     "broken": [],
     "rateLimited": 0,
     "unreachable": 0,
-    "thumbnailMissing": 2389,
+    "thumbnailMissing": 2391,
     "results": [
       {
         "kind": "article",
@@ -5562,7 +5576,7 @@
     "metaFound": 199,
     "metaAssigned": 0,
     "assignmentRate": null,
-    "latestRunAttempted": 0,
+    "latestRunAttempted": 1,
     "latestRunFound": 0,
     "latestRunAssigned": 0,
     "latestRunAssignmentRate": null,
@@ -8346,7 +8360,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-24T03:19:31.199Z",
+    "generatedAt": "2026-12-24T11:32:59.556Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -10643,9 +10657,9 @@
     "redirectPolicy": "standard-http-follow-only",
     "bypassAttempted": false,
     "sampled": 12,
-    "offset": 128,
+    "offset": 129,
     "checked": 12,
-    "total": 176,
+    "total": 177,
     "counts": {
       "http-responded": 8,
       "blocked": 0,
