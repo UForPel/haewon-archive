@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "collectedAt": "2026-12-24T18:48:15.616Z",
+  "collectedAt": "2026-12-24T23:29:11.786Z",
   "searchPack": 5,
   "googleNewsRssFreshnessFilter": "when:30d",
   "googleCandidates": 2,
@@ -28,7 +28,7 @@
       "titleDescriptionOrContentEncodedMatches": 0,
       "excludedWithoutKeyword": 100,
       "directItemsWithImageCandidates": 98,
-      "directImageCandidates": 159
+      "directImageCandidates": 162
     },
     "errorCode": ""
   },
@@ -143,8 +143,8 @@
         "datedCandidates": 2,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 251.9,
-        "p90PublicationLagHours": 347
+        "medianPublicationLagHours": 256.6,
+        "p90PublicationLagHours": 351.7
       },
       {
         "query": "Haewon radio appearance",
@@ -206,115 +206,115 @@
     "bingNewsRss": [
       {
         "query": "NMIXX Haewon Japan news",
-        "candidates": 7,
+        "candidates": 9,
         "publicationFreshness": {
           "within7Days": 2,
-          "within30Days": 2,
-          "within90Days": 1,
-          "olderThan90Days": 2,
+          "within30Days": 1,
+          "within90Days": 2,
+          "olderThan90Days": 4,
           "unknown": 0,
           "future": 0,
-          "within7DaysRate": 29,
-          "within30DaysRate": 57
+          "within7DaysRate": 22,
+          "within30DaysRate": 33
         },
-        "uniqueCandidates": 7,
+        "uniqueCandidates": 9,
         "duplicateUrlOccurrences": 0,
         "duplicateTitleGroups": 0,
         "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 5,
-        "titleKeywordMatchRate": 71,
-        "explicitPublisherUrls": 7,
+        "titleKeywordMatches": 6,
+        "titleKeywordMatchRate": 67,
+        "explicitPublisherUrls": 9,
         "explicitPublisherUrlRate": 100,
         "crossQueryDuplicateUrls": 3,
-        "datedCandidates": 7,
+        "datedCandidates": 9,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 410.5,
-        "p90PublicationLagHours": 21397.4
+        "medianPublicationLagHours": 1503,
+        "p90PublicationLagHours": 18435.1
       },
       {
         "query": "오해원 해외 활동",
-        "candidates": 4,
+        "candidates": 1,
         "publicationFreshness": {
           "within7Days": 0,
           "within30Days": 0,
-          "within90Days": 1,
-          "olderThan90Days": 3,
+          "within90Days": 0,
+          "olderThan90Days": 1,
           "unknown": 0,
           "future": 0,
           "within7DaysRate": 0,
           "within30DaysRate": 0
         },
-        "uniqueCandidates": 4,
+        "uniqueCandidates": 1,
         "duplicateUrlOccurrences": 0,
         "duplicateTitleGroups": 0,
         "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 4,
+        "titleKeywordMatches": 1,
         "titleKeywordMatchRate": 100,
-        "explicitPublisherUrls": 4,
+        "explicitPublisherUrls": 1,
         "explicitPublisherUrlRate": 100,
-        "crossQueryDuplicateUrls": 2,
-        "datedCandidates": 4,
+        "crossQueryDuplicateUrls": 0,
+        "datedCandidates": 1,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 8756.1,
-        "p90PublicationLagHours": 10262.6
+        "medianPublicationLagHours": 7254.6,
+        "p90PublicationLagHours": 7254.6
       },
       {
         "query": "Haewon international interview",
-        "candidates": 0,
+        "candidates": 1,
         "publicationFreshness": {
           "within7Days": 0,
           "within30Days": 0,
           "within90Days": 0,
-          "olderThan90Days": 0,
+          "olderThan90Days": 1,
           "unknown": 0,
           "future": 0,
-          "within7DaysRate": null,
-          "within30DaysRate": null
+          "within7DaysRate": 0,
+          "within30DaysRate": 0
         },
-        "uniqueCandidates": 0,
+        "uniqueCandidates": 1,
         "duplicateUrlOccurrences": 0,
         "duplicateTitleGroups": 0,
         "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 0,
-        "titleKeywordMatchRate": null,
-        "explicitPublisherUrls": 0,
-        "explicitPublisherUrlRate": null,
-        "crossQueryDuplicateUrls": 0,
-        "datedCandidates": 0,
+        "titleKeywordMatches": 1,
+        "titleKeywordMatchRate": 100,
+        "explicitPublisherUrls": 1,
+        "explicitPublisherUrlRate": 100,
+        "crossQueryDuplicateUrls": 1,
+        "datedCandidates": 1,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": null,
-        "p90PublicationLagHours": null
+        "medianPublicationLagHours": 8144.1,
+        "p90PublicationLagHours": 8144.1
       },
       {
         "query": "엔믹스 해원 활동 소식",
-        "candidates": 11,
+        "candidates": 10,
         "publicationFreshness": {
-          "within7Days": 5,
-          "within30Days": 2,
+          "within7Days": 8,
+          "within30Days": 1,
           "within90Days": 1,
-          "olderThan90Days": 3,
+          "olderThan90Days": 0,
           "unknown": 0,
           "future": 0,
-          "within7DaysRate": 45,
-          "within30DaysRate": 64
+          "within7DaysRate": 80,
+          "within30DaysRate": 90
         },
-        "uniqueCandidates": 11,
+        "uniqueCandidates": 10,
         "duplicateUrlOccurrences": 0,
         "duplicateTitleGroups": 0,
         "duplicateTitleOccurrences": 0,
         "titleKeywordMatches": 10,
-        "titleKeywordMatchRate": 91,
-        "explicitPublisherUrls": 11,
+        "titleKeywordMatchRate": 100,
+        "explicitPublisherUrls": 10,
         "explicitPublisherUrlRate": 100,
-        "crossQueryDuplicateUrls": 2,
-        "datedCandidates": 11,
+        "crossQueryDuplicateUrls": 0,
+        "datedCandidates": 10,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 418.6,
-        "p90PublicationLagHours": 10262.3
+        "medianPublicationLagHours": 16.8,
+        "p90PublicationLagHours": 468.2
       },
       {
         "query": "Haewon radio appearance",
@@ -341,8 +341,8 @@
         "datedCandidates": 3,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 1498.3,
-        "p90PublicationLagHours": 2133.1
+        "medianPublicationLagHours": 1503,
+        "p90PublicationLagHours": 2137.8
       },
       {
         "query": "NMIXX Haewon television",
@@ -365,12 +365,12 @@
         "titleKeywordMatchRate": 100,
         "explicitPublisherUrls": 12,
         "explicitPublisherUrlRate": 100,
-        "crossQueryDuplicateUrls": 4,
+        "crossQueryDuplicateUrls": 5,
         "datedCandidates": 12,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 15796.1,
-        "p90PublicationLagHours": 21830.3
+        "medianPublicationLagHours": 15800.8,
+        "p90PublicationLagHours": 21835
       }
     ],
     "newsisRss": [
@@ -407,115 +407,115 @@
   "queries": [
     {
       "query": "NMIXX Haewon Japan news",
-      "candidates": 7,
+      "candidates": 9,
       "publicationFreshness": {
         "within7Days": 2,
-        "within30Days": 2,
-        "within90Days": 1,
-        "olderThan90Days": 2,
+        "within30Days": 1,
+        "within90Days": 2,
+        "olderThan90Days": 4,
         "unknown": 0,
         "future": 0,
-        "within7DaysRate": 29,
-        "within30DaysRate": 57
+        "within7DaysRate": 22,
+        "within30DaysRate": 33
       },
-      "uniqueCandidates": 7,
+      "uniqueCandidates": 9,
       "duplicateUrlOccurrences": 0,
       "duplicateTitleGroups": 0,
       "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 5,
-      "titleKeywordMatchRate": 71,
-      "explicitPublisherUrls": 7,
+      "titleKeywordMatches": 6,
+      "titleKeywordMatchRate": 67,
+      "explicitPublisherUrls": 9,
       "explicitPublisherUrlRate": 100,
       "crossQueryDuplicateUrls": 3,
-      "datedCandidates": 7,
+      "datedCandidates": 9,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 410.5,
-      "p90PublicationLagHours": 21397.4
+      "medianPublicationLagHours": 1503,
+      "p90PublicationLagHours": 18435.1
     },
     {
       "query": "오해원 해외 활동",
-      "candidates": 4,
+      "candidates": 1,
       "publicationFreshness": {
         "within7Days": 0,
         "within30Days": 0,
-        "within90Days": 1,
-        "olderThan90Days": 3,
+        "within90Days": 0,
+        "olderThan90Days": 1,
         "unknown": 0,
         "future": 0,
         "within7DaysRate": 0,
         "within30DaysRate": 0
       },
-      "uniqueCandidates": 4,
+      "uniqueCandidates": 1,
       "duplicateUrlOccurrences": 0,
       "duplicateTitleGroups": 0,
       "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 4,
+      "titleKeywordMatches": 1,
       "titleKeywordMatchRate": 100,
-      "explicitPublisherUrls": 4,
+      "explicitPublisherUrls": 1,
       "explicitPublisherUrlRate": 100,
-      "crossQueryDuplicateUrls": 2,
-      "datedCandidates": 4,
+      "crossQueryDuplicateUrls": 0,
+      "datedCandidates": 1,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 8756.1,
-      "p90PublicationLagHours": 10262.6
+      "medianPublicationLagHours": 7254.6,
+      "p90PublicationLagHours": 7254.6
     },
     {
       "query": "Haewon international interview",
-      "candidates": 0,
+      "candidates": 1,
       "publicationFreshness": {
         "within7Days": 0,
         "within30Days": 0,
         "within90Days": 0,
-        "olderThan90Days": 0,
+        "olderThan90Days": 1,
         "unknown": 0,
         "future": 0,
-        "within7DaysRate": null,
-        "within30DaysRate": null
+        "within7DaysRate": 0,
+        "within30DaysRate": 0
       },
-      "uniqueCandidates": 0,
+      "uniqueCandidates": 1,
       "duplicateUrlOccurrences": 0,
       "duplicateTitleGroups": 0,
       "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 0,
-      "titleKeywordMatchRate": null,
-      "explicitPublisherUrls": 0,
-      "explicitPublisherUrlRate": null,
-      "crossQueryDuplicateUrls": 0,
-      "datedCandidates": 0,
+      "titleKeywordMatches": 1,
+      "titleKeywordMatchRate": 100,
+      "explicitPublisherUrls": 1,
+      "explicitPublisherUrlRate": 100,
+      "crossQueryDuplicateUrls": 1,
+      "datedCandidates": 1,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": null,
-      "p90PublicationLagHours": null
+      "medianPublicationLagHours": 8144.1,
+      "p90PublicationLagHours": 8144.1
     },
     {
       "query": "엔믹스 해원 활동 소식",
-      "candidates": 13,
+      "candidates": 12,
       "publicationFreshness": {
-        "within7Days": 6,
-        "within30Days": 3,
+        "within7Days": 9,
+        "within30Days": 2,
         "within90Days": 1,
-        "olderThan90Days": 3,
+        "olderThan90Days": 0,
         "unknown": 0,
         "future": 0,
-        "within7DaysRate": 46,
-        "within30DaysRate": 69
+        "within7DaysRate": 75,
+        "within30DaysRate": 92
       },
-      "uniqueCandidates": 13,
+      "uniqueCandidates": 12,
       "duplicateUrlOccurrences": 0,
       "duplicateTitleGroups": 0,
       "duplicateTitleOccurrences": 0,
       "titleKeywordMatches": 10,
-      "titleKeywordMatchRate": 77,
-      "explicitPublisherUrls": 11,
-      "explicitPublisherUrlRate": 85,
-      "crossQueryDuplicateUrls": 2,
-      "datedCandidates": 13,
+      "titleKeywordMatchRate": 83,
+      "explicitPublisherUrls": 10,
+      "explicitPublisherUrlRate": 83,
+      "crossQueryDuplicateUrls": 0,
+      "datedCandidates": 12,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 370.8,
-      "p90PublicationLagHours": 10233.8
+      "medianPublicationLagHours": 17.3,
+      "p90PublicationLagHours": 418.5
     },
     {
       "query": "Haewon radio appearance",
@@ -542,8 +542,8 @@
       "datedCandidates": 3,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 1498.3,
-      "p90PublicationLagHours": 2133.1
+      "medianPublicationLagHours": 1503,
+      "p90PublicationLagHours": 2137.8
     },
     {
       "query": "NMIXX Haewon television",
@@ -566,24 +566,24 @@
       "titleKeywordMatchRate": 100,
       "explicitPublisherUrls": 12,
       "explicitPublisherUrlRate": 100,
-      "crossQueryDuplicateUrls": 4,
+      "crossQueryDuplicateUrls": 5,
       "datedCandidates": 12,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 15796.1,
-      "p90PublicationLagHours": 21830.3
+      "medianPublicationLagHours": 15800.8,
+      "p90PublicationLagHours": 21835
     }
   ],
   "requestedQueries": 6,
   "successfulQueries": 6,
   "bingSuccessfulQueries": 6,
-  "bingCandidates": 37,
+  "bingCandidates": 36,
   "bingFailedQueries": [],
   "failedQueries": [],
-  "fetched": 39,
+  "fetched": 38,
   "uniqueIncoming": 32,
-  "newUrlCandidates": 9,
-  "added": 6,
+  "newUrlCandidates": 6,
+  "added": 3,
   "rssImageSignals": {
     "items": 2,
     "sourceUrlItems": 2,
@@ -599,9 +599,9 @@
     "itemsWithImageSignals": 0
   },
   "bingRssImageSignals": {
-    "items": 37,
+    "items": 36,
     "sourceUrlItems": 0,
-    "publisherArticleUrlItems": 37,
+    "publisherArticleUrlItems": 36,
     "mediaThumbnailTags": 0,
     "mediaContentTags": 0,
     "enclosureTags": 0,
@@ -626,145 +626,82 @@
     "results": []
   },
   "thumbnailEnrichment": {
-    "attempted": 6,
-    "found": 5,
-    "assigned": 5,
+    "attempted": 3,
+    "found": 2,
+    "assigned": 2,
     "duplicateRejected": 0,
     "wrapperOnly": 0,
     "missing": 1,
     "failed": 0,
     "results": [
       {
-        "id": "5c8e30654f01fd7cdbca",
+        "id": "18b0e9d2164a83b519b0",
         "status": "assigned",
         "candidate": {
-          "url": "https://image.xportsnews.com/contents/images/upload/article/2026/1224/1798089084376050.webp",
-          "source": "twitter:image",
-          "priority": 2
-        },
-        "candidates": [
-          {
-            "url": "https://image.xportsnews.com/contents/images/upload/article/2026/1224/1798089084376050.webp",
-            "source": "twitter:image",
-            "priority": 2
-          }
-        ],
-        "assigned": true,
-        "publisherArticleUrl": "https://www.xportsnews.com/article/2231781",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.xportsnews.com/article/2231781",
-        "resolvedArticleHost": "www.xportsnews.com"
-      },
-      {
-        "id": "520688e4d7c24450ac85",
-        "status": "assigned",
-        "candidate": {
-          "url": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1026599_2057321_5924.jpg",
+          "url": "https://cdn.stardailynews.co.kr/news/photo/202612/605229_605842_499.jpg",
           "source": "og:image",
           "priority": 1
         },
         "candidates": [
           {
-            "url": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1026599_2057321_5924.jpg",
+            "url": "https://cdn.stardailynews.co.kr/news/photo/202612/605229_605842_499.jpg",
             "source": "og:image",
             "priority": 1
           }
         ],
         "assigned": true,
-        "publisherArticleUrl": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1026599",
+        "publisherArticleUrl": "https://www.stardailynews.co.kr/news/articleView.html?idxno=605229",
         "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1026599",
-        "resolvedArticleHost": "www.spotvnews.co.kr"
+        "resolvedArticleUrl": "https://www.stardailynews.co.kr/news/articleView.html?idxno=605229",
+        "resolvedArticleHost": "www.stardailynews.co.kr"
       },
       {
-        "id": "153f5bb6940f5af7dea2",
+        "id": "68bcda633fc5222d2a8e",
+        "status": "assigned",
+        "candidate": {
+          "url": "https://cdn.stardailynews.co.kr/news/photo/202612/605227_605840_4656.jpg",
+          "source": "og:image",
+          "priority": 1
+        },
+        "candidates": [
+          {
+            "url": "https://cdn.stardailynews.co.kr/news/photo/202612/605227_605840_4656.jpg",
+            "source": "og:image",
+            "priority": 1
+          }
+        ],
+        "assigned": true,
+        "publisherArticleUrl": "https://www.stardailynews.co.kr/news/articleView.html?idxno=605227",
+        "sourceUrl": "",
+        "resolvedArticleUrl": "https://www.stardailynews.co.kr/news/articleView.html?idxno=605227",
+        "resolvedArticleHost": "www.stardailynews.co.kr"
+      },
+      {
+        "id": "eff1bec9cda596636d58",
         "status": "missing",
         "candidate": null,
         "candidates": [],
-        "publisherArticleUrl": "https://www.msn.com/ko-kr/news/other/nmixx-aaa-2026-%EB%8C%80%EC%83%81-%ED%8F%AC%ED%95%A8-3%EA%B4%80%EC%99%95/ar-AA2j4AFd",
+        "publisherArticleUrl": "https://www.osen.co.kr/article/G1112927194",
         "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.msn.com/ko-kr/news/other/nmixx-aaa-2026-%EB%8C%80%EC%83%81-%ED%8F%AC%ED%95%A8-3%EA%B4%80%EC%99%95/ar-AA2j4AFd",
-        "resolvedArticleHost": "www.msn.com"
-      },
-      {
-        "id": "c209be251fa40d54c07e",
-        "status": "assigned",
-        "candidate": {
-          "url": "https://photo.newsen.com/news_photo/2026/12/24/202612241808235510_1.jpg",
-          "source": "og:image",
-          "priority": 1
-        },
-        "candidates": [
-          {
-            "url": "https://photo.newsen.com/news_photo/2026/12/24/202612241808235510_1.jpg",
-            "source": "og:image",
-            "priority": 1
-          }
-        ],
-        "assigned": true,
-        "publisherArticleUrl": "https://www.newsen.com/news_view.php?uid=202612241808235510",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.newsen.com/news_view.php?uid=202612241808235510",
-        "resolvedArticleHost": "www.newsen.com"
-      },
-      {
-        "id": "7ea47ee619d796f29e72",
-        "status": "assigned",
-        "candidate": {
-          "url": "https://photo.newsen.com/news_photo/2026/12/24/202612241543335510_1.jpg",
-          "source": "og:image",
-          "priority": 1
-        },
-        "candidates": [
-          {
-            "url": "https://photo.newsen.com/news_photo/2026/12/24/202612241543335510_1.jpg",
-            "source": "og:image",
-            "priority": 1
-          }
-        ],
-        "assigned": true,
-        "publisherArticleUrl": "https://www.newsen.com/news_view.php?uid=202612241543335510",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.newsen.com/news_view.php?uid=202612241543335510",
-        "resolvedArticleHost": "www.newsen.com"
-      },
-      {
-        "id": "d13d30e441de9495a9dd",
-        "status": "assigned",
-        "candidate": {
-          "url": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1026650_2057365_7246.jpg",
-          "source": "og:image",
-          "priority": 1
-        },
-        "candidates": [
-          {
-            "url": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1026650_2057365_7246.jpg",
-            "source": "og:image",
-            "priority": 1
-          }
-        ],
-        "assigned": true,
-        "publisherArticleUrl": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1026650",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1026650",
-        "resolvedArticleHost": "www.spotvnews.co.kr"
+        "resolvedArticleUrl": "https://www.osen.co.kr/article/G1112927194",
+        "resolvedArticleHost": "www.osen.co.kr"
       }
     ]
   },
   "deduplicationComparison": {
-    "before": 39,
+    "before": 38,
     "after": 32,
-    "collapsed": 7,
+    "collapsed": 6,
     "method": "normalized exact headline first; canonical URL fallback"
   },
   "thumbnailPreservation": {
-    "checkedRecords": 2913,
+    "checkedRecords": 2919,
     "changedRecords": 0,
-    "protectedExistingIds": 2913,
+    "protectedExistingIds": 2919,
     "fields": [
       "thumbnailUrl",
       "thumbnailMetaFetch"
     ]
   },
-  "totalCandidates": 2919
+  "totalCandidates": 2922
 }
