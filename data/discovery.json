@@ -2625,6 +2625,24 @@
     "publisherArticleUrl": ""
   },
   {
+    "id": "47f439785ea207b10222",
+    "title": "엔믹스 오해원 '제발'(sbs가요대전) [포토] - bnt뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBqa3VuZWYwaFVuRDNrN3RRakxVMXlPTWdjU2dONThvem8wWWhuZ1h1OFV5cVdxZ211ZVZlUTRUNnZjcEdvWjRMZGlsaGxqQThoY3k1b282OTJfMVJqNlBRbHl3OTM?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.bntnews.co.kr",
+    "publishedAt": "2026-12-24T09:29:12.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTFBqa3VuZWYwaFVuRDNrN3RRakxVMXlPTWdjU2dONThvem8wWWhuZ1h1OFV5cVdxZ211ZVZlUTRUNnZjcEdvWjRMZGlsaGxqQThoY3k1b282OTJfMVJqNlBRbHl3OTM?oc=5\" target=\"_blank\">엔믹스 오해원 '제발'(sbs가요대전) [포토]</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">bnt뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 8
+  },
+  {
     "id": "1e91e34a0da564ac9e4b",
     "title": "엔믹스 오해원 '앙'(sbs가요대전) [포토] - bnt뉴스",
     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9iekJ6ZC1WUmI0eGtQc2plN2J2anJXaWw3djNzZUNXc0FJT200di1qcExQcjJUbkhGVXJoYVJxb21Sb3NBT2xVbDFHbjhjdlY4T3BPMXo0T3BDdmlTd2V0N3pqbmk?oc=5",
@@ -2640,7 +2658,65 @@
     "query": "오해원 사진",
     "discoveredAt": "2026-12-24T15:40:01.564Z",
     "status": "candidate",
-    "relevanceScore": 8
+    "relevanceScore": 8,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
+  },
+  {
+    "id": "935a542df1fc21f8b515",
+    "title": "오해원 ‘볼살 실종’ [MK포토]",
+    "url": "https://www.mk.co.kr/news/entertain/12242334",
+    "publisherArticleUrl": "https://www.mk.co.kr/news/entertain/12242334",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2e086585574b40bcb2348cdf7f3108&url=https%3a%2f%2fwww.mk.co.kr%2fnews%2fentertain%2f12242334&c=7459379316267210944&mkt=ko-kr",
+    "publisherHost": "www.mk.co.kr",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%EC%98%A4%ED%95%B4%EC%9B%90%20%EA%B7%BC%ED%99%A9&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2e086585574b40bcb2348cdf7f3108&url=https%3a%2f%2fwww.mk.co.kr%2fnews%2fentertain%2f12242334&c=7459379316267210944&mkt=ko-kr",
+        "articleUrl": "https://www.mk.co.kr/news/entertain/12242334",
+        "host": "www.mk.co.kr"
+      }
+    ],
+    "publishedAt": "2026-12-24T07:36:00.000Z",
+    "description": "24일 오후 경기 고양시 일산 킨텍스 제1전시장에서 ‘2026 SBS 가요대전’이 진행됐다. 엔믹스 오해원이 레드카펫에 참석하고 있다.",
+    "thumbnailUrl": "https://pimg.mk.co.kr/news/cms/202612/24/news-p.v1.20261224.d6a62cc2f0b249f68e658404854aa5e7_R.jpg",
+    "thumbnailSource": "og:image",
+    "thumbnailCandidates": [],
+    "sourceName": "매일경제",
+    "discoverySource": "bing-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 8,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://pimg.mk.co.kr/news/cms/202612/24/news-p.v1.20261224.d6a62cc2f0b249f68e658404854aa5e7_R.jpg",
+        "source": "og:image",
+        "priority": 1
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://www.mk.co.kr/news/entertain/12242334",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.mk.co.kr/news/entertain/12242334",
+      "resolvedArticleHost": "www.mk.co.kr",
+      "fetchedAt": "2026-12-25T06:08:35.660Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "og:image",
+      "url": "https://pimg.mk.co.kr/news/cms/202612/24/news-p.v1.20261224.d6a62cc2f0b249f68e658404854aa5e7_R.jpg",
+      "articleUrl": "https://www.mk.co.kr/news/entertain/12242334",
+      "observedAt": "2026-12-25T06:08:35.660Z"
+    }
   },
   {
     "id": "79f1f373274b63a7de14",
@@ -3344,7 +3420,8 @@
     "query": "오해원 NMIXX",
     "discoveredAt": "2026-12-23T02:26:35.850Z",
     "status": "candidate",
-    "relevanceScore": 8
+    "relevanceScore": 8,
+    "thumbnailMetaCandidates": []
   },
   {
     "id": "0ba7ac31514e8ac89d87",
@@ -16354,7 +16431,8 @@
       "statusCode": 200,
       "errorCode": "",
       "resolvedImageHost": "image.newsis.com"
-    }
+    },
+    "thumbnailMetaCandidates": []
   },
   {
     "id": "18b0e9d2164a83b519b0",
@@ -16407,6 +16485,124 @@
       "url": "https://cdn.stardailynews.co.kr/news/photo/202612/605229_605842_499.jpg",
       "articleUrl": "https://www.stardailynews.co.kr/news/articleView.html?idxno=605229",
       "observedAt": "2026-12-24T23:29:11.786Z"
+    }
+  },
+  {
+    "id": "a933cca4dd410b9ce156",
+    "title": "[포토] 엔믹스(NMIXX) 해원, 브이 - 조선일보",
+    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPYVJtNC1zUHFRRUowd1FLTGJ4WUVBdkl4cWJGOHpId204T3NaSzJ0cHNCVGdISHZ1TTk2c2E2eHRpR2Rjcl9fV1JUTWgzR3o2Y0gtMkNmNWk1WG5BcWR6OW5SVS1xalN1bzlraDNIZk50bllYRnU3aGF4ODhOT3ViTnJxVGc1dk01SGNrV2FVM185ZV9DdXhV?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.chosun.com",
+    "publishedAt": "2026-12-24T11:44:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMilwFBVV95cUxPYVJtNC1zUHFRRUowd1FLTGJ4WUVBdkl4cWJGOHpId204T3NaSzJ0cHNCVGdISHZ1TTk2c2E2eHRpR2Rjcl9fV1JUTWgzR3o2Y0gtMkNmNWk1WG5BcWR6OW5SVS1xalN1bzlraDNIZk50bllYRnU3aGF4ODhOT3ViTnJxVGc1dk01SGNrV2FVM185ZV9DdXhV?oc=5\" target=\"_blank\">[포토] 엔믹스(NMIXX) 해원, 브이</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">조선일보</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 4
+  },
+  {
+    "id": "76a380789fa49b553e5c",
+    "title": "[포토] 엔믹스(NMIXX) 배이-해원, 러블리",
+    "url": "https://www.sportschosun.com/entertainment/2026-12-24/202612240100143410010750",
+    "publisherArticleUrl": "https://www.sportschosun.com/entertainment/2026-12-24/202612240100143410010750",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2e0865932d429a94452926a687c836&url=https%3a%2f%2fwww.sportschosun.com%2fentertainment%2f2026-12-24%2f202612240100143410010750&c=14234812187433424357&mkt=ko-kr",
+    "publisherHost": "www.sportschosun.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%ED%95%B4%EC%9B%90%20%EC%97%94%EB%AF%B9%EC%8A%A4&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2e0865932d429a94452926a687c836&url=https%3a%2f%2fwww.sportschosun.com%2fentertainment%2f2026-12-24%2f202612240100143410010750&c=14234812187433424357&mkt=ko-kr",
+        "articleUrl": "https://www.sportschosun.com/entertainment/2026-12-24/202612240100143410010750",
+        "host": "www.sportschosun.com"
+      }
+    ],
+    "publishedAt": "2026-12-24T11:32:00.000Z",
+    "description": "2026 SBS 가요대전 30th 레드카펫이 24일 경기도 고양시 킨텍스에서 열렸다. 엔믹스(NMIXX)가 포토타임을 갖고 있다. 고양=박재만 기자 pjm@sportschosun.com/2026.12.24/ ...",
+    "thumbnailUrl": "https://www.sportschosun.com/article/html/2026/12/24/2026122401001434100107501_w.jpg",
+    "thumbnailSource": "og:image",
+    "thumbnailCandidates": [],
+    "sourceName": "스포츠조선",
+    "discoverySource": "bing-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://www.sportschosun.com/article/html/2026/12/24/2026122401001434100107501_w.jpg",
+        "source": "og:image",
+        "priority": 1
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://www.sportschosun.com/entertainment/2026-12-24/202612240100143410010750",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.sportschosun.com/entertainment/2026-12-24/202612240100143410010750",
+      "resolvedArticleHost": "www.sportschosun.com",
+      "fetchedAt": "2026-12-25T06:08:35.660Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "og:image",
+      "url": "https://www.sportschosun.com/article/html/2026/12/24/2026122401001434100107501_w.jpg",
+      "articleUrl": "https://www.sportschosun.com/entertainment/2026-12-24/202612240100143410010750",
+      "observedAt": "2026-12-25T06:08:35.660Z"
+    }
+  },
+  {
+    "id": "5df0a7b9f47a62462a3e",
+    "title": "[포토] 엔믹스(NMIXX) 해원, 귀엽게",
+    "url": "https://www.sportschosun.com/entertainment/2026-12-24/202612240100143430010752",
+    "publisherArticleUrl": "https://www.sportschosun.com/entertainment/2026-12-24/202612240100143430010752",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2e0865932d429a94452926a687c836&url=https%3a%2f%2fwww.sportschosun.com%2fentertainment%2f2026-12-24%2f202612240100143430010752&c=5118527417471777779&mkt=ko-kr",
+    "publisherHost": "www.sportschosun.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%ED%95%B4%EC%9B%90%20%EC%97%94%EB%AF%B9%EC%8A%A4&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2e0865932d429a94452926a687c836&url=https%3a%2f%2fwww.sportschosun.com%2fentertainment%2f2026-12-24%2f202612240100143430010752&c=5118527417471777779&mkt=ko-kr",
+        "articleUrl": "https://www.sportschosun.com/entertainment/2026-12-24/202612240100143430010752",
+        "host": "www.sportschosun.com"
+      }
+    ],
+    "publishedAt": "2026-12-24T11:32:00.000Z",
+    "description": "2026 SBS 가요대전 30th 레드카펫이 24일 경기도 고양시 킨텍스에서 열렸다. 엔믹스(NMIXX)가 포토타임을 갖고 있다. 고양=박재만 기자 pjm@sportschosun.com/2026.12.24/ ...",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "스포츠조선",
+    "discoverySource": "bing-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://www.sportschosun.com/article/html/2026/12/24/2026122401001434300107521_w.jpg",
+        "source": "og:image",
+        "priority": 1
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "duplicate-rejected",
+      "publisherArticleUrl": "https://www.sportschosun.com/entertainment/2026-12-24/202612240100143430010752",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.sportschosun.com/entertainment/2026-12-24/202612240100143430010752",
+      "resolvedArticleHost": "www.sportschosun.com",
+      "fetchedAt": "2026-12-25T06:08:35.660Z",
+      "statusCode": 200,
+      "errorCode": ""
     }
   },
   {
@@ -16516,6 +16712,148 @@
     }
   },
   {
+    "id": "3aad64335ae0ec9b81e1",
+    "title": "엔믹스 해원 ‘심쿵 미소’[엑's HD포토] - 엑스포츠뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5HV21RWS15cGhjWGdVWHlOUmp6SDFKNG1CejJKRGM1TUdCUTBjM3p4TTR6WmVTd3NaVFNiX2xDSEFPajRsNG56bzZHYWVWQi0yNnd5RQ?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.xportsnews.com",
+    "publishedAt": "2026-12-24T09:13:20.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVEFVX3lxTE5HV21RWS15cGhjWGdVWHlOUmp6SDFKNG1CejJKRGM1TUdCUTBjM3p4TTR6WmVTd3NaVFNiX2xDSEFPajRsNG56bzZHYWVWQi0yNnd5RQ?oc=5\" target=\"_blank\">엔믹스 해원 ‘심쿵 미소’[엑's HD포토]</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">엑스포츠뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 4
+  },
+  {
+    "id": "b72a38663373f25a5410",
+    "title": "엔믹스 해원, 스마일 ‘농담곰’ [포토엔HD] - 뉴스엔",
+    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAzejRBbi1MU1ExdFJ5ZWtEQUZONFJRak42UWhhR2Z0Q1AzMDVxckV0RDQxUXlaZFB1cm1HNkNqXzAxd1Y1M2tqRkExNDZWSy0wVG51eTVyWHBrcVdvVjZVOHdib1huX0F4a0hXNGJXYlhFV3hmaVBtLWRyYw?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.newsen.com",
+    "publishedAt": "2026-12-24T09:08:30.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMie0FVX3lxTFAzejRBbi1MU1ExdFJ5ZWtEQUZONFJRak42UWhhR2Z0Q1AzMDVxckV0RDQxUXlaZFB1cm1HNkNqXzAxd1Y1M2tqRkExNDZWSy0wVG51eTVyWHBrcVdvVjZVOHdib1huX0F4a0hXNGJXYlhFV3hmaVBtLWRyYw?oc=5\" target=\"_blank\">엔믹스 해원, 스마일 ‘농담곰’ [포토엔HD]</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">뉴스엔</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 4
+  },
+  {
+    "id": "e48a95b09f853c7ab009",
+    "title": "[사진]엔믹스 해원, 상큼하게",
+    "url": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/24/MIZWGMDGMI3WIOLCHBRWEYJYHA/",
+    "publisherArticleUrl": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/24/MIZWGMDGMI3WIOLCHBRWEYJYHA/",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2e0865932d429a94452926a687c836&url=https%3a%2f%2fbiz.chosun.com%2fentertainment%2fentertainment_photo%2f2026%2f12%2f24%2fMIZWGMDGMI3WIOLCHBRWEYJYHA%2f&c=6744831032372563995&mkt=ko-kr",
+    "publisherHost": "biz.chosun.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%ED%95%B4%EC%9B%90%20%EC%97%94%EB%AF%B9%EC%8A%A4&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2e0865932d429a94452926a687c836&url=https%3a%2f%2fbiz.chosun.com%2fentertainment%2fentertainment_photo%2f2026%2f12%2f24%2fMIZWGMDGMI3WIOLCHBRWEYJYHA%2f&c=6744831032372563995&mkt=ko-kr",
+        "articleUrl": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/24/MIZWGMDGMI3WIOLCHBRWEYJYHA/",
+        "host": "biz.chosun.com"
+      }
+    ],
+    "publishedAt": "2026-12-24T07:49:00.000Z",
+    "description": "24일 오후 경기도 고양시 일산 킨텍스 제1전시장에서 '2026 SBS 가요대전 30주년 레드카펫' DAY1 행사가 진행됐다. DAY 1에는 BoA, 유노윤호 (U-KNOW), 나연 (TWICE), NCT 127, 미연 & 민니 (i-dle), TOMORROW X TOGETHER, YEONJUN, ENHYPEN (엔하이픈), IVE (아이브), NMIXX, ...",
+    "thumbnailUrl": "https://biz.chosun.com/resizer/v2/MFRDQMZSGY4GIMRXMQ3DQNJRMI.jpg?auth=53d18f5c2d6f6b43ef3a38454753994ee4c4f29e5a4592863a9f18c4c880b4e4&width=572&height=300&smart=true",
+    "thumbnailSource": "og:image",
+    "thumbnailCandidates": [],
+    "sourceName": "조선비즈",
+    "discoverySource": "bing-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://biz.chosun.com/resizer/v2/MFRDQMZSGY4GIMRXMQ3DQNJRMI.jpg?auth=53d18f5c2d6f6b43ef3a38454753994ee4c4f29e5a4592863a9f18c4c880b4e4&width=572&height=300&smart=true",
+        "source": "og:image",
+        "priority": 1
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/24/MIZWGMDGMI3WIOLCHBRWEYJYHA/",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/24/MIZWGMDGMI3WIOLCHBRWEYJYHA/",
+      "resolvedArticleHost": "biz.chosun.com",
+      "fetchedAt": "2026-12-25T06:08:35.660Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "og:image",
+      "url": "https://biz.chosun.com/resizer/v2/MFRDQMZSGY4GIMRXMQ3DQNJRMI.jpg?auth=53d18f5c2d6f6b43ef3a38454753994ee4c4f29e5a4592863a9f18c4c880b4e4&width=572&height=300&smart=true",
+      "articleUrl": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/24/MIZWGMDGMI3WIOLCHBRWEYJYHA/",
+      "observedAt": "2026-12-25T06:08:35.660Z"
+    }
+  },
+  {
+    "id": "3c542ab7090e31e7339e",
+    "title": "[사진]엔믹스 해원, 가녀린 몸매",
+    "url": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/24/HAYTMYJXG5RWEYRZMFTGEYZZGE/",
+    "publisherArticleUrl": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/24/HAYTMYJXG5RWEYRZMFTGEYZZGE/",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2e0865932d429a94452926a687c836&url=https%3a%2f%2fbiz.chosun.com%2fentertainment%2fentertainment_photo%2f2026%2f12%2f24%2fHAYTMYJXG5RWEYRZMFTGEYZZGE%2f&c=13868589215853091268&mkt=ko-kr",
+    "publisherHost": "biz.chosun.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%ED%95%B4%EC%9B%90%20%EC%97%94%EB%AF%B9%EC%8A%A4&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2e0865932d429a94452926a687c836&url=https%3a%2f%2fbiz.chosun.com%2fentertainment%2fentertainment_photo%2f2026%2f12%2f24%2fHAYTMYJXG5RWEYRZMFTGEYZZGE%2f&c=13868589215853091268&mkt=ko-kr",
+        "articleUrl": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/24/HAYTMYJXG5RWEYRZMFTGEYZZGE/",
+        "host": "biz.chosun.com"
+      }
+    ],
+    "publishedAt": "2026-12-24T07:46:00.000Z",
+    "description": "24일 오후 경기도 고양시 일산 킨텍스 제1전시장에서 '2026 SBS 가요대전 30주년 레드카펫' DAY1 행사가 진행됐다. DAY 1에는 BoA, 유노윤호 (U-KNOW), 나연 (TWICE), NCT 127, 미연 & 민니 (i-dle), TOMORROW X TOGETHER, YEONJUN, ENHYPEN (엔하이픈), IVE (아이브), NMIXX, ...",
+    "thumbnailUrl": "https://biz.chosun.com/resizer/v2/G5RGKM3CGRRDSYRWHAYTQOLEMI.jpg?auth=7cbfd4240c565b3039c65bd499e5aa67cbdf696033e6998e9924c50bf41a031c&width=572&height=300&smart=true",
+    "thumbnailSource": "og:image",
+    "thumbnailCandidates": [],
+    "sourceName": "조선비즈",
+    "discoverySource": "bing-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://biz.chosun.com/resizer/v2/G5RGKM3CGRRDSYRWHAYTQOLEMI.jpg?auth=7cbfd4240c565b3039c65bd499e5aa67cbdf696033e6998e9924c50bf41a031c&width=572&height=300&smart=true",
+        "source": "og:image",
+        "priority": 1
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/24/HAYTMYJXG5RWEYRZMFTGEYZZGE/",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/24/HAYTMYJXG5RWEYRZMFTGEYZZGE/",
+      "resolvedArticleHost": "biz.chosun.com",
+      "fetchedAt": "2026-12-25T06:08:35.660Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "og:image",
+      "url": "https://biz.chosun.com/resizer/v2/G5RGKM3CGRRDSYRWHAYTQOLEMI.jpg?auth=7cbfd4240c565b3039c65bd499e5aa67cbdf696033e6998e9924c50bf41a031c&width=572&height=300&smart=true",
+      "articleUrl": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/24/HAYTMYJXG5RWEYRZMFTGEYZZGE/",
+      "observedAt": "2026-12-25T06:08:35.660Z"
+    }
+  },
+  {
     "id": "7ea47ee619d796f29e72",
     "title": "엔믹스 해원, 앙큼한 윙크 [포토엔HD]",
     "url": "https://www.newsen.com/news_view.php?uid=202612241543335510",
@@ -16622,6 +16960,42 @@
     }
   },
   {
+    "id": "3f583d4b90f063c7243a",
+    "title": "[사진]엔믹스 해원, 상큼하게 - OSEN",
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB5eTFKYWdiV2ljOWRBV2hRbDVmcG9jeWJiY3dRY3BTQjI5bHlzVnRJTjlkRm15c2lfZXhmT3JnbUxlT1Y4bGNYLUc0NXI1RDRGaWpyXw?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.osen.co.kr",
+    "publishedAt": "2026-12-24T06:47:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiVEFVX3lxTFB5eTFKYWdiV2ljOWRBV2hRbDVmcG9jeWJiY3dRY3BTQjI5bHlzVnRJTjlkRm15c2lfZXhmT3JnbUxlT1Y4bGNYLUc0NXI1RDRGaWpyXw?oc=5\" target=\"_blank\">[사진]엔믹스 해원, 상큼하게</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">OSEN</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 4
+  },
+  {
+    "id": "83f96214df20a2d1ad59",
+    "title": "[S포토] 엔믹스 해원, '빠잉' (2026 SBS 가요대전 30th) - 스타데일리뉴스",
+    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8wTlFUdjFPeFdhTEpUNWNrTEo5UU5JN1B1OW9RX0ptb25JT3lDNEFYR09Dd0FTbDdmWHI1bmlYZjBwdkM1RzRRRGg3MV8yUTBOaUVUaE1WdElibERQTFQyOVdCMXV3UjdoVlQyR01STWExNVhT?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.stardailynews.co.kr",
+    "publishedAt": "2026-12-24T06:46:58.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMidEFVX3lxTE8wTlFUdjFPeFdhTEpUNWNrTEo5UU5JN1B1OW9RX0ptb25JT3lDNEFYR09Dd0FTbDdmWHI1bmlYZjBwdkM1RzRRRGg3MV8yUTBOaUVUaE1WdElibERQTFQyOVdCMXV3UjdoVlQyR01STWExNVhT?oc=5\" target=\"_blank\">[S포토] 엔믹스 해원, '빠잉' (2026 SBS 가요대전 30th)</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">스타데일리뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 4
+  },
+  {
     "id": "f9ee2acceb4115288666",
     "title": "[포토]엔믹스 해원, 성탄 윙크 - 일간스포츠",
     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE80ejRnZVh2RWhHT2E0NDdRTFBNd1VNdVNfY29RSFhXY1VVLUw1LVEyNTNZWE9nMVUyX3oyRTZDaU1wTFVOQkFGUnk4aEZSUzRfcE5lc2hfODl5c3c?oc=5",
@@ -16636,6 +17010,29 @@
     "discoverySource": "google-news-rss",
     "query": "해원 공연 행사",
     "discoveredAt": "2026-12-24T11:32:50.447Z",
+    "status": "candidate",
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
+  },
+  {
+    "id": "eda26286c77ed61f6fda",
+    "title": "[포토S] 엔믹스 해원, '살 쪽 빠진 얼굴' - SPOTV NEWS",
+    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5rbTlTbWNPcFZFN3BsWDFYQWlKTGFWazdKS1NveE81eHVrbEFlMXBFS1E4dVVoY2szSlI1MUctc0hrT014RVRqbTNHRm9iTkd3ZWhQUGx5ZVdlZFNaYjgzc0RHdzhpcHNvelNLSGt3Y3I?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.spotvnews.co.kr",
+    "publishedAt": "2026-12-24T06:14:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMicEFVX3lxTE5rbTlTbWNPcFZFN3BsWDFYQWlKTGFWazdKS1NveE81eHVrbEFlMXBFS1E4dVVoY2szSlI1MUctc0hrT014RVRqbTNHRm9iTkd3ZWhQUGx5ZVdlZFNaYjgzc0RHdzhpcHNvelNLSGt3Y3I?oc=5\" target=\"_blank\">[포토S] 엔믹스 해원, '살 쪽 빠진 얼굴'</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SPOTV NEWS</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
     "status": "candidate",
     "relevanceScore": 4
   },
@@ -16762,6 +17159,124 @@
     "discoveredAt": "2026-12-25T03:10:28.762Z",
     "status": "candidate",
     "relevanceScore": 4
+  },
+  {
+    "id": "f99f25f9a5fe4886c330",
+    "title": "엔믹스 해원, 깜찍한 손인사 - 뉴스1",
+    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE04OEU1ZVN5VHNpQXE4aFYzTzlnR0R2Wlc2bm1WWGlwZVZ1ZGRzQnM2YjhtZmFFR0hsa3ViclhzU0d5T2RNTXljNVY0NA?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.news1.kr",
+    "publishedAt": "2026-12-24T05:15:22.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiS0FVX3lxTE04OEU1ZVN5VHNpQXE4aFYzTzlnR0R2Wlc2bm1WWGlwZVZ1ZGRzQnM2YjhtZmFFR0hsa3ViclhzU0d5T2RNTXljNVY0NA?oc=5\" target=\"_blank\">엔믹스 해원, 깜찍한 손인사</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">뉴스1</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 4
+  },
+  {
+    "id": "6e6eae748d23cc17033d",
+    "title": "[포토] 엔믹스(NMIXX) 해원, 여신 등장 - 스포츠조선",
+    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQU2hDOXl6Y0MxY2sxNUd3dGxqdVJwaEl0aERVb0s1UWQxb2stSE9IbVAwQXhKOERzMktyQXNwZXR1ZnJCRy1qWUtHLUhoUGhUbTgtSm1fX2dvSkJnQll5bU9acENUdlFjUDFibUFxTjFxWmhiZVpsMHltYWpiSGVYcnByMFQ?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.sportschosun.com",
+    "publishedAt": "2026-12-24T05:14:40.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMihAFBVV95cUxQU2hDOXl6Y0MxY2sxNUd3dGxqdVJwaEl0aERVb0s1UWQxb2stSE9IbVAwQXhKOERzMktyQXNwZXR1ZnJCRy1qWUtHLUhoUGhUbTgtSm1fX2dvSkJnQll5bU9acENUdlFjUDFibUFxTjFxWmhiZVpsMHltYWpiSGVYcnByMFQ?oc=5\" target=\"_blank\">[포토] 엔믹스(NMIXX) 해원, 여신 등장</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">스포츠조선</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 4
+  },
+  {
+    "id": "523845aa59a1e058cae6",
+    "title": "엔믹스 해원, 스마일 '농담곰' [포토엔HD]",
+    "url": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%8A%A4%EB%A7%88%EC%9D%BC-%EB%86%8D%EB%8B%B4%EA%B3%B0-%ED%8F%AC%ED%86%A0%EC%97%94hd/ar-AA2kgk6J",
+    "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%8A%A4%EB%A7%88%EC%9D%BC-%EB%86%8D%EB%8B%B4%EA%B3%B0-%ED%8F%AC%ED%86%A0%EC%97%94hd/ar-AA2kgk6J",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2e0865932d429a94452926a687c836&url=https%3a%2f%2fwww.msn.com%2fko-kr%2fentertainment%2f%25EC%259C%25A0%25EB%25AA%2585-%25EC%259D%25B8%25EC%2582%25AC%2f%25EC%2597%2594%25EB%25AF%25B9%25EC%258A%25A4-%25ED%2595%25B4%25EC%259B%2590-%25EC%258A%25A4%25EB%25A7%2588%25EC%259D%25BC-%25EB%2586%258D%25EB%258B%25B4%25EA%25B3%25B0-%25ED%258F%25AC%25ED%2586%25A0%25EC%2597%2594hd%2far-AA2kgk6J&c=12145295287278934102&mkt=ko-kr",
+    "publisherHost": "www.msn.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%ED%95%B4%EC%9B%90%20%EC%97%94%EB%AF%B9%EC%8A%A4&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2e0865932d429a94452926a687c836&url=https%3a%2f%2fwww.msn.com%2fko-kr%2fentertainment%2f%25EC%259C%25A0%25EB%25AA%2585-%25EC%259D%25B8%25EC%2582%25AC%2f%25EC%2597%2594%25EB%25AF%25B9%25EC%258A%25A4-%25ED%2595%25B4%25EC%259B%2590-%25EC%258A%25A4%25EB%25A7%2588%25EC%259D%25BC-%25EB%2586%258D%25EB%258B%25B4%25EA%25B3%25B0-%25ED%258F%25AC%25ED%2586%25A0%25EC%2597%2594hd%2far-AA2kgk6J&c=12145295287278934102&mkt=ko-kr",
+        "articleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%8A%A4%EB%A7%88%EC%9D%BC-%EB%86%8D%EB%8B%B4%EA%B3%B0-%ED%8F%AC%ED%86%A0%EC%97%94hd/ar-AA2kgk6J",
+        "host": "www.msn.com"
+      }
+    ],
+    "publishedAt": "2026-12-24T01:08:30.000Z",
+    "description": "걸그룹 엔믹스가 12월 24일 오후 경기도 고양시 일산서구 킨텍스(KINTEX) 1전시장에서 열린 ‘2026 SBS 가요대전 30주년 레드카펫’ DAY 1에 참석해 포토타임을 가지고 있다.한편, DAY 1에는 BoA, 유노윤호 (U-KNOW), 나연 (TWICE), NCT 127, 미연 & 민니 (i-dle), TOMORROW X TOGETHER, YEON ...",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "뉴스엔 on MSN",
+    "discoverySource": "bing-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "thumbnailMetaFetch": {
+      "status": "missing",
+      "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%8A%A4%EB%A7%88%EC%9D%BC-%EB%86%8D%EB%8B%B4%EA%B3%B0-%ED%8F%AC%ED%86%A0%EC%97%94hd/ar-AA2kgk6J",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%8A%A4%EB%A7%88%EC%9D%BC-%EB%86%8D%EB%8B%B4%EA%B3%B0-%ED%8F%AC%ED%86%A0%EC%97%94hd/ar-AA2kgk6J",
+      "resolvedArticleHost": "www.msn.com",
+      "fetchedAt": "2026-12-25T06:08:35.660Z",
+      "statusCode": 200,
+      "errorCode": ""
+    }
+  },
+  {
+    "id": "d960ef5b31b3ec5383f4",
+    "title": "[포토S] 엔믹스 해원, 살 쪽 빠진 얼굴",
+    "url": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%ED%8F%AC%ED%86%A0s-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%82%B4-%EC%AA%BD-%EB%B9%A0%EC%A7%84-%EC%96%BC%EA%B5%B4/ar-AA2kffaq",
+    "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%ED%8F%AC%ED%86%A0s-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%82%B4-%EC%AA%BD-%EB%B9%A0%EC%A7%84-%EC%96%BC%EA%B5%B4/ar-AA2kffaq",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2e0865932d429a94452926a687c836&url=https%3a%2f%2fwww.msn.com%2fko-kr%2fentertainment%2f%25EC%259C%25A0%25EB%25AA%2585-%25EC%259D%25B8%25EC%2582%25AC%2f%25ED%258F%25AC%25ED%2586%25A0s-%25EC%2597%2594%25EB%25AF%25B9%25EC%258A%25A4-%25ED%2595%25B4%25EC%259B%2590-%25EC%2582%25B4-%25EC%25AA%25BD-%25EB%25B9%25A0%25EC%25A7%2584-%25EC%2596%25BC%25EA%25B5%25B4%2far-AA2kffaq&c=9708173504799668472&mkt=ko-kr",
+    "publisherHost": "www.msn.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%ED%95%B4%EC%9B%90%20%EC%97%94%EB%AF%B9%EC%8A%A4&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2e0865932d429a94452926a687c836&url=https%3a%2f%2fwww.msn.com%2fko-kr%2fentertainment%2f%25EC%259C%25A0%25EB%25AA%2585-%25EC%259D%25B8%25EC%2582%25AC%2f%25ED%258F%25AC%25ED%2586%25A0s-%25EC%2597%2594%25EB%25AF%25B9%25EC%258A%25A4-%25ED%2595%25B4%25EC%259B%2590-%25EC%2582%25B4-%25EC%25AA%25BD-%25EB%25B9%25A0%25EC%25A7%2584-%25EC%2596%25BC%25EA%25B5%25B4%2far-AA2kffaq&c=9708173504799668472&mkt=ko-kr",
+        "articleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%ED%8F%AC%ED%86%A0s-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%82%B4-%EC%AA%BD-%EB%B9%A0%EC%A7%84-%EC%96%BC%EA%B5%B4/ar-AA2kffaq",
+        "host": "www.msn.com"
+      }
+    ],
+    "publishedAt": "2026-12-23T22:14:00.000Z",
+    "description": "2026 SBS 가요대전 30th 레드카펫 행사가 24일 오후 경기도 고양시 일산 킨텍스에서 열렸다. 엔믹스 해원이 포즈를 취하고 있다.",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "SPOTV NEWS on MSN",
+    "discoverySource": "bing-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "thumbnailMetaFetch": {
+      "status": "missing",
+      "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%ED%8F%AC%ED%86%A0s-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%82%B4-%EC%AA%BD-%EB%B9%A0%EC%A7%84-%EC%96%BC%EA%B5%B4/ar-AA2kffaq",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%ED%8F%AC%ED%86%A0s-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%82%B4-%EC%AA%BD-%EB%B9%A0%EC%A7%84-%EC%96%BC%EA%B5%B4/ar-AA2kffaq",
+      "resolvedArticleHost": "www.msn.com",
+      "fetchedAt": "2026-12-25T06:08:35.660Z",
+      "statusCode": 200,
+      "errorCode": ""
+    }
   },
   {
     "id": "eff1bec9cda596636d58",
@@ -17026,6 +17541,24 @@
       "articleUrl": "https://www.newsen.com/news_view.php?uid=202612190851173510",
       "observedAt": "2026-12-20T01:03:25.899Z"
     }
+  },
+  {
+    "id": "eecc0547e7c92ee389ce",
+    "title": "엔믹스 해원 '본인이 봐도 예쁜 얼굴'[포토엔HD] - 네이트",
+    "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBjblhWWDVQeU1GRjQzOXctcjE5MkVOR2x0bHg5Zkt5M01TVmZjWTItdEJ6UnFLYmVMVHdzZFNxdFRpbXg0ZDYySGEyUmMyMllVTTVz?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://news.nate.com",
+    "publishedAt": "2026-12-19T00:02:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiU0FVX3lxTFBjblhWWDVQeU1GRjQzOXctcjE5MkVOR2x0bHg5Zkt5M01TVmZjWTItdEJ6UnFLYmVMVHdzZFNxdFRpbXg0ZDYySGEyUmMyMllVTTVz?oc=5\" target=\"_blank\">엔믹스 해원 '본인이 봐도 예쁜 얼굴'[포토엔HD]</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">네이트</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 4
   },
   {
     "id": "4325d0e761649ee9d1fd",
@@ -37770,6 +38303,24 @@
     }
   },
   {
+    "id": "19c5f5e166090e04061b",
+    "title": "엔믹스, 러블리 산타 요정들 - 비하인드",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5sckhDLVVIOGNxME92aThsQXZ0VFNWV3lKZjVLT3ExODd4MTlMYXZDbnY2akY3dktDNHFWVlRJc1ZWLTdjQ3JoNUw4OFhVcjBGdVR5bnRNMjYtcWFMODcxYUVtVTZCV2l4STY4b3Z3?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.behindpress.com",
+    "publishedAt": "2026-12-25T02:44:37.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTE5sckhDLVVIOGNxME92aThsQXZ0VFNWV3lKZjVLT3ExODd4MTlMYXZDbnY2akY3dktDNHFWVlRJc1ZWLTdjQ3JoNUw4OFhVcjBGdVR5bnRNMjYtcWFMODcxYUVtVTZCV2l4STY4b3Z3?oc=5\" target=\"_blank\">엔믹스, 러블리 산타 요정들</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">비하인드</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 2
+  },
+  {
     "id": "4238e77ccf5b05929165",
     "title": "NMIXX(엔믹스) - 인천 피날레 콘서트 261127 _ 'Papillon' - YouTube",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE14bkQ3aHhxNDUzTk1DZTFLWkJXVnZNUS1PaVJJY1BYSHRTZ21JUHV6dER4OVVYZ1FtcnBrSnhOMzl4UGxINEdNUnpreTVhQ3ZYdmhPU2xn?oc=5",
@@ -37878,6 +38429,96 @@
     "relevanceScore": 2
   },
   {
+    "id": "8e2b40fd0d60e1ae28cb",
+    "title": "에반·엔믹스 2관왕..‘디 어워즈 2027’ 인기상 8개 부문 수상자 확정 - 브레이크뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBfbGFLM3lrN2llRWFQNWJwb25WUUUwMVNFNW00RWJlOGl4bjRRM1RoZzlaRDZfZ3JuSENLS3JubUZLRFFVVFB2UA?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.breaknews.com",
+    "publishedAt": "2026-12-24T07:58:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiSEFVX3lxTFBfbGFLM3lrN2llRWFQNWJwb25WUUUwMVNFNW00RWJlOGl4bjRRM1RoZzlaRDZfZ3JuSENLS3JubUZLRFFVVFB2UA?oc=5\" target=\"_blank\">에반·엔믹스 2관왕..‘디 어워즈 2027’ 인기상 8개 부문 수상자 확정</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">브레이크뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 2
+  },
+  {
+    "id": "d5496f23cff293f459d4",
+    "title": "해원, 농담곰은 잠시 안녕 - 데일리안",
+    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPZDdvcTFEUmFrY0ZaZXRWci1aZy1kcDE3aEhucHFqTkYySUVnRlJTRFhyUW5ScHdpT1gxZDRyZTQ2S0N3TXhMcURsazJTSmpiNi1oQjN0UkZ2VzZNaXdEOG45UjBfb25zRGRRaDdsdXd4SHpPdXJTWlZmQ2czQWt1T2wyZ0VaQWJTR1YtVWc3ZVVYLWxabWtoMDdwUlZSS0k2eFhob2RtSW95Nnl0dUdkdEV1d3VXeWI0UVlWbW0yRkE5NnVsTWJSeWRYc3cwdw?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.dailian.co.kr",
+    "publishedAt": "2026-12-24T07:27:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMizgFBVV95cUxPZDdvcTFEUmFrY0ZaZXRWci1aZy1kcDE3aEhucHFqTkYySUVnRlJTRFhyUW5ScHdpT1gxZDRyZTQ2S0N3TXhMcURsazJTSmpiNi1oQjN0UkZ2VzZNaXdEOG45UjBfb25zRGRRaDdsdXd4SHpPdXJTWlZmQ2czQWt1T2wyZ0VaQWJTR1YtVWc3ZVVYLWxabWtoMDdwUlZSS0k2eFhob2RtSW95Nnl0dUdkdEV1d3VXeWI0UVlWbW0yRkE5NnVsTWJSeWRYc3cwdw?oc=5\" target=\"_blank\">해원, 농담곰은 잠시 안녕</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">데일리안</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 2
+  },
+  {
+    "id": "c51ad05f757a20501646",
+    "title": "[포토] 엔믹스 '실력도 미모도 육각형 여신들' - 싱글리스트",
+    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9KMDktWGx5R1dvSHRzMy1pTVRfeV9YUE56NGREUHRhY1BWXzk3dmxYSVI0VzdLMml2Wi1lMENpMDA1QVE0cktKeWV6VEFHdEhSTjRTWTdNS2dya21ONUdkdURwU2Z2UQ?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.slist.kr",
+    "publishedAt": "2026-12-24T07:26:25.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZkFVX3lxTE9KMDktWGx5R1dvSHRzMy1pTVRfeV9YUE56NGREUHRhY1BWXzk3dmxYSVI0VzdLMml2Wi1lMENpMDA1QVE0cktKeWV6VEFHdEhSTjRTWTdNS2dya21ONUdkdURwU2Z2UQ?oc=5\" target=\"_blank\">[포토] 엔믹스 '실력도 미모도 육각형 여신들'</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">싱글리스트</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 2
+  },
+  {
+    "id": "d6c2d863e555ea67ddc3",
+    "title": "[포토] 엔믹스 '산타 요정들의 크리스마스 소원 빌기' - 싱글리스트",
+    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5oeU5qRHlSWmlMNGcxUE5VUE10ZkNzbk1qcENSOWMtcDdLOFYtUHMwWU8xalBaQ3dmTURLTWE5Yl9JTl9SOHVCRmx0eEw5cFBBbHVSV0Vya0l5QUZDcHk3amROalJPZw?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.slist.kr",
+    "publishedAt": "2026-12-24T07:25:09.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZkFVX3lxTE5oeU5qRHlSWmlMNGcxUE5VUE10ZkNzbk1qcENSOWMtcDdLOFYtUHMwWU8xalBaQ3dmTURLTWE5Yl9JTl9SOHVCRmx0eEw5cFBBbHVSV0Vya0l5QUZDcHk3amROalJPZw?oc=5\" target=\"_blank\">[포토] 엔믹스 '산타 요정들의 크리스마스 소원 빌기'</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">싱글리스트</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 2
+  },
+  {
+    "id": "c62a613621eb79db9297",
+    "title": "입장하는 해원 - 연합뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9VbFZOUkxiXzFkcUdrblFGRmtONUQ0WHJVUDZtc1FZeUkyejd0VHBvSGdfX0xZRDZPcDktc1ZRV2NNN1UxaU96cy1PbmR6SVhHMDYyY2dCSV9oMDTSAWBBVV95cUxNa2ZnX1l3azBhMzNqd0xFMF9ZbENvYUJFQTlXWllSTXc1Wm5ndG94WDhhZXlMbmVTeHhGcHNwZkhsOVI1MzhWam9VUWFVNlZpbTltYnZYS0VwUTk0a2VwRV8?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.yna.co.kr",
+    "publishedAt": "2026-12-24T07:01:30.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiW0FVX3lxTE9VbFZOUkxiXzFkcUdrblFGRmtONUQ0WHJVUDZtc1FZeUkyejd0VHBvSGdfX0xZRDZPcDktc1ZRV2NNN1UxaU96cy1PbmR6SVhHMDYyY2dCSV9oMDTSAWBBVV95cUxNa2ZnX1l3azBhMzNqd0xFMF9ZbENvYUJFQTlXWllSTXc1Wm5ndG94WDhhZXlMbmVTeHhGcHNwZkhsOVI1MzhWam9VUWFVNlZpbTltYnZYS0VwUTk0a2VwRV8?oc=5\" target=\"_blank\">입장하는 해원</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">연합뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 2
+  },
+  {
     "id": "1f4d53cd567f586832f1",
     "title": "[엔믹스] 뀨아즈가 말아주는 스온잇 l NMIXX 1ST WORLD TOUR EPISODE 1 ZERO FRONTIER FINALE IN INCHEON - YouTube",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBxbUFWVm1QalRMUGxMYWt4T3FhMjhId0wtTk50VWdSbGhSUnh6YVBFbDdIV2VUWnJ0R3lSSnctSnFtdzlqSFNvOEhxbEY2bzltU251OUpn?oc=5",
@@ -37900,6 +38541,24 @@
     "discoveryUrl": "",
     "candidateSource": "",
     "thumbnailMetaFetch": null
+  },
+  {
+    "id": "e4e15c8ec9d25e1c856e",
+    "title": "[TF초점] 릴리 무반주에 '역주행 딸깍'…엔믹스의 묵직한 뒷심 - 더팩트",
+    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1LYlBoNTRiSTNhUmw3WjVCQjQ1eW9tMzNLd2x3YURhaExxUW5iNGdDVGc4YXAzSTZ5QlhXM3ZEMTF0aDBHQ2NFem01R1Q0cnRRdW9FLXA5WdIBV0FVX3lxTE1LYlBoNTRiSTNhUmw3WjVCQjQ1eW9tMzNLd2x3YURhaExxUW5iNGdDVGc4YXAzSTZ5QlhXM3ZEMTF0aDBHQ2NFem01R1Q0cnRRdW9FLXA5WQ?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://m.tf.co.kr",
+    "publishedAt": "2026-12-23T22:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE1LYlBoNTRiSTNhUmw3WjVCQjQ1eW9tMzNLd2x3YURhaExxUW5iNGdDVGc4YXAzSTZ5QlhXM3ZEMTF0aDBHQ2NFem01R1Q0cnRRdW9FLXA5WdIBV0FVX3lxTE1LYlBoNTRiSTNhUmw3WjVCQjQ1eW9tMzNLd2x3YURhaExxUW5iNGdDVGc4YXAzSTZ5QlhXM3ZEMTF0aDBHQ2NFem01R1Q0cnRRdW9FLXA5WQ?oc=5\" target=\"_blank\">[TF초점] 릴리 무반주에 '역주행 딸깍'…엔믹스의 묵직한 뒷심</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">더팩트</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 2
   },
   {
     "id": "a0831937867d6089e37a",
@@ -38644,6 +39303,24 @@
     "relevanceScore": 2
   },
   {
+    "id": "916da7432f4d145361b6",
+    "title": "엔믹스 배이 ‘힐끔’[포토엔HD] - 뉴스엔",
+    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBpRG1tVEE5NVBqVk54MGFYemJuakF4ZXJ3YklDWFNNeXdsWHA3SHlYUDJnd2lQaVJ0aDVNRU9fTjhvcm1yeGhvNUJ3cTBNT1FRa1p3bkRuOFk5dG1DRmd0aElPNmE3WUlO?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://m.newsen.com",
+    "publishedAt": "2026-12-19T00:08:36.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiaEFVX3lxTFBpRG1tVEE5NVBqVk54MGFYemJuakF4ZXJ3YklDWFNNeXdsWHA3SHlYUDJnd2lQaVJ0aDVNRU9fTjhvcm1yeGhvNUJ3cTBNT1FRa1p3bkRuOFk5dG1DRmd0aElPNmE3WUlO?oc=5\" target=\"_blank\">엔믹스 배이 ‘힐끔’[포토엔HD]</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">뉴스엔</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 2
+  },
+  {
     "id": "9bbc8bcac17fb66c059b",
     "title": "엔믹스 설윤 ‘디즈니 공주님’[포토엔HD] - 뉴스엔",
     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5rVjlpdGNlamFjLVZMVG94QTJwemJ2a3p0emFhdjVmanZOb3MwNzJWTXJxZndiVXVPUWp2eGtTM3AtSDNJYllSV3Nha29FTmRMdENJYkhjcUU0NFB3VXFtU3hCU25JU1cySGZCM1pPN1BXRTZ5N0xYX21UNA?oc=5",
@@ -39317,6 +39994,42 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "c7e1f43693c0bca255af",
+    "title": "엔믹스, 日 나고야 데뷔 쇼케이스 성료 - bnt뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1rUTBJNmpzOVZ5T3k1YmZQN245ejg5VzJONEZiRV9FOVpoR0Z3aXlrX3hZNWNaUnlTT0xXSm1TV0RPc25sNlFwdHlKTHNrb3RHVjdJVWVucEVHR0JZM3prbHctaDE?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.bntnews.co.kr",
+    "publishedAt": "2026-12-16T08:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE1rUTBJNmpzOVZ5T3k1YmZQN245ejg5VzJONEZiRV9FOVpoR0Z3aXlrX3hZNWNaUnlTT0xXSm1TV0RPc25sNlFwdHlKTHNrb3RHVjdJVWVucEVHR0JZM3prbHctaDE?oc=5\" target=\"_blank\">엔믹스, 日 나고야 데뷔 쇼케이스 성료</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">bnt뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 NMIXX",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 2
+  },
+  {
+    "id": "f7b1665c94c1da9e8d5e",
+    "title": "엔믹스 \"유니폼 입고 안무\"…이스타항공 새 유니폼 '활동성' 인증 - 뉴스1",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5aVkFCVWlJSjZnOS1TNHpCYm5xbXEzS0FrdVpnMmxDV09pdC1IcGNOZFc5TEJpNWFQSGoyNG4zVVZuOC0zR2NRSE00UmpxSjFaYUs2bldSRnktY1lHUzRSektJU28?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.news1.kr",
+    "publishedAt": "2026-12-16T08:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE5aVkFCVWlJSjZnOS1TNHpCYm5xbXEzS0FrdVpnMmxDV09pdC1IcGNOZFc5TEJpNWFQSGoyNG4zVVZuOC0zR2NRSE00UmpxSjFaYUs2bldSRnktY1lHUzRSektJU28?oc=5\" target=\"_blank\">엔믹스 \"유니폼 입고 안무\"…이스타항공 새 유니폼 '활동성' 인증</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">뉴스1</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 2
   },
   {
     "id": "c687446ea7a115e54438",
@@ -40529,6 +41242,30 @@
       "resolvedImageHost": "image.newsis.com"
     },
     "thumbnailMetaCandidates": []
+  },
+  {
+    "id": "69faaaf69c3588588c0e",
+    "title": "엔믹스, 美 빌보드 ‘2026 베스트 노래 100선’ K팝 걸그룹 유일 선정 - 브레이크뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5tVGxZSnFHZVd3YkpIWlBHUEQyeExpOTlKdjNxSkczcXpBdVItcTFwQ0xsSFRKa2dGYTdiSF83N19xLVRQRWJlNA?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.breaknews.com",
+    "publishedAt": "2026-12-11T01:13:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiSEFVX3lxTE5tVGxZSnFHZVd3YkpIWlBHUEQyeExpOTlKdjNxSkczcXpBdVItcTFwQ0xsSFRKa2dGYTdiSF83N19xLVRQRWJlNA?oc=5\" target=\"_blank\">엔믹스, 美 빌보드 ‘2026 베스트 노래 100선’ K팝 걸그룹 유일 선정</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">브레이크뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": "",
+    "thumbnailMetaFetch": null
   },
   {
     "id": "2d72182860e5bd369cf4",
@@ -56179,6 +56916,24 @@
     "relevanceScore": 0
   },
   {
+    "id": "9e7cdae9648cbd55324e",
+    "title": "가을철 각질제거, 피부 유형에 따라 다르다 - bnt뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBDcThRN1djM0hfN3JvV0hrazZHSUVTVXAzLTFtLXV1M2JfVG90cS1XblMzOEdyNHQ3bkRXT1l4OV9pT3ZKNVctQk50UE5vQWc1OF9QY2k2LU1ZWE9ReDlMRVMyMC0?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.bntnews.co.kr",
+    "publishedAt": "2026-12-24T09:35:56.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTFBDcThRN1djM0hfN3JvV0hrazZHSUVTVXAzLTFtLXV1M2JfVG90cS1XblMzOEdyNHQ3bkRXT1l4OV9pT3ZKNVctQk50UE5vQWc1OF9QY2k2LU1ZWE9ReDlMRVMyMC0?oc=5\" target=\"_blank\">가을철 각질제거, 피부 유형에 따라 다르다</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">bnt뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
     "id": "b6c75d547611392ea490",
     "title": "⚠️깜빡이 없음 - YouTube",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5RM2VmbG9TX2tQOE85QlNOeFN1ejBLYVkxLXNxNzB1MFpnUUNfV2tOWWx4b3FxbmFwbVBtUUczNWN4OUxqLVg0ajN5TDJSNV92VS1HNHhB?oc=5",
@@ -56644,7 +57399,12 @@
     "query": "오해원 사진",
     "discoveredAt": "2026-12-24T15:40:01.564Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "79a687886eaa1f2da7c1",
@@ -56770,7 +57530,12 @@
     "query": "오해원 사진",
     "discoveredAt": "2026-12-24T15:40:01.564Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "a072e38766e79ea37631",
@@ -56863,6 +57628,24 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "450fb62dfacef00f7627",
+    "title": "진성→박군… 토탈셋 패밀리 콘서트 관람 포인트 공개 - bnt뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAwNVV6S3RMQ05pRDdJNno0UFNKUlgyMVE0Q3FUYjZTQTlFVTkzR1VMRlV3WWdFeHV6cHhMLUhLNGZkM3ZORTNWeDVaQi11S0JlcVYwZ1NUYkcyVkhueDEtNnVHWVM?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.bntnews.co.kr",
+    "publishedAt": "2026-12-23T04:40:59.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTFAwNVV6S3RMQ05pRDdJNno0UFNKUlgyMVE0Q3FUYjZTQTlFVTkzR1VMRlV3WWdFeHV6cHhMLUhLNGZkM3ZORTNWeDVaQi11S0JlcVYwZ1NUYkcyVkhueDEtNnVHWVM?oc=5\" target=\"_blank\">진성→박군… 토탈셋 패밀리 콘서트 관람 포인트 공개</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">bnt뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 0
   },
   {
     "id": "7918001d6381a7b35440",
@@ -58721,6 +59504,24 @@
     "relevanceScore": 0
   },
   {
+    "id": "9d6a6e7737c06cc3a846",
+    "title": "크래시2, 최종회 관전 포인트 3 - bnt뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5oVXpwcWRERUJrTUowVGNIdVlJUEx2S29DSHR2WVQ2RXI4Z2otbVcyM1ZJUnNFb2c4dXdMb0ZqMG9zT1d5V0NudW9oRzBvLVdTYmw0Wk1NeDhFaDR0VzlySDBoMEs?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.bntnews.co.kr",
+    "publishedAt": "2026-12-21T23:10:35.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE5oVXpwcWRERUJrTUowVGNIdVlJUEx2S29DSHR2WVQ2RXI4Z2otbVcyM1ZJUnNFb2c4dXdMb0ZqMG9zT1d5V0NudW9oRzBvLVdTYmw0Wk1NeDhFaDR0VzlySDBoMEs?oc=5\" target=\"_blank\">크래시2, 최종회 관전 포인트 3</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">bnt뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
     "id": "45b38a19058c1c621f2f",
     "title": "리센느, 놀이기구 타기 전과 후가 이렇게 다르다고? | 안원잘부 · 리센느닷없이 웃긴 장면 10선 - YouTube",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1tNWh5OUpqWXBGeElyVjAyTExJXzR6cVF0YVpSdXNzVXplTWstX095a21waUEzOF9IekhzS0lkWkp5RXJQOHlBN1lNMXRqY3lvallfNmR3?oc=5",
@@ -60504,7 +61305,12 @@
     "query": "오해원 사진",
     "discoveredAt": "2026-12-24T15:40:01.564Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "4dc3f46621a26ab11409",
@@ -60878,6 +61684,24 @@
     "candidateSource": ""
   },
   {
+    "id": "2405579cf64f424ad703",
+    "title": "겨울 '비니', 더 스타일리시하게 - bnt뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9ObmxlbndtaElXOEs5dDZ3b0lkZ3JnbnJmUF9wdnlxWHFOOEVieVB5MFhRUlozcUhjWWNmRmpOYWRmNkxRVllTellab1BCTGtrUkhFZUZpbFpKdzJaa2lNZmNkOUg?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.bntnews.co.kr",
+    "publishedAt": "2026-12-18T00:38:35.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE9ObmxlbndtaElXOEs5dDZ3b0lkZ3JnbnJmUF9wdnlxWHFOOEVieVB5MFhRUlozcUhjWWNmRmpOYWRmNkxRVllTellab1BCTGtrUkhFZUZpbFpKdzJaa2lNZmNkOUg?oc=5\" target=\"_blank\">겨울 '비니', 더 스타일리시하게</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">bnt뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
     "id": "08711dca8a46c4b74791",
     "title": "언제또이걸볼까 #윈터 #에스파 #aespa #WINTER - YouTube",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE91UW9iNWJ4ZWJ5RkVhT1k4V056a2hUYkMxbmY5Qk9UUjh4dDRtRTVoZTA5ZnNTYUhUNEd3cFAyc1RzNEgyNXNPbkFwaFo5dWsxb3hSV2NR?oc=5",
@@ -60981,6 +61805,24 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "dfb2e039a1adb70da397",
+    "title": "'2026 한국방송진행자의 밤' KFBA 회원들이 직접 선보인 '웨딩드레스 쇼' - bnt뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9IODFYd01HUDZiVzhNYU1GRk9LMk1famJJam45S3dqSWptWGJobkRkZS1hYU51OGl1Q1VLTWc5TnlWT1R1ZVFPLUE1QWZrV2h0MHJkQ2hRTFRhTlVjMEduY3hNRXI?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.bntnews.co.kr",
+    "publishedAt": "2026-12-17T17:36:33.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE9IODFYd01HUDZiVzhNYU1GRk9LMk1famJJam45S3dqSWptWGJobkRkZS1hYU51OGl1Q1VLTWc5TnlWT1R1ZVFPLUE1QWZrV2h0MHJkQ2hRTFRhTlVjMEduY3hNRXI?oc=5\" target=\"_blank\">'2026 한국방송진행자의 밤' KFBA 회원들이 직접 선보인 '웨딩드레스 쇼'</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">bnt뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 0
   },
   {
     "id": "cc01e7755f2cbfdf9b6f",
@@ -61398,6 +62240,24 @@
     "candidateSource": ""
   },
   {
+    "id": "88202987fc8642d1a952",
+    "title": "'라디오스타' 여에스더·쌈디·최홍만·창민 출연 예고 (라스) - bnt뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1pSXp1b3hvWG1sTFlPc1JmWkw4NTFtZjc5WUdSeG8tc2FJQlhJTmFINUlucTlsVGZTbDBZS0pvUGpZQThMT3hiV2pUdUVxeGtaS25pYVBnQndNa1l5cEhkZG9TX20?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.bntnews.co.kr",
+    "publishedAt": "2026-12-17T00:28:46.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE1pSXp1b3hvWG1sTFlPc1JmWkw4NTFtZjc5WUdSeG8tc2FJQlhJTmFINUlucTlsVGZTbDBZS0pvUGpZQThMT3hiV2pUdUVxeGtaS25pYVBnQndNa1l5cEhkZG9TX20?oc=5\" target=\"_blank\">'라디오스타' 여에스더·쌈디·최홍만·창민 출연 예고 (라스)</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">bnt뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
     "id": "1d9f312d838b5c2f39a9",
     "title": "'47세 둘째 득남' 탕웨이, 출산 5개월 만에 여신 미모…체크룩으로 뽐낸 '우아함' - Chosunbiz",
     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOM1ZqeHRLYTVKREx6MGh5QXJjZl9NNEhzQ0h2WTFXYzlDc0ZHdkdtclpnMGxNV2EySGU2enVzQWpxWDROSjFkZ1BBaEQ2emlESUNvY19zdHhScEpVdW5lMG9nM0xFRU8xM09iTlFBTmxtXzREbVQ5a0pGMEtCNTFmOWdhTnhDTHlRXzFyeVRETFhheWPSAacBQVVfeXFMTmVtNng3NHV4QVpVVFA2TmYtUHQtX3VSMGx4RHdiNWRqM1pvNzNVeXhrUElOMlY1bVZ6eFNUS3RzUDhYejNKUVpUcXd1NjJBX1F2VnNBc05HQ3ZqSnhBM2YxMkJSVmpxdkZ1OWNsSkRBZG5hMXlKem1SOTJlcmE3ZURiV25JYmVQcFNUcGkyX09RWGd4R1NGdUhUTEo2NXVmQmlKS1ZzYUk?oc=5",
@@ -61460,6 +62320,24 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "3da632c6aaa2e2e70125",
+    "title": "건강한가요, 박민수 23kg 감량 근황 - bnt뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1JTWZiWTRIV3VBb0hyamVzWW0xTWZ5NTdTLVo2NF9mSmtxanlZd2cwQlBNUzRZSHRES25FQmlZY2lCaHBvanJpYjlzV0lvSEhBQzVlRXlXM1RUbFdTZEYxR1BscGM?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.bntnews.co.kr",
+    "publishedAt": "2026-12-16T08:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE1JTWZiWTRIV3VBb0hyamVzWW0xTWZ5NTdTLVo2NF9mSmtxanlZd2cwQlBNUzRZSHRES25FQmlZY2lCaHBvanJpYjlzV0lvSEhBQzVlRXlXM1RUbFdTZEYxR1BscGM?oc=5\" target=\"_blank\">건강한가요, 박민수 23kg 감량 근황</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">bnt뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 0
   },
   {
     "id": "d3c96040bb4c9bbc8e76",
@@ -62224,6 +63102,42 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "b5a9ca170e7b596e0134",
+    "title": "신인감독 김연경2, 부산 팝업 개최 - bnt뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5melpJdVc1TWdNTjk1MVk1QnZhaFZLUEtUUVZJdlNVeV9UczBtckNZaWpneXY3QUU0VjFndDA1cUFlbXRSdjZpZk1aY3Z0alh5SWlnanh4T1ZfV3NHMjZwVnhrV1Q?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.bntnews.co.kr",
+    "publishedAt": "2026-12-14T08:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE5melpJdVc1TWdNTjk1MVk1QnZhaFZLUEtUUVZJdlNVeV9UczBtckNZaWpneXY3QUU0VjFndDA1cUFlbXRSdjZpZk1aY3Z0alh5SWlnanh4T1ZfV3NHMjZwVnhrV1Q?oc=5\" target=\"_blank\">신인감독 김연경2, 부산 팝업 개최</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">bnt뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
+    "id": "47fa5f7bd17c03fc5d98",
+    "title": "복면가왕 황금마스크, 이사배 정체 공개 - bnt뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5FUlFYUWpHTWYyV0lZYjR0emt2c3dWNUl6a04zMUZwaXZ0NHpYSlVrclpWNlJaMlEzbW81ODRITEdtZ05uTTNaaEJ5S3lwQ3ZWS1FfR3dydW5XcThQV2dWT05JUDM?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.bntnews.co.kr",
+    "publishedAt": "2026-12-14T08:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE5FUlFYUWpHTWYyV0lZYjR0emt2c3dWNUl6a04zMUZwaXZ0NHpYSlVrclpWNlJaMlEzbW81ODRITEdtZ05uTTNaaEJ5S3lwQ3ZWS1FfR3dydW5XcThQV2dWT05JUDM?oc=5\" target=\"_blank\">복면가왕 황금마스크, 이사배 정체 공개</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">bnt뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 0
   },
   {
     "id": "3a9ae295365e04c271a7",
@@ -64004,6 +64918,42 @@
     "relevanceScore": 0
   },
   {
+    "id": "88a9c57147591f571253",
+    "title": "가족계획 시즌2, 공개일은 - bnt뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE41Q1R3Nmc2c2FHdVBXcFJXd0prOXhtVjN2QkZJM2N1Q1VYbzRsa2l4MG5Wckl6ZzNoU3JQbjlSQVIzSGk1N1RZZkE0bHJlaGVCaE9ZM0U3bFFNYXFzNUp6TEowMGM?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.bntnews.co.kr",
+    "publishedAt": "2026-12-10T08:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE41Q1R3Nmc2c2FHdVBXcFJXd0prOXhtVjN2QkZJM2N1Q1VYbzRsa2l4MG5Wckl6ZzNoU3JQbjlSQVIzSGk1N1RZZkE0bHJlaGVCaE9ZM0U3bFFNYXFzNUp6TEowMGM?oc=5\" target=\"_blank\">가족계획 시즌2, 공개일은</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">bnt뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
+    "id": "fc6c29a5d662e7594e29",
+    "title": "욕망의 덫, 76회 줄거리·예고 - bnt뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5CSzk3T2tnd2NacjVXUXByUlJkV0N3U1hQTlRIVmFlbEZyNktTci0ySUxKeWxtVHhKUGh4eDMwZmtnWV9SWXdNbHJXbTFWdUZOT1lmekk1b290bUxEWHktZUNIb0M?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.bntnews.co.kr",
+    "publishedAt": "2026-12-10T08:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE5CSzk3T2tnd2NacjVXUXByUlJkV0N3U1hQTlRIVmFlbEZyNktTci0ySUxKeWxtVHhKUGh4eDMwZmtnWV9SWXdNbHJXbTFWdUZOT1lmekk1b290bUxEWHktZUNIb0M?oc=5\" target=\"_blank\">욕망의 덫, 76회 줄거리·예고</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">bnt뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
     "id": "1b1082d3daf3ab6d6ac1",
     "title": "‘시민대면 VS 의회참석’…윤난실 부시장, 의원과 '설전' - 뉴시스",
     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE50TmFXU1g1UmxMMU5zeW5lbnVpVXZtbHpoc01kQTZIeUlJbmRzRFgzMUQ5SEtVRFd1ZU83TE5TWjYwcXVRRktTUGIwTW1tSzdPWDllenItS09FWlFxcE1rWtIBeEFVX3lxTE5PdGtPUjItOG1UajJOZmJJdnJaeG5hV1lONnZQbG9XOG8zZ0xnMk5MemxER2g4MDZsMVBoWU5wOVZJSHZFNFlOWWM2Zm1WZndWS2RqUGcwVW0tMmNPdWxRa3U0ZEVfRFB3UzVjejFtZWM2UG9zZDBvNw?oc=5",
@@ -64469,7 +65419,12 @@
     "query": "오해원 사진",
     "discoveredAt": "2026-12-24T15:40:01.564Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "a57b9da78099098e5365",
@@ -64990,6 +65945,24 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "45976bc0a03217e62baa",
+    "title": "음문석 공개 청혼, 예비신부 누구 - bnt뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE82OWZPZWNjUVI0NjNiV005SjA1eHVYX055dTVyZVZYQ1B6SHk2azNCc2c5Um9nUE5EbzNyU2FrTHN5UE9CazRHQUJPTUFwai1UOEVGUkY0YnJwZ1k2Wm5xczczeXo?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.bntnews.co.kr",
+    "publishedAt": "2026-12-08T08:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE82OWZPZWNjUVI0NjNiV005SjA1eHVYX055dTVyZVZYQ1B6SHk2azNCc2c5Um9nUE5EbzNyU2FrTHN5UE9CazRHQUJPTUFwai1UOEVGUkY0YnJwZ1k2Wm5xczczeXo?oc=5\" target=\"_blank\">음문석 공개 청혼, 예비신부 누구</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">bnt뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 0
   },
   {
     "id": "3934822d4d9503c66915",
@@ -66079,6 +67052,24 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "7065f7ca89c960bc43c8",
+    "title": "박준용 UFC 경기 중계 일정 - bnt뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE80ejN6dXhiLTBBQU9nMXJuZE5XQWkyLU8yOUhqbmtOUl9sQXZXUEljajJUc0ltM29BSDdJSGhDdzNXZlFlOW5PVzFSVmFUZ2E0ZWhQcnpEWXd1c2w3NHU4SWlCQUI?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.bntnews.co.kr",
+    "publishedAt": "2026-12-05T08:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE80ejN6dXhiLTBBQU9nMXJuZE5XQWkyLU8yOUhqbmtOUl9sQXZXUEljajJUc0ltM29BSDdJSGhDdzNXZlFlOW5PVzFSVmFUZ2E0ZWhQcnpEWXd1c2w3NHU4SWlCQUI?oc=5\" target=\"_blank\">박준용 UFC 경기 중계 일정</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">bnt뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 0
   },
   {
     "id": "afdce6af9e25947267f5",
@@ -67719,6 +68710,24 @@
     "relevanceScore": 0
   },
   {
+    "id": "5ad21a5d828cde56f0e4",
+    "title": "'어벤져스 둠스데이' 크리스 헴스워스, 친딸과 재회 - bnt뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5haHhsXy0wTXg3cGdMdU5uNFJEWEhMa3B3Vkx1M3J5QVRlRTZTRjk4bWpQUWpyRWdsTmpwNzYyZ2VSSUJJZ3I3Q2VXVTJXb1FYblJ5bGFKVGVkOFhmUDZtck95dUk?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.bntnews.co.kr",
+    "publishedAt": "2026-12-02T08:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE5haHhsXy0wTXg3cGdMdU5uNFJEWEhMa3B3Vkx1M3J5QVRlRTZTRjk4bWpQUWpyRWdsTmpwNzYyZ2VSSUJJZ3I3Q2VXVTJXb1FYblJ5bGFKVGVkOFhmUDZtck95dUk?oc=5\" target=\"_blank\">'어벤져스 둠스데이' 크리스 헴스워스, 친딸과 재회</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">bnt뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
     "id": "e7db71757e8aedbf8911",
     "title": "추경호 1심 무죄 '계엄해제 표결 방해' 2심 서울고법 형사1부 배당 - 뉴시스",
     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1sVDZGTlRsTVo5aFh5anJBako4d1cwanhvZlRzVnk2bDNFLVhzbEg5VXl3MG55bVhlZ0xWeDlsSGNGbHFJRURsb1RRaHVpTUFnZXRlT2Y3czlGZHpKV2NyaNIBeEFVX3lxTE43RW4yS3NDX21TcVVfNUk4MnZGRXhxLVdYWFhNYWJUOGhiczV5dERyQ0lzQ2xyOXllc2JmOUM4b0p4RFo2YloybmxmbTBac2U2ZUdEV0ZNUlo4d2QwcXkwNXJxZ2E4RW83ajdsQzJfUl9pLUpxemM3ag?oc=5",
@@ -68169,6 +69178,24 @@
     "candidateSource": ""
   },
   {
+    "id": "db2a89289f4e98baa09f",
+    "title": "임시연 '베스트크리에이터대상 틱톡크리에이터 부문 수상' [포토] - bnt뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE55WGZoOEhUSjBvdDNvM3lfMi1IQV9uaEtDcjBxTFhfNUFKOUhqWHduc3R0dVBadXFyTHBDSDk0Z0FWVnc4aXd4TFZnVjNLV3BUOVJFVlM1VEJPelU1YTFabWxFaks?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.bntnews.co.kr",
+    "publishedAt": "2026-12-01T08:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE55WGZoOEhUSjBvdDNvM3lfMi1IQV9uaEtDcjBxTFhfNUFKOUhqWHduc3R0dVBadXFyTHBDSDk0Z0FWVnc4aXd4TFZnVjNLV3BUOVJFVlM1VEJPelU1YTFabWxFaks?oc=5\" target=\"_blank\">임시연 '베스트크리에이터대상 틱톡크리에이터 부문 수상' [포토]</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">bnt뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
     "id": "e888358ec3d53748d818",
     "title": "ITZY 잇지 | 2026 그랜드 아너스 초이스 수상소감 | ICE CREAM | 2026 KGMA AWARD | 261108 | 4k60p - YouTube",
     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE42SVlWem9GYk9yZUxzTGUyN0l5YnVqNnd0TTBIZUJiNGNDQUFwUzdKNmtGRkR0X3IydndNS3hJWkYxM2xYSUhxZTlDNy10eGZZNTJhSVEyeUpUc1hWN1E?oc=5",
@@ -68584,6 +69611,24 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "dbcad3b716f32f863a63",
+    "title": "라이즈X플레이브, 컬래버 싱글 'Lowkey' 오늘 음원·MV 공개 - bnt뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1seVRnUkI2ZXppRXpKVDJfb2xlY3NtQ1FkOVJJMFhXS2loakdPQk9BeVRncUhGSFZKTjU4cGxUWl9NZ2ROb3ZDU3ZGOTVBQmREX21QSkxjTFpIVWZRTTlnZzRVZG4?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.bntnews.co.kr",
+    "publishedAt": "2026-11-30T08:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE1seVRnUkI2ZXppRXpKVDJfb2xlY3NtQ1FkOVJJMFhXS2loakdPQk9BeVRncUhGSFZKTjU4cGxUWl9NZ2ROb3ZDU3ZGOTVBQmREX21QSkxjTFpIVWZRTTlnZzRVZG4?oc=5\" target=\"_blank\">라이즈X플레이브, 컬래버 싱글 'Lowkey' 오늘 음원·MV 공개</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">bnt뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 0
   },
   {
     "id": "eb7186f810f12b126259",
@@ -69146,6 +70191,24 @@
     "relevanceScore": 0
   },
   {
+    "id": "86fe90e3e80d1a46108b",
+    "title": "그것이알고싶다, 창녕 아기 시신(그알) - bnt뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAxWlNMM2Rfek9IZ1hVLVlKYUpqeXdwQzBmalRhcnR5dl9TeVRLNUh4b0tjY0RtbjU3ZFFmemlla2FBS3J2djhFRDFTWWF2QTJHeDRuZVE2WDJCWFFtRExtSXBLbjA?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.bntnews.co.kr",
+    "publishedAt": "2026-11-28T08:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTFAxWlNMM2Rfek9IZ1hVLVlKYUpqeXdwQzBmalRhcnR5dl9TeVRLNUh4b0tjY0RtbjU3ZFFmemlla2FBS3J2djhFRDFTWWF2QTJHeDRuZVE2WDJCWFFtRExtSXBLbjA?oc=5\" target=\"_blank\">그것이알고싶다, 창녕 아기 시신(그알)</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">bnt뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
     "id": "5c319415ed8bc60249fa",
     "title": "이재명 대통령, ‘강릉 천연물 바이오 연구와 산업을 잇다’ 현안 관련 간담회 - 뉴시스",
     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5OeDZBcjF6elc1SVVTazhvbTNNMUNtUDlWaEt6SGNJYXVQNzZKTmZXRDhpRzZKTlIxZWlyOWw4czhpYUdIZFNTcjR3eC1uUVBzeUpDa281WVNQekV3WFAySQ?oc=5",
@@ -69548,6 +70611,24 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "2a1417752c545b0f5889",
+    "title": "선우용여, 젠슨 황 불륜 소식에 분노 “돈만 벌면 바람” - bnt뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9GN0RlTUpqd1FmM2FDSm93N1Vnbmx4ZXJPWlUydkFPTDdKdDVuMWxjNUwzNVppSWRsOC1McXZySzQ5M3VGSkxKaC02LWxlYTJVQ2lIc09tS1VQTUY4VHNQX2lNYWo?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.bntnews.co.kr",
+    "publishedAt": "2026-11-27T08:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE9GN0RlTUpqd1FmM2FDSm93N1Vnbmx4ZXJPWlUydkFPTDdKdDVuMWxjNUwzNVppSWRsOC1McXZySzQ5M3VGSkxKaC02LWxlYTJVQ2lIc09tS1VQTUY4VHNQX2lNYWo?oc=5\" target=\"_blank\">선우용여, 젠슨 황 불륜 소식에 분노 “돈만 벌면 바람”</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">bnt뉴스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "오해원 근황",
+    "discoveredAt": "2026-12-25T06:08:35.660Z",
+    "status": "candidate",
+    "relevanceScore": 0
   },
   {
     "id": "26c6f96f3a20d85179ac",
