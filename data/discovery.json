@@ -2785,7 +2785,12 @@
     "query": "오해원 사진",
     "discoveredAt": "2026-12-25T15:41:14.426Z",
     "status": "candidate",
-    "relevanceScore": 8
+    "relevanceScore": 8,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "79f1f373274b63a7de14",
@@ -8808,7 +8813,12 @@
     "query": "오해원 사진",
     "discoveredAt": "2026-12-25T15:41:14.426Z",
     "status": "candidate",
-    "relevanceScore": 6
+    "relevanceScore": 6,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "da500cff7f2523d23370",
@@ -9491,6 +9501,59 @@
       "url": "https://biz.chosun.com/resizer/v2/GQYDCNBWMM2TAMTEMEZWMYZRGY.png?auth=6fdcf6d49e9602bd12820699904ca8aa68b6e1e8779062f0d83f2eb5340425dc&width=650&height=341&smart=true",
       "articleUrl": "https://biz.chosun.com/en/en-entertainment/2026/12/10/LZ7KZJF3JBDBLPN3PRYQTHWD34/",
       "observedAt": "2026-12-11T01:31:02.655Z"
+    }
+  },
+  {
+    "id": "546a7f07b457452dca86",
+    "title": "Nmixx's Haewon Responds to Appearance Comments on Live Stream",
+    "url": "https://www.chosun.com/english/kpop-culture-en/2026/12/10/CJAHGZNSNFHSHCTRYDO22ZW57I/",
+    "publisherArticleUrl": "https://www.chosun.com/english/kpop-culture-en/2026/12/10/CJAHGZNSNFHSHCTRYDO22ZW57I/",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f57900ab54519af0265382a6ad93b&url=https%3a%2f%2fwww.chosun.com%2fenglish%2fkpop-culture-en%2f2026%2f12%2f10%2fCJAHGZNSNFHSHCTRYDO22ZW57I%2f&c=6229790863579516206&mkt=ko-kr",
+    "publisherHost": "www.chosun.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=NMIXX%20Haewon%20appearance&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f57900ab54519af0265382a6ad93b&url=https%3a%2f%2fwww.chosun.com%2fenglish%2fkpop-culture-en%2f2026%2f12%2f10%2fCJAHGZNSNFHSHCTRYDO22ZW57I%2f&c=6229790863579516206&mkt=ko-kr",
+        "articleUrl": "https://www.chosun.com/english/kpop-culture-en/2026/12/10/CJAHGZNSNFHSHCTRYDO22ZW57I/",
+        "host": "www.chosun.com"
+      }
+    ],
+    "publishedAt": "2026-12-10T10:05:00.000Z",
+    "description": "[OSEN=김채연 기자] Nmixx member Haewon did not hold back and responded to malicious comments pointing out her appearance. On the 6th, Haewon held a live broadcast through Nmixx's official YouTube channel ...",
+    "thumbnailUrl": "https://www.chosun.com/resizer/v2/GU4DINDEGM4DGMBYGUYGCNDCME.png?auth=62628170e8593829db7535404c06314fd3866fe05475f6a6a08cc02acbca1cd7&width=650&height=341&smart=true",
+    "thumbnailSource": "og:image",
+    "thumbnailCandidates": [],
+    "sourceName": "조선일보",
+    "discoverySource": "bing-news-rss",
+    "query": "NMIXX Haewon appearance",
+    "discoveredAt": "2026-12-26T05:58:38.543Z",
+    "status": "candidate",
+    "relevanceScore": 6,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://www.chosun.com/resizer/v2/GU4DINDEGM4DGMBYGUYGCNDCME.png?auth=62628170e8593829db7535404c06314fd3866fe05475f6a6a08cc02acbca1cd7&width=650&height=341&smart=true",
+        "source": "og:image",
+        "priority": 1
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://www.chosun.com/english/kpop-culture-en/2026/12/10/CJAHGZNSNFHSHCTRYDO22ZW57I/",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.chosun.com/english/kpop-culture-en/2026/12/10/CJAHGZNSNFHSHCTRYDO22ZW57I/",
+      "resolvedArticleHost": "www.chosun.com",
+      "fetchedAt": "2026-12-26T05:58:38.543Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "og:image",
+      "url": "https://www.chosun.com/resizer/v2/GU4DINDEGM4DGMBYGUYGCNDCME.png?auth=62628170e8593829db7535404c06314fd3866fe05475f6a6a08cc02acbca1cd7&width=650&height=341&smart=true",
+      "articleUrl": "https://www.chosun.com/english/kpop-culture-en/2026/12/10/CJAHGZNSNFHSHCTRYDO22ZW57I/",
+      "observedAt": "2026-12-26T05:58:38.543Z"
     }
   },
   {
@@ -10663,7 +10726,7 @@
     "id": "937b773eb419381da3d0",
     "title": "Haewon of NMIXX, from ‘skin-and-bones’ to eye hollows… Regarding the changed appearance, “Take care of your health”",
     "url": "https://sports.khan.co.kr/en/article/202610231530007",
-    "publisherArticleUrl": "https://sports.khan.co.kr/en/article/202610231530007",
+    "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/news/haewon-of-nmixx-from-skin-and-bones-to-eye-hollows-regarding-the-changed-appearance-take-care-of-your-health/ar-AA2fSXii",
     "sourceUrl": "",
     "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0521ab154742799db1c22930968c71&url=https%3a%2f%2fsports.khan.co.kr%2fen%2farticle%2f202610231530007&c=1238094118948107116&mkt=ko-kr",
     "publisherHost": "sports.khan.co.kr",
@@ -16716,6 +16779,59 @@
     "candidateSource": ""
   },
   {
+    "id": "cef29f98c0cecdf43479",
+    "title": "엔믹스, 러블리 산타 요정들",
+    "url": "https://www.behindpress.com/news/articleView.html?idxno=62071",
+    "publisherArticleUrl": "https://www.behindpress.com/news/articleView.html?idxno=62071",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f578f14814136971efbb53d6a880b&url=https%3a%2f%2fwww.behindpress.com%2fnews%2farticleView.html%3fidxno%3d62071&c=5370958593847115359&mkt=ko-kr",
+    "publisherHost": "www.behindpress.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%ED%95%B4%EC%9B%90%20%EC%97%94%EB%AF%B9%EC%8A%A4%20%EA%B8%B0%EC%82%AC&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f578f14814136971efbb53d6a880b&url=https%3a%2f%2fwww.behindpress.com%2fnews%2farticleView.html%3fidxno%3d62071&c=5370958593847115359&mkt=ko-kr",
+        "articleUrl": "https://www.behindpress.com/news/articleView.html?idxno=62071",
+        "host": "www.behindpress.com"
+      }
+    ],
+    "publishedAt": "2026-12-25T03:45:00.000Z",
+    "description": "[비하인드=김태석기자] 그룹 엔믹스(NMIXX, 릴리, 해원, 설윤, 배이, 지우, 규진)가 12월 24일 경기도 고양시 일산 킨텍스 제1전시장에서 열린 '2026 SBS 가요대전 30th' 레드카펫 행사에 참석했다.",
+    "thumbnailUrl": "https://cdn.behindpress.com/news/photo/202612/62071_83930_4339.jpg",
+    "thumbnailSource": "og:image",
+    "thumbnailCandidates": [],
+    "sourceName": "비하인드",
+    "discoverySource": "bing-news-rss",
+    "query": "해원 엔믹스 기사",
+    "discoveredAt": "2026-12-26T05:58:38.543Z",
+    "status": "candidate",
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://cdn.behindpress.com/news/photo/202612/62071_83930_4339.jpg",
+        "source": "og:image",
+        "priority": 1
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://www.behindpress.com/news/articleView.html?idxno=62071",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.behindpress.com/news/articleView.html?idxno=62071",
+      "resolvedArticleHost": "www.behindpress.com",
+      "fetchedAt": "2026-12-26T05:58:38.543Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "og:image",
+      "url": "https://cdn.behindpress.com/news/photo/202612/62071_83930_4339.jpg",
+      "articleUrl": "https://www.behindpress.com/news/articleView.html?idxno=62071",
+      "observedAt": "2026-12-26T05:58:38.543Z"
+    }
+  },
+  {
     "id": "378794095727d27905ab",
     "title": "안유진, 레이저포인터 테러 당해…생방송에 그대로 노출",
     "url": "https://www.newsis.com/view/NISX20261225_0003923943",
@@ -17429,6 +17545,24 @@
     "candidateSource": ""
   },
   {
+    "id": "1de8005b9b9629aa23de",
+    "title": "[사진]엔믹스 해원, 가녀린 몸매 - Chosunbiz",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPaVllSll6Q2xZRmRsWGlnWTdCQzliTllLRmdaOW01YWdLV0k3NXZ5TTJKb3VvNVRXelZwODkxbFdUbDBqT1RxMC0wU25xeW03XzRFTHVadTlSZFFLNWFqN3ZwSjNQZENNUWRQWHozN3ZWZnlDemkzaGNhMXhFSnpmbUVrV3h0bk0wSUxmR1gwbGg1U2dSbkVycVhGd9IBrwFBVV95cUxQSW12ZzR3Tmw4LVNlbkZiNHFoTHp0SnRiYWl2NUJVeHd2VmVQSE9nRF9oMjM1ZldXNkFveG10QkFiTEJxN2pudnZKeHRJUUI2M3lDTEhScUs5dXNNZ1QwZ1dLWDdkV1lpR3NGbDU4aXA2c2tEajlTV2JqN0pDeFZwOTQ4UjFyWVRtSW5Lc3dOeFZpR19DcU90YXJYTFdNWXkyUGt2akhSSERCOHN4LTJ3?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://biz.chosun.com",
+    "publishedAt": "2026-12-24T06:46:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMimwFBVV95cUxPaVllSll6Q2xZRmRsWGlnWTdCQzliTllLRmdaOW01YWdLV0k3NXZ5TTJKb3VvNVRXelZwODkxbFdUbDBqT1RxMC0wU25xeW03XzRFTHVadTlSZFFLNWFqN3ZwSjNQZENNUWRQWHozN3ZWZnlDemkzaGNhMXhFSnpmbUVrV3h0bk0wSUxmR1gwbGg1U2dSbkVycVhGd9IBrwFBVV95cUxQSW12ZzR3Tmw4LVNlbkZiNHFoTHp0SnRiYWl2NUJVeHd2VmVQSE9nRF9oMjM1ZldXNkFveG10QkFiTEJxN2pudnZKeHRJUUI2M3lDTEhScUs5dXNNZ1QwZ1dLWDdkV1lpR3NGbDU4aXA2c2tEajlTV2JqN0pDeFZwOTQ4UjFyWVRtSW5Lc3dOeFZpR19DcU90YXJYTFdNWXkyUGt2akhSSERCOHN4LTJ3?oc=5\" target=\"_blank\">[사진]엔믹스 해원, 가녀린 몸매</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Chosunbiz</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스 기사",
+    "discoveredAt": "2026-12-26T05:58:38.543Z",
+    "status": "candidate",
+    "relevanceScore": 4
+  },
+  {
     "id": "f9ee2acceb4115288666",
     "title": "[포토]엔믹스 해원, 성탄 윙크 - 일간스포츠",
     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE80ejRnZVh2RWhHT2E0NDdRTFBNd1VNdVNfY29RSFhXY1VVLUw1LVEyNTNZWE9nMVUyX3oyRTZDaU1wTFVOQkFGUnk4aEZSUzRfcE5lc2hfODl5c3c?oc=5",
@@ -17727,6 +17861,47 @@
       "resolvedArticleUrl": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EA%B0%80%EB%85%80%EB%A6%B0-%EB%AA%B8%EB%A7%A4/ar-AA2keZvz",
       "resolvedArticleHost": "www.msn.com",
       "fetchedAt": "2026-12-25T13:54:06.973Z",
+      "statusCode": 200,
+      "errorCode": ""
+    }
+  },
+  {
+    "id": "e8d85d4e1319c2cb4863",
+    "title": "[포토] 엔믹스 해원, 성탄 윙크",
+    "url": "https://www.msn.com/ko-kr/news/other/%ED%8F%AC%ED%86%A0-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%84%B1%ED%83%84-%EC%9C%99%ED%81%AC/ar-AA2kfrIJ",
+    "publisherArticleUrl": "https://www.msn.com/ko-kr/news/other/%ED%8F%AC%ED%86%A0-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%84%B1%ED%83%84-%EC%9C%99%ED%81%AC/ar-AA2kfrIJ",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f578f14814136971efbb53d6a880b&url=https%3a%2f%2fwww.msn.com%2fko-kr%2fnews%2fother%2f%25ED%258F%25AC%25ED%2586%25A0-%25EC%2597%2594%25EB%25AF%25B9%25EC%258A%25A4-%25ED%2595%25B4%25EC%259B%2590-%25EC%2584%25B1%25ED%2583%2584-%25EC%259C%2599%25ED%2581%25AC%2far-AA2kfrIJ&c=11543194625344341432&mkt=ko-kr",
+    "publisherHost": "www.msn.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%ED%95%B4%EC%9B%90%20%EC%97%94%EB%AF%B9%EC%8A%A4%20%EA%B8%B0%EC%82%AC&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f578f14814136971efbb53d6a880b&url=https%3a%2f%2fwww.msn.com%2fko-kr%2fnews%2fother%2f%25ED%258F%25AC%25ED%2586%25A0-%25EC%2597%2594%25EB%25AF%25B9%25EC%258A%25A4-%25ED%2595%25B4%25EC%259B%2590-%25EC%2584%25B1%25ED%2583%2584-%25EC%259C%2599%25ED%2581%25AC%2far-AA2kfrIJ&c=11543194625344341432&mkt=ko-kr",
+        "articleUrl": "https://www.msn.com/ko-kr/news/other/%ED%8F%AC%ED%86%A0-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%84%B1%ED%83%84-%EC%9C%99%ED%81%AC/ar-AA2kfrIJ",
+        "host": "www.msn.com"
+      }
+    ],
+    "publishedAt": "2026-12-23T22:27:03.000Z",
+    "description": "'2026 SBS 가요대전 30th' 첫날 공연이 24일 오후 경기도 고양시 일산 킨텍스에서 열렸다. 해원 등 그룹 엔믹스가 레드카펫 행사에 참석하고 있다. 킨텍스(고양)=김민규 기자 mgkim1@edaily.co.kr /2026.12.24/ ...",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "일간스포츠 on MSN",
+    "discoverySource": "bing-news-rss",
+    "query": "해원 엔믹스 기사",
+    "discoveredAt": "2026-12-26T05:58:38.543Z",
+    "status": "candidate",
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "thumbnailMetaFetch": {
+      "status": "missing",
+      "publisherArticleUrl": "https://www.msn.com/ko-kr/news/other/%ED%8F%AC%ED%86%A0-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%84%B1%ED%83%84-%EC%9C%99%ED%81%AC/ar-AA2kfrIJ",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.msn.com/ko-kr/news/other/%ED%8F%AC%ED%86%A0-%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EC%84%B1%ED%83%84-%EC%9C%99%ED%81%AC/ar-AA2kfrIJ",
+      "resolvedArticleHost": "www.msn.com",
+      "fetchedAt": "2026-12-26T05:58:38.543Z",
       "statusCode": 200,
       "errorCode": ""
     }
@@ -31659,6 +31834,24 @@
     "relevanceScore": 3
   },
   {
+    "id": "580f2c5f4bd0008ed25b",
+    "title": "NMIXX, 앵콜 콘서트 앞두고 공개한 유닛 무대와 연습실 비하인드 - 팸타임스 FAM Times",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE51ZUJlSFN6dlBLNTE3bGp1OUxJMUQwSW5rOGtCY2stYl8tLU5NTFBfVHpMRkRXWDQ5VHFfT1B5dHFTWGp6SjJVdWNyWWh5bWtzNUlyM2dsaVhCNEJaanBfcFQ0cU9jS2ZYZjJ5X293?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.famtimes.co.kr",
+    "publishedAt": "2026-12-24T22:08:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTE51ZUJlSFN6dlBLNTE3bGp1OUxJMUQwSW5rOGtCY2stYl8tLU5NTFBfVHpMRkRXWDQ5VHFfT1B5dHFTWGp6SjJVdWNyWWh5bWtzNUlyM2dsaVhCNEJaanBfcFQ0cU9jS2ZYZjJ5X293?oc=5\" target=\"_blank\">NMIXX, 앵콜 콘서트 앞두고 공개한 유닛 무대와 연습실 비하인드</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">팸타임스 FAM Times</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스 기사",
+    "discoveredAt": "2026-12-26T05:58:38.543Z",
+    "status": "candidate",
+    "relevanceScore": 3
+  },
+  {
     "id": "be832700ecdc61e293bd",
     "title": "NMIXX Heavy Serenade Stage Mix: 6 Members, 18 Dancers - YouTube",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9sZTF5SzNKRFRtRnliTlg2LXJOQlk2YkdlRWN1WDRWRTJnM3pTOUNLU0Q0cml1RVVISFFNNW5SSzhzN0pwQVRBa3lFYXdVWENPOTRpV2pR?oc=5",
@@ -39922,6 +40115,24 @@
     "candidateSource": ""
   },
   {
+    "id": "638cfc22a99efa2c4d38",
+    "title": "엔믹스 릴리 ‘마스크는 주머니 속에 쏙!’[포토엔HD] - 뉴스엔",
+    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5GWElaZ0tsdXVvUm9VVWZYdWVBbjdFQzFxamFUNkt2cXh0WEZNZXItb0M4Zi1jVDB4QnZENTJxZzhoQnhnRnduMC1VQlJ6MTQtM2s1eHpSZ3BCWmFlNUd5VFpKM1ZiVEh3?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://m.newsen.com",
+    "publishedAt": "2026-12-19T00:12:01.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiaEFVX3lxTE5GWElaZ0tsdXVvUm9VVWZYdWVBbjdFQzFxamFUNkt2cXh0WEZNZXItb0M4Zi1jVDB4QnZENTJxZzhoQnhnRnduMC1VQlJ6MTQtM2s1eHpSZ3BCWmFlNUd5VFpKM1ZiVEh3?oc=5\" target=\"_blank\">엔믹스 릴리 ‘마스크는 주머니 속에 쏙!’[포토엔HD]</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">뉴스엔</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스 기사",
+    "discoveredAt": "2026-12-26T05:58:38.543Z",
+    "status": "candidate",
+    "relevanceScore": 2
+  },
+  {
     "id": "39429018f96604ab1361",
     "title": "엔믹스 릴리 ‘인형이 걸어오네’[포토엔HD] - 뉴스엔",
     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBvWjRWMjFWMERMbnNUZF96NWFTWjJVUnd4N3pseU8yZlhuZGxkcTYwTEEwZUN4QmNxeVJoMVBBUDI4X3dTT291TlIxVWdIcGtBN1hkZTFjTUdoeWhOcno2aTVSNUl3VG5HTEJqRm5QZ3dqLThHb2VLZXVDSQ?oc=5",
@@ -46589,6 +46800,59 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "12acb4e3c36cf60c8846",
+    "title": "NMIXX Concludes First World Tour, Proves Hexagonal Girl Group",
+    "url": "https://www.chosun.com/english/kpop-culture-en/2026/11/30/SGKMONZHYFFTDPZIQU2LZILORY/",
+    "publisherArticleUrl": "https://www.chosun.com/english/kpop-culture-en/2026/11/30/SGKMONZHYFFTDPZIQU2LZILORY/",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f57900ab54519af0265382a6ad93b&url=https%3a%2f%2fwww.chosun.com%2fenglish%2fkpop-culture-en%2f2026%2f11%2f30%2fSGKMONZHYFFTDPZIQU2LZILORY%2f&c=6705571462808853049&mkt=ko-kr",
+    "publisherHost": "www.chosun.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=NMIXX%20Haewon%20appearance&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f57900ab54519af0265382a6ad93b&url=https%3a%2f%2fwww.chosun.com%2fenglish%2fkpop-culture-en%2f2026%2f11%2f30%2fSGKMONZHYFFTDPZIQU2LZILORY%2f&c=6705571462808853049&mkt=ko-kr",
+        "articleUrl": "https://www.chosun.com/english/kpop-culture-en/2026/11/30/SGKMONZHYFFTDPZIQU2LZILORY/",
+        "host": "www.chosun.com"
+      }
+    ],
+    "publishedAt": "2026-11-30T03:26:00.000Z",
+    "description": "NMIXX Concludes First World Tour, Proves Hexagonal Girl Group After touring 17 cities globally, NMIXXs encore performances highlighted growth and worldwide reach through live-streamed finale ...",
+    "thumbnailUrl": "https://www.chosun.com/resizer/v2/MI4WGZJTMRRTOYRXMU2DQNTFMI.jpg?auth=fbc485c37bf33aa2232150cb05da9dd3e318b9edf17cd2cfdd22fb6458e7719d&width=650&height=341&smart=true",
+    "thumbnailSource": "og:image",
+    "thumbnailCandidates": [],
+    "sourceName": "The Chosun Ilbo",
+    "discoverySource": "bing-news-rss",
+    "query": "NMIXX Haewon appearance",
+    "discoveredAt": "2026-12-26T05:58:38.543Z",
+    "status": "candidate",
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://www.chosun.com/resizer/v2/MI4WGZJTMRRTOYRXMU2DQNTFMI.jpg?auth=fbc485c37bf33aa2232150cb05da9dd3e318b9edf17cd2cfdd22fb6458e7719d&width=650&height=341&smart=true",
+        "source": "og:image",
+        "priority": 1
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://www.chosun.com/english/kpop-culture-en/2026/11/30/SGKMONZHYFFTDPZIQU2LZILORY/",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.chosun.com/english/kpop-culture-en/2026/11/30/SGKMONZHYFFTDPZIQU2LZILORY/",
+      "resolvedArticleHost": "www.chosun.com",
+      "fetchedAt": "2026-12-26T05:58:38.543Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "og:image",
+      "url": "https://www.chosun.com/resizer/v2/MI4WGZJTMRRTOYRXMU2DQNTFMI.jpg?auth=fbc485c37bf33aa2232150cb05da9dd3e318b9edf17cd2cfdd22fb6458e7719d&width=650&height=341&smart=true",
+      "articleUrl": "https://www.chosun.com/english/kpop-culture-en/2026/11/30/SGKMONZHYFFTDPZIQU2LZILORY/",
+      "observedAt": "2026-12-26T05:58:38.543Z"
+    }
   },
   {
     "id": "30e63096c952f1439323",
@@ -63267,7 +63531,12 @@
     "query": "오해원 근황",
     "discoveredAt": "2026-12-25T13:54:06.973Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "2405579cf64f424ad703",
@@ -70472,7 +70741,12 @@
     "query": "오해원 예능 출연",
     "discoveredAt": "2026-12-21T08:59:18.456Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "5ad21a5d828cde56f0e4",
@@ -72449,7 +72723,12 @@
     "query": "오해원 근황",
     "discoveredAt": "2026-12-25T13:54:06.973Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "26c6f96f3a20d85179ac",
