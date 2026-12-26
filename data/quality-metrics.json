@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-26T00:04:15.325Z",
+  "generatedAt": "2026-12-26T03:03:53.112Z",
   "discoveryRelevance": {
-    "totalCandidates": 3039,
+    "totalCandidates": 3075,
     "articleCandidates": 1835,
-    "videoCandidates": 1204,
+    "videoCandidates": 1240,
     "verifiedPublisherArticles": 326,
     "verifiedHaewonArticles": 200,
     "verifiedPublisherArticlesWithProvenanceThumbnail": 217,
@@ -14,13 +14,13 @@
     "defaultScope": "haewon-title-match"
   },
   "videoThumbnailAudit": {
-    "discoveryVideoCandidates": 1204,
+    "discoveryVideoCandidates": 1240,
     "explicitYoutubeUrlCandidates": 4,
     "explicitYoutubeUrlCandidatesInAdditionalMetadata": 1,
     "explicitYoutubeUrlCandidatesWithMatchingThumbnail": 3,
-    "unresolvedVideoCandidates": 1200,
+    "unresolvedVideoCandidates": 1236,
     "unresolvedWithThumbnailUrl": 92,
-    "unresolvedMissingThumbnail": 1108,
+    "unresolvedMissingThumbnail": 1144,
     "unresolvedRepeatedUnverifiedThumbnail": 90,
     "unresolvedWithProvenanceImage": 2,
     "unresolvedOtherUnverifiedThumbnail": 0,
@@ -31,7 +31,7 @@
     "interpretation": "Only explicit HTTPS YouTube video URLs found as complete URL values in public discovery metadata can identify a video for thumbnail matching. Repeated unverified wrapper images are counted but never treated as video thumbnails; opaque news-wrapper URLs are not decoded."
   },
   "articleUrlProvenance": {
-    "totalItems": 3039,
+    "totalItems": 3075,
     "itemsWithPublisherArticleUrl": 332,
     "bingNewsItems": 333,
     "newsisRssItems": 12,
@@ -242,7 +242,7 @@
       "news.google.com": 12
     },
     "sourceSiteHosts": {
-      "www.youtube.com": 985,
+      "www.youtube.com": 1021,
       "www.newsis.com": 367,
       "nwww.newsis.com": 119,
       "youtu.be": 107,
@@ -473,16 +473,16 @@
       "twitter:image:src": 1
     },
     "unverifiedLegacyAssignments": 276,
-    "missingThumbnailCount": 2542,
+    "missingThumbnailCount": 2578,
     "sourceProvenanceCoverage": 44
   },
   "thumbnailMissingDiagnostics": {
-    "items": 3039,
-    "missing": 2542,
-    "classified": 2542,
+    "items": 3075,
+    "missing": 2578,
+    "classified": 2578,
     "unclassified": 0,
     "byReason": {
-      "google-news-wrapper-without-publisher-article-url": 2406,
+      "google-news-wrapper-without-publisher-article-url": 2442,
       "publisher-fetch-failed:forbidden": 19,
       "publisher-fetch-failed:network-error": 7,
       "publisher-page-no-image-candidate": 79,
@@ -496,12 +496,12 @@
     "bySource": [
       {
         "source": "Google News",
-        "items": 2691,
-        "missing": 2418,
+        "items": 2727,
+        "missing": 2454,
         "missingWithPublisherArticleUrl": 0,
-        "missingWithSourceSiteUrl": 2337,
+        "missingWithSourceSiteUrl": 2373,
         "reasons": {
-          "google-news-wrapper-without-publisher-article-url": 2406,
+          "google-news-wrapper-without-publisher-article-url": 2442,
           "wrapper-only-not-followed": 12
         }
       },
@@ -1612,9 +1612,9 @@
     ]
   },
   "thumbnailAudit": {
-    "items": 3039,
+    "items": 3075,
     "withThumbnail": 497,
-    "missing": 2542,
+    "missing": 2578,
     "uniqueThumbnailUrls": 225,
     "repeatedUrlGroups": 1,
     "repeatedItems": 272,
@@ -2063,22 +2063,22 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 34,
+    "bingNewsCandidates": 9,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 36,
-    "newsCandidatesTotal": 3039,
-    "newsUniqueFetched": 27,
-    "newsAddedLastRun": 0,
-    "duplicateBeforeMergeLastRun": 10,
-    "duplicateGroupsCurrent": 3039,
+    "newsCandidatesTotal": 3075,
+    "newsUniqueFetched": 222,
+    "newsAddedLastRun": 36,
+    "duplicateBeforeMergeLastRun": 88,
+    "duplicateGroupsCurrent": 3075,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 37,
-      "after": 27,
-      "collapsed": 10,
+      "before": 310,
+      "after": 222,
+      "collapsed": 88,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 1,
@@ -2106,11 +2106,11 @@
   "sources": [
     {
       "source": "Google News",
-      "items": 2691,
-      "withUrl": 2691,
+      "items": 2727,
+      "withUrl": 2727,
       "withPublisherArticleUrl": 0,
       "withThumbnail": 273,
-      "withDate": 2691,
+      "withDate": 2727,
       "urlCoverage": 100,
       "publisherArticleUrlCoverage": 0,
       "thumbnailCoverage": 10,
@@ -3645,9 +3645,9 @@
     }
   ],
   "classification": {
-    "items": 3039,
+    "items": 3075,
     "categoryCounts": {
-      "video": 1204,
+      "video": 1240,
       "interview": 114,
       "news": 1473,
       "event": 45,
@@ -5400,9 +5400,9 @@
     "sampledItems": 40,
     "checked": 40,
     "broken": [],
-    "rateLimited": 0,
+    "rateLimited": 1,
     "unreachable": 0,
-    "thumbnailMissing": 2542,
+    "thumbnailMissing": 2578,
     "results": [
       {
         "kind": "article",
@@ -5593,8 +5593,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9tVkNtV2tVTUd6RDZ0R2pQLVlJSnJwcS1SSFk1b3lLcHg4NGE0azBRUnhaX3lJdVBWUllOb1U0UVpQejRtMnIwS2hNWUx1ODM3M3FmcE53?oc=5",
-        "status": 200,
-        "ok": true
+        "status": 429,
+        "ok": false
       },
       {
         "kind": "article",
@@ -8438,7 +8438,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-26T00:04:15.453Z",
+    "generatedAt": "2026-12-26T03:03:53.244Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -10378,7 +10378,7 @@
     ],
     "unreachable": [
       {
-        "url": "https://pimg.mk.co.kr/news/cms/202612/24/news-p.v1.20261224.d6a62cc2f0b249f68e658404854aa5e7_R.jpg",
+        "url": "https://en.koreadaily.com/wp-content/uploads/2026/12/202612101726778356_6b1a6a0000f8a.png",
         "status": null,
         "contentType": "",
         "ok": false,
@@ -10404,18 +10404,18 @@
       },
       {
         "url": "https://pimg.mk.co.kr/news/cms/202612/24/news-p.v1.20261224.d6a62cc2f0b249f68e658404854aa5e7_R.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "ok": true,
+        "isImage": true
+      },
+      {
+        "url": "https://en.koreadaily.com/wp-content/uploads/2026/12/202612101726778356_6b1a6a0000f8a.png",
         "status": null,
         "contentType": "",
         "ok": false,
         "isImage": false,
         "error": "The operation was aborted due to timeout"
-      },
-      {
-        "url": "https://en.koreadaily.com/wp-content/uploads/2026/12/202612101726778356_6b1a6a0000f8a.png",
-        "status": 200,
-        "contentType": "image/png",
-        "ok": true,
-        "isImage": true
       },
       {
         "url": "https://upload3.inven.co.kr/upload/2026/11/30/bbs/i1337624507595878.webp?MW=800",
@@ -10749,10 +10749,10 @@
     "checked": 12,
     "total": 200,
     "counts": {
-      "http-responded": 7,
+      "http-responded": 8,
       "blocked": 2,
       "paywall": 0,
-      "not-found": 2,
+      "not-found": 1,
       "uncertain": 1
     },
     "results": [
@@ -10775,10 +10775,11 @@
       {
         "articleId": "3a279e52e989a124226f",
         "url": "https://www.inven.co.kr/board/webzine/2097/2645481",
-        "status": 404,
-        "state": "not-found",
-        "finalHost": "www.inven.co.kr",
-        "method": "HEAD"
+        "status": null,
+        "state": "uncertain",
+        "finalHost": "",
+        "method": "HEAD",
+        "error": "TimeoutError"
       },
       {
         "articleId": "246381b2a4841d0662f4",
@@ -10831,11 +10832,10 @@
       {
         "articleId": "0e9fc19d4985defa88b2",
         "url": "https://mydaily.co.kr/page/view/2025032014353169326",
-        "status": null,
-        "state": "uncertain",
-        "finalHost": "",
-        "method": "HEAD",
-        "error": "TimeoutError"
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.mydaily.co.kr",
+        "method": "HEAD"
       },
       {
         "articleId": "0435eb600a40bcc67383",
