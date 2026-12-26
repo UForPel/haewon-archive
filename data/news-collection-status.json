@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "collectedAt": "2026-12-25T19:52:42.521Z",
+  "collectedAt": "2026-12-26T00:04:10.454Z",
   "searchPack": 1,
   "googleNewsRssFreshnessFilter": "when:30d",
   "googleCandidates": 2,
@@ -15,8 +15,8 @@
     "httpStatus": 200,
     "contentType": "text/xml",
     "responseFormat": "rss",
-    "feedItems": 56,
-    "directHttpsPublisherArticleUrls": 56,
+    "feedItems": 64,
+    "directHttpsPublisherArticleUrls": 64,
     "candidates": 1,
     "itemsWithImageCandidates": 1,
     "imageCandidates": 1,
@@ -26,9 +26,9 @@
       "titleOrDescriptionMatches": 1,
       "contentEncodedKeywordMatches": 0,
       "titleDescriptionOrContentEncodedMatches": 1,
-      "excludedWithoutKeyword": 55,
-      "directItemsWithImageCandidates": 56,
-      "directImageCandidates": 104
+      "excludedWithoutKeyword": 63,
+      "directItemsWithImageCandidates": 64,
+      "directImageCandidates": 125
     },
     "errorCode": ""
   },
@@ -87,8 +87,8 @@
         "datedCandidates": 2,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 97.7,
-        "p90PublicationLagHours": 146
+        "medianPublicationLagHours": 101.9,
+        "p90PublicationLagHours": 150.2
       },
       {
         "query": "NMIXX Haewon magazine",
@@ -206,59 +206,59 @@
     "bingNewsRss": [
       {
         "query": "Haewon NMIXX interview",
-        "candidates": 3,
+        "candidates": 9,
         "publicationFreshness": {
           "within7Days": 1,
           "within30Days": 0,
-          "within90Days": 0,
-          "olderThan90Days": 2,
+          "within90Days": 1,
+          "olderThan90Days": 7,
           "unknown": 0,
           "future": 0,
-          "within7DaysRate": 33,
-          "within30DaysRate": 33
+          "within7DaysRate": 11,
+          "within30DaysRate": 11
         },
-        "uniqueCandidates": 3,
+        "uniqueCandidates": 9,
         "duplicateUrlOccurrences": 0,
         "duplicateTitleGroups": 0,
         "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 3,
-        "titleKeywordMatchRate": 100,
-        "explicitPublisherUrls": 3,
+        "titleKeywordMatches": 8,
+        "titleKeywordMatchRate": 89,
+        "explicitPublisherUrls": 9,
         "explicitPublisherUrlRate": 100,
-        "crossQueryDuplicateUrls": 3,
-        "datedCandidates": 3,
+        "crossQueryDuplicateUrls": 6,
+        "datedCandidates": 9,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 2316.9,
-        "p90PublicationLagHours": 6995
+        "medianPublicationLagHours": 8168.7,
+        "p90PublicationLagHours": 17296.6
       },
       {
         "query": "오해원 인터뷰",
-        "candidates": 7,
+        "candidates": 1,
         "publicationFreshness": {
-          "within7Days": 1,
+          "within7Days": 0,
           "within30Days": 0,
-          "within90Days": 2,
-          "olderThan90Days": 4,
+          "within90Days": 0,
+          "olderThan90Days": 1,
           "unknown": 0,
           "future": 0,
-          "within7DaysRate": 14,
-          "within30DaysRate": 14
+          "within7DaysRate": 0,
+          "within30DaysRate": 0
         },
-        "uniqueCandidates": 7,
+        "uniqueCandidates": 1,
         "duplicateUrlOccurrences": 0,
         "duplicateTitleGroups": 0,
         "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 7,
+        "titleKeywordMatches": 1,
         "titleKeywordMatchRate": 100,
-        "explicitPublisherUrls": 7,
+        "explicitPublisherUrls": 1,
         "explicitPublisherUrlRate": 100,
         "crossQueryDuplicateUrls": 0,
-        "datedCandidates": 7,
+        "datedCandidates": 1,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 10287.4,
-        "p90PublicationLagHours": 15601.1
+        "medianPublicationLagHours": 15496.2,
+        "p90PublicationLagHours": 15496.2
       },
       {
         "query": "NMIXX Haewon magazine",
@@ -281,12 +281,12 @@
         "titleKeywordMatchRate": 91,
         "explicitPublisherUrls": 11,
         "explicitPublisherUrlRate": 100,
-        "crossQueryDuplicateUrls": 5,
+        "crossQueryDuplicateUrls": 7,
         "datedCandidates": 11,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 1194.9,
-        "p90PublicationLagHours": 21855.2
+        "medianPublicationLagHours": 1199.1,
+        "p90PublicationLagHours": 21859.4
       },
       {
         "query": "Haewon NMIXX editorial",
@@ -313,36 +313,36 @@
         "datedCandidates": 11,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 4041.2,
-        "p90PublicationLagHours": 14755.3
+        "medianPublicationLagHours": 9977.2,
+        "p90PublicationLagHours": 30326.8
       },
       {
         "query": "해원 화보 인터뷰",
-        "candidates": 0,
+        "candidates": 2,
         "publicationFreshness": {
           "within7Days": 0,
           "within30Days": 0,
           "within90Days": 0,
-          "olderThan90Days": 0,
+          "olderThan90Days": 2,
           "unknown": 0,
           "future": 0,
-          "within7DaysRate": null,
-          "within30DaysRate": null
+          "within7DaysRate": 0,
+          "within30DaysRate": 0
         },
-        "uniqueCandidates": 0,
+        "uniqueCandidates": 2,
         "duplicateUrlOccurrences": 0,
         "duplicateTitleGroups": 0,
         "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 0,
-        "titleKeywordMatchRate": null,
-        "explicitPublisherUrls": 0,
-        "explicitPublisherUrlRate": null,
+        "titleKeywordMatches": 2,
+        "titleKeywordMatchRate": 100,
+        "explicitPublisherUrls": 2,
+        "explicitPublisherUrlRate": 100,
         "crossQueryDuplicateUrls": 0,
-        "datedCandidates": 0,
+        "datedCandidates": 2,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": null,
-        "p90PublicationLagHours": null
+        "medianPublicationLagHours": 18773.8,
+        "p90PublicationLagHours": 19246.5
       },
       {
         "query": "Haewon brand campaign",
@@ -399,52 +399,24 @@
         "datedCandidates": 1,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 18.1,
-        "p90PublicationLagHours": 18.1
+        "medianPublicationLagHours": 22.3,
+        "p90PublicationLagHours": 22.3
       }
     ]
   },
   "queries": [
     {
       "query": "Haewon NMIXX interview",
-      "candidates": 3,
+      "candidates": 9,
       "publicationFreshness": {
         "within7Days": 1,
         "within30Days": 0,
-        "within90Days": 0,
-        "olderThan90Days": 2,
+        "within90Days": 1,
+        "olderThan90Days": 7,
         "unknown": 0,
         "future": 0,
-        "within7DaysRate": 33,
-        "within30DaysRate": 33
-      },
-      "uniqueCandidates": 3,
-      "duplicateUrlOccurrences": 0,
-      "duplicateTitleGroups": 0,
-      "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 3,
-      "titleKeywordMatchRate": 100,
-      "explicitPublisherUrls": 3,
-      "explicitPublisherUrlRate": 100,
-      "crossQueryDuplicateUrls": 3,
-      "datedCandidates": 3,
-      "unknownDates": 0,
-      "futureDated": 0,
-      "medianPublicationLagHours": 2316.9,
-      "p90PublicationLagHours": 6995
-    },
-    {
-      "query": "오해원 인터뷰",
-      "candidates": 9,
-      "publicationFreshness": {
-        "within7Days": 3,
-        "within30Days": 0,
-        "within90Days": 2,
-        "olderThan90Days": 4,
-        "unknown": 0,
-        "future": 0,
-        "within7DaysRate": 33,
-        "within30DaysRate": 33
+        "within7DaysRate": 11,
+        "within30DaysRate": 11
       },
       "uniqueCandidates": 9,
       "duplicateUrlOccurrences": 0,
@@ -452,14 +424,42 @@
       "duplicateTitleOccurrences": 0,
       "titleKeywordMatches": 8,
       "titleKeywordMatchRate": 89,
-      "explicitPublisherUrls": 7,
-      "explicitPublisherUrlRate": 78,
-      "crossQueryDuplicateUrls": 0,
+      "explicitPublisherUrls": 9,
+      "explicitPublisherUrlRate": 100,
+      "crossQueryDuplicateUrls": 6,
       "datedCandidates": 9,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 1526,
-      "p90PublicationLagHours": 15546.6
+      "medianPublicationLagHours": 8168.7,
+      "p90PublicationLagHours": 17296.6
+    },
+    {
+      "query": "오해원 인터뷰",
+      "candidates": 3,
+      "publicationFreshness": {
+        "within7Days": 2,
+        "within30Days": 0,
+        "within90Days": 0,
+        "olderThan90Days": 1,
+        "unknown": 0,
+        "future": 0,
+        "within7DaysRate": 67,
+        "within30DaysRate": 67
+      },
+      "uniqueCandidates": 3,
+      "duplicateUrlOccurrences": 0,
+      "duplicateTitleGroups": 0,
+      "duplicateTitleOccurrences": 0,
+      "titleKeywordMatches": 2,
+      "titleKeywordMatchRate": 67,
+      "explicitPublisherUrls": 1,
+      "explicitPublisherUrlRate": 33,
+      "crossQueryDuplicateUrls": 0,
+      "datedCandidates": 3,
+      "unknownDates": 0,
+      "futureDated": 0,
+      "medianPublicationLagHours": 162.2,
+      "p90PublicationLagHours": 12429.4
     },
     {
       "query": "NMIXX Haewon magazine",
@@ -482,12 +482,12 @@
       "titleKeywordMatchRate": 91,
       "explicitPublisherUrls": 11,
       "explicitPublisherUrlRate": 100,
-      "crossQueryDuplicateUrls": 5,
+      "crossQueryDuplicateUrls": 7,
       "datedCandidates": 11,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 1194.9,
-      "p90PublicationLagHours": 21855.2
+      "medianPublicationLagHours": 1199.1,
+      "p90PublicationLagHours": 21859.4
     },
     {
       "query": "Haewon NMIXX editorial",
@@ -514,36 +514,36 @@
       "datedCandidates": 11,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 4041.2,
-      "p90PublicationLagHours": 14755.3
+      "medianPublicationLagHours": 9977.2,
+      "p90PublicationLagHours": 30326.8
     },
     {
       "query": "해원 화보 인터뷰",
-      "candidates": 0,
+      "candidates": 2,
       "publicationFreshness": {
         "within7Days": 0,
         "within30Days": 0,
         "within90Days": 0,
-        "olderThan90Days": 0,
+        "olderThan90Days": 2,
         "unknown": 0,
         "future": 0,
-        "within7DaysRate": null,
-        "within30DaysRate": null
+        "within7DaysRate": 0,
+        "within30DaysRate": 0
       },
-      "uniqueCandidates": 0,
+      "uniqueCandidates": 2,
       "duplicateUrlOccurrences": 0,
       "duplicateTitleGroups": 0,
       "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 0,
-      "titleKeywordMatchRate": null,
-      "explicitPublisherUrls": 0,
-      "explicitPublisherUrlRate": null,
+      "titleKeywordMatches": 2,
+      "titleKeywordMatchRate": 100,
+      "explicitPublisherUrls": 2,
+      "explicitPublisherUrlRate": 100,
       "crossQueryDuplicateUrls": 0,
-      "datedCandidates": 0,
+      "datedCandidates": 2,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": null,
-      "p90PublicationLagHours": null
+      "medianPublicationLagHours": 18773.8,
+      "p90PublicationLagHours": 19246.5
     },
     {
       "query": "Haewon brand campaign",
@@ -577,13 +577,13 @@
   "requestedQueries": 6,
   "successfulQueries": 6,
   "bingSuccessfulQueries": 6,
-  "bingCandidates": 32,
+  "bingCandidates": 34,
   "bingFailedQueries": [],
   "failedQueries": [],
-  "fetched": 35,
-  "uniqueIncoming": 28,
-  "newUrlCandidates": 4,
-  "added": 2,
+  "fetched": 37,
+  "uniqueIncoming": 27,
+  "newUrlCandidates": 2,
+  "added": 0,
   "rssImageSignals": {
     "items": 2,
     "sourceUrlItems": 2,
@@ -599,9 +599,9 @@
     "itemsWithImageSignals": 0
   },
   "bingRssImageSignals": {
-    "items": 32,
+    "items": 34,
     "sourceUrlItems": 0,
-    "publisherArticleUrlItems": 32,
+    "publisherArticleUrlItems": 34,
     "mediaThumbnailTags": 0,
     "mediaContentTags": 0,
     "enclosureTags": 0,
@@ -628,57 +628,25 @@
     "results": []
   },
   "thumbnailEnrichment": {
-    "attempted": 2,
-    "found": 1,
-    "assigned": 1,
+    "attempted": 0,
+    "found": 0,
+    "assigned": 0,
     "duplicateRejected": 0,
     "wrapperOnly": 0,
-    "missing": 1,
+    "missing": 0,
     "failed": 0,
-    "results": [
-      {
-        "id": "5e8bf5cbed4bc2ee0e3e",
-        "status": "assigned",
-        "candidate": {
-          "url": "https://image.koreaboo.com/2026/12/FD2870-2-6.jpg",
-          "source": "og:image",
-          "priority": 1
-        },
-        "candidates": [
-          {
-            "url": "https://image.koreaboo.com/2026/12/FD2870-2-6.jpg",
-            "source": "og:image",
-            "priority": 1
-          }
-        ],
-        "assigned": true,
-        "publisherArticleUrl": "https://www.koreaboo.com/news/nmixx-haewon-healthy-weight-gain/",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.koreaboo.com/news/nmixx-haewon-healthy-weight-gain/",
-        "resolvedArticleHost": "www.koreaboo.com"
-      },
-      {
-        "id": "a368cab972ce4f4a0b32",
-        "status": "missing",
-        "candidate": null,
-        "candidates": [],
-        "publisherArticleUrl": "https://www.tvdaily.co.kr/read.php3?aid=17980936241814665017",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.tvdaily.co.kr/read.php3?aid=17980936241814665017",
-        "resolvedArticleHost": "www.tvdaily.co.kr"
-      }
-    ]
+    "results": []
   },
   "deduplicationComparison": {
-    "before": 35,
-    "after": 28,
-    "collapsed": 7,
+    "before": 37,
+    "after": 27,
+    "collapsed": 10,
     "method": "normalized exact headline first; canonical URL fallback"
   },
   "thumbnailPreservation": {
-    "checkedRecords": 3037,
+    "checkedRecords": 3039,
     "changedRecords": 0,
-    "protectedExistingIds": 3037,
+    "protectedExistingIds": 3039,
     "fields": [
       "thumbnailUrl",
       "thumbnailMetaFetch"
