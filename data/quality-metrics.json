@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T18:09:24.476Z",
+  "generatedAt": "2026-12-26T21:55:01.954Z",
   "discoveryRelevance": {
     "totalCandidates": 3100,
     "articleCandidates": 1860,
@@ -2095,22 +2095,22 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 12,
+    "bingNewsCandidates": 21,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 36,
     "newsCandidatesTotal": 3100,
-    "newsUniqueFetched": 14,
-    "newsAddedLastRun": 1,
-    "duplicateBeforeMergeLastRun": 0,
+    "newsUniqueFetched": 20,
+    "newsAddedLastRun": 0,
+    "duplicateBeforeMergeLastRun": 3,
     "duplicateGroupsCurrent": 3100,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 14,
-      "after": 14,
-      "collapsed": 0,
+      "before": 23,
+      "after": 20,
+      "collapsed": 3,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 0,
@@ -2125,46 +2125,14 @@
       "failed": 0
     },
     "thumbnailEnrichment": {
-      "attempted": 1,
-      "found": 1,
-      "assigned": 1,
+      "attempted": 0,
+      "found": 0,
+      "assigned": 0,
       "duplicateRejected": 0,
       "wrapperOnly": 0,
       "missing": 0,
       "failed": 0,
-      "results": [
-        {
-          "id": "40dddbfa614691fa68e5",
-          "status": "assigned",
-          "candidate": {
-            "url": "https://images.khan.co.kr/article/2025/11/05/news-p.v1.20251105.fe6ac56d5fe44a05be2dd7a07314f87e_P1.png",
-            "source": "og:image",
-            "priority": 1
-          },
-          "candidates": [
-            {
-              "url": "https://images.khan.co.kr/article/2025/11/05/news-p.v1.20251105.fe6ac56d5fe44a05be2dd7a07314f87e_P1.png",
-              "source": "og:image",
-              "priority": 1
-            },
-            {
-              "url": "https://images.khan.co.kr/article/2025/11/05/news-p.v1.20251105.2c15f1c0e5ce43838cdb23d2f109d2eb_P1.png",
-              "source": "jsonld:image",
-              "priority": 5
-            },
-            {
-              "url": "https://images.khan.co.kr/article/2025/11/05/news-p.v1.20251105.6daff85cc0fb42d18c25239494cb208b_P1.png",
-              "source": "jsonld:image",
-              "priority": 5
-            }
-          ],
-          "assigned": true,
-          "publisherArticleUrl": "https://sports.khan.co.kr/article/202511051000003",
-          "sourceUrl": "",
-          "resolvedArticleUrl": "https://sports.khan.co.kr/article/202511051000003",
-          "resolvedArticleHost": "sports.khan.co.kr"
-        }
-      ]
+      "results": []
     }
   },
   "sources": [
@@ -5770,12 +5738,12 @@
     "bothSources": 0,
     "articlesWithSharedUrl": 0,
     "metaFound": 220,
-    "metaAssigned": 1,
-    "assignmentRate": 100,
-    "latestRunAttempted": 1,
-    "latestRunFound": 1,
-    "latestRunAssigned": 1,
-    "latestRunAssignmentRate": 100,
+    "metaAssigned": 0,
+    "assignmentRate": null,
+    "latestRunAttempted": 0,
+    "latestRunFound": 0,
+    "latestRunAssigned": 0,
+    "latestRunAssignmentRate": null,
     "persistedMetaCandidateRecords": 220,
     "persistedThumbnailRecords": 215,
     "persistedThumbnailRecordsTotal": 503,
@@ -8554,7 +8522,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-26T18:09:24.575Z",
+    "generatedAt": "2026-12-26T21:55:02.101Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -10482,15 +10450,7 @@
   "thumbnailResponseAudit": {
     "sampledUniqueUrls": 12,
     "checked": 12,
-    "nonImage": [
-      {
-        "url": "https://en.koreadaily.com/wp-content/uploads/2026/12/202612101726778356_6b1a6a0000f8a.png",
-        "status": 200,
-        "contentType": "text/html",
-        "ok": true,
-        "isImage": false
-      }
-    ],
+    "nonImage": [],
     "broken": [
       {
         "url": "https://cdn.sportalkorea.com/news/photo/202610/2025052909553648816_2725470_1793077511.jpg",
@@ -10527,9 +10487,9 @@
       {
         "url": "https://en.koreadaily.com/wp-content/uploads/2026/12/202612101726778356_6b1a6a0000f8a.png",
         "status": 200,
-        "contentType": "text/html",
+        "contentType": "image/png",
         "ok": true,
-        "isImage": false
+        "isImage": true
       },
       {
         "url": "https://upload3.inven.co.kr/upload/2026/11/30/bbs/i1337624507595878.webp?MW=800",
@@ -10866,8 +10826,8 @@
       "http-responded": 7,
       "blocked": 4,
       "paywall": 0,
-      "not-found": 1,
-      "uncertain": 0
+      "not-found": 0,
+      "uncertain": 1
     },
     "results": [
       {
@@ -10913,10 +10873,11 @@
       {
         "articleId": "d3c9d850e5d6c9900bc3",
         "url": "https://www.inven.co.kr/board/webzine/2097/2298155?sort=prd",
-        "status": 404,
-        "state": "not-found",
-        "finalHost": "www.inven.co.kr",
-        "method": "HEAD"
+        "status": null,
+        "state": "uncertain",
+        "finalHost": "",
+        "method": "HEAD",
+        "error": "TimeoutError"
       },
       {
         "articleId": "32964a7facfebdec9f38",
