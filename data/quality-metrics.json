@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-27T02:36:18.669Z",
+  "generatedAt": "2026-12-27T08:53:34.749Z",
   "discoveryRelevance": {
-    "totalCandidates": 3130,
-    "articleCandidates": 1860,
+    "totalCandidates": 3131,
+    "articleCandidates": 1861,
     "videoCandidates": 1270,
-    "verifiedPublisherArticles": 333,
+    "verifiedPublisherArticles": 334,
     "verifiedHaewonArticles": 205,
-    "verifiedPublisherArticlesWithProvenanceThumbnail": 223,
+    "verifiedPublisherArticlesWithProvenanceThumbnail": 224,
     "verifiedHaewonWithProvenanceThumbnail": 133,
     "haewonTitleMatches": 808,
     "nmixxTitleMatches": 1002,
-    "otherArticleCandidates": 728,
+    "otherArticleCandidates": 729,
     "defaultScope": "haewon-title-match"
   },
   "videoThumbnailAudit": {
@@ -31,12 +31,12 @@
     "interpretation": "Only explicit HTTPS YouTube video URLs found as complete URL values in public discovery metadata can identify a video for thumbnail matching. Repeated unverified wrapper images are counted but never treated as video thumbnails; opaque news-wrapper URLs are not decoded."
   },
   "articleUrlProvenance": {
-    "totalItems": 3130,
-    "itemsWithPublisherArticleUrl": 339,
-    "bingNewsItems": 340,
+    "totalItems": 3131,
+    "itemsWithPublisherArticleUrl": 340,
+    "bingNewsItems": 341,
     "newsisRssItems": 12,
     "candidateSourceCounts": {
-      "bing-news-rss-explicit-url-param": 361,
+      "bing-news-rss-explicit-url-param": 362,
       "newsis-rss-explicit-https-link": 12,
       "public-index-explicit-youtube-url": 3
     },
@@ -77,6 +77,7 @@
       "www.starnewskorea.com": 2,
       "www.kapanlagi.com": 2,
       "www.koreastardaily.com": 2,
+      "m.koreaherald.com": 2,
       "www.stardailynews.co.kr": 2,
       "www.koreadaily.com": 2,
       "www.slist.kr": 2,
@@ -116,7 +117,6 @@
       "www.thisisgame.com": 1,
       "ent.sbs.co.kr": 1,
       "www.broadwayworld.com": 1,
-      "m.koreaherald.com": 1,
       "cine21.com": 1,
       "www.inews24.com": 1,
       "www.news1.kr": 1,
@@ -176,6 +176,7 @@
       "www.starnewskorea.com": 2,
       "www.kapanlagi.com": 2,
       "www.koreastardaily.com": 2,
+      "m.koreaherald.com": 2,
       "www.stardailynews.co.kr": 2,
       "www.koreadaily.com": 2,
       "www.slist.kr": 2,
@@ -216,7 +217,6 @@
       "ent.sbs.co.kr": 1,
       "news.sbs.co.kr": 1,
       "www.broadwayworld.com": 1,
-      "m.koreaherald.com": 1,
       "cine21.com": 1,
       "www.inews24.com": 1,
       "www.news1.kr": 1,
@@ -459,16 +459,16 @@
       "www.obsnews.co.kr": 1
     },
     "discoveryWrapperHosts": {
-      "www.bing.com": 340,
+      "www.bing.com": 341,
       "www.newsis.com": 12,
       "zzalbox.com": 3
     }
   },
   "thumbnailProvenance": {
-    "assignedTotal": 503,
+    "assignedTotal": 504,
     "assignedBySource": {
       "unverified-legacy": 276,
-      "og:image": 190,
+      "og:image": 191,
       "twitter:image": 21,
       "newsis-rss:rss-description-html": 12,
       "link:image_src": 3,
@@ -479,7 +479,7 @@
     "sourceProvenanceCoverage": 45
   },
   "thumbnailMissingDiagnostics": {
-    "items": 3130,
+    "items": 3131,
     "missing": 2627,
     "classified": 2627,
     "unclassified": 0,
@@ -1271,7 +1271,7 @@
       },
       {
         "source": "The Korea Herald",
-        "items": 2,
+        "items": 3,
         "missing": 0,
         "missingWithPublisherArticleUrl": 0,
         "missingWithSourceSiteUrl": 0,
@@ -1640,10 +1640,10 @@
     ]
   },
   "thumbnailAudit": {
-    "items": 3130,
-    "withThumbnail": 503,
+    "items": 3131,
+    "withThumbnail": 504,
     "missing": 2627,
-    "uniqueThumbnailUrls": 231,
+    "uniqueThumbnailUrls": 232,
     "repeatedUrlGroups": 1,
     "repeatedItems": 272,
     "uniqueImageCoverage": 7,
@@ -1754,6 +1754,10 @@
         "count": 4
       },
       {
+        "host": "wimg.heraldcorp.com",
+        "count": 4
+      },
+      {
         "host": "img.tf.co.kr",
         "count": 4
       },
@@ -1783,10 +1787,6 @@
       },
       {
         "host": "dimg.donga.com",
-        "count": 3
-      },
-      {
-        "host": "wimg.heraldcorp.com",
         "count": 3
       },
       {
@@ -2095,22 +2095,22 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 5,
+    "bingNewsCandidates": 40,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 36,
-    "newsCandidatesTotal": 3130,
-    "newsUniqueFetched": 211,
-    "newsAddedLastRun": 30,
-    "duplicateBeforeMergeLastRun": 94,
-    "duplicateGroupsCurrent": 3130,
+    "newsCandidatesTotal": 3131,
+    "newsUniqueFetched": 37,
+    "newsAddedLastRun": 1,
+    "duplicateBeforeMergeLastRun": 6,
+    "duplicateGroupsCurrent": 3131,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 305,
-      "after": 211,
-      "collapsed": 94,
+      "before": 43,
+      "after": 37,
+      "collapsed": 6,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 0,
@@ -2125,14 +2125,36 @@
       "failed": 0
     },
     "thumbnailEnrichment": {
-      "attempted": 0,
-      "found": 0,
-      "assigned": 0,
+      "attempted": 1,
+      "found": 1,
+      "assigned": 1,
       "duplicateRejected": 0,
       "wrapperOnly": 0,
       "missing": 0,
       "failed": 0,
-      "results": []
+      "results": [
+        {
+          "id": "e0df1c2edd5f0592cbad",
+          "status": "assigned",
+          "candidate": {
+            "url": "https://wimg.heraldcorp.com/",
+            "source": "og:image",
+            "priority": 1
+          },
+          "candidates": [
+            {
+              "url": "https://wimg.heraldcorp.com/",
+              "source": "og:image",
+              "priority": 1
+            }
+          ],
+          "assigned": true,
+          "publisherArticleUrl": "https://m.koreaherald.com/article/1016249",
+          "sourceUrl": "",
+          "resolvedArticleUrl": "https://m.koreaherald.com/article/1016249",
+          "resolvedArticleHost": "m.koreaherald.com"
+        }
+      ]
     }
   },
   "sources": [
@@ -2581,6 +2603,18 @@
       "dateCoverage": 100
     },
     {
+      "source": "The Korea Herald",
+      "items": 3,
+      "withUrl": 3,
+      "withPublisherArticleUrl": 3,
+      "withThumbnail": 3,
+      "withDate": 3,
+      "urlCoverage": 100,
+      "publisherArticleUrlCoverage": 100,
+      "thumbnailCoverage": 100,
+      "dateCoverage": 100
+    },
+    {
       "source": "SPOTV NEWS",
       "items": 3,
       "withUrl": 3,
@@ -2798,18 +2832,6 @@
     },
     {
       "source": "데일리안",
-      "items": 2,
-      "withUrl": 2,
-      "withPublisherArticleUrl": 2,
-      "withThumbnail": 2,
-      "withDate": 2,
-      "urlCoverage": 100,
-      "publisherArticleUrlCoverage": 100,
-      "thumbnailCoverage": 100,
-      "dateCoverage": 100
-    },
-    {
-      "source": "The Korea Herald",
       "items": 2,
       "withUrl": 2,
       "withPublisherArticleUrl": 2,
@@ -3713,10 +3735,10 @@
     }
   ],
   "classification": {
-    "items": 3130,
+    "items": 3131,
     "categoryCounts": {
       "video": 1270,
-      "interview": 114,
+      "interview": 115,
       "news": 1493,
       "event": 47,
       "brand": 81,
@@ -3730,14 +3752,14 @@
     "accuracyLabel": "not measured (no category review labels)"
   },
   "thumbnailReviewMetrics": {
-    "eligible": 749,
+    "eligible": 750,
     "reviewed": 0,
     "reviewCoverage": 0,
     "relevant": 0,
     "unsuitable": 0,
     "excluded": 0,
     "precision": null,
-    "selectedEligible": 503,
+    "selectedEligible": 504,
     "selectedReviewed": 0,
     "selectedPrecision": null,
     "counts": {
@@ -4305,6 +4327,23 @@
       "assignmentRate": 100
     },
     {
+      "host": "m.koreaherald.com",
+      "attempted": 2,
+      "assigned": 2,
+      "found": 2,
+      "missing": 0,
+      "failed": 0,
+      "wrapperOnly": 0,
+      "duplicateRejected": 0,
+      "errorCodes": {},
+      "finalHosts": {
+        "m.koreaherald.com": 2
+      },
+      "successRate": 100,
+      "candidateRate": 100,
+      "assignmentRate": 100
+    },
+    {
       "host": "osen.co.kr",
       "attempted": 2,
       "assigned": 0,
@@ -4631,23 +4670,6 @@
       "successRate": 0,
       "candidateRate": 0,
       "assignmentRate": null
-    },
-    {
-      "host": "m.koreaherald.com",
-      "attempted": 1,
-      "assigned": 1,
-      "found": 1,
-      "missing": 0,
-      "failed": 0,
-      "wrapperOnly": 0,
-      "duplicateRejected": 0,
-      "errorCodes": {},
-      "finalHosts": {
-        "m.koreaherald.com": 1
-      },
-      "successRate": 100,
-      "candidateRate": 100,
-      "assignmentRate": 100
     },
     {
       "host": "people.com",
@@ -5485,7 +5507,7 @@
     "sampledItems": 40,
     "checked": 40,
     "broken": [],
-    "rateLimited": 2,
+    "rateLimited": 0,
     "unreachable": 0,
     "thumbnailMissing": 2627,
     "results": [
@@ -5570,8 +5592,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBiS0RjLThXU29UNUh2RE5RTUFqdFJqaVQtOTZkbHQ0SFY2VFB2QmR0blpTZ2dHc2xqQUdUWFdNQXVERnh6cTZfN2d3NW1MMGh0NTZuR2R3?oc=5",
-        "status": 429,
-        "ok": false
+        "status": 200,
+        "ok": true
       },
       {
         "kind": "article",
@@ -5666,8 +5688,8 @@
       {
         "kind": "article",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA0dW05M1daZ2Q1OHMtVzBGMk1QRU5kVnMzbF9nbVJ6cEhmeW5IZGlFbGJQZUNUVkJ4R0tEYnVBMXpLbnpOWE1ydWlYM2JLVGVIODQ1dE1R?oc=5",
-        "status": 429,
-        "ok": false
+        "status": 200,
+        "ok": true
       },
       {
         "kind": "article",
@@ -5732,26 +5754,26 @@
     ]
   },
   "thumbnailCandidateComparison": {
-    "articlesCompared": 220,
+    "articlesCompared": 221,
     "rssOnly": 0,
-    "metaOnly": 220,
+    "metaOnly": 221,
     "bothSources": 0,
     "articlesWithSharedUrl": 0,
-    "metaFound": 220,
-    "metaAssigned": 0,
-    "assignmentRate": null,
-    "latestRunAttempted": 0,
-    "latestRunFound": 0,
-    "latestRunAssigned": 0,
-    "latestRunAssignmentRate": null,
-    "persistedMetaCandidateRecords": 220,
-    "persistedThumbnailRecords": 215,
-    "persistedThumbnailRecordsTotal": 503,
-    "persistedThumbnailMatchesMetaCandidate": 215,
+    "metaFound": 221,
+    "metaAssigned": 1,
+    "assignmentRate": 100,
+    "latestRunAttempted": 1,
+    "latestRunFound": 1,
+    "latestRunAssigned": 1,
+    "latestRunAssignmentRate": 100,
+    "persistedMetaCandidateRecords": 221,
+    "persistedThumbnailRecords": 216,
+    "persistedThumbnailRecordsTotal": 504,
+    "persistedThumbnailMatchesMetaCandidate": 216,
     "persistedThumbnailDoesNotMatchMetaCandidate": 0,
     "sourceCounts": {
       "link:image_src": 7,
-      "og:image": 209,
+      "og:image": 210,
       "jsonld:image": 156,
       "twitter:image": 29,
       "jsonld:thumbnailUrl": 28,
@@ -5846,6 +5868,10 @@
         "count": 5
       },
       {
+        "host": "wimg.heraldcorp.com",
+        "count": 5
+      },
+      {
         "host": "themusicuniverse.com",
         "count": 5
       },
@@ -5859,10 +5885,6 @@
       },
       {
         "host": "img.tf.co.kr",
-        "count": 4
-      },
-      {
-        "host": "wimg.heraldcorp.com",
         "count": 4
       },
       {
@@ -8522,7 +8544,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-27T02:36:18.803Z",
+    "generatedAt": "2026-12-27T08:53:34.854Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -10819,113 +10841,112 @@
     "redirectPolicy": "standard-http-follow-only",
     "bypassAttempted": false,
     "sampled": 12,
-    "offset": 107,
+    "offset": 119,
     "checked": 12,
     "total": 205,
     "counts": {
-      "http-responded": 6,
-      "blocked": 5,
+      "http-responded": 9,
+      "blocked": 0,
       "paywall": 0,
-      "not-found": 0,
-      "uncertain": 1
+      "not-found": 3,
+      "uncertain": 0
     },
     "results": [
       {
-        "articleId": "01d43afc81bf8da93d4a",
-        "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008299351",
+        "articleId": "d0b815269e3e04089503",
+        "url": "https://www.newsen.com/news_view.php?uid=202612261521591510",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "sbsstar.net",
+        "finalHost": "www.newsen.com",
         "method": "HEAD"
       },
       {
-        "articleId": "b163034ca145278d9390",
-        "url": "https://www.geo.tv/latest/477529-k-pop-group-nmixxs-haewon-discusses-former-member-for-the-first-time",
+        "articleId": "ec5f2f43e9175fc0ace8",
+        "url": "https://www.newsen.com/news_view.php?uid=202612261521071510",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "www.geo.tv",
+        "finalHost": "www.newsen.com",
         "method": "HEAD"
       },
       {
-        "articleId": "a37e26c7cfff0e81cf80",
-        "url": "https://www.allkpop.com/article/2023/01/nmixxs-haewon-praised-for-her-hosting-skills-after-she-appears-as-a-special-mc-on-kbs2s-music-bank",
-        "status": 403,
-        "state": "blocked",
-        "finalHost": "www.allkpop.com",
+        "articleId": "18b0e9d2164a83b519b0",
+        "url": "https://www.stardailynews.co.kr/news/articleView.html?idxno=605229",
+        "status": 404,
+        "state": "not-found",
+        "finalHost": "www.stardailynews.co.kr",
         "method": "HEAD"
       },
       {
-        "articleId": "efe30d75a153b2daae23",
-        "url": "https://www.sportskeeda.com/pop-culture/youngest-k-pop-leaders-enhypen-s-jungwon-nmixx-s-haewon",
-        "status": 403,
-        "state": "blocked",
-        "finalHost": "www.sportskeeda.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "410181bd7a26e470fb01",
-        "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008342842",
+        "articleId": "76a380789fa49b553e5c",
+        "url": "https://www.sportschosun.com/entertainment/2026-12-24/202612240100143410010750",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "sbsstar.net",
+        "finalHost": "www.sportschosun.com",
         "method": "HEAD"
       },
       {
-        "articleId": "589da7ed7e446660b362",
-        "url": "https://www.allkpop.com/article/2022/09/nmixxs-haewon-lily-jinni-jiwoo-are-ready-to-roll-the-dice-in-3rd-set-of-concept-photos",
-        "status": 403,
-        "state": "blocked",
-        "finalHost": "www.allkpop.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "84cd48ab71910a6f9d5a",
-        "url": "https://www.allkpop.com/article/2022/06/fans-in-awe-after-nmixxs-haewon-reveals-her-flawless-high-school-yearbook-photo",
-        "status": 403,
-        "state": "blocked",
-        "finalHost": "www.allkpop.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "078e957d2a33141e5d6c",
-        "url": "https://www.soompi.com/article/1523740wpp/nmixxs-haewon-injures-ankle-to-sit-out-parts-of-upcoming-kcon-performance",
+        "articleId": "5df0a7b9f47a62462a3e",
+        "url": "https://www.sportschosun.com/entertainment/2026-12-24/202612240100143430010752",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "www.soompi.com",
+        "finalHost": "www.sportschosun.com",
         "method": "HEAD"
       },
       {
-        "articleId": "baaea643c6e7d0c5b9b4",
-        "url": "https://www.sportskeeda.com/pop-culture/nmixx-s-haewon-diagnosed-covid-19",
-        "status": 403,
-        "state": "blocked",
-        "finalHost": "www.sportskeeda.com",
+        "articleId": "68bcda633fc5222d2a8e",
+        "url": "https://www.stardailynews.co.kr/news/articleView.html?idxno=605227",
+        "status": 404,
+        "state": "not-found",
+        "finalHost": "www.stardailynews.co.kr",
         "method": "HEAD"
       },
       {
-        "articleId": "20b79e1521fe03642833",
-        "url": "https://www.soompi.com/article/1521113wpp/nmixxs-haewon-and-jiwoo-diagnosed-with-covid-19",
+        "articleId": "c209be251fa40d54c07e",
+        "url": "https://www.newsen.com/news_view.php?uid=202612241808235510",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "www.soompi.com",
+        "finalHost": "www.newsen.com",
         "method": "HEAD"
       },
       {
-        "articleId": "7a49d65f7b53c36a6e52",
-        "url": "https://www.xportsnews.com/article/2224303",
+        "articleId": "e48a95b09f853c7ab009",
+        "url": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/24/MIZWGMDGMI3WIOLCHBRWEYJYHA/",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "biz.chosun.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "3c542ab7090e31e7339e",
+        "url": "https://biz.chosun.com/entertainment/entertainment_photo/2026/12/24/HAYTMYJXG5RWEYRZMFTGEYZZGE/",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "biz.chosun.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "7ea47ee619d796f29e72",
+        "url": "https://www.newsen.com/news_view.php?uid=202612241543335510",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.newsen.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "d13d30e441de9495a9dd",
+        "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1026650",
+        "status": 404,
+        "state": "not-found",
+        "finalHost": "www.spotvnews.co.kr",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "5c8e30654f01fd7cdbca",
+        "url": "https://www.xportsnews.com/article/2231781",
         "status": 200,
         "state": "http-responded",
         "finalHost": "www.xportsnews.com",
         "method": "HEAD"
-      },
-      {
-        "articleId": "dbb392fc3002c20eeb37",
-        "url": "https://biz.chosun.com/entertainment/enter_general/2025/09/19/EHMBSG3B5WUZYJZMMNPBSLO4EM/",
-        "status": null,
-        "state": "uncertain",
-        "finalHost": "",
-        "method": "HEAD",
-        "error": "TimeoutError"
       }
     ]
   }

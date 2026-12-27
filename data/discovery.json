@@ -16799,6 +16799,59 @@
     "candidateSource": ""
   },
   {
+    "id": "e0df1c2edd5f0592cbad",
+    "title": "[Herald Interview] Korean indie's awkward couple",
+    "url": "https://m.koreaherald.com/article/1016249",
+    "publisherArticleUrl": "https://m.koreaherald.com/article/1016249",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b30d20ac9e34638825a4e3cf3f24b52&url=https%3a%2f%2fm.koreaherald.com%2farticle%2f1016249&c=15698983492179765869&mkt=ko-kr",
+    "publisherHost": "m.koreaherald.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=Haewon%20international%20interview&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b30d20ac9e34638825a4e3cf3f24b52&url=https%3a%2f%2fm.koreaherald.com%2farticle%2f1016249&c=15698983492179765869&mkt=ko-kr",
+        "articleUrl": "https://m.koreaherald.com/article/1016249",
+        "host": "m.koreaherald.com"
+      }
+    ],
+    "publishedAt": "2016-07-09T22:41:00.000Z",
+    "description": "The initial awkward tension between them has evolved into a unique musical partnership for award-winning indie duo Kim Sawol X Kim Haewon The members of indie duo Kim Sawol X Kim Haewon were nearly ...",
+    "thumbnailUrl": "https://wimg.heraldcorp.com/",
+    "thumbnailSource": "og:image",
+    "thumbnailCandidates": [],
+    "sourceName": "The Korea Herald",
+    "discoverySource": "bing-news-rss",
+    "query": "Haewon international interview",
+    "discoveredAt": "2026-12-27T08:53:28.517Z",
+    "status": "candidate",
+    "relevanceScore": 5,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://wimg.heraldcorp.com/",
+        "source": "og:image",
+        "priority": 1
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://m.koreaherald.com/article/1016249",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://m.koreaherald.com/article/1016249",
+      "resolvedArticleHost": "m.koreaherald.com",
+      "fetchedAt": "2026-12-27T08:53:28.517Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "og:image",
+      "url": "https://wimg.heraldcorp.com/",
+      "articleUrl": "https://m.koreaherald.com/article/1016249",
+      "observedAt": "2026-12-27T08:53:28.517Z"
+    }
+  },
+  {
     "id": "3d083bc57e9330a6c520",
     "title": "엔믹스 해원, 목도리로 싸매도 돋보이는 출국장 미모 [포토엔HD] - 뉴스엔",
     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5hNXl6OE9MS0lwMTJfN3dzbU42VWt0cUZGRnNCSlhpOXNxeUF4MkhUWFVsdThRQTdSTThMR0xRYnQwMHZDazA2RXJBODlSZDZPWURpdXhiNEEtNnhZRm9rZVhzakhHWFJp?oc=5",
