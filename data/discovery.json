@@ -10909,7 +10909,7 @@
     "id": "937b773eb419381da3d0",
     "title": "Haewon of NMIXX, from ‘skin-and-bones’ to eye hollows… Regarding the changed appearance, “Take care of your health”",
     "url": "https://sports.khan.co.kr/en/article/202610231530007",
-    "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/news/haewon-of-nmixx-from-skin-and-bones-to-eye-hollows-regarding-the-changed-appearance-take-care-of-your-health/ar-AA2fSXii",
+    "publisherArticleUrl": "https://sports.khan.co.kr/en/article/202610231530007",
     "sourceUrl": "",
     "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0521ab154742799db1c22930968c71&url=https%3a%2f%2fsports.khan.co.kr%2fen%2farticle%2f202610231530007&c=1238094118948107116&mkt=ko-kr",
     "publisherHost": "sports.khan.co.kr",
@@ -52569,6 +52569,59 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "459c724312e9f607f5fd",
+    "title": "NMIX \"Many girls believe in their possibilities\"",
+    "url": "https://en.sportalkorea.com/news/articleView.html?idxno=6065",
+    "publisherArticleUrl": "https://en.sportalkorea.com/news/articleView.html?idxno=6065",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b321a15bee0405fac5cc37ac2d21a1a&url=https%3a%2f%2fen.sportalkorea.com%2fnews%2farticleView.html%3fidxno%3d6065&c=11177619331784482189&mkt=ko-kr",
+    "publisherHost": "en.sportalkorea.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=Haewon%20brand%20campaign&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b321a15bee0405fac5cc37ac2d21a1a&url=https%3a%2f%2fen.sportalkorea.com%2fnews%2farticleView.html%3fidxno%3d6065&c=11177619331784482189&mkt=ko-kr",
+        "articleUrl": "https://en.sportalkorea.com/news/articleView.html?idxno=6065",
+        "host": "en.sportalkorea.com"
+      }
+    ],
+    "publishedAt": "2026-06-12T06:00:00.000Z",
+    "description": "[Seoul = Newsis] Reporter Lee Jae-hoon = The popular girl group 'NMIXX' will be an ambassador for the campaign to strengthen women's capabilities at the British Embassy in Korea. According to JYP ...",
+    "thumbnailUrl": "https://cdn.en.sportalkorea.com/news/photo/202606/6065_12097_1781238606.jpg",
+    "thumbnailSource": "og:image",
+    "thumbnailCandidates": [],
+    "sourceName": "en.sportalkorea.com",
+    "discoverySource": "bing-news-rss",
+    "query": "Haewon brand campaign",
+    "discoveredAt": "2026-12-28T08:13:07.496Z",
+    "status": "candidate",
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://cdn.en.sportalkorea.com/news/photo/202606/6065_12097_1781238606.jpg",
+        "source": "og:image",
+        "priority": 1
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://en.sportalkorea.com/news/articleView.html?idxno=6065",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://en.sportalkorea.com/news/articleView.html?idxno=6065",
+      "resolvedArticleHost": "en.sportalkorea.com",
+      "fetchedAt": "2026-12-28T08:13:07.496Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "og:image",
+      "url": "https://cdn.en.sportalkorea.com/news/photo/202606/6065_12097_1781238606.jpg",
+      "articleUrl": "https://en.sportalkorea.com/news/articleView.html?idxno=6065",
+      "observedAt": "2026-12-28T08:13:07.496Z"
+    }
   },
   {
     "id": "d3039bb5fa1f3767f517",
