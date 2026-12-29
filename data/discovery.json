@@ -18734,7 +18734,12 @@
     "query": "해원 엔믹스 기사",
     "discoveredAt": "2026-12-28T19:09:08.657Z",
     "status": "candidate",
-    "relevanceScore": 4
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "523845aa59a1e058cae6",
@@ -41004,7 +41009,12 @@
     "query": "오해원 방송",
     "discoveredAt": "2026-12-28T19:09:08.657Z",
     "status": "candidate",
-    "relevanceScore": 2
+    "relevanceScore": 2,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "fc7e05fc068e632b3019",
@@ -60273,6 +60283,24 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "256277e65f61766965f2",
+    "title": "‘MBC 방송연예대상’, 차준환·김설현·구자욱 시상자 출격…대상 주인공은? - 싱글리스트",
+    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1ZSWlwVTVyUHpyMFNkNU9ocmtpczM3WU8xTjY4T014RTZQY2t6c3BHX0p6Y3B0M2pUdFl6UkdwcEdLa3B1ZmtzV0RwQ21jRjlyRVRoVW1lNEV0bXJ2NG5NVzQ4NkQ2UQ?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.slist.kr",
+    "publishedAt": "2026-12-28T23:34:21.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiZkFVX3lxTE1ZSWlwVTVyUHpyMFNkNU9ocmtpczM3WU8xTjY4T014RTZQY2t6c3BHX0p6Y3B0M2pUdFl6UkdwcEdLa3B1ZmtzV0RwQ21jRjlyRVRoVW1lNEV0bXJ2NG5NVzQ4NkQ2UQ?oc=5\" target=\"_blank\">‘MBC 방송연예대상’, 차준환·김설현·구자욱 시상자 출격…대상 주인공은?</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">싱글리스트</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "해원 엔믹스 기사",
+    "discoveredAt": "2026-12-29T02:27:06.109Z",
+    "status": "candidate",
+    "relevanceScore": 0
   },
   {
     "id": "7debae000768d5e1cf18",
