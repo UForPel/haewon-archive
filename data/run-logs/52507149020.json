@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "runId": "52507149020",
   "startedAt": "2026-12-29T11:05:51.000Z",
-  "finishedAt": "2026-12-29T11:06:16.164Z",
+  "finishedAt": "2026-12-29T11:06:36.113Z",
   "trigger": "github_schedule",
   "scheduleExpression": "17 * * * *",
   "queuedAt": "2026-12-29T11:05:40.000Z",
@@ -68,8 +68,8 @@
     "data/video-thumbnail-health.json",
     "data/run-logs"
   ],
-  "durationMs": 25164,
+  "durationMs": 45113,
   "deployment": {
-    "outcome": "pending"
+    "outcome": "success"
   }
 }
