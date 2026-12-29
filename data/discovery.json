@@ -2991,6 +2991,59 @@
     "candidateSource": ""
   },
   {
+    "id": "e9eee09833a6530d0e39",
+    "title": "오해원, 단발로 욕먹더니…일주일 만에 장발로 ‘여신 미모’",
+    "url": "https://www.sportsseoul.com/news/read/1656534",
+    "publisherArticleUrl": "https://www.sportsseoul.com/news/read/1656534",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b33e01d3b4d4329aa3c2f693887c9c8&url=https%3a%2f%2fwww.sportsseoul.com%2fnews%2fread%2f1656534&c=14695410749334193838&mkt=ko-kr",
+    "publisherHost": "www.sportsseoul.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=%EC%98%A4%ED%95%B4%EC%9B%90%20%EC%82%AC%EC%A7%84&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b33e01d3b4d4329aa3c2f693887c9c8&url=https%3a%2f%2fwww.sportsseoul.com%2fnews%2fread%2f1656534&c=14695410749334193838&mkt=ko-kr",
+        "articleUrl": "https://www.sportsseoul.com/news/read/1656534",
+        "host": "www.sportsseoul.com"
+      }
+    ],
+    "publishedAt": "2026-12-14T22:13:00.000Z",
+    "description": "[스포츠서울 | 김도형 기자] 엔믹스 오해원이 인형 같은 미모를 뽐냈다. 오해원은 지난 14일 자신의 SNS에 “Back to”라는 짧은 설명과 함께 여러 장의 셀카 근황 사진을 공개했다. 사진 속 오 ...",
+    "thumbnailUrl": "https://file.sportsseoul.com/news/cms/2026/12/15/news-p.v1.20261215.037b3c87daa04c38bfb6f4f4d69b60a0_T1.jpg",
+    "thumbnailSource": "og:image",
+    "thumbnailCandidates": [],
+    "sourceName": "스포츠서울",
+    "discoverySource": "bing-news-rss",
+    "query": "오해원 사진",
+    "discoveredAt": "2026-12-29T16:30:20.295Z",
+    "status": "candidate",
+    "relevanceScore": 8,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://file.sportsseoul.com/news/cms/2026/12/15/news-p.v1.20261215.037b3c87daa04c38bfb6f4f4d69b60a0_T1.jpg",
+        "source": "og:image",
+        "priority": 1
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://www.sportsseoul.com/news/read/1656534",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.sportsseoul.com/news/read/1656534",
+      "resolvedArticleHost": "www.sportsseoul.com",
+      "fetchedAt": "2026-12-29T16:30:20.295Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "og:image",
+      "url": "https://file.sportsseoul.com/news/cms/2026/12/15/news-p.v1.20261215.037b3c87daa04c38bfb6f4f4d69b60a0_T1.jpg",
+      "articleUrl": "https://www.sportsseoul.com/news/read/1656534",
+      "observedAt": "2026-12-29T16:30:20.295Z"
+    }
+  },
+  {
     "id": "99d1b99bf25ca4a9e8b8",
     "title": "오해원, 단발로 욕먹더니…일주일 만에 장발로 여신 미모",
     "url": "https://www.msn.com/ko-kr/entertainment/%EC%9C%A0%EB%AA%85-%EC%9D%B8%EC%82%AC/%EC%98%A4%ED%95%B4%EC%9B%90-%EB%8B%A8%EB%B0%9C%EB%A1%9C-%EC%9A%95%EB%A8%B9%EB%8D%94%EB%8B%88-%EC%9D%BC%EC%A3%BC%EC%9D%BC-%EB%A7%8C%EC%97%90-%EC%9E%A5%EB%B0%9C%EB%A1%9C-%EC%97%AC%EC%8B%A0-%EB%AF%B8%EB%AA%A8/ar-AA2jxzTK",
@@ -57136,7 +57189,12 @@
     "query": "site:newsis.com 오해원",
     "discoveredAt": "2026-12-28T18:57:39.630Z",
     "status": "candidate",
-    "relevanceScore": 1
+    "relevanceScore": 1,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "cc3cec4b666a2824a283",
@@ -60876,6 +60934,150 @@
     "candidateSource": ""
   },
   {
+    "id": "438e13a8a251f6c60d18",
+    "title": "[녹유 오늘의 운세] 62년생 하늘만큼 땅만큼 욕심을 가져요 - 뉴시스",
+    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE0xZVJXcUN4TzRIaklPdkZyLXlkd09hUFp5YmZtMXNHclFLOU5DTDRfYlhWSUh3TE1iZjZ3dGpPSnpyRDNuMjE0SHpTX2w0YWhxSkFlaTdtbkF0U1Jfay10YjB3?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://nwww.newsis.com",
+    "publishedAt": "2026-12-29T15:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiYkFVX3lxTE0xZVJXcUN4TzRIaklPdkZyLXlkd09hUFp5YmZtMXNHclFLOU5DTDRfYlhWSUh3TE1iZjZ3dGpPSnpyRDNuMjE0SHpTX2w0YWhxSkFlaTdtbkF0U1Jfay10YjB3?oc=5\" target=\"_blank\">[녹유 오늘의 운세] 62년생 하늘만큼 땅만큼 욕심을 가져요</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">뉴시스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:newsis.com 오해원",
+    "discoveredAt": "2026-12-29T16:30:20.295Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
+    "id": "0282487cc18a40ed2b9a",
+    "title": "[녹유 오늘의 운세] 62년생 하늘만큼 땅만큼 욕심을 가져요 - 뉴시스",
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9fSlJDc1lWbFppTjEyV3FrMURDc1NhcndMWlhHcmlYVmY5THJrNE1IUWpSNXFSd01YTGFWRWlkS3EzNGYycnNJQTBMazZ3NmQxV1hfSDFJZE1LN3pOTVl4StIBeEFVX3lxTE04WXNOWlJlUFVsSXpXNzNjTThrNkM4cDlhQUI5a3VoWmFMNXlObGtMdkJINkVfaHE2QjBXQ1M1Rml3RlhZYWFxMWZzMUpQamNpM0sycUhPQXJQUVFIdTVWT1lHRGZVUW44QU5iazRGV3B3eTJ1NUtCNw?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.newsis.com",
+    "publishedAt": "2026-12-29T15:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiYEFVX3lxTE9fSlJDc1lWbFppTjEyV3FrMURDc1NhcndMWlhHcmlYVmY5THJrNE1IUWpSNXFSd01YTGFWRWlkS3EzNGYycnNJQTBMazZ3NmQxV1hfSDFJZE1LN3pOTVl4StIBeEFVX3lxTE04WXNOWlJlUFVsSXpXNzNjTThrNkM4cDlhQUI5a3VoWmFMNXlObGtMdkJINkVfaHE2QjBXQ1M1Rml3RlhZYWFxMWZzMUpQamNpM0sycUhPQXJQUVFIdTVWT1lHRGZVUW44QU5iazRGV3B3eTJ1NUtCNw?oc=5\" target=\"_blank\">[녹유 오늘의 운세] 62년생 하늘만큼 땅만큼 욕심을 가져요</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">뉴시스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:newsis.com 오해원",
+    "discoveredAt": "2026-12-29T16:30:20.295Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
+    "id": "9c6599956f55e38f07fd",
+    "title": "대법 \"양벌규정 기소된 회사 재판엔 '등기상' 대표가 출석해야\" - 뉴시스",
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE81eXA2aG56RElGeVZPZG5IREZDaGJfUmk2RnhXQS0wYnR2dFdEVVdwbkUzMWVLNk12NEE4bnZjVkhLWC1CNVNIN3R4bzdYNEJlQnkxckNFSHdmbFlyVFNNedIBeEFVX3lxTE95Z2lRM0ZBdzdVTUFGak11N0lXbXFXVjJDV2dvX2dIZGV4U2NSWVFGX1JzamFoNVdBQzN5UUFhRFQ4dHF1dWdESWRtbk9fTlNwSWFQNzR5NkdPeTFGT01tUjdFR29WcTBPZFZYdHQ1eG1JcmR2YXEzXw?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.newsis.com",
+    "publishedAt": "2026-12-29T03:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiYEFVX3lxTE81eXA2aG56RElGeVZPZG5IREZDaGJfUmk2RnhXQS0wYnR2dFdEVVdwbkUzMWVLNk12NEE4bnZjVkhLWC1CNVNIN3R4bzdYNEJlQnkxckNFSHdmbFlyVFNNedIBeEFVX3lxTE95Z2lRM0ZBdzdVTUFGak11N0lXbXFXVjJDV2dvX2dIZGV4U2NSWVFGX1JzamFoNVdBQzN5UUFhRFQ4dHF1dWdESWRtbk9fTlNwSWFQNzR5NkdPeTFGT01tUjdFR29WcTBPZFZYdHQ1eG1JcmR2YXEzXw?oc=5\" target=\"_blank\">대법 \"양벌규정 기소된 회사 재판엔 '등기상' 대표가 출석해야\"</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">뉴시스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:newsis.com 오해원",
+    "discoveredAt": "2026-12-29T16:30:20.295Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
+    "id": "40f0fe05a2c3b505e7b0",
+    "title": "대법 \"양벌규정 기소된 회사 재판엔 '등기상' 대표가 출석해야\" - 뉴시스",
+    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBHNmY0MUR1d24ybWRzb3lrQk1UQnU3VmV3NjdZRm5tRTVaVDBJei1zRmtPYlB1aV9aa2F0b2JGcXNFS2VWQkRVMEo2a0VzZmtkaDZXRmp3ZlcxTkxlWVVLZ01B?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://nwww.newsis.com",
+    "publishedAt": "2026-12-29T03:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiYkFVX3lxTFBHNmY0MUR1d24ybWRzb3lrQk1UQnU3VmV3NjdZRm5tRTVaVDBJei1zRmtPYlB1aV9aa2F0b2JGcXNFS2VWQkRVMEo2a0VzZmtkaDZXRmp3ZlcxTkxlWVVLZ01B?oc=5\" target=\"_blank\">대법 \"양벌규정 기소된 회사 재판엔 '등기상' 대표가 출석해야\"</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">뉴시스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:newsis.com 오해원",
+    "discoveredAt": "2026-12-29T16:30:20.295Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
+    "id": "6f8e9062f14c86239f7d",
+    "title": "[엔터, 지금 뉴시스] 고증·사랑·주식, 다 어긋난 연말…홀로 2위 찍은 미모 - 뉴시스",
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0yYmljcWlaYTZVSGxTX3FaYl9XOFE0d0pvWEtLbmFMVVJKR0FaNmdMcFhDUmYzYldPdEUwM210Q3ZTcm9fRGxTU3YtYnFfTW8wcmRKeUJaVXNHQlZ2Q2FaN9IBeEFVX3lxTE5GTW03b1RJWFV1WENUNVhmMEZreXdMaWg1a2k2R25HLWRKZDJxNy1mQ2JpdVNfN3pMSk1YZjlMY2lGeTMteklPa25GbWJ4OTkwSFNYbXc5OFdiaHIwWmUxR0NRUlp2ci1uWmZGU09zMXJzTTItR294dQ?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.newsis.com",
+    "publishedAt": "2026-12-29T03:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiYEFVX3lxTE0yYmljcWlaYTZVSGxTX3FaYl9XOFE0d0pvWEtLbmFMVVJKR0FaNmdMcFhDUmYzYldPdEUwM210Q3ZTcm9fRGxTU3YtYnFfTW8wcmRKeUJaVXNHQlZ2Q2FaN9IBeEFVX3lxTE5GTW03b1RJWFV1WENUNVhmMEZreXdMaWg1a2k2R25HLWRKZDJxNy1mQ2JpdVNfN3pMSk1YZjlMY2lGeTMteklPa25GbWJ4OTkwSFNYbXc5OFdiaHIwWmUxR0NRUlp2ci1uWmZGU09zMXJzTTItR294dQ?oc=5\" target=\"_blank\">[엔터, 지금 뉴시스] 고증·사랑·주식, 다 어긋난 연말…홀로 2위 찍은 미모</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">뉴시스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:newsis.com 오해원",
+    "discoveredAt": "2026-12-29T16:30:20.295Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
+    "id": "97cd911d1393b7812739",
+    "title": "서용주 \"김어준, 더 이상 진보 스피커 아냐…민주당 인사 출연부터 막아야\" - 뉴시스",
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE8zNVFIVVpwTnBTcU5xT0k3Y1NtcUtPbEt5SlZqbl9RdW1DNE9ZTllQOXhMZFJYajVQRURDcDdxU3ZZWkpNTTVYblJjN0xiY2ZmcE5mNk5kU1pLLTFzaUV4etIBeEFVX3lxTFBYQVNUdDR5ZGlSTmJTWk1QbGZJUUx4STBZNGstQ1FmdmU5cE1DOE4zWFdxeUZDSlJyUTBJREU5U1htS21fY0J4dDhtMVRmazg5TGhZMExMc1dhRjQ4MTBvWTB1NV9tTTMybUZ1ZWZfRGQ2eWRMcjRVRA?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.newsis.com",
+    "publishedAt": "2026-12-29T02:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiYEFVX3lxTE8zNVFIVVpwTnBTcU5xT0k3Y1NtcUtPbEt5SlZqbl9RdW1DNE9ZTllQOXhMZFJYajVQRURDcDdxU3ZZWkpNTTVYblJjN0xiY2ZmcE5mNk5kU1pLLTFzaUV4etIBeEFVX3lxTFBYQVNUdDR5ZGlSTmJTWk1QbGZJUUx4STBZNGstQ1FmdmU5cE1DOE4zWFdxeUZDSlJyUTBJREU5U1htS21fY0J4dDhtMVRmazg5TGhZMExMc1dhRjQ4MTBvWTB1NV9tTTMybUZ1ZWZfRGQ2eWRMcjRVRA?oc=5\" target=\"_blank\">서용주 \"김어준, 더 이상 진보 스피커 아냐…민주당 인사 출연부터 막아야\"</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">뉴시스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:newsis.com 오해원",
+    "discoveredAt": "2026-12-29T16:30:20.295Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
+    "id": "c3d38fa4459dc8e7ba86",
+    "title": "국방부, 온라인 허위조작정보 적극 대응…국민 참여 제보센터 개설 - 뉴시스",
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1WSFBReTNiZmFHSTVodl9IRGVTSFFCbXo0d0xCY0hoZTRkYm0zZm9FYmg4R21hRk81aUtFTlNDTnp2c0VRMWY1blh3VGVyNFV0Q3Z5eFZ3cDJfSExmMXE3MNIBeEFVX3lxTE9XVm1iQW5yMVZBMXVvV1pNOUpOZW90S3Z1WHFhbnY5VFloWUNWZEI0aWEzTktTUThWeU9neFdMQ19xNmgxMFB6WUF6a0FRUTU2QWpLYTM3UFZLYU5zcThQWXQxY0FnMzQ5NE9EbEtpMWVzZjBSSUpmcA?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.newsis.com",
+    "publishedAt": "2026-12-29T00:54:11.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiYEFVX3lxTE1WSFBReTNiZmFHSTVodl9IRGVTSFFCbXo0d0xCY0hoZTRkYm0zZm9FYmg4R21hRk81aUtFTlNDTnp2c0VRMWY1blh3VGVyNFV0Q3Z5eFZ3cDJfSExmMXE3MNIBeEFVX3lxTE9XVm1iQW5yMVZBMXVvV1pNOUpOZW90S3Z1WHFhbnY5VFloWUNWZEI0aWEzTktTUThWeU9neFdMQ19xNmgxMFB6WUF6a0FRUTU2QWpLYTM3UFZLYU5zcThQWXQxY0FnMzQ5NE9EbEtpMWVzZjBSSUpmcA?oc=5\" target=\"_blank\">국방부, 온라인 허위조작정보 적극 대응…국민 참여 제보센터 개설</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">뉴시스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:newsis.com 오해원",
+    "discoveredAt": "2026-12-29T16:30:20.295Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
+    "id": "79fbe15aed1e2cd3fec3",
+    "title": "김수용, 450억 주식 부자설 해명 \"상장폐지만 3번\" - 뉴시스",
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBKMFpPYjFLTE5lUDRkS21hRTFkREdVbS0wczFPbG9TdG5JMDJqek01SHdWc1dmRExuNzA2elp1aTNHTjcySFowT25uNkpCYXI2U09LZ2Y2RkhNaWZwRnpEWNIBeEFVX3lxTE5xVmN6TEFDUUd6OTBNWFBTbjFiT3A2ZWV0UENsajY4TzdfbkstNTdLSWRReHNaRE1GcFhUQlBoUEZHLTJ3WUhLS1V1Z2FrRndnMTRTLVZJTEtVVGNJNmNUZW1ueWhKeVpsM2w1cDB6cTlIakNZc2p0WQ?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.newsis.com",
+    "publishedAt": "2026-12-29T00:08:03.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiYEFVX3lxTFBKMFpPYjFLTE5lUDRkS21hRTFkREdVbS0wczFPbG9TdG5JMDJqek01SHdWc1dmRExuNzA2elp1aTNHTjcySFowT25uNkpCYXI2U09LZ2Y2RkhNaWZwRnpEWNIBeEFVX3lxTE5xVmN6TEFDUUd6OTBNWFBTbjFiT3A2ZWV0UENsajY4TzdfbkstNTdLSWRReHNaRE1GcFhUQlBoUEZHLTJ3WUhLS1V1Z2FrRndnMTRTLVZJTEtVVGNJNmNUZW1ueWhKeVpsM2w1cDB6cTlIakNZc2p0WQ?oc=5\" target=\"_blank\">김수용, 450억 주식 부자설 해명 \"상장폐지만 3번\"</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">뉴시스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:newsis.com 오해원",
+    "discoveredAt": "2026-12-29T16:30:20.295Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
     "id": "256277e65f61766965f2",
     "title": "‘MBC 방송연예대상’, 차준환·김설현·구자욱 시상자 출격…대상 주인공은? - 싱글리스트",
     "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1ZSWlwVTVyUHpyMFNkNU9ocmtpczM3WU8xTjY4T014RTZQY2t6c3BHX0p6Y3B0M2pUdFl6UkdwcEdLa3B1ZmtzV0RwQ21jRjlyRVRoVW1lNEV0bXJ2NG5NVzQ4NkQ2UQ?oc=5",
@@ -60909,7 +61111,12 @@
     "query": "site:newsis.com 오해원",
     "discoveredAt": "2026-12-28T18:57:39.630Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "d25acf6deb318b07448f",
@@ -60963,7 +61170,12 @@
     "query": "site:newsis.com 오해원",
     "discoveredAt": "2026-12-28T18:57:39.630Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "442d1bc936ae8498b270",
@@ -60999,7 +61211,12 @@
     "query": "site:newsis.com 오해원",
     "discoveredAt": "2026-12-28T18:57:39.630Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "9dba01500f02afc45fba",
@@ -61017,7 +61234,12 @@
     "query": "site:newsis.com 오해원",
     "discoveredAt": "2026-12-28T18:57:39.630Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "b5f96303460ef58101df",
@@ -61035,7 +61257,12 @@
     "query": "오해원 사진",
     "discoveredAt": "2026-12-28T18:57:39.630Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "ba2fe9875b3937f50cb5",
@@ -61053,7 +61280,12 @@
     "query": "site:newsis.com 오해원",
     "discoveredAt": "2026-12-28T18:57:39.630Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "7b9b9542fc627f1e36d9",
@@ -61071,7 +61303,12 @@
     "query": "site:newsis.com 오해원",
     "discoveredAt": "2026-12-28T18:57:39.630Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "4b05f6f0e9ba3eee3e01",
@@ -61653,6 +61890,24 @@
     "discoverySource": "google-news-rss",
     "query": "site:newsis.com 오해원",
     "discoveredAt": "2026-12-25T15:41:14.426Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
+    "id": "ebe54bd1193851766a22",
+    "title": "\"의료는 편의보다 안전\"…비대면진료 제도화에 네티즌 '공감' - 뉴시스",
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE45ZlJYbngtT0NCQnlGdE5lUERiUDYwLU5feG16S2N0Ujg2a3N4QTdFYXJ2ZG55b1VQQ2hlc0NiMGZWSVQxb256Y0YtdWVtelVHMC1nb0Jib19BQU56ZUktbNIBeEFVX3lxTFBiTW9vRFhZWGZodjV0RWVGWXZRU2dWMHBsVkhDck0xbkxnd3FjRlYzZlZyazM4eDVfeE9KVTlFYlQ2MGM0ZktrWmhpeWs1NkZWSC1oTEFJdjY3WUZ0ZTF6UTdFZTZTTE96SUpMNUtnMWlaUXgzdWVQRw?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.newsis.com",
+    "publishedAt": "2026-12-24T23:20:07.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiYEFVX3lxTE45ZlJYbngtT0NCQnlGdE5lUERiUDYwLU5feG16S2N0Ujg2a3N4QTdFYXJ2ZG55b1VQQ2hlc0NiMGZWSVQxb256Y0YtdWVtelVHMC1nb0Jib19BQU56ZUktbNIBeEFVX3lxTFBiTW9vRFhZWGZodjV0RWVGWXZRU2dWMHBsVkhDck0xbkxnd3FjRlYzZlZyazM4eDVfeE9KVTlFYlQ2MGM0ZktrWmhpeWs1NkZWSC1oTEFJdjY3WUZ0ZTF6UTdFZTZTTE96SUpMNUtnMWlaUXgzdWVQRw?oc=5\" target=\"_blank\">\"의료는 편의보다 안전\"…비대면진료 제도화에 네티즌 '공감'</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">뉴시스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:newsis.com 오해원",
+    "discoveredAt": "2026-12-29T16:30:20.295Z",
     "status": "candidate",
     "relevanceScore": 0
   },
@@ -62268,6 +62523,24 @@
     "publisherHost": "",
     "discoveryUrl": "",
     "candidateSource": ""
+  },
+  {
+    "id": "6d1b8c9c9dbab924e301",
+    "title": "대법, 김건희 이어 윤석열도 '명태균 무상 여론조사' 무죄 확정 - 뉴시스",
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE96MC1fLWRrVWIySnZacERoaHVZV2Y4cjFGNC11bTVIMjlvSjB0LVBaQU9WYTNIOUtWMzZ6RGdmbHF2aVBxeG53d1JrX2xqN0hMUXgwSDRxcEtteDdxNDZkNdIBeEFVX3lxTE5zRjc2LV85dk5HUXprNHFkOW85VjFHcVdISVc5cndzM3JUaDJPdndkZ1drbEVIN0xCeUk5Z2QxYXNtS1NBLWNlbi10cnJfNTd3M3NCRjNiWnM0SUd1bGIwQUpOdnRNY3pLVzBUUGJKaFBMWGhKNW5Qbw?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://www.newsis.com",
+    "publishedAt": "2026-12-24T02:16:55.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiYEFVX3lxTE96MC1fLWRrVWIySnZacERoaHVZV2Y4cjFGNC11bTVIMjlvSjB0LVBaQU9WYTNIOUtWMzZ6RGdmbHF2aVBxeG53d1JrX2xqN0hMUXgwSDRxcEtteDdxNDZkNdIBeEFVX3lxTE5zRjc2LV85dk5HUXprNHFkOW85VjFHcVdISVc5cndzM3JUaDJPdndkZ1drbEVIN0xCeUk5Z2QxYXNtS1NBLWNlbi10cnJfNTd3M3NCRjNiWnM0SUd1bGIwQUpOdnRNY3pLVzBUUGJKaFBMWGhKNW5Qbw?oc=5\" target=\"_blank\">대법, 김건희 이어 윤석열도 '명태균 무상 여론조사' 무죄 확정</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">뉴시스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:newsis.com 오해원",
+    "discoveredAt": "2026-12-29T16:30:20.295Z",
+    "status": "candidate",
+    "relevanceScore": 0
   },
   {
     "id": "7a5fe36a88c4e8911960",
@@ -67093,7 +67366,12 @@
     "query": "site:newsis.com 오해원",
     "discoveredAt": "2026-12-24T15:40:01.564Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "b7cbe2b225bca3781b0d",
@@ -70409,6 +70687,24 @@
     "relevanceScore": 0
   },
   {
+    "id": "96127c8f167935c748e0",
+    "title": "직원 명의 정치자금 기부, 한도액 초과 회사 임원, 경찰 고발 - 뉴시스",
+    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1Qdk1OYXgtMWNxVHNpekU3b0hxUnEwc2FqMDBybVBZam0xTV9OYlZBM2QzUTNwQTFWMlJUaHhuUEpyZ0xOZEpVaUIzcFh5NkFlRjdYVkVvMmctUW5kZXYzWk5n?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://nwww.newsis.com",
+    "publishedAt": "2026-12-11T08:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiYkFVX3lxTE1Qdk1OYXgtMWNxVHNpekU3b0hxUnEwc2FqMDBybVBZam0xTV9OYlZBM2QzUTNwQTFWMlJUaHhuUEpyZ0xOZEpVaUIzcFh5NkFlRjdYVkVvMmctUW5kZXYzWk5n?oc=5\" target=\"_blank\">직원 명의 정치자금 기부, 한도액 초과 회사 임원, 경찰 고발</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">뉴시스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:newsis.com 오해원",
+    "discoveredAt": "2026-12-29T16:30:20.295Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
     "id": "563cc795d5f834117545",
     "title": "260710 트와이스 twice 디이포 피날레 서울 This is for Finale Seoul day1 첫콘 - YouTube",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1wVkFzT3JOR3hLNFpQNW5MZjVIS2N1Uzk4MkZwclVnVnA1XzZWa3VnaG5jbm5uYkNlNmVXc1ROcVhpRTBuTG9PV09SZE5ndndxbmNOS1pR?oc=5",
@@ -70982,7 +71278,12 @@
     "query": "site:newsis.com 오해원",
     "discoveredAt": "2026-12-28T18:57:39.630Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "1b1082d3daf3ab6d6ac1",
@@ -71472,6 +71773,29 @@
     "discoverySource": "google-news-rss",
     "query": "site:newsis.com 오해원",
     "discoveredAt": "2026-12-28T18:57:39.630Z",
+    "status": "candidate",
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
+  },
+  {
+    "id": "80d8c79414f3d6b167c4",
+    "title": "주택개발 땅값 200억에 '알박기값' 100억 더…84명 세무조사 - 뉴시스",
+    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBVbFUzNDU3NnpDS3dhUDhjajkxbWxraERqTWhTMllCYml4WDFDOWpwdWY0dTgyYllSOUpkMzJtaFpMdnhHVGY2Sk5aX0k3OVliWkF5Z2lBTU11TzZkMU5veUNR?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://nwww.newsis.com",
+    "publishedAt": "2026-12-09T08:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiYkFVX3lxTFBVbFUzNDU3NnpDS3dhUDhjajkxbWxraERqTWhTMllCYml4WDFDOWpwdWY0dTgyYllSOUpkMzJtaFpMdnhHVGY2Sk5aX0k3OVliWkF5Z2lBTU11TzZkMU5veUNR?oc=5\" target=\"_blank\">주택개발 땅값 200억에 '알박기값' 100억 더…84명 세무조사</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">뉴시스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:newsis.com 오해원",
+    "discoveredAt": "2026-12-29T16:30:20.295Z",
     "status": "candidate",
     "relevanceScore": 0
   },
@@ -73608,6 +73932,24 @@
     "candidateSource": ""
   },
   {
+    "id": "0644014dad9af3abd22e",
+    "title": "아침 만취운전 중 소화전 들이받은 20대 운전자 경찰 붙잡혀 - 뉴시스",
+    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE4yWVJFajZkamJGLS05Q01WNGRuX0xSWWRBRS0ydjZaYktjVm5FcTlqX1RuTU5BX3lKaDlzRHdsNk5tbmhfM0k3SUExNFV6VjlnRGdGZzd2dTBhZUVlaklESGdn?oc=5",
+    "publisherArticleUrl": "",
+    "sourceUrl": "https://nwww.newsis.com",
+    "publishedAt": "2026-12-04T08:00:00.000Z",
+    "description": "<a href=\"https://news.google.com/rss/articles/CBMiYkFVX3lxTE4yWVJFajZkamJGLS05Q01WNGRuX0xSWWRBRS0ydjZaYktjVm5FcTlqX1RuTU5BX3lKaDlzRHdsNk5tbmhfM0k3SUExNFV6VjlnRGdGZzd2dTBhZUVlaklESGdn?oc=5\" target=\"_blank\">아침 만취운전 중 소화전 들이받은 20대 운전자 경찰 붙잡혀</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">뉴시스</font>",
+    "thumbnailUrl": "",
+    "thumbnailSource": "",
+    "thumbnailCandidates": [],
+    "sourceName": "Google News",
+    "discoverySource": "google-news-rss",
+    "query": "site:newsis.com 오해원",
+    "discoveredAt": "2026-12-29T16:30:20.295Z",
+    "status": "candidate",
+    "relevanceScore": 0
+  },
+  {
     "id": "1b3554c68887faf0cb9c",
     "title": "\"'해병 가위바위보' 하자\" 후임병 강요·폭행…대법 \"합의해도 처벌돼\" - 뉴시스",
     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAxblJoS1EtdjlKOHBRRXRGeXJKMmM2VVNIT1BtSjgzVHN6YVBVSHc5a1hBZmZlYlJ2LW9JZllCNDBYZWk3N1BxZ0xhcTY3VHRMYktJbjVnRDhtTGFrZ2wzbNIBeEFVX3lxTE1LU2RzZ3Q3Y3ZKdm5FMjI2OVdpYmNhSmFOZ2Y0RldJcXdiblFqTWlfRTh6dTlFUld1aDV4S1UwdWpwbWpab2tDdjcxYzBabTNKU2dHWUFTQ0NHdk5PWUtPaW9RZ3NJM1pEWlYtWGdjRTNvRHRQZVRySA?oc=5",
@@ -74935,7 +75277,12 @@
     "query": "site:newsis.com 오해원",
     "discoveredAt": "2026-12-28T18:57:39.630Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "e7db71757e8aedbf8911",
@@ -75930,7 +76277,12 @@
     "query": "site:newsis.com 오해원",
     "discoveredAt": "2026-12-28T18:57:39.630Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "eb7186f810f12b126259",
