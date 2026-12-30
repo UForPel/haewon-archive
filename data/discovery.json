@@ -2873,7 +2873,12 @@
     "query": "오해원 근황",
     "discoveredAt": "2026-12-30T07:57:17.459Z",
     "status": "candidate",
-    "relevanceScore": 8
+    "relevanceScore": 8,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "47f439785ea207b10222",
@@ -8870,6 +8875,64 @@
     }
   },
   {
+    "id": "39d6bed351d4379e5343",
+    "title": "NMIXX's HAEWON Put on Weight After 'Skin-and-Bones' Hate Comments, Then Faced Fat Grafting and Filler Suspicions... Appearance Criticism Crosses the Line",
+    "url": "https://www.sportschosun.com/en/celebrity/2026-12-30/202612300100170730012680",
+    "publisherArticleUrl": "https://www.sportschosun.com/en/celebrity/2026-12-30/202612300100170730012680",
+    "sourceUrl": "",
+    "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3533d20e854cdebc90488ea2741405&url=https%3a%2f%2fwww.sportschosun.com%2fen%2fcelebrity%2f2026-12-30%2f202612300100170730012680&c=14580219321368610442&mkt=ko-kr",
+    "publisherHost": "www.sportschosun.com",
+    "candidateSource": "bing-news-rss-explicit-url-param",
+    "candidateSources": [
+      {
+        "source": "bing-news-rss-explicit-url-param",
+        "feedUrl": "https://www.bing.com/news/search?q=NMIXX%20Haewon%20appearance&format=rss&setmkt=ko-KR",
+        "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3533d20e854cdebc90488ea2741405&url=https%3a%2f%2fwww.sportschosun.com%2fen%2fcelebrity%2f2026-12-30%2f202612300100170730012680&c=14580219321368610442&mkt=ko-kr",
+        "articleUrl": "https://www.sportschosun.com/en/celebrity/2026-12-30/202612300100170730012680",
+        "host": "www.sportschosun.com"
+      }
+    ],
+    "publishedAt": "2026-12-29T22:01:00.000Z",
+    "description": "Rude comments about NMIXX member Oh Hae-won's appearance have come under scrutiny again. NMIXX took the stage at SBS Gayo Daejeon, which aired over two days, on the ...",
+    "thumbnailUrl": "https://www.sportschosun.com/article/html/2026/12/30/2026123001001707300126802.jpg",
+    "thumbnailSource": "og:image",
+    "thumbnailCandidates": [],
+    "sourceName": "Sports Chosun",
+    "discoverySource": "bing-news-rss",
+    "query": "NMIXX Haewon appearance",
+    "discoveredAt": "2026-12-30T16:39:44.223Z",
+    "status": "candidate",
+    "relevanceScore": 7,
+    "thumbnailMetaCandidates": [
+      {
+        "url": "https://www.sportschosun.com/article/html/2026/12/30/2026123001001707300126802.jpg",
+        "source": "og:image",
+        "priority": 1
+      },
+      {
+        "url": "https://www.sportschosun.com/article/html/2026/12/30/2026123001001707300126801.jpg",
+        "source": "jsonld:contentUrl",
+        "priority": 5
+      }
+    ],
+    "thumbnailMetaFetch": {
+      "status": "assigned",
+      "publisherArticleUrl": "https://www.sportschosun.com/en/celebrity/2026-12-30/202612300100170730012680",
+      "sourceUrl": "",
+      "resolvedArticleUrl": "https://www.sportschosun.com/en/celebrity/2026-12-30/202612300100170730012680",
+      "resolvedArticleHost": "www.sportschosun.com",
+      "fetchedAt": "2026-12-30T16:39:44.223Z",
+      "statusCode": 200,
+      "errorCode": ""
+    },
+    "thumbnailProvenance": {
+      "source": "og:image",
+      "url": "https://www.sportschosun.com/article/html/2026/12/30/2026123001001707300126802.jpg",
+      "articleUrl": "https://www.sportschosun.com/en/celebrity/2026-12-30/202612300100170730012680",
+      "observedAt": "2026-12-30T16:39:44.223Z"
+    }
+  },
+  {
     "id": "cc553e0741a429ad2e44",
     "title": "엔믹스 직캠, 뮤뱅 3위 설윤의 다음 날 순위는? | NMIXX Soñar Breaker – Haewon vs. Sullyoon - YouTube",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBXcWw2NHFyZEE3SzRCUW9SVmhLNGhfZ1A2enVyOGhWcDdUUkhqTFpsU1NtaEZYOVFDb0FfUHA4dFdBNVBwRDFXcVA0SDRKM2thOS1LekZn?oc=5",
@@ -9367,7 +9430,12 @@
     "query": "오해원 근황",
     "discoveredAt": "2026-12-30T07:57:17.459Z",
     "status": "candidate",
-    "relevanceScore": 6
+    "relevanceScore": 6,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "d67df8683847b44fccf4",
@@ -11407,7 +11475,7 @@
     "id": "937b773eb419381da3d0",
     "title": "Haewon of NMIXX, from ‘skin-and-bones’ to eye hollows… Regarding the changed appearance, “Take care of your health”",
     "url": "https://sports.khan.co.kr/en/article/202610231530007",
-    "publisherArticleUrl": "https://sports.khan.co.kr/en/article/202610231530007",
+    "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/news/haewon-of-nmixx-from-skin-and-bones-to-eye-hollows-regarding-the-changed-appearance-take-care-of-your-health/ar-AA2fSXii",
     "sourceUrl": "",
     "discoveryUrl": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b0521ab154742799db1c22930968c71&url=https%3a%2f%2fsports.khan.co.kr%2fen%2farticle%2f202610231530007&c=1238094118948107116&mkt=ko-kr",
     "publisherHost": "sports.khan.co.kr",
@@ -21877,7 +21945,12 @@
     "query": "해원 엔믹스 기사",
     "discoveredAt": "2026-12-28T19:09:08.657Z",
     "status": "candidate",
-    "relevanceScore": 4
+    "relevanceScore": 4,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "7f0db49b5c3baff25935",
@@ -62030,7 +62103,12 @@
     "query": "오해원 NMIXX",
     "discoveredAt": "2026-12-30T07:57:17.459Z",
     "status": "candidate",
-    "relevanceScore": 0
+    "relevanceScore": 0,
+    "thumbnailMetaCandidates": [],
+    "candidateSources": [],
+    "publisherHost": "",
+    "discoveryUrl": "",
+    "candidateSource": ""
   },
   {
     "id": "d1db42af5989395a8f39",
