@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0.0",
-  "collectedAt": "2026-12-29T18:52:55.866Z",
+  "collectedAt": "2026-12-30T00:43:25.568Z",
   "searchPack": 5,
   "googleNewsRssFreshnessFilter": "when:30d",
   "googleCandidates": 2,
-  "publisherCandidates": 0,
+  "publisherCandidates": 1,
   "publisherRss": {
     "sourceId": "newsis-rss",
     "status": "success",
@@ -17,18 +17,18 @@
     "responseFormat": "rss",
     "feedItems": 100,
     "directHttpsPublisherArticleUrls": 100,
-    "candidates": 0,
-    "itemsWithImageCandidates": 0,
-    "imageCandidates": 0,
+    "candidates": 1,
+    "itemsWithImageCandidates": 1,
+    "imageCandidates": 2,
     "relevanceDiagnostics": {
-      "titleKeywordMatches": 0,
-      "descriptionKeywordMatches": 0,
-      "titleOrDescriptionMatches": 0,
+      "titleKeywordMatches": 1,
+      "descriptionKeywordMatches": 1,
+      "titleOrDescriptionMatches": 1,
       "contentEncodedKeywordMatches": 0,
-      "titleDescriptionOrContentEncodedMatches": 0,
-      "excludedWithoutKeyword": 100,
+      "titleDescriptionOrContentEncodedMatches": 1,
+      "excludedWithoutKeyword": 99,
       "directItemsWithImageCandidates": 100,
-      "directImageCandidates": 167
+      "directImageCandidates": 176
     },
     "errorCode": ""
   },
@@ -59,8 +59,8 @@
         "datedCandidates": 1,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 298.9,
-        "p90PublicationLagHours": 298.9
+        "medianPublicationLagHours": 304.7,
+        "p90PublicationLagHours": 304.7
       },
       {
         "query": "오해원 해외 활동",
@@ -143,8 +143,8 @@
         "datedCandidates": 1,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 490.9,
-        "p90PublicationLagHours": 490.9
+        "medianPublicationLagHours": 496.7,
+        "p90PublicationLagHours": 496.7
       },
       {
         "query": "Haewon radio appearance",
@@ -229,8 +229,8 @@
         "datedCandidates": 10,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 1327.3,
-        "p90PublicationLagHours": 17067
+        "medianPublicationLagHours": 1333.2,
+        "p90PublicationLagHours": 17072.9
       },
       {
         "query": "오해원 해외 활동",
@@ -257,8 +257,8 @@
         "datedCandidates": 5,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 7370,
-        "p90PublicationLagHours": 10382.6
+        "medianPublicationLagHours": 7375.8,
+        "p90PublicationLagHours": 10388.5
       },
       {
         "query": "Haewon international interview",
@@ -285,8 +285,8 @@
         "datedCandidates": 1,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 91796.2,
-        "p90PublicationLagHours": 91796.2
+        "medianPublicationLagHours": 91802,
+        "p90PublicationLagHours": 91802
       },
       {
         "query": "엔믹스 해원 활동 소식",
@@ -313,8 +313,8 @@
         "datedCandidates": 11,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 987.8,
-        "p90PublicationLagHours": 10382.4
+        "medianPublicationLagHours": 993.7,
+        "p90PublicationLagHours": 10388.2
       },
       {
         "query": "Haewon radio appearance",
@@ -341,8 +341,8 @@
         "datedCandidates": 3,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 1618.4,
-        "p90PublicationLagHours": 2253.2
+        "medianPublicationLagHours": 1624.2,
+        "p90PublicationLagHours": 2259.1
       },
       {
         "query": "NMIXX Haewon television",
@@ -369,38 +369,38 @@
         "datedCandidates": 12,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 15916.2,
-        "p90PublicationLagHours": 21956.8
+        "medianPublicationLagHours": 15922,
+        "p90PublicationLagHours": 21962.7
       }
     ],
     "newsisRss": [
       {
         "query": "newsis-entertainment",
-        "candidates": 0,
+        "candidates": 1,
         "publicationFreshness": {
-          "within7Days": 0,
+          "within7Days": 1,
           "within30Days": 0,
           "within90Days": 0,
           "olderThan90Days": 0,
           "unknown": 0,
           "future": 0,
-          "within7DaysRate": null,
-          "within30DaysRate": null
+          "within7DaysRate": 100,
+          "within30DaysRate": 100
         },
-        "uniqueCandidates": 0,
+        "uniqueCandidates": 1,
         "duplicateUrlOccurrences": 0,
         "duplicateTitleGroups": 0,
         "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 0,
-        "titleKeywordMatchRate": null,
-        "explicitPublisherUrls": 0,
-        "explicitPublisherUrlRate": null,
+        "titleKeywordMatches": 1,
+        "titleKeywordMatchRate": 100,
+        "explicitPublisherUrls": 1,
+        "explicitPublisherUrlRate": 100,
         "crossQueryDuplicateUrls": 0,
-        "datedCandidates": 0,
+        "datedCandidates": 1,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": null,
-        "p90PublicationLagHours": null
+        "medianPublicationLagHours": 0.8,
+        "p90PublicationLagHours": 0.8
       }
     ]
   },
@@ -430,8 +430,8 @@
       "datedCandidates": 11,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 1147,
-      "p90PublicationLagHours": 15583.5
+      "medianPublicationLagHours": 1152.9,
+      "p90PublicationLagHours": 15589.4
     },
     {
       "query": "오해원 해외 활동",
@@ -458,8 +458,8 @@
       "datedCandidates": 5,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 7370,
-      "p90PublicationLagHours": 10382.6
+      "medianPublicationLagHours": 7375.8,
+      "p90PublicationLagHours": 10388.5
     },
     {
       "query": "Haewon international interview",
@@ -486,8 +486,8 @@
       "datedCandidates": 1,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 91796.2,
-      "p90PublicationLagHours": 91796.2
+      "medianPublicationLagHours": 91802,
+      "p90PublicationLagHours": 91802
     },
     {
       "query": "엔믹스 해원 활동 소식",
@@ -514,8 +514,8 @@
       "datedCandidates": 12,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 739.3,
-      "p90PublicationLagHours": 10368.1
+      "medianPublicationLagHours": 745.2,
+      "p90PublicationLagHours": 10374
     },
     {
       "query": "Haewon radio appearance",
@@ -542,8 +542,8 @@
       "datedCandidates": 3,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 1618.4,
-      "p90PublicationLagHours": 2253.2
+      "medianPublicationLagHours": 1624.2,
+      "p90PublicationLagHours": 2259.1
     },
     {
       "query": "NMIXX Haewon television",
@@ -570,8 +570,8 @@
       "datedCandidates": 12,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 15916.2,
-      "p90PublicationLagHours": 21956.8
+      "medianPublicationLagHours": 15922,
+      "p90PublicationLagHours": 21962.7
     }
   ],
   "requestedQueries": 6,
@@ -580,10 +580,10 @@
   "bingCandidates": 42,
   "bingFailedQueries": [],
   "failedQueries": [],
-  "fetched": 44,
-  "uniqueIncoming": 36,
-  "newUrlCandidates": 4,
-  "added": 2,
+  "fetched": 45,
+  "uniqueIncoming": 37,
+  "newUrlCandidates": 3,
+  "added": 1,
   "rssImageSignals": {
     "items": 2,
     "sourceUrlItems": 2,
@@ -612,91 +612,61 @@
     "contentEncodedImageTags": 0,
     "itemsWithImageSignals": 0
   },
-  "rssImageCandidateArticles": 0,
-  "rssImageCandidatesTotal": 0,
-  "rssImageCandidateSources": {},
-  "publisherRssThumbnailEnrichment": {
-    "attempted": 0,
-    "processed": 0,
-    "found": 0,
-    "assigned": 0,
-    "duplicateRejected": 0,
-    "missing": 0,
-    "failed": 0,
-    "results": []
+  "rssImageCandidateArticles": 1,
+  "rssImageCandidatesTotal": 2,
+  "rssImageCandidateSources": {
+    "newsis-rss:rss-description-html": 2
   },
-  "thumbnailEnrichment": {
-    "attempted": 2,
-    "found": 2,
-    "assigned": 2,
+  "publisherRssThumbnailEnrichment": {
+    "attempted": 1,
+    "processed": 1,
+    "found": 1,
+    "assigned": 1,
     "duplicateRejected": 0,
-    "wrapperOnly": 0,
     "missing": 0,
     "failed": 0,
     "results": [
       {
-        "id": "8664a890a57af2720885",
+        "id": "bbce24eb022039f10af0",
         "status": "assigned",
+        "statusCode": 200,
+        "errorCode": "",
         "candidate": {
-          "url": "https://file2.nocutnews.co.kr/newsroom/image/2026/05/11/202605110929546267_0.jpg",
-          "source": "og:image",
-          "priority": 1
+          "url": "https://image.newsis.com/2026/10/23/NISI20261023_0002271857_web.jpg?rnd=20261023101715",
+          "source": "newsis-rss:rss-description-html",
+          "priority": 4
         },
-        "candidates": [
-          {
-            "url": "https://file2.nocutnews.co.kr/newsroom/image/2026/05/11/202605110929546267_0.jpg",
-            "source": "og:image",
-            "priority": 1
-          }
-        ],
-        "assigned": true,
-        "publisherArticleUrl": "https://www.nocutnews.co.kr/news/6514863",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.nocutnews.co.kr/news/6514863",
-        "resolvedArticleHost": "www.nocutnews.co.kr"
-      },
-      {
-        "id": "f466877a81caed5f10bf",
-        "status": "assigned",
-        "candidate": {
-          "url": "https://0.soompi.io/wp-content/uploads/2024/06/27211733/Haewon.jpg",
-          "source": "og:image",
-          "priority": 1
-        },
-        "candidates": [
-          {
-            "url": "https://0.soompi.io/wp-content/uploads/2024/06/27211733/Haewon.jpg",
-            "source": "og:image",
-            "priority": 1
-          },
-          {
-            "url": "https://0.soompi.io/wp-content/uploads/2024/06/27211733/Haewon.jpg?w=140&h=140&crop=1",
-            "source": "jsonld:thumbnailUrl",
-            "priority": 5
-          }
-        ],
-        "assigned": true,
-        "publisherArticleUrl": "https://www.soompi.com/article/1671190wpp/nmixxs-haewon-sustains-minor-back-injury-to-perform-seated-at-upcoming-midyear-special",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.soompi.com/article/1671190wpp/nmixxs-haewon-sustains-minor-back-injury-to-perform-seated-at-upcoming-midyear-special",
-        "resolvedArticleHost": "www.soompi.com"
+        "fetchedAt": "2026-12-30T00:43:25.568Z",
+        "resolvedImageUrl": "https://image.newsis.com/2026/10/23/NISI20261023_0002271857_web.jpg?rnd=20261023101715",
+        "resolvedImageHost": "image.newsis.com",
+        "contentType": "image/jpeg"
       }
     ]
   },
+  "thumbnailEnrichment": {
+    "attempted": 0,
+    "found": 0,
+    "assigned": 0,
+    "duplicateRejected": 0,
+    "wrapperOnly": 0,
+    "missing": 0,
+    "failed": 0,
+    "results": []
+  },
   "deduplicationComparison": {
-    "before": 44,
-    "after": 35,
+    "before": 45,
+    "after": 36,
     "collapsed": 9,
     "method": "normalized exact headline first; canonical URL fallback"
   },
   "thumbnailPreservation": {
-    "checkedRecords": 3264,
+    "checkedRecords": 3266,
     "changedRecords": 0,
-    "protectedExistingIds": 3264,
+    "protectedExistingIds": 3266,
     "fields": [
       "thumbnailUrl",
       "thumbnailMetaFetch"
     ]
   },
-  "totalCandidates": 3266
+  "totalCandidates": 3267
 }
