@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-31T16:21:25.315Z",
+  "generatedAt": "2026-12-31T18:49:37.957Z",
   "discoveryRelevance": {
-    "totalCandidates": 3434,
-    "articleCandidates": 1985,
-    "videoCandidates": 1449,
-    "verifiedPublisherArticles": 358,
-    "verifiedHaewonArticles": 224,
+    "totalCandidates": 3439,
+    "articleCandidates": 1989,
+    "videoCandidates": 1450,
+    "verifiedPublisherArticles": 360,
+    "verifiedHaewonArticles": 225,
     "verifiedPublisherArticlesWithProvenanceThumbnail": 238,
     "verifiedHaewonWithProvenanceThumbnail": 143,
-    "haewonTitleMatches": 836,
-    "nmixxTitleMatches": 1036,
-    "otherArticleCandidates": 813,
+    "haewonTitleMatches": 837,
+    "nmixxTitleMatches": 1039,
+    "otherArticleCandidates": 814,
     "defaultScope": "haewon-title-match"
   },
   "videoThumbnailAudit": {
-    "discoveryVideoCandidates": 1449,
+    "discoveryVideoCandidates": 1450,
     "explicitYoutubeUrlCandidates": 4,
     "explicitYoutubeUrlCandidatesInAdditionalMetadata": 1,
     "explicitYoutubeUrlCandidatesWithMatchingThumbnail": 3,
-    "unresolvedVideoCandidates": 1445,
+    "unresolvedVideoCandidates": 1446,
     "unresolvedWithThumbnailUrl": 92,
-    "unresolvedMissingThumbnail": 1353,
+    "unresolvedMissingThumbnail": 1354,
     "unresolvedRepeatedUnverifiedThumbnail": 90,
     "unresolvedWithProvenanceImage": 2,
     "unresolvedOtherUnverifiedThumbnail": 0,
@@ -31,17 +31,17 @@
     "interpretation": "Only explicit HTTPS YouTube video URLs found as complete URL values in public discovery metadata can identify a video for thumbnail matching. Repeated unverified wrapper images are counted but never treated as video thumbnails; opaque news-wrapper URLs are not decoded."
   },
   "articleUrlProvenance": {
-    "totalItems": 3434,
-    "itemsWithPublisherArticleUrl": 364,
-    "bingNewsItems": 364,
+    "totalItems": 3439,
+    "itemsWithPublisherArticleUrl": 366,
+    "bingNewsItems": 366,
     "newsisRssItems": 13,
     "candidateSourceCounts": {
-      "bing-news-rss-explicit-url-param": 389,
+      "bing-news-rss-explicit-url-param": 391,
       "newsis-rss-explicit-https-link": 13,
       "public-index-explicit-youtube-url": 3
     },
     "publisherHosts": {
-      "www.msn.com": 70,
+      "www.msn.com": 72,
       "biz.chosun.com": 22,
       "sports.khan.co.kr": 18,
       "www.newsis.com": 17,
@@ -144,7 +144,7 @@
       "www.newspim.com": 1
     },
     "finalHosts": {
-      "www.msn.com": 70,
+      "www.msn.com": 72,
       "biz.chosun.com": 23,
       "sports.khan.co.kr": 18,
       "www.newsis.com": 17,
@@ -258,7 +258,7 @@
       "www.xportsnews.com": 48,
       "www.munhwa.com": 48,
       "biz.chosun.com": 47,
-      "www.bntnews.co.kr": 43,
+      "www.bntnews.co.kr": 44,
       "news.nate.com": 43,
       "www.osen.co.kr": 32,
       "www.famtimes.co.kr": 31,
@@ -295,11 +295,11 @@
       "www.stardailynews.co.kr": 6,
       "www.yna.co.kr": 6,
       "www.rnx.kr": 6,
+      "t.co": 5,
       "www.blogchart.co.kr": 5,
       "www.sportschosun.com": 5,
       "www.koreadaily.com": 5,
       "www.nc.press": 5,
-      "t.co": 4,
       "www.ize.co.kr": 4,
       "www.tenasia.co.kr": 4,
       "www.behindpress.com": 4,
@@ -441,6 +441,7 @@
       "www.geconomy.co.kr": 1,
       "sports.news.nate.com": 1,
       "www.tvreport.co.kr": 1,
+      "www.incheon.go.kr": 1,
       "www.financialpost.co.kr": 1,
       "www.techm.kr": 1,
       "m.viva100.com": 1,
@@ -466,7 +467,7 @@
       "www.obsnews.co.kr": 1
     },
     "discoveryWrapperHosts": {
-      "www.bing.com": 364,
+      "www.bing.com": 366,
       "www.newsis.com": 13,
       "zzalbox.com": 3
     }
@@ -482,17 +483,17 @@
       "twitter:image:src": 1
     },
     "unverifiedLegacyAssignments": 276,
-    "missingThumbnailCount": 2916,
+    "missingThumbnailCount": 2921,
     "sourceProvenanceCoverage": 47
   },
   "thumbnailMissingDiagnostics": {
-    "items": 3434,
-    "missing": 2916,
-    "classified": 2916,
+    "items": 3439,
+    "missing": 2921,
+    "classified": 2921,
     "unclassified": 0,
     "byReason": {
-      "google-news-wrapper-without-publisher-article-url": 2769,
-      "publisher-page-no-image-candidate": 87,
+      "google-news-wrapper-without-publisher-article-url": 2772,
+      "publisher-page-no-image-candidate": 89,
       "publisher-fetch-failed:forbidden": 21,
       "publisher-fetch-failed:network-error": 7,
       "no-explicit-publisher-article-url": 10,
@@ -505,12 +506,12 @@
     "bySource": [
       {
         "source": "Google News",
-        "items": 3054,
-        "missing": 2781,
+        "items": 3057,
+        "missing": 2784,
         "missingWithPublisherArticleUrl": 0,
-        "missingWithSourceSiteUrl": 2699,
+        "missingWithSourceSiteUrl": 2702,
         "reasons": {
-          "google-news-wrapper-without-publisher-article-url": 2769,
+          "google-news-wrapper-without-publisher-article-url": 2772,
           "wrapper-only-not-followed": 12
         }
       },
@@ -586,6 +587,16 @@
         }
       },
       {
+        "source": "Sports Chosun on MSN",
+        "items": 4,
+        "missing": 4,
+        "missingWithPublisherArticleUrl": 4,
+        "missingWithSourceSiteUrl": 0,
+        "reasons": {
+          "publisher-page-no-image-candidate": 4
+        }
+      },
+      {
         "source": "텐아시아 on MSN",
         "items": 4,
         "missing": 4,
@@ -603,16 +614,6 @@
         "missingWithSourceSiteUrl": 0,
         "reasons": {
           "publisher-fetch-failed:forbidden": 3
-        }
-      },
-      {
-        "source": "Sports Chosun on MSN",
-        "items": 3,
-        "missing": 3,
-        "missingWithPublisherArticleUrl": 3,
-        "missingWithSourceSiteUrl": 0,
-        "reasons": {
-          "publisher-page-no-image-candidate": 3
         }
       },
       {
@@ -759,6 +760,16 @@
       },
       {
         "source": "irblog.prnewswire.com",
+        "items": 1,
+        "missing": 1,
+        "missingWithPublisherArticleUrl": 1,
+        "missingWithSourceSiteUrl": 0,
+        "reasons": {
+          "publisher-page-no-image-candidate": 1
+        }
+      },
+      {
+        "source": "Kpopstarz on MSN",
         "items": 1,
         "missing": 1,
         "missingWithPublisherArticleUrl": 1,
@@ -1688,9 +1699,9 @@
     ]
   },
   "thumbnailAudit": {
-    "items": 3434,
+    "items": 3439,
     "withThumbnail": 518,
-    "missing": 2916,
+    "missing": 2921,
     "uniqueThumbnailUrls": 246,
     "repeatedUrlGroups": 1,
     "repeatedItems": 272,
@@ -2162,22 +2173,22 @@
     "newsQueriesSuccessful": 6,
     "bingNewsQueriesRequested": 6,
     "bingNewsQueriesSuccessful": 6,
-    "bingNewsCandidates": 23,
+    "bingNewsCandidates": 21,
     "newsQuerySuccessRate": 100,
     "youtubeStatus": "disabled",
     "videosTotal": 36,
-    "newsCandidatesTotal": 3434,
-    "newsUniqueFetched": 136,
-    "newsAddedLastRun": 16,
-    "duplicateBeforeMergeLastRun": 2,
-    "duplicateGroupsCurrent": 3434,
+    "newsCandidatesTotal": 3439,
+    "newsUniqueFetched": 22,
+    "newsAddedLastRun": 5,
+    "duplicateBeforeMergeLastRun": 4,
+    "duplicateGroupsCurrent": 3439,
     "duplicateItemsCollapsedCurrent": 0,
     "duplicateTitleGroupsCurrent": 0,
     "duplicateTitleItemsCollapsedCurrent": 0,
     "deduplicationComparison": {
-      "before": 138,
-      "after": 136,
-      "collapsed": 2,
+      "before": 26,
+      "after": 22,
+      "collapsed": 4,
       "method": "normalized exact headline first; canonical URL fallback"
     },
     "publisherRssCandidates": 0,
@@ -2192,24 +2203,45 @@
       "failed": 0
     },
     "thumbnailEnrichment": {
-      "attempted": 0,
+      "attempted": 2,
       "found": 0,
       "assigned": 0,
       "duplicateRejected": 0,
       "wrapperOnly": 0,
-      "missing": 0,
+      "missing": 2,
       "failed": 0,
-      "results": []
+      "results": [
+        {
+          "id": "eb1c2ba99ddcfceeadcb",
+          "status": "missing",
+          "candidate": null,
+          "candidates": [],
+          "publisherArticleUrl": "https://www.msn.com/en-us/entertainment/celebrities/nmixx-members-set-jan-1-for-their-first-personal-instagram-accounts-since-debut/ar-AA2kGYJo",
+          "sourceUrl": "",
+          "resolvedArticleUrl": "https://www.msn.com/en-us/entertainment/celebrities/nmixx-members-set-jan-1-for-their-first-personal-instagram-accounts-since-debut/ar-AA2kGYJo",
+          "resolvedArticleHost": "www.msn.com"
+        },
+        {
+          "id": "145dd8cd4adc75e05c05",
+          "status": "missing",
+          "candidate": null,
+          "candidates": [],
+          "publisherArticleUrl": "https://www.msn.com/en-xl/news/other/nmixxs-haewon-put-on-weight-after-skin-and-bones-hate-comments-then-faced-fat-grafting-and-filler-suspicions-appearance-criticism-crosses-the/ar-AA2kz0r1",
+          "sourceUrl": "",
+          "resolvedArticleUrl": "https://www.msn.com/en-xl/news/other/nmixxs-haewon-put-on-weight-after-skin-and-bones-hate-comments-then-faced-fat-grafting-and-filler-suspicions-appearance-criticism-crosses-the/ar-AA2kz0r1",
+          "resolvedArticleHost": "www.msn.com"
+        }
+      ]
     }
   },
   "sources": [
     {
       "source": "Google News",
-      "items": 3054,
-      "withUrl": 3054,
+      "items": 3057,
+      "withUrl": 3057,
       "withPublisherArticleUrl": 0,
       "withThumbnail": 273,
-      "withDate": 3054,
+      "withDate": 3057,
       "urlCoverage": 100,
       "publisherArticleUrlCoverage": 0,
       "thumbnailCoverage": 9,
@@ -2480,6 +2512,18 @@
       "dateCoverage": 100
     },
     {
+      "source": "Sports Chosun on MSN",
+      "items": 4,
+      "withUrl": 4,
+      "withPublisherArticleUrl": 4,
+      "withThumbnail": 0,
+      "withDate": 4,
+      "urlCoverage": 100,
+      "publisherArticleUrlCoverage": 100,
+      "thumbnailCoverage": 0,
+      "dateCoverage": 100
+    },
+    {
       "source": "Maeil Business Newspaper",
       "items": 4,
       "withUrl": 4,
@@ -2609,18 +2653,6 @@
       "urlCoverage": 100,
       "publisherArticleUrlCoverage": 100,
       "thumbnailCoverage": 100,
-      "dateCoverage": 100
-    },
-    {
-      "source": "Sports Chosun on MSN",
-      "items": 3,
-      "withUrl": 3,
-      "withPublisherArticleUrl": 3,
-      "withThumbnail": 0,
-      "withDate": 3,
-      "urlCoverage": 100,
-      "publisherArticleUrlCoverage": 100,
-      "thumbnailCoverage": 0,
       "dateCoverage": 100
     },
     {
@@ -3464,6 +3496,18 @@
       "dateCoverage": 100
     },
     {
+      "source": "Kpopstarz on MSN",
+      "items": 1,
+      "withUrl": 1,
+      "withPublisherArticleUrl": 1,
+      "withThumbnail": 0,
+      "withDate": 1,
+      "urlCoverage": 100,
+      "publisherArticleUrlCoverage": 100,
+      "thumbnailCoverage": 0,
+      "dateCoverage": 100
+    },
+    {
       "source": "일요서울",
       "items": 1,
       "withUrl": 1,
@@ -3840,13 +3884,13 @@
     }
   ],
   "classification": {
-    "items": 3434,
+    "items": 3439,
     "categoryCounts": {
-      "video": 1449,
+      "video": 1450,
       "performance": 100,
       "event": 51,
       "interview": 124,
-      "news": 1597,
+      "news": 1601,
       "brand": 83,
       "official": 56
     },
@@ -3887,16 +3931,16 @@
   "thumbnailEnrichmentByHost": [
     {
       "host": "www.msn.com",
-      "attempted": 70,
+      "attempted": 72,
       "assigned": 1,
       "found": 1,
-      "missing": 69,
+      "missing": 71,
       "failed": 0,
       "wrapperOnly": 0,
       "duplicateRejected": 0,
       "errorCodes": {},
       "finalHosts": {
-        "www.msn.com": 69,
+        "www.msn.com": 71,
         "sports.khan.co.kr": 1
       },
       "successRate": 1,
@@ -5665,7 +5709,7 @@
     "broken": [],
     "rateLimited": 0,
     "unreachable": 0,
-    "thumbnailMissing": 2916,
+    "thumbnailMissing": 2921,
     "results": [
       {
         "kind": "article",
@@ -5930,7 +5974,7 @@
     "metaFound": 235,
     "metaAssigned": 0,
     "assignmentRate": null,
-    "latestRunAttempted": 0,
+    "latestRunAttempted": 2,
     "latestRunFound": 0,
     "latestRunAssigned": 0,
     "latestRunAssignmentRate": null,
@@ -8654,7 +8698,7 @@
     ]
   },
   "thumbnailReview": {
-    "generatedAt": "2026-12-31T16:21:25.407Z",
+    "generatedAt": "2026-12-31T18:49:38.064Z",
     "automaticReplacement": false,
     "automaticDeletion": false,
     "groups": [
@@ -10582,18 +10626,17 @@
   "thumbnailResponseAudit": {
     "sampledUniqueUrls": 12,
     "checked": 12,
-    "nonImage": [],
-    "broken": [],
-    "unreachable": [
+    "nonImage": [
       {
-        "url": "https://pimg.mk.co.kr/news/cms/202612/24/news-p.v1.20261224.d6a62cc2f0b249f68e658404854aa5e7_R.jpg",
-        "status": null,
-        "contentType": "",
-        "ok": false,
-        "isImage": false,
-        "error": "The operation was aborted due to timeout"
+        "url": "https://en.koreadaily.com/wp-content/uploads/2026/12/202612101726778356_6b1a6a0000f8a.png",
+        "status": 200,
+        "contentType": "text/html",
+        "ok": true,
+        "isImage": false
       }
     ],
+    "broken": [],
+    "unreachable": [],
     "rateLimited": [],
     "results": [
       {
@@ -10626,11 +10669,10 @@
       },
       {
         "url": "https://pimg.mk.co.kr/news/cms/202612/24/news-p.v1.20261224.d6a62cc2f0b249f68e658404854aa5e7_R.jpg",
-        "status": null,
-        "contentType": "",
-        "ok": false,
-        "isImage": false,
-        "error": "The operation was aborted due to timeout"
+        "status": 200,
+        "contentType": "image/jpeg",
+        "ok": true,
+        "isImage": true
       },
       {
         "url": "https://file.sportsseoul.com/news/cms/2026/12/15/news-p.v1.20261215.037b3c87daa04c38bfb6f4f4d69b60a0_T1.jpg",
@@ -10649,9 +10691,9 @@
       {
         "url": "https://en.koreadaily.com/wp-content/uploads/2026/12/202612101726778356_6b1a6a0000f8a.png",
         "status": 200,
-        "contentType": "image/png",
+        "contentType": "text/html",
         "ok": true,
-        "isImage": true
+        "isImage": false
       },
       {
         "url": "https://upload3.inven.co.kr/upload/2026/11/30/bbs/i1337624507595878.webp?MW=800",
@@ -10953,111 +10995,111 @@
     "redirectPolicy": "standard-http-follow-only",
     "bypassAttempted": false,
     "sampled": 12,
-    "offset": 24,
+    "offset": 75,
     "checked": 12,
-    "total": 224,
+    "total": 225,
     "counts": {
-      "http-responded": 8,
-      "blocked": 3,
+      "http-responded": 7,
+      "blocked": 4,
       "paywall": 0,
       "not-found": 1,
       "uncertain": 0
     },
     "results": [
       {
-        "articleId": "24e1fc472eb55f614683",
-        "url": "https://www.newsis.com/view/NISX20261023_0003837936",
+        "articleId": "5c8ab9e464ea68b44742",
+        "url": "https://www.chosun.com/english/kpop-culture-en/2026/11/09/GO3X6S5VXZFAPPARF3PXA3GAUA/",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "www.newsis.com",
+        "finalHost": "www.chosun.com",
         "method": "HEAD"
       },
       {
-        "articleId": "a49267aceb6585e0f222",
-        "url": "https://sports.khan.co.kr/article/202610240113003",
+        "articleId": "9ac3fa84f552e7bd2510",
+        "url": "https://en.koreadaily.com/nmixx-haewon-slimmer-visuals-surprising-new-look/",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "en.koreadaily.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "9a3e3f4b343dfe4dd276",
+        "url": "https://www.famtimes.co.kr/en/news/articleView.html?idxno=704386",
         "status": 403,
         "state": "blocked",
-        "finalHost": "sports.khan.co.kr",
+        "finalHost": "www.famtimes.co.kr",
         "method": "HEAD"
       },
       {
-        "articleId": "b014c52be2df6ac3bbb1",
-        "url": "https://www.newsis.com/view/NISX20261023_0003838140",
+        "articleId": "837adfe4660d32bad3fc",
+        "url": "https://www.koreaboo.com/news/nmixx-haewons-skin-bones-figure-in-new-video-sparks-major-shock/",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "www.newsis.com",
+        "finalHost": "www.koreaboo.com",
         "method": "HEAD"
       },
       {
-        "articleId": "bffa2f6ec43981b93d3a",
-        "url": "https://www.fnnews.com/news/202610231255457468",
+        "articleId": "44a8773963a6cb3a4c68",
+        "url": "https://www.koreaboo.com/news/nmixx-haewon-talks-health-issues-amid-recent-weight-loss/",
         "status": 200,
         "state": "http-responded",
-        "finalHost": "www.fnnews.com",
+        "finalHost": "www.koreaboo.com",
         "method": "HEAD"
       },
       {
-        "articleId": "ddeba63a3da7bc4a06b8",
-        "url": "https://www.etnews.com/20261023000035",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.etnews.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "7958fb1f057a41806e6b",
-        "url": "https://www.bntnews.co.kr/article/view/bnt202610230014",
-        "status": 403,
-        "state": "blocked",
-        "finalHost": "www.bntnews.co.kr",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "757ec3797d78fa2fe07b",
-        "url": "https://mydaily.co.kr/page/view/2026102216341082713",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.mydaily.co.kr",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "db6ba77a0559952da2df",
-        "url": "https://www.sportsseoul.com/news/read/1643207",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.sportsseoul.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "bf6aa7191e5bc78350b4",
-        "url": "https://www.kagit.kr/en/posts/nmixx-haewon-hanbok",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "kagit.kr",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "3a279e52e989a124226f",
-        "url": "https://www.inven.co.kr/board/webzine/2097/2645481",
+        "articleId": "4c30e8eab8286f86c364",
+        "url": "https://en.sportalkorea.com/news/articleView.html?idxno=42092",
         "status": 404,
         "state": "not-found",
-        "finalHost": "www.inven.co.kr",
+        "finalHost": "en.sportalkorea.com",
         "method": "HEAD"
       },
       {
-        "articleId": "246381b2a4841d0662f4",
-        "url": "https://www.sportsseoul.com/news/read/1588725",
-        "status": 200,
-        "state": "http-responded",
-        "finalHost": "www.sportsseoul.com",
-        "method": "HEAD"
-      },
-      {
-        "articleId": "200468c61716e4ff96b3",
-        "url": "https://sports.khan.co.kr/article/202510231129003",
+        "articleId": "3ac26625dff7962bac4c",
+        "url": "https://sports.khan.co.kr/en/article/202610240117007/",
         "status": 403,
         "state": "blocked",
         "finalHost": "sports.khan.co.kr",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "937b773eb419381da3d0",
+        "url": "https://sports.khan.co.kr/en/article/202610231530007",
+        "status": 403,
+        "state": "blocked",
+        "finalHost": "sports.khan.co.kr",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "ac8c7b7b6eacdb869bb4",
+        "url": "https://www.idntimes.com/korea/kpop/fakta-sing-to-the-moon-lagu-duet-lily-dan-haewon-nmixx-c1c2-01-2kxv1-5p2kcj",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.idntimes.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "bfe53579db328d52b340",
+        "url": "https://www.koreaboo.com/news/nmixx-haewon-proportions-worry-weight-loss/",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.koreaboo.com",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "8483bee976c1fb0427a8",
+        "url": "https://sports.khan.co.kr/en/article/202609201357007",
+        "status": 403,
+        "state": "blocked",
+        "finalHost": "sports.khan.co.kr",
+        "method": "HEAD"
+      },
+      {
+        "articleId": "06353d771cba5526f941",
+        "url": "https://www.koreaboo.com/news/nmixx-haewon-dieting-surgery-allegations/",
+        "status": 200,
+        "state": "http-responded",
+        "finalHost": "www.koreaboo.com",
         "method": "HEAD"
       }
     ]
