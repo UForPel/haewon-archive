@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
-  "collectedAt": "2027-01-01T17:29:11.445Z",
+  "collectedAt": "2027-01-01T23:43:30.744Z",
   "searchPack": 0,
   "googleNewsRssFreshnessFilter": "when:30d",
-  "googleCandidates": 59,
+  "googleCandidates": 56,
   "publisherCandidates": 0,
   "publisherRss": {
     "sourceId": "newsis-rss",
@@ -15,8 +15,8 @@
     "httpStatus": 200,
     "contentType": "text/xml",
     "responseFormat": "rss",
-    "feedItems": 72,
-    "directHttpsPublisherArticleUrls": 72,
+    "feedItems": 77,
+    "directHttpsPublisherArticleUrls": 77,
     "candidates": 0,
     "itemsWithImageCandidates": 0,
     "imageCandidates": 0,
@@ -26,9 +26,9 @@
       "titleOrDescriptionMatches": 0,
       "contentEncodedKeywordMatches": 0,
       "titleDescriptionOrContentEncodedMatches": 0,
-      "excludedWithoutKeyword": 72,
-      "directItemsWithImageCandidates": 72,
-      "directImageCandidates": 153
+      "excludedWithoutKeyword": 77,
+      "directItemsWithImageCandidates": 77,
+      "directImageCandidates": 165
     },
     "errorCode": ""
   },
@@ -59,36 +59,36 @@
         "datedCandidates": 1,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 65.6,
-        "p90PublicationLagHours": 65.6
+        "medianPublicationLagHours": 71.8,
+        "p90PublicationLagHours": 71.8
       },
       {
         "query": "해원 엔믹스",
-        "candidates": 46,
+        "candidates": 43,
         "publicationFreshness": {
           "within7Days": 5,
-          "within30Days": 41,
+          "within30Days": 38,
           "within90Days": 0,
           "olderThan90Days": 0,
           "unknown": 0,
           "future": 0,
-          "within7DaysRate": 11,
+          "within7DaysRate": 12,
           "within30DaysRate": 100
         },
-        "uniqueCandidates": 46,
+        "uniqueCandidates": 43,
         "duplicateUrlOccurrences": 0,
         "duplicateTitleGroups": 0,
         "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 20,
-        "titleKeywordMatchRate": 43,
+        "titleKeywordMatches": 19,
+        "titleKeywordMatchRate": 44,
         "explicitPublisherUrls": 0,
         "explicitPublisherUrlRate": 0,
         "crossQueryDuplicateUrls": 2,
-        "datedCandidates": 46,
+        "datedCandidates": 43,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 399,
-        "p90PublicationLagHours": 705.5
+        "medianPublicationLagHours": 423.2,
+        "p90PublicationLagHours": 711.7
       },
       {
         "query": "NMIXX Haewon news",
@@ -115,8 +115,8 @@
         "datedCandidates": 3,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 395,
-        "p90PublicationLagHours": 489.8
+        "medianPublicationLagHours": 401.2,
+        "p90PublicationLagHours": 496
       },
       {
         "query": "Haewon NMIXX news",
@@ -143,8 +143,8 @@
         "datedCandidates": 3,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 395,
-        "p90PublicationLagHours": 489.8
+        "medianPublicationLagHours": 401.2,
+        "p90PublicationLagHours": 496
       },
       {
         "query": "오해원 근황",
@@ -171,8 +171,8 @@
         "datedCandidates": 6,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 70,
-        "p90PublicationLagHours": 308.7
+        "medianPublicationLagHours": 76.2,
+        "p90PublicationLagHours": 315
       },
       {
         "query": "Haewon latest news",
@@ -225,68 +225,68 @@
         "titleKeywordMatchRate": 89,
         "explicitPublisherUrls": 8,
         "explicitPublisherUrlRate": 89,
-        "crossQueryDuplicateUrls": 1,
+        "crossQueryDuplicateUrls": 2,
         "datedCandidates": 9,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 13698.1,
-        "p90PublicationLagHours": 31017.7
+        "medianPublicationLagHours": 13704.4,
+        "p90PublicationLagHours": 31024
       },
       {
         "query": "해원 엔믹스",
         "candidates": 12,
         "publicationFreshness": {
-          "within7Days": 3,
+          "within7Days": 2,
           "within30Days": 5,
           "within90Days": 1,
-          "olderThan90Days": 3,
+          "olderThan90Days": 4,
           "unknown": 0,
           "future": 0,
-          "within7DaysRate": 25,
-          "within30DaysRate": 67
+          "within7DaysRate": 17,
+          "within30DaysRate": 58
         },
         "uniqueCandidates": 12,
         "duplicateUrlOccurrences": 0,
         "duplicateTitleGroups": 0,
         "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 8,
-        "titleKeywordMatchRate": 67,
+        "titleKeywordMatches": 9,
+        "titleKeywordMatchRate": 75,
         "explicitPublisherUrls": 12,
         "explicitPublisherUrlRate": 100,
-        "crossQueryDuplicateUrls": 1,
+        "crossQueryDuplicateUrls": 3,
         "datedCandidates": 12,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 314.3,
-        "p90PublicationLagHours": 15205.7
+        "medianPublicationLagHours": 544.1,
+        "p90PublicationLagHours": 15211.9
       },
       {
         "query": "NMIXX Haewon news",
-        "candidates": 9,
+        "candidates": 11,
         "publicationFreshness": {
           "within7Days": 0,
           "within30Days": 1,
           "within90Days": 1,
-          "olderThan90Days": 7,
+          "olderThan90Days": 9,
           "unknown": 0,
           "future": 0,
           "within7DaysRate": 0,
-          "within30DaysRate": 11
+          "within30DaysRate": 9
         },
-        "uniqueCandidates": 9,
+        "uniqueCandidates": 11,
         "duplicateUrlOccurrences": 0,
         "duplicateTitleGroups": 0,
         "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 7,
-        "titleKeywordMatchRate": 78,
-        "explicitPublisherUrls": 9,
+        "titleKeywordMatches": 9,
+        "titleKeywordMatchRate": 82,
+        "explicitPublisherUrls": 11,
         "explicitPublisherUrlRate": 100,
-        "crossQueryDuplicateUrls": 6,
-        "datedCandidates": 9,
+        "crossQueryDuplicateUrls": 7,
+        "datedCandidates": 11,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 16790.7,
-        "p90PublicationLagHours": 22022.3
+        "medianPublicationLagHours": 16323.6,
+        "p90PublicationLagHours": 22027.1
       },
       {
         "query": "Haewon NMIXX news",
@@ -309,40 +309,40 @@
         "titleKeywordMatchRate": 92,
         "explicitPublisherUrls": 12,
         "explicitPublisherUrlRate": 100,
-        "crossQueryDuplicateUrls": 6,
+        "crossQueryDuplicateUrls": 7,
         "datedCandidates": 12,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 13120.9,
-        "p90PublicationLagHours": 22026
+        "medianPublicationLagHours": 13127.1,
+        "p90PublicationLagHours": 22032.2
       },
       {
         "query": "오해원 근황",
-        "candidates": 5,
+        "candidates": 10,
         "publicationFreshness": {
           "within7Days": 1,
           "within30Days": 0,
           "within90Days": 4,
-          "olderThan90Days": 0,
+          "olderThan90Days": 5,
           "unknown": 0,
           "future": 0,
-          "within7DaysRate": 20,
-          "within30DaysRate": 20
+          "within7DaysRate": 10,
+          "within30DaysRate": 10
         },
-        "uniqueCandidates": 5,
+        "uniqueCandidates": 10,
         "duplicateUrlOccurrences": 0,
         "duplicateTitleGroups": 0,
         "duplicateTitleOccurrences": 0,
-        "titleKeywordMatches": 5,
+        "titleKeywordMatches": 10,
         "titleKeywordMatchRate": 100,
-        "explicitPublisherUrls": 5,
+        "explicitPublisherUrls": 10,
         "explicitPublisherUrlRate": 100,
-        "crossQueryDuplicateUrls": 0,
-        "datedCandidates": 5,
+        "crossQueryDuplicateUrls": 3,
+        "datedCandidates": 10,
         "unknownDates": 0,
         "futureDated": 0,
-        "medianPublicationLagHours": 1694.9,
-        "p90PublicationLagHours": 1712.8
+        "medianPublicationLagHours": 6093.2,
+        "p90PublicationLagHours": 16055.6
       },
       {
         "query": "Haewon latest news",
@@ -426,68 +426,68 @@
       "titleKeywordMatchRate": 90,
       "explicitPublisherUrls": 8,
       "explicitPublisherUrlRate": 80,
-      "crossQueryDuplicateUrls": 2,
+      "crossQueryDuplicateUrls": 3,
       "datedCandidates": 10,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 12075.7,
-      "p90PublicationLagHours": 30753.4
+      "medianPublicationLagHours": 12082,
+      "p90PublicationLagHours": 30759.6
     },
     {
       "query": "해원 엔믹스",
-      "candidates": 58,
+      "candidates": 55,
       "publicationFreshness": {
-        "within7Days": 8,
-        "within30Days": 46,
+        "within7Days": 7,
+        "within30Days": 43,
         "within90Days": 1,
-        "olderThan90Days": 3,
+        "olderThan90Days": 4,
         "unknown": 0,
         "future": 0,
-        "within7DaysRate": 14,
-        "within30DaysRate": 93
+        "within7DaysRate": 13,
+        "within30DaysRate": 91
       },
-      "uniqueCandidates": 58,
+      "uniqueCandidates": 55,
       "duplicateUrlOccurrences": 0,
       "duplicateTitleGroups": 0,
       "duplicateTitleOccurrences": 0,
       "titleKeywordMatches": 28,
-      "titleKeywordMatchRate": 48,
+      "titleKeywordMatchRate": 51,
       "explicitPublisherUrls": 12,
-      "explicitPublisherUrlRate": 21,
-      "crossQueryDuplicateUrls": 3,
-      "datedCandidates": 58,
+      "explicitPublisherUrlRate": 22,
+      "crossQueryDuplicateUrls": 5,
+      "datedCandidates": 55,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 399,
-      "p90PublicationLagHours": 705.5
+      "medianPublicationLagHours": 424.4,
+      "p90PublicationLagHours": 715.1
     },
     {
       "query": "NMIXX Haewon news",
-      "candidates": 12,
+      "candidates": 14,
       "publicationFreshness": {
         "within7Days": 1,
         "within30Days": 3,
         "within90Days": 1,
-        "olderThan90Days": 7,
+        "olderThan90Days": 9,
         "unknown": 0,
         "future": 0,
-        "within7DaysRate": 8,
-        "within30DaysRate": 33
+        "within7DaysRate": 7,
+        "within30DaysRate": 29
       },
-      "uniqueCandidates": 12,
+      "uniqueCandidates": 14,
       "duplicateUrlOccurrences": 0,
       "duplicateTitleGroups": 0,
       "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 7,
-      "titleKeywordMatchRate": 58,
-      "explicitPublisherUrls": 9,
-      "explicitPublisherUrlRate": 75,
-      "crossQueryDuplicateUrls": 9,
-      "datedCandidates": 12,
+      "titleKeywordMatches": 9,
+      "titleKeywordMatchRate": 64,
+      "explicitPublisherUrls": 11,
+      "explicitPublisherUrlRate": 79,
+      "crossQueryDuplicateUrls": 10,
+      "datedCandidates": 14,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 6534,
-      "p90PublicationLagHours": 21853.1
+      "medianPublicationLagHours": 9459.6,
+      "p90PublicationLagHours": 21523.9
     },
     {
       "query": "Haewon NMIXX news",
@@ -510,40 +510,40 @@
       "titleKeywordMatchRate": 73,
       "explicitPublisherUrls": 12,
       "explicitPublisherUrlRate": 80,
-      "crossQueryDuplicateUrls": 9,
+      "crossQueryDuplicateUrls": 10,
       "datedCandidates": 15,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 4206.8,
-      "p90PublicationLagHours": 22024.3
+      "medianPublicationLagHours": 4213.1,
+      "p90PublicationLagHours": 22030.5
     },
     {
       "query": "오해원 근황",
-      "candidates": 11,
+      "candidates": 16,
       "publicationFreshness": {
         "within7Days": 5,
         "within30Days": 2,
         "within90Days": 4,
-        "olderThan90Days": 0,
+        "olderThan90Days": 5,
         "unknown": 0,
         "future": 0,
-        "within7DaysRate": 45,
-        "within30DaysRate": 64
+        "within7DaysRate": 31,
+        "within30DaysRate": 44
       },
-      "uniqueCandidates": 11,
+      "uniqueCandidates": 16,
       "duplicateUrlOccurrences": 0,
       "duplicateTitleGroups": 0,
       "duplicateTitleOccurrences": 0,
-      "titleKeywordMatches": 10,
-      "titleKeywordMatchRate": 91,
-      "explicitPublisherUrls": 5,
-      "explicitPublisherUrlRate": 45,
-      "crossQueryDuplicateUrls": 1,
-      "datedCandidates": 11,
+      "titleKeywordMatches": 15,
+      "titleKeywordMatchRate": 94,
+      "explicitPublisherUrls": 10,
+      "explicitPublisherUrlRate": 63,
+      "crossQueryDuplicateUrls": 4,
+      "datedCandidates": 16,
       "unknownDates": 0,
       "futureDated": 0,
-      "medianPublicationLagHours": 200,
-      "p90PublicationLagHours": 1700.5
+      "medianPublicationLagHours": 1357.8,
+      "p90PublicationLagHours": 15800.5
     },
     {
       "query": "Haewon latest news",
@@ -577,16 +577,16 @@
   "requestedQueries": 6,
   "successfulQueries": 6,
   "bingSuccessfulQueries": 6,
-  "bingCandidates": 47,
+  "bingCandidates": 54,
   "bingFailedQueries": [],
   "failedQueries": [],
-  "fetched": 106,
-  "uniqueIncoming": 93,
-  "newUrlCandidates": 20,
-  "added": 10,
+  "fetched": 110,
+  "uniqueIncoming": 92,
+  "newUrlCandidates": 14,
+  "added": 3,
   "rssImageSignals": {
-    "items": 59,
-    "sourceUrlItems": 59,
+    "items": 56,
+    "sourceUrlItems": 56,
     "publisherArticleUrlItems": 0,
     "mediaThumbnailTags": 0,
     "mediaContentTags": 0,
@@ -599,9 +599,9 @@
     "itemsWithImageSignals": 0
   },
   "bingRssImageSignals": {
-    "items": 47,
+    "items": 54,
     "sourceUrlItems": 0,
-    "publisherArticleUrlItems": 46,
+    "publisherArticleUrlItems": 53,
     "mediaThumbnailTags": 0,
     "mediaContentTags": 0,
     "enclosureTags": 0,
@@ -626,48 +626,29 @@
     "results": []
   },
   "thumbnailEnrichment": {
-    "attempted": 2,
+    "attempted": 0,
     "found": 0,
     "assigned": 0,
     "duplicateRejected": 0,
     "wrapperOnly": 0,
-    "missing": 1,
-    "failed": 1,
-    "results": [
-      {
-        "id": "36f004cb7a5c612528ed",
-        "status": "failed",
-        "publisherArticleUrl": "https://www.allkpop.com/article/2024/06/nmixxs-haewon-to-perform-sitting-down-after-sustaining-a-minor-back-injury",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.allkpop.com/article/2024/06/nmixxs-haewon-to-perform-sitting-down-after-sustaining-a-minor-back-injury",
-        "resolvedArticleHost": "www.allkpop.com"
-      },
-      {
-        "id": "0f101dc1315b0d1de5c8",
-        "status": "missing",
-        "candidate": null,
-        "candidates": [],
-        "publisherArticleUrl": "https://www.msn.com/ko-kr/entertainment/music/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EB%AA%A9%EB%8F%84%EB%A6%AC%EB%A1%9C-%EC%8B%B8%EB%A7%A4%EB%8F%84-%EB%8F%8B%EB%B3%B4%EC%9D%B4%EB%8A%94-%EC%B6%9C%EA%B5%AD%EC%9E%A5-%EB%AF%B8%EB%AA%A8-%ED%8F%AC%ED%86%A0%EC%97%94hd/ar-AA2klt9n",
-        "sourceUrl": "",
-        "resolvedArticleUrl": "https://www.msn.com/ko-kr/entertainment/music/%EC%97%94%EB%AF%B9%EC%8A%A4-%ED%95%B4%EC%9B%90-%EB%AA%A9%EB%8F%84%EB%A6%AC%EB%A1%9C-%EC%8B%B8%EB%A7%A4%EB%8F%84-%EB%8F%8B%EB%B3%B4%EC%9D%B4%EB%8A%94-%EC%B6%9C%EA%B5%AD%EC%9E%A5-%EB%AF%B8%EB%AA%A8-%ED%8F%AC%ED%86%A0%EC%97%94hd/ar-AA2klt9n",
-        "resolvedArticleHost": "www.msn.com"
-      }
-    ]
+    "missing": 0,
+    "failed": 0,
+    "results": []
   },
   "deduplicationComparison": {
-    "before": 106,
-    "after": 92,
-    "collapsed": 14,
+    "before": 110,
+    "after": 91,
+    "collapsed": 19,
     "method": "normalized exact headline first; canonical URL fallback"
   },
   "thumbnailPreservation": {
-    "checkedRecords": 3484,
+    "checkedRecords": 3494,
     "changedRecords": 0,
-    "protectedExistingIds": 3484,
+    "protectedExistingIds": 3494,
     "fields": [
       "thumbnailUrl",
       "thumbnailMetaFetch"
     ]
   },
-  "totalCandidates": 3494
+  "totalCandidates": 3497
 }
