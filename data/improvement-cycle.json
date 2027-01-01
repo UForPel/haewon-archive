@@ -2,55 +2,55 @@
   "schemaVersion": "1.0.0",
   "algorithm": "bounded-recursive-imitation",
   "algorithmVersion": "1.3.0",
-  "day": "2027-01-01",
+  "day": "2027-01-02",
   "timeZone": "Asia/Seoul",
   "cycle": {
-    "packIndex": 5,
+    "packIndex": 3,
     "packCount": 7,
     "activeQueries": [
-      "NMIXX Haewon Japan news",
-      "오해원 해외 활동",
-      "Haewon international interview",
-      "엔믹스 해원 활동 소식",
-      "Haewon radio appearance",
-      "NMIXX Haewon television"
+      "오해원 사진",
+      "NMIXX Haewon photos",
+      "해원 팬사이트 프리뷰",
+      "Haewon fansite preview",
+      "site:newsis.com 오해원",
+      "site:newsis.com 엔믹스 해원"
     ],
-    "nextDayPackIndex": 6
+    "nextDayPackIndex": 4
   },
   "evidence": {
-    "cumulativeDiscoveryCandidates": 3482,
-    "currentRunCandidates": 44,
+    "cumulativeDiscoveryCandidates": 3484,
+    "currentRunCandidates": 27,
     "uniqueVideoRecords": 36,
     "queryYield": [
       {
-        "query": "NMIXX Haewon Japan news",
+        "query": "오해원 사진",
         "candidates": 10
       },
       {
-        "query": "오해원 해외 활동",
-        "candidates": 5
+        "query": "NMIXX Haewon photos",
+        "candidates": 12
       },
       {
-        "query": "Haewon international interview",
+        "query": "해원 팬사이트 프리뷰",
+        "candidates": 0
+      },
+      {
+        "query": "Haewon fansite preview",
+        "candidates": 0
+      },
+      {
+        "query": "site:newsis.com 오해원",
         "candidates": 1
       },
       {
-        "query": "엔믹스 해원 활동 소식",
-        "candidates": 13
-      },
-      {
-        "query": "Haewon radio appearance",
-        "candidates": 3
-      },
-      {
-        "query": "NMIXX Haewon television",
-        "candidates": 12
+        "query": "site:newsis.com 엔믹스 해원",
+        "candidates": 4
       }
     ],
     "highestYieldQueries": [
-      "엔믹스 해원 활동 소식",
-      "NMIXX Haewon television",
-      "NMIXX Haewon Japan news"
+      "NMIXX Haewon photos",
+      "오해원 사진",
+      "site:newsis.com 엔믹스 해원"
     ]
   },
   "evaluation": {
