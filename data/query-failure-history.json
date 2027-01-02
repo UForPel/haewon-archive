@@ -1205,6 +1205,17 @@
       "status": 503,
       "contentType": "text/html; charset=UTF-8",
       "responseFormat": "html"
+    },
+    {
+      "runId": "53242380648",
+      "sourceId": "google-news-rss",
+      "query": "Haewon NMIXX focus cam fancam",
+      "error": "HTTP 429",
+      "retryAttempted": false,
+      "occurredAt": "2027-01-02T03:31:05.959Z",
+      "status": 429,
+      "contentType": "text/html; charset=UTF-8",
+      "responseFormat": "html"
     }
   ]
 }
